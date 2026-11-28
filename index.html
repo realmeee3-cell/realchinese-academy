@@ -32999,6 +32999,7 @@ const BIZ_PLAN = [
     const finish = () => { if (done) return; done = true; if (tk === N.token && onEnd) onEnd(); };
     try {
       if (!('speechSynthesis' in window)) { setTimeout(finish, 4200); return; }
+      if (window.AudioGuard) AudioGuard.begin('news', null);   /* v16.10 — 다른 소리·폴백 정리 */
       if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-CN';
