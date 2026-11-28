@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-29-v16.9-saltbread-popup-plaza-1129-memes" />
+<meta name="app-build" content="2026-11-29-v16.10-audioguard-single-sound" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>리얼통번역 중국어 학원 · 3D 캠퍼스</title>
 <style>
@@ -572,7 +572,7 @@ body:has(.modal.show) #toast.show{position:fixed;left:50%;top:calc(92px + env(sa
 #talkBar .tb-tx small{font-size:9.5px;color:#8b7c66;white-space:nowrap}
 #talkBar button{height:34px;padding:0 14px;border-radius:99px;flex-shrink:0;color:#fff8ef;font-size:11.5px;font-weight:800;
   background:linear-gradient(150deg,#8aa885,#4f6a4c)}
-.talk-hz{font-family:var(--serif);font-size:34px;line-height:1.25;color:#241f19;text-align:center;margin:4px 0 6px;word-break:keep-all}
+.talk-hz{font-family:var(--serif);font-size:34px;line-height:1.25;color:#241f19;text-align:center;margin:4px 0 6px;word-break:normal;overflow-wrap:anywhere}
 .talk-py{font-size:13px;color:var(--terra);letter-spacing:.06em;text-align:center;margin-bottom:8px}
 .talk-ko{font-size:14px;font-weight:700;color:var(--ink);text-align:center;line-height:1.6;margin-bottom:14px;word-break:keep-all}
 .talk-stage{background:rgba(127,156,122,.1);border:1px solid rgba(127,156,122,.22);border-radius:18px;padding:12px 12px 6px;margin-bottom:12px}
@@ -7671,8 +7671,10 @@ const Music = {
     this.gain.gain.cancelScheduledValues(t0);
     this.gain.gain.setValueAtTime(0.0001, t0);
     this.gain.gain.linearRampToValueAtTime(0.62, t0 + 0.12);   // 휴대폰 스피커에서도 또렷하게
+    let kicked = false;
     const kick = () => {
-      if (!this.on) return;
+      if (!this.on || kicked) return;         /* v16.10 — 반주가 두 겹으로 시작하는 것 방지 */
+      kicked = true;
       const t = c.currentTime + 0.005;
       this.next = t;
       this.step = 0;
@@ -8108,8 +8110,114 @@ function markSpeaking(btn, on, label) {
   }
 }
 
+/* =====================================================================
+   v16.10 AUDIOGUARD — 🔊 소리는 언제나 하나만 (중복 재생 근절)
+   ---------------------------------------------------------------------
+   · 재생 버튼 연타, 서로 다른 발음 연속 클릭, 모달이 저절로 읽는 도중의
+     클릭에도 직전 음성합성·MP3·녹음·폴백 타이머를 전부 즉시 정리한다
+   · 1.4초 무음 폴백은 음성합성이 실제로 말하고 있으면 절대 울리지 않는다
+   · <audio> 재생과 speechSynthesis.speak 를 한 곳에서 잠가 3중 안전장치
+   ===================================================================== */
+window.AudioGuard = (function () {
+  const S = { token: 0, timers: new Set(), btn: null, src: 'idle' };
+  function clearTimers() {
+    S.timers.forEach((id) => { try { clearTimeout(id); } catch (e) {} });
+    S.timers.clear();
+  }
+  function timer(fn, ms) {
+    const id = setTimeout(() => { S.timers.delete(id); try { fn(); } catch (e) {} }, ms);
+    S.timers.add(id);
+    return id;
+  }
+  function stopSpeech() {
+    try {
+      const s = window.speechSynthesis;
+      if (!s) return;
+      if (s.paused) s.resume();
+      if (s.speaking || s.pending) s.cancel();
+    } catch (e) {}
+  }
+  function stopMedia(except) {
+    try {
+      const kill = (a) => {
+        if (!a || a === except) return;
+        try { if (!a.paused) a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e) {}
+      };
+      document.querySelectorAll('audio, video').forEach(kill);
+      if (typeof ttsAudio !== 'undefined' && ttsAudio) kill(ttsAudio);
+    } catch (e) {}
+  }
+  function restore() {
+    const b = S.btn; S.btn = null;
+    if (b) { try { markSpeaking(b, false); } catch (e) {} }
+    try { document.querySelectorAll('.speaking').forEach((el) => markSpeaking(el, false)); } catch (e) {}
+  }
+  /* 새 재생 시작 — 이전 소리와 예약된 폴백을 전부 버린다 */
+  function begin(kind, btn) {
+    S.token++;
+    S.src = kind || 'play';
+    clearTimers();
+    stopSpeech();
+    stopMedia(null);
+    restore();
+    S.btn = btn || null;
+    return S.token;
+  }
+  function alive(tk) { return tk === S.token; }
+  function idle(tk, btn) {
+    if (alive(tk)) S.btn = null;
+    if (btn) { try { markSpeaking(btn, false); } catch (e) {} }
+  }
+
+  /* 안전장치 1 — 어떤 경로로 <audio>를 재생해도 다른 소리는 즉시 멈춘다 */
+  try {
+    const proto = window.HTMLMediaElement && HTMLMediaElement.prototype;
+    const origPlay = proto && proto.play;
+    if (origPlay) {
+      proto.play = function () {
+        try {
+          S.token++;
+          S.src = 'media';
+          clearTimers();
+          stopSpeech();
+          document.querySelectorAll('audio, video').forEach((a) => {
+            if (a === this) return;
+            try { if (!a.paused) a.pause(); } catch (e) {}
+            try { a.currentTime = 0; } catch (e) {}
+          });
+          /* TTS 엔진의 ttsAudio 는 자기 버튼 표시를 직접 관리한다 */
+          const isTtsAudio = (typeof ttsAudio !== 'undefined') && this === ttsAudio;
+          if (!isTtsAudio) restore();
+        } catch (e) {}
+        return origPlay.apply(this, arguments);
+      };
+    }
+  } catch (e) {}
+
+  /* 안전장치 2 — 직접 speechSynthesis.speak 하는 곳도 MP3와 겹치지 않는다 */
+  try {
+    const ss = window.speechSynthesis;
+    if (ss && ss.speak) {
+      const origSynthSpeak = ss.speak.bind(ss);
+      ss.speak = function (u) {
+        try { stopMedia(null); } catch (e) {}
+        return origSynthSpeak(u);
+      };
+    }
+  } catch (e) {}
+
+  return {
+    begin, timer, alive, idle, clearTimers, stopSpeech, stopMedia, restore,
+    token: () => S.token,
+    stop: () => begin('stop', null),
+    info: () => ({ token: S.token, src: S.src, timers: S.timers.size }),
+  };
+})();
+
 /* MP3 재생: 성공하면 true, 실패하면 onFail()로 음성합성 폴백을 넘긴다 */
 function speakMp3(text, btn, onFail, who) {
+  AudioGuard.begin('mp3', btn);          /* v16.10 — 이전 음성·폴백 전부 정리 */
   const token = ++ttsPlayToken;
   let settled = false;
   const clearTimer = () => { if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = 0; } };
@@ -8151,8 +8259,9 @@ function speakMp3(text, btn, onFail, who) {
   // 느린 모바일 네트워크에서는 버퍼링이 몇 초 걸릴 수 있다: 진행 이벤트마다 감시 시한을 늘린다
   const watch = () => {
     clearTimer();
-    ttsTimer = setTimeout(() => {
-      if (!settled && ttsAudio.paused) fail('timeout');
+    ttsTimer = AudioGuard.timer(() => {
+      ttsTimer = 0;
+      if (!settled && token === ttsPlayToken && ttsAudio.paused) fail('timeout');
     }, 7000);
   };
   ttsAudio.onloadedmetadata = watch;
@@ -8164,6 +8273,8 @@ function speakMp3(text, btn, onFail, who) {
 
 /* 음성합성 엔진: 반드시 클릭 핸들러 안에서 동기적으로 speak() */
 function speakSynth(str, btn, isFallback, who, onSilent) {
+  AudioGuard.begin('synth', btn);        /* v16.10 — 이전 소리·MP3·폴백 정리 */
+  const token = ++ttsPlayToken;
   loadVoices();
   const started = { v: false };
   try {
@@ -8180,12 +8291,13 @@ function speakSynth(str, btn, isFallback, who, onSilent) {
     }
     u.onstart = () => {
       started.v = true;
+      if (token !== ttsPlayToken) return;      /* 더 새로운 재생이 있으면 무시 */
       ttsUnlocked = true;
       if (IS_IOS) iosSynthTrust = true;
       ttsLastPath = isFallback ? 'synth-fallback' : 'synth';
       markSpeaking(btn, true);
     };
-    u.onend = () => markSpeaking(btn, false);
+    u.onend = () => { if (token === ttsPlayToken) markSpeaking(btn, false); };
     u.onerror = (e) => {
       markSpeaking(btn, false);
       const err = (e && e.error) || '';
@@ -8197,17 +8309,25 @@ function speakSynth(str, btn, isFallback, who, onSilent) {
     if (speechSynthesis.paused) speechSynthesis.resume();
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     speechSynthesis.speak(u);
-    setTimeout(() => {
-      if (!started.v) {
-        markSpeaking(btn, false);
-        if (IS_IOS) iosSynthTrust = false;
-        if (onSilent) { try { onSilent(); } catch (e) {} return; }
-        if (!ttsMuteHinted && IS_IOS) {
-          ttsMuteHinted = true;
-          toast('🔇 아이폰 측면 무음 모드를 끄면 발음이 더 잘 들려요', 3600);
+    const fallback = (force) => {
+      if (started.v || token !== ttsPlayToken) return;
+      try {
+        const s = window.speechSynthesis;
+        if (s && (s.speaking || s.pending)) {
+          if (!force) return;         /* 말하고 있으면 MP3를 겹쳐 틀지 않는다 */
+          s.cancel();                 /* 4.5초 넘게 시작도 못 한 채 묶여 있으면 정리 후 MP3 */
         }
+      } catch (e) {}
+      markSpeaking(btn, false);
+      if (IS_IOS) iosSynthTrust = false;
+      if (onSilent) { try { onSilent(); } catch (e) {} return; }
+      if (!ttsMuteHinted && IS_IOS) {
+        ttsMuteHinted = true;
+        toast('🔇 아이폰 측면 무음 모드를 끄면 발음이 더 잘 들려요', 3600);
       }
-    }, 1400);
+    };
+    AudioGuard.timer(() => fallback(false), 1400);
+    AudioGuard.timer(() => fallback(true), 3600);
   } catch (e) {
     markSpeaking(btn, false);
     toast('음성 재생이 지원되지 않는 환경이에요.');
@@ -8236,9 +8356,14 @@ function koOf(src) {
 function hasHan(s) { return /[\u4e00-\u9fff]/.test(String(s || '')); }
 function hasKo(s) { return /[\uac00-\ud7a3]/.test(String(s || '')); }
 
+/* v16.10 — 같은 소리가 300ms 안에 두 번 요청되면 한 번만 (중복 바인딩 대비) */
+const speakDedupe = { text: '', at: 0 };
 function speak(text, btn, opts) {
   if (!text || !String(text).trim()) return false;
   const raw = String(text).trim();
+  const tNow = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (raw === speakDedupe.text && tNow - speakDedupe.at < 300) return false;
+  speakDedupe.text = raw; speakDedupe.at = tNow;
   const mode = (opts && opts.lang) || 'auto';
   const who = (opts && opts.who) || (window.VoiceCast && VoiceCast.current) || '';
   if (mode === 'ko') return speakKo(koOf(raw) || raw, btn, who);
@@ -12047,6 +12172,7 @@ function ttsMp3SrcLang(text, turn, lang) {
 }
 let koFail = 0, koLast = '';
 function speakKoMp3(text, btn, onFail) {
+  AudioGuard.begin('ko-mp3', btn);       /* v16.10 — 이전 음성·폴백 전부 정리 */
   const token = ++ttsPlayToken;
   let settled = false;
   const fail = (why) => {
@@ -12070,7 +12196,7 @@ function speakKoMp3(text, btn, onFail) {
   let p = null;
   try { p = ttsAudio.play(); } catch (e) { fail('throw'); return false; }
   if (p && typeof p.then === 'function') p.catch((e) => fail((e && e.name) || 'reject'));
-  setTimeout(() => { if (!settled && ttsAudio.paused) fail('timeout'); }, 7000);
+  AudioGuard.timer(() => { if (!settled && token === ttsPlayToken && ttsAudio.paused) fail('timeout'); }, 7000);
   return true;
 }
 function pickKoVoice() {
@@ -12082,6 +12208,8 @@ function pickKoVoice() {
   return ko.slice().sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0))[0];
 }
 function speakKoSynth(str, btn, isFallback, who, onSilent) {
+  AudioGuard.begin('ko-synth', btn);     /* v16.10 — 이전 소리·MP3·폴백 정리 */
+  const token = ++ttsPlayToken;
   const started = { v: false };
   try {
     const u = new SpeechSynthesisUtterance(str);
@@ -12092,8 +12220,8 @@ function speakKoSynth(str, btn, isFallback, who, onSilent) {
     u.pitch = cast ? cast.pitch : 1.0;
     const v = (window.VoiceCast && VoiceCast.voice(who, 'ko')) || pickKoVoice();
     if (v) { u.voice = v; u.lang = v.lang || 'ko-KR'; }
-    u.onstart = () => { started.v = true; if (IS_IOS) iosSynthTrust = true; koLast = isFallback ? 'ko-synth-fallback' : 'ko-synth'; markSpeaking(btn, true); };
-    u.onend = () => markSpeaking(btn, false);
+    u.onstart = () => { started.v = true; if (token !== ttsPlayToken) return; if (IS_IOS) iosSynthTrust = true; koLast = isFallback ? 'ko-synth-fallback' : 'ko-synth'; markSpeaking(btn, true); };
+    u.onend = () => { if (token === ttsPlayToken) markSpeaking(btn, false); };
     u.onerror = (e) => {
       markSpeaking(btn, false);
       const err = (e && e.error) || '';
@@ -12103,22 +12231,34 @@ function speakKoSynth(str, btn, isFallback, who, onSilent) {
     if (speechSynthesis.paused) speechSynthesis.resume();
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     speechSynthesis.speak(u);
-    setTimeout(() => {
-      if (!started.v) {
-        markSpeaking(btn, false);
-        if (IS_IOS) iosSynthTrust = false;
-        if (onSilent) { try { onSilent(); } catch (e) {} }
-      }
-    }, 1400);
+    const fallback = (force) => {
+      if (started.v || token !== ttsPlayToken) return;
+      try {
+        const s = window.speechSynthesis;
+        if (s && (s.speaking || s.pending)) {
+          if (!force) return;         /* 말하고 있으면 MP3를 겹쳐 틀지 않는다 */
+          s.cancel();
+        }
+      } catch (e) {}
+      markSpeaking(btn, false);
+      if (IS_IOS) iosSynthTrust = false;
+      if (onSilent) { try { onSilent(); } catch (e) {} }
+    };
+    AudioGuard.timer(() => fallback(false), 1400);
+    AudioGuard.timer(() => fallback(true), 3600);
   } catch (e) {
     markSpeaking(btn, false);
     toast('음성 재생이 지원되지 않는 환경이에요.');
   }
   return true;
 }
+const koSpeakDedupe = { text: '', at: 0 };
 function speakKo(text, btn, who) {
   if (!text || !String(text).trim()) return false;
   const str = String(text).trim();
+  const tNow = (window.performance && performance.now) ? performance.now() : Date.now();
+  if (str === koSpeakDedupe.text && tNow - koSpeakDedupe.at < 300) return false;
+  koSpeakDedupe.text = str; koSpeakDedupe.at = tNow;
   const speaker = who || (window.VoiceCast && VoiceCast.current) || '';
   const hasSynth = ('speechSynthesis' in window);
   if (IS_IOS) {
@@ -33160,7 +33300,10 @@ const BIZ_PLAN = [
     const c = this.ctx;
     this.buildEvents();
     this.ei = 0;
+    let begun = false;                        /* v16.10 — resume 지연으로 두 번 시작 금지 */
     const begin = () => {
+      if (begun || this.playing) return;
+      begun = true;
       const spb = this.spbNow();
       const now = c.currentTime + 0.06;
       this.count0 = now;
@@ -42023,6 +42166,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (window.speechSynthesis) {
         const u = new SpeechSynthesisUtterance(String(text));
         u.lang = 'zh-CN'; u.rate = 0.62; u.pitch = 1;
+        if (window.AudioGuard) AudioGuard.begin('slow', null);
         speechSynthesis.cancel();
         speechSynthesis.speak(u);
         return true;
@@ -48362,7 +48506,8 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (py) py.textContent = l.py;
       if (ko) ko.textContent = l.ko;
       whoNow(nm);
-      if (speakZh) speak(l.hz, document.getElementById('talkSpeak'), { who: nm });
+      /* v16.10 — 원본 open 의 첫 render 는 소리 없이 지나간다(한 번만 재생) */
+      if (speakZh && !this.__quiet) speak(l.hz, document.getElementById('talkSpeak'), { who: nm });
     };
 
     const origOpen = T.open.bind(T);
@@ -48371,7 +48516,8 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       const list = merged(av.name);
       const t = today();
       CLICK[av.name] = (CLICK[av.name] || 0) + 1;
-      origOpen(av);                                   /* 모달 열기 + render */
+      this.__quiet = true;
+      try { origOpen(av); } finally { this.__quiet = false; }   /* 모달 열기 + render(무음) */
       if (!list.length) return;
       /* v16.7 — 오늘 새로 넣은 대사(HOT·날짜 풀)가 먼저 보이게: 뒤에 붙은 오늘 줄부터 시작 */
       const baseLen = baseOf(av.name).length;
@@ -52960,7 +53106,10 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
           if (!ln) return;
           if (typeof speakKo === 'function') speakKo(ln.hz, b, '노래방');
           else if (window.speechSynthesis) {
-            const u = new SpeechSynthesisUtterance(ln.hz); u.lang = 'ko-KR'; speechSynthesis.speak(u);
+            const u = new SpeechSynthesisUtterance(ln.hz); u.lang = 'ko-KR';
+            if (window.AudioGuard) AudioGuard.begin('ktv-say', b);
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
           }
         } catch (e) { E('say:' + e.message); }
       };
