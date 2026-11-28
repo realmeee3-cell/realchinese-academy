@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-28-v16.8-autovillage-freewill-bubbles" />
+<meta name="app-build" content="2026-11-29-v16.9-saltbread-popup-plaza-1129-memes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <title>리얼통번역 중국어 학원 · 3D 캠퍼스</title>
 <style>
@@ -29258,7 +29258,7 @@ const BIZ_PLAN = [
         c.fillStyle = ln.c || o.color || '#ffe9bd';
         c.textAlign = 'center';
         c.font = `${ln.w || 800} ${size}px "Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif`;
-        c.fillText(ln.t, W / 2, H * ((i + 0.78) / (total + 0.35)));
+        c.fillText(ln.t, W / 2, H * ((i + 0.78) / (total + 0.35)), W * 0.92);   /* v16.9: 긴 문장이 판 밖으로 잘리지 않게 */
       });
     });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
@@ -31222,8 +31222,9 @@ const BIZ_PLAN = [
       sidewalk(g, -56, -46, -40, -30, 0xb9b2a6);
       crosswalk(g, -62, -56, -47, -39, 'x');
 
-      /* 가로수 · 가로등 · 벤치 */
-      for (let x = -98; x <= -48; x += 7) { tree(g, x, -38.6, false); lamp(g, x + 3, -47.4, 0); }
+      /* 가로수 · 가로등 · 벤치 — 성수역 광장(x -56~-46) 앞은 비워 팝업 부스 시야를 살린다 (v16.9) */
+      [-98, -91, -84, -77, -70, -63].forEach((x) => tree(g, x, -38.6, false));
+      for (let x = -98; x <= -48; x += 7) lamp(g, x + 3, -47.4, 0);
       bench(g, -64, -39.4, Math.PI);
       bench(g, -86, -39.4, Math.PI);
 
@@ -31333,10 +31334,11 @@ const BIZ_PLAN = [
       sb.position.set(0, 2.7, -0.7);
       st.add(sb);
       const sb2 = sb.clone(); sb2.rotation.y = Math.PI; sb2.position.set(0, 2.7, -0.76); st.add(sb2);
-      st.position.set(-51, 0, -35);
+      /* v16.9: 광장 한가운데서 팝업 부스를 가리지 않도록 출구 표지를 길모퉁이로 옮김 */
+      st.position.set(-46.8, 0, -38.2);
       g.add(st);
       const hit = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.6, 3), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-      hit.position.set(-51, 1.3, -35);
+      hit.position.set(-46.8, 1.3, -38.2);
       g.add(hit);
       V12.hit(hit, 'v14:ssStation');
 
@@ -48074,10 +48076,18 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '💧', hz: '喝大水', py: 'hē dàshuǐ', ko: '물 많이 마시기 — 1.5~2L 큰 물병을 들고 다니며 마시는 ‘대수(大水) 이론’. “弱者喝饮料，强者喝大水”.' },
     { ic: '🔥', hz: '续火花', py: 'xù huǒhuā', ko: '불꽃 이어가기 — 더우인 메시지 연속 기록을 끊기지 않게 매일 한마디 보내는 것. 11/28 더우인 토픽 1위.' },
     { ic: '🔋', hz: '低精力', py: 'dī jīnglì', ko: '저에너지 — 에너지가 바닥난 상태를 인정하고 무리하지 않는 요즘 세태. 11/28 더우인 토픽 4위.' },
+    /* v16.9 — 2026-11-29 기준 샤오홍슈·더우인·성수 팝업 */
+    { ic: '🥐', hz: '盐可颂', py: 'yán kěsōng', ko: '소금빵 — 성수 연무장길 29-9 팝업(11/27~12/25). 중국어로는 海盐面包라고도 해요.' },
+    { ic: '🥸', hz: '覆面系', py: 'fùmiàn xì', ko: '복면계 — 모자·마스크·후드로 얼굴을 가리고 찍는 인증샷 스타일. 11월 말 SNS 유행.' },
+    { ic: '🧂', hz: '不烧心', py: 'bù shāoxīn', ko: '불소심 — “贵是贵了点，但吃了不烧心”. 값은 좀 비싸도 먹고 탈이 없다는 11월 밈.' },
+    { ic: '🌼', hz: '门口新开了一朵茉莉', py: 'ménkǒu xīn kāi le yì duǒ mòlì', ko: '“在吗？我家门口新开了一朵茉莉” — 다정하게 말을 거는 모모 제스처 밈.' },
+    { ic: '🎬', hz: '贺岁档', py: 'hèsuì dàng', ko: '연말 영화 성수기(11/27~12/31) — 50편 넘는 신작이 걸린 중국 연말 극장가.' },
+    { ic: '🔑', hz: '空间站钥匙', py: 'kōngjiānzhàn yàoshi', ko: '우주정거장 열쇠 — 11/28 선저우 23·24호 승무원이 톈궁 열쇠를 인계했어요.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
     '2026-11-28': ['续火花', '云朵草莓', '喝大水', '低精力', '纯过日子'],
+    '2026-11-29': ['覆面系', '盐可颂', '不烧心', '门口新开了一朵茉莉', '贺岁档', '空间站钥匙'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -48249,6 +48259,34 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       cafe: [
         { hz: '奶茶换“大水”了，省钱又健康。', py: 'nǎichá huàn “dàshuǐ” le, shěng qián yòu jiànkāng.', ko: '밀크티 대신 “큰 물”로 바꿨어요. 돈도 아끼고 건강도 챙기고요.' },
         { hz: '今天有草莓云朵拿铁，限定款哦。', py: 'jīntiān yǒu cǎoméi yúnduǒ nátiě, xiàndìng kuǎn o.', ko: '오늘은 딸기 구름 라테가 있어요, 한정판이에요.' },
+      ],
+    },
+    '2026-11-29': {
+      student: [
+        { hz: '这两天韩国流行“覆面系”打卡：帽子、口罩、围巾全套，只露一双眼睛。', py: 'zhè liǎng tiān hánguó liúxíng “fùmiàn xì” dǎkǎ: màozi, kǒuzhào, wéijīn quántào, zhǐ lù yì shuāng yǎnjing.', ko: '요즘 한국에서 “복면계” 인증샷이 유행이에요. 모자·마스크·목도리로 얼굴을 다 가리고 눈만 보이게요.' },
+        { hz: '“贵是贵了点，但吃了不烧心”，圣水的盐可颂就是这样。', py: '“guì shì guì le diǎn, dàn chīle bù shāoxīn”, shèngshuǐ de yán kěsōng jiù shì zhèyàng.', ko: '“값은 좀 세지만 먹고 탈이 없어요”, 성수 소금빵이 딱 그래요.' },
+        { hz: '你听过那句“在吗？我家门口新开了一朵茉莉”吗？现在最温柔的开场白。', py: 'nǐ tīngguò nà jù “zài ma? wǒ jiā ménkǒu xīn kāile yì duǒ mòlì” ma? xiànzài zuì wēnróu de kāichǎngbái.', ko: '“있어? 우리 집 앞에 말리꽃이 새로 피었어”라는 말 들어봤어요? 요즘 제일 다정한 첫마디래요.' },
+      ],
+      seongsu: [
+        { hz: '圣水的盐可颂快闪二十七号开了，在延武场街29-9，开到十二月二十五号！', py: 'shèngshuǐ de yán kěsōng kuàishǎn èrshíqī hào kāile, zài yánwǔchǎng jiē 29-9, kāi dào shí’èr yuè èrshíwǔ hào!', ko: '성수 소금빵 팝업이 27일 열었어요. 연무장길 29-9에서 12월 25일까지요!' },
+        { hz: '刚出炉的盐可颂外酥里嫩，每人限购两个。', py: 'gāng chūlú de yán kěsōng wài sū lǐ nèn, měi rén xiàngòu liǎng gè.', ko: '갓 나온 소금빵은 겉바속촉인데 1인 2개 한정이에요.' },
+        { hz: '拍照打卡记得走“覆面系”，帽子压低一点更好看。', py: 'pāizhào dǎkǎ jìde zǒu “fùmiàn xì”, màozi yā dī yìdiǎn gèng hǎokàn.', ko: '인증샷은 “복면계”로, 모자를 푹 눌러 쓰면 더 예뻐요.' },
+      ],
+      gangnam: [
+        { hz: '贺岁档二十七号开始了，五十多部电影，复仇者联盟5也定档了。', py: 'hèsuì dàng èrshíqī hào kāishǐ le, wǔshí duō bù diànyǐng, Fùchóuzhě Liánméng 5 yě dìngdàng le.', ko: '연말 영화 시즌이 27일 시작됐어요. 50편 넘게 걸렸고 어벤져스5도 개봉 확정이에요.' },
+        { hz: '今天神舟二十三号和二十四号交接了空间站钥匙。', py: 'jīntiān shénzhōu èrshísān hào hé èrshísì hào jiāojiē le kōngjiānzhàn yàoshi.', ko: '오늘 선저우 23호와 24호가 우주정거장 열쇠를 인계했어요.' },
+      ],
+      teacher: [
+        { hz: '贺岁档开始了，看电影学中文是个好办法。', py: 'hèsuì dàng kāishǐ le, kàn diànyǐng xué zhōngwén shì gè hǎo bànfǎ.', ko: '연말 영화 시즌이 시작됐으니 영화로 중국어 배우는 것도 좋아요.' },
+        { hz: '贵是贵了点，但吃了不烧心——学语言也一样，扎实最省心。', py: 'guì shì guì le diǎn, dàn chīle bù shāoxīn — xué yǔyán yě yíyàng, zhāshi zuì shěngxīn.', ko: '값은 좀 세도 탈이 없으면 된다죠. 언어도 탄탄하게 배우는 게 제일 편해요.' },
+      ],
+      cafe: [
+        { hz: '盐可颂配美式，今天刚出炉，每人限购两个。', py: 'yán kěsōng pèi měishì, jīntiān gāng chūlú, měi rén xiàngòu liǎng gè.', ko: '소금빵에 아메리카노, 오늘 갓 나왔는데 1인 2개 한정이에요.' },
+        { hz: '覆面系拍照的话，窗边光线最好。', py: 'fùmiàn xì pāizhào de huà, chuāngbiān guāngxiàn zuì hǎo.', ko: '복면계로 찍을 거면 창가 빛이 제일 좋아요.' },
+      ],
+      yeouido: [
+        { hz: '贺岁档开始了，下班去看电影吧。', py: 'hèsuì dàng kāishǐ le, xiàbān qù kàn diànyǐng ba.', ko: '연말 영화 시즌이 시작됐으니 퇴근하고 영화 보러 가요.' },
+        { hz: '今天空间站钥匙交接的新闻，看了吗？', py: 'jīntiān kōngjiānzhàn yàoshi jiāojiē de xīnwén, kàn le ma?', ko: '오늘 우주정거장 열쇠 인계 뉴스 봤어요?' },
       ],
     },
   };
@@ -50962,7 +51000,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   }
 
   /* ---------------- 3D 부스 ---------------- */
-  const PX = -54.8, PZ = -33.6;          /* 성수역 광장 (연무장길 북쪽) */
+  const PX = -54.8, PZ = -32.2;          /* 성수역 광장 (연무장길 북쪽 · v16.9에 남쪽으로 물러남) */
   const B = { built: false, group: null };
   function build() {
     if (B.built) return;
@@ -50997,7 +51035,9 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
           { t: '云朵杯 6,000 · 甜米露 5,000', c: '#ffe9bd', s: .17 },
         ], { bg: '#c8323a' });
         mb.position.set(0, 1.92, -0.42);
+        mb.material.side = THREE.FrontSide;     /* v16.9: 뒤에서 글자가 거울처럼 보이지 않게 */
         root.add(mb);
+        root.add(box(3.02, 1.56, 0.07, M2(0xfff4ee, 0.86), 0, 1.92, -0.456));
         /* 앞 카운터 위 진열 */
         root.add(box(1.3, 0.5, 0.5, new THREE.MeshStandardMaterial({ color: 0xdfeef7, transparent: true, opacity: .34, roughness: .1 }), -1.02, 1.35, 0.44));
         [-0.55, -0.06, 0.43].forEach((x, i) => {
@@ -52943,6 +52983,337 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 })();
 </script>
 <!--V169-END-->
+
+<!--V169SALT-START-->
+<script id="v169salt">
+/* =====================================================================
+   v16.9 SALT — 🥐 성수 소금빵 팝업 '응메네코 베이커리' (2026.11.27 ~ 12.25)
+   ---------------------------------------------------------------------
+   · 실제 성수 연무장길 29-9 캣앤에프 성수본점 1층 팝업(11/27 개막) 반영
+   · 빵 진열대 · 오븐 사인 · 줄무늬 어닝 · 소금빵 3D · 스태프 NPC
+   · 실전 표현 7개(盐可颂 · 刚出炉 · 外酥里嫩 · 每人限购两个 ·
+     贵是贵了点，但吃了不烧心 · 拍照打卡·覆面系 · 买满一万有赠品)
+   · 하루 한 번 소소한 골드 + 포만감/에너지 보너스 (비용 0원 · 기기 저장)
+   ===================================================================== */
+(function () {
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V169S = window.V169S || { errors: [], version: '16.9' });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v169_salt_v1';
+  const FROM = 20261127, TO = 20261225;          /* 실제 팝업 기간 */
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function num() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  const live = () => num() >= FROM && num() <= TO;
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (실제 팝업 메뉴·현장 안내 기반) ---------------- */
+  const MENU = [
+    { id: 'order', ic: '🥐', name: '盐可颂 · 소금빵 주문',
+      hz: '老板，来两个盐可颂，要刚出炉的。', py: 'lǎobǎn, lái liǎng gè yán kěsōng, yào gāng chū lú de.',
+      ko: '사장님, 소금빵 두 개 주세요. 갓 나온 걸로요.',
+      tip: '盐可颂은 한국식 소금빵을 중국어로 옮긴 이름이에요. 중국에서는 海盐面包라고도 불러요. 老板 + 개수 + 要…로 주문합니다.',
+      food: 14, energy: 8 },
+    { id: 'fresh', ic: '⏰', name: '刚出炉的 · 갓 나온 빵',
+      hz: '这个刚出炉吗？还有热的吗？', py: 'zhège gāng chū lú ma? hái yǒu rè de ma?',
+      ko: '이거 방금 나온 거예요? 따뜻한 것 아직 있어요?',
+      tip: '刚出炉 = 갓 구워 낸. 热的(따뜻한 것)·还有吗(더 있어요)는 빵집에서 제일 자주 쓰는 세 마디예요.',
+      food: 12, energy: 6 },
+    { id: 'texture', ic: '🥖', name: '外酥里嫩 · 겉바속촉',
+      hz: '外酥里嫩，一咬就掉渣，太好吃了。', py: 'wài sū lǐ nèn, yì yǎo jiù diào zhā, tài hǎochī le.',
+      ko: '겉은 바삭하고 속은 촉촉해요. 한 입 베어 물면 부스러기가 떨어질 만큼 맛있어요.',
+      tip: '外酥里嫩 = 겉바속촉. 掉渣(부스러기 떨어짐)는 바삭함을 칭찬할 때 쓰는 표현이에요.',
+      food: 8, energy: 4 },
+    { id: 'limit', ic: '🙅', name: '每人限购两个 · 1인 2개 한정',
+      hz: '每人限购两个，我帮朋友再排一次队。', py: 'měi rén xiàngòu liǎng gè, wǒ bāng péngyou zài pái yí cì duì.',
+      ko: '1인 2개 한정이라, 친구 것까지 사려고 다시 줄을 서요.',
+      tip: '限购 = 구매 수량 제한, 排队 = 줄 서기. 인기 팝업에서 꼭 나오는 안내 문구예요.',
+      food: 0, energy: 0 },
+    { id: 'price', ic: '💸', name: '贵是贵了点，但吃了不烧心',
+      hz: '贵是贵了点，但吃了不烧心，值。', py: 'guì shì guì le diǎn, dàn chī le bù shāoxīn, zhí.',
+      ko: '값은 좀 세지만 먹고 탈이 없으니까 값어치 있어요.',
+      tip: '不烧心(속이 타지 않는다)은 2026년 11월 SNS 밈으로, 값은 좀 비싸도 믿고 먹는다는 뜻이에요. 值 = 값어치 있다.',
+      food: 6, energy: 2 },
+    { id: 'photo', ic: '📸', name: '拍照打卡 · 覆面系',
+      hz: '等会儿拍照打卡，我走“覆面系”，帽子压低一点。', py: 'děng huìr pāizhào dǎkǎ, wǒ zǒu “fùmiàn xì”, màozi yā dī yìdiǎn.',
+      ko: '이따 인증샷 찍을 건데, 저는 복면계 스타일로 모자를 푹 눌러 쓸게요.',
+      tip: '覆面系 = 얼굴을 가리는 스타일(모자·마스크·후드)로 찍는 인증샷 유행. 打卡는 방문 인증이에요.',
+      food: 0, energy: 2 },
+    { id: 'gift', ic: '🎁', name: '买满一万有赠品 · 구매 특전',
+      hz: '买满一万韩元有漫画明信片吗？', py: 'mǎi mǎn yí wàn hányuán yǒu mànhuà míngxìnpiàn ma?',
+      ko: '1만 원 이상 사면 만화 엽서를 주나요?',
+      tip: '买满 = 이상 구매, 赠品/特典 = 사은품. 이 팝업은 굿즈 포함 1만 원에 엽서, 3만 원에 캔뱃지를 줘요.',
+      food: 0, energy: 0 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if ((it.food || it.energy) && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(it.food || 0, it.energy || 0); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(12, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 부스 ---------------- */
+  const PX = -48.6, PZ = -31.4;            /* 성수역 광장 동쪽 (구름딸기 부스 옆) */
+  const B = { built: false, group: null };
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v169salt';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = Math.PI;              /* 간판은 광장·길(-z) 쪽을 본다 */
+        g.add(root);
+        B.group = root;
+        const butter = 0xf0c46a, crust = 0xd9a24a, deep = 0x7a4a28, cream = 0xfff6e6, white = 0xfdfaf2, wood = 0x9a6a42, brass = 0xd8ab4b;
+        const M2 = (c, r) => std(c, { roughness: r === undefined ? 0.82 : r });
+        const glassM = new THREE.MeshStandardMaterial({ color: 0xdfeef7, transparent: true, opacity: .3, roughness: .08 });
+        /* 소금빵 한 개 */
+        const breadM = M2(crust, 0.62), breadTop = M2(0xe7b963, 0.5), saltM = M2(0xfffdf8, 0.9);
+        function saltBread(x, y, z, s) {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), breadM);
+          b.scale.set(1.45 * (s || 1), 0.72 * (s || 1), 0.95 * (s || 1));
+          b.position.set(x, y, z);
+          b.rotation.y = (x * 7 + z * 3) % 0.7;
+          root.add(b);
+          const t = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 6), breadTop);
+          t.scale.set(1.5 * (s || 1), 0.5 * (s || 1), 0.95 * (s || 1));
+          t.position.set(x, y + 0.055 * (s || 1), z);
+          root.add(t);
+          for (let k = 0; k < 3; k++) {
+            const c = new THREE.Mesh(new THREE.SphereGeometry(0.011, 5, 4), saltM);
+            c.position.set(x - 0.06 + k * 0.06, y + 0.1 * (s || 1), z + (k % 2 ? 0.03 : -0.02));
+            root.add(c);
+          }
+        }
+        /* 매트 */
+        root.add(cyl(2.45, 2.45, 0.04, M2(0xf6e7c8, 0.95), 0, 0.02, 0.55, 28));
+        /* 카운터 */
+        root.add(box(3.4, 1.0, 0.86, M2(cream, 0.8), 0, 0.5, 0.42));
+        root.add(box(3.56, 0.1, 1.02, M2(butter, 0.65), 0, 1.05, 0.44));
+        for (let i = 0; i < 7; i++) {
+          root.add(box(0.46, 0.94, 0.05, M2(i % 2 ? butter : wood, 0.86), -1.38 + i * 0.46, 0.49, 0.86));
+        }
+        /* 카운터 위 유리 진열장 + 소금빵 트레이 */
+        root.add(box(2.3, 0.62, 0.66, glassM, -0.45, 1.42, 0.46));
+        root.add(box(2.34, 0.05, 0.7, M2(0xf2ede2, 0.8), -0.45, 1.11, 0.46));
+        [-1.25, -0.45, 0.35].forEach(function (bx) {
+          root.add(box(0.68, 0.05, 0.5, M2(0xcbb79a, 0.9), bx, 1.16, 0.46));
+          saltBread(bx - 0.16, 1.22, 0.42);
+          saltBread(bx + 0.16, 1.22, 0.5);
+        });
+        /* 뒤 빵 선반 2단 */
+        [-1.62, 1.62].forEach(function (x) { root.add(cyl(0.055, 0.055, 3.05, M2(white, 0.8), x, 1.525, -0.5, 8)); });
+        root.add(box(3.5, 2.9, 0.08, M2(cream, 0.86), 0, 1.47, -0.8));   /* 뒤벽 */
+        [1.32, 1.8].forEach(function (y) {
+          root.add(box(3.3, 0.08, 0.5, M2(wood, 0.85), 0, y, -0.48));
+          for (let i = 0; i < 5; i++) saltBread(-1.2 + i * 0.6, y + 0.11, -0.46, y > 1.7 ? 0.9 : 1);
+        });
+        /* 오븐 사인 (뒤판) */
+        const oven = board(2.9, 0.92, [
+          { t: '🥐 盐可颂', c: '#fff6e6', s: .34 },
+          { t: '刚出炉 · 소금빵 팝업', c: '#ffe2ad', s: .19 },
+          { t: '연무장길 29-9 · 10:00-20:00', c: '#ffd08a', s: .15 },
+        ], { bg: '#7a4a28' });
+        oven.position.set(0, 2.55, -0.42);
+        oven.material.side = THREE.FrontSide;     /* 뒤에서 글자가 거울처럼 보이지 않게 */
+        root.add(oven);
+        root.add(box(2.98, 1.0, 0.07, M2(0x5f3618, 0.86), 0, 2.55, -0.456));
+        /* 줄무늬 어닝 */
+        root.add(box(3.94, 0.09, 1.95, M2(deep, 0.75), 0, 3.06, 0.5));
+        for (let i = 0; i < 9; i++) {
+          root.add(box(0.42, 0.1, 1.95, M2(i % 2 ? cream : butter, 0.72), -1.68 + i * 0.42, 3.06, 0.5));
+        }
+        for (let i = 0; i < 9; i++) {
+          root.add(box(0.4, 0.2, 0.06, M2(i % 2 ? cream : butter, 0.8), -1.68 + i * 0.42, 2.94, 1.46));
+        }
+        root.add(box(3.94, 0.22, 0.06, M2(cream, 0.8), 0, 2.94, -0.47));   /* 어닝 뒤 단 */
+        [-1.74, 1.74].forEach(function (x) { root.add(cyl(0.05, 0.05, 2.1, M2(white, 0.8), x, 2.0, 1.4, 8)); });
+        /* 앞 스탠딩 메뉴판 */
+        root.add(cyl(0.035, 0.035, 1.1, M2(wood, 0.85), 1.9, 0.55, 1.05, 6));
+        const menuS = board(1.15, 0.78, [
+          { t: '盐可颂 3,800', c: '#4a2e18', s: .3 },
+          { t: '찍먹소금빵 · 玉米 · 치즈', c: '#7a5a36', s: .18 },
+          { t: '每人限购两个', c: '#a8402a', s: .18 },
+        ], { bg: '#fff6e6', borderColor: 'rgba(122,74,40,.6)' });
+        menuS.position.set(1.9, 1.28, 1.05);
+        menuS.material.side = THREE.FrontSide;
+        root.add(menuS);
+        root.add(box(1.21, 0.84, 0.05, M2(0x7a4a28, 0.86), 1.9, 1.28, 1.014));
+        /* 拍照打卡 · 覆面系 코너 */
+        [-2.15].forEach(function (x) {
+          root.add(cyl(0.045, 0.045, 1.6, M2(butter, 0.8), x, 0.8, 1.15, 8));
+        });
+        const ph = board(1.25, 0.42, [{ t: '📸 覆面系 打卡 HERE', c: '#4a2e18', s: .19 }], { bg: '#fff6e6', borderColor: 'rgba(122,74,40,.55)' });
+        ph.position.set(-2.15, 1.75, 1.15);
+        ph.material.side = THREE.FrontSide;
+        root.add(ph);
+        root.add(box(1.31, 0.48, 0.05, M2(0x7a4a28, 0.86), -2.15, 1.75, 1.114));
+        /* 대기 줄 · 안내 로프 */
+        [[2.35, 1.35], [2.35, 0.05]].forEach(function (p) {
+          root.add(cyl(0.045, 0.045, 0.9, M2(0xb9b2a6, 0.5), p[0], 0.45, p[1], 8));
+          root.add(cyl(0.07, 0.07, 0.05, M2(brass, 0.4), p[0], 0.93, p[1], 10));
+        });
+        root.add(box(0.035, 0.035, 1.3, M2(0x8a5a33, 0.9), 2.35, 0.86, 0.7));
+        /* 구운 빵 냄새 대신 김(스프라이트 없이 작은 반투명 구) */
+        for (let i = 0; i < 3; i++) {
+          const st = new THREE.Mesh(new THREE.SphereGeometry(0.16 + i * 0.03, 8, 6),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14, depthWrite: false }));
+          st.position.set(-0.4 + i * 0.32, 1.9 + i * 0.22, 0.5);
+          root.add(st);
+        }
+        /* 누르면 열리는 판 */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(4.9, 3.0, 3.0),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(-0.4, 1.5, 0.6);
+        root.add(hit);
+        V12.hit(hit, 'v169:salt');
+        V14.addSolid(PX - 3.7, PX + 2.7, PZ - 0.9, PZ + 1.6, 'v169salt');
+        /* 스태프 NPC */
+        try {
+          V14.makeCrowd({ x: PX + 2.75, z: PZ + 0.85, name: '성수하린', yaw: Math.PI * 0.92, shirt: 0xf3e3c4, pants: 0x5a4030, skin: 0xf2cfae, hair: 0x3a2a20, bag: false });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v169s-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v169s-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#fff7e6,#ffe9c2);border:1px solid rgba(122,74,40,.24)}',
+    '.v169s-hero b{display:block;font-size:13px;color:#6b3f1c}',
+    '.v169s-hero small{display:block;font-size:10.5px;color:#8a6a48;margin-top:3px;line-height:1.5}',
+    '.v169s-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v169s-grid{grid-template-columns:1fr}}',
+    '.v169s-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffdf7;border:1px solid rgba(122,74,40,.28);text-align:left}',
+    '.v169s-b b{font-size:12.5px;color:#3f2a18;line-height:1.3}',
+    '.v169s-b small{font-size:10.5px;color:#9a7c58;line-height:1.35}',
+    '.v169s-b.done{background:#fdf6e6;border-color:rgba(122,74,40,.5)}',
+    '.v169s-out{display:none;border-radius:13px;padding:9px 11px;background:#fff9ee;border:1px solid rgba(216,171,75,.55);font-size:12px;line-height:1.55;color:#5c4a30}',
+    '.v169s-out b{display:block;font-size:14px;color:#2f2a1c;margin-bottom:2px}',
+    '.v169s-out small{display:block;color:#8a7350;font-size:10.5px}',
+    '.v169s-tip{font-size:10.5px;color:#9a8d70;line-height:1.5}',
+    '.v169s-stamp{font-size:11px;color:#6b3f1c;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v169scss')) return;
+    const st = document.createElement('style');
+    st.id = 'v169scss';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v169Salt', '🥐 성수 소금빵 팝업', '응메네코 베이커리 · 연무장길 29-9 · 2026.11.27–12.25');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v169s-wrap">' +
+      '<div class="v169s-hero"><b>' + (live() ? '오늘 열려 있어요 · 营业中' : '팝업 기간이 지났어요 · 已结束') + '</b>' +
+      '<small>성동구 연무장길 29-9 캣앤에프 성수본점 1층 · 매일 10:00–20:00 (음료 라스트오더 19:30) · 성수역 4번 출구 도보 6분<br>' +
+      '예약 없이 자율입장, 대기가 길면 현장 예약으로 바뀌어요 · 굿즈 포함 1만 원에 만화 엽서, 3만 원에 캔뱃지</small></div>' +
+      '<div class="v169s-stamp">🥐 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '구매 특전 완료 ✅' : '5개 모으면 특전 +10G') + '</div>' +
+      '<div class="v169s-out" id="v169sOut"></div>' +
+      '<div class="v169s-grid">' + MENU.map((it) =>
+        '<button class="v169s-b' + (s.got[it.id] ? ' done' : '') + '" data-v169s="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.hz + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v169s-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 빵은 포만감·에너지로 들어가요.</div>' +
+      '</div>';
+    const out = body.querySelector('#v169sOut');
+    body.querySelectorAll('[data-v169s]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v169s'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#8a7350">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#7a5a12">+' + r.gold + ' G' + (r.bonus ? ' (구매 특전 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">🥐 포만감 ' + r.fed.food + ' · ⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수하린' }); } catch (e) {}
+        try { if (V12.say) V12.say('🥐 盐可颂快闪', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v169s-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v169s]').forEach((bb) => {
+            const id = bb.getAttribute('data-v169s');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v169s-stamp');
+        if (stamp) stamp.textContent = '🥐 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '구매 특전 완료 ✅' : '5개 모으면 특전 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v169:salt'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 2900);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2500);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, live: live(), date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open;
+  M.menu = MENU;
+  M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V169SALT-END-->
+
+
+
+
+
+
 
 </body>
 </html>

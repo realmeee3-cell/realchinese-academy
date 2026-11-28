@@ -1,88 +1,88 @@
 {
- "updated": "2026-11-28T03:55:00+09:00",
- "updatedLabel": "2026-11-28 03:55",
- "source": "中新网 (chinanews.com.cn) · 2026-11-24 ~ 11-27 확인 기사",
+ "updated": "2026-11-29T04:40:00+09:00",
+ "updatedLabel": "2026-11-29 04:40",
+ "source": "中新网 · 央广网 · 人民日报海外版 (2026-11-26 ~ 11-29 확인 기사)",
  "count": 8,
  "news": [
   {
    "id": 1,
    "tag": "中新网 航天",
-   "date": "11-27 22:33",
-   "title": "中国成功发射遥感五十号04星",
-   "hz": "11月27日21时05分，中国在太原卫星发射中心使用长征六号改运载火箭，成功将遥感五十号04星发射升空，卫星顺利进入预定轨道。该卫星主要用于国土普查、农作物估产和防灾减灾等领域。这是长征系列运载火箭第682次飞行。",
-   "ko": "11월 27일 21시 5분(베이징 시간), 중국이 타이위안 위성발사센터에서 창정 6호 개량형 로켓으로 야오간(遥感) 50호 04호 위성을 쏘아 올려 궤도에 진입시켰습니다. 국토조사·농작물 수확량 추정·재해 예방에 쓰이며 창정 계열 682번째 발사입니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/11-27/10739085.shtml",
-   "py": "11 yuè 27 rì 21 shí 05 fēn ， zhōng guó zài tài yuán wèi xīng fā shè zhōng xīn shǐ yòng cháng zhēng liù hào gǎi yùn zài huǒ jiàn ， chéng gōng jiāng yáo gǎn wǔ shí hào 04 xīng fā shè shēng kōng ， wèi xīng shùn lì jìn rù yù dìng guǐ dào 。 gāi wèi xīng zhǔ yào yòng yú guó tǔ pǔ chá 、 nóng zuò wù gū chǎn hé fáng zāi jiǎn zāi děng lǐng yù 。 zhè shì cháng zhēng xì liè yùn zài huǒ jiàn dì 682 cì fēi xíng 。"
+   "date": "11-28 16:48",
+   "title": "神舟二十三号和神舟二十四号航天员完成在轨交接",
+   "hz": "北京时间11月28日，神舟二十三号和神舟二十四号航天员进行交接仪式，移交了中国空间站的钥匙。首名外籍航天员穆罕默德·齐尚·阿里将乘坐神舟二十三号飞船返回，航天员朱杨柱将留轨完成一年期在轨驻留试验，与指令长汤洪波、航天员武毅共同执行神舟二十四号载人飞行任务。",
+   "ko": "11월 28일(베이징 시간) 선저우 23호·24호 승무원이 톈궁 열쇠를 인계했습니다. 첫 외국인 우주비행사 무함마드 지샨 알리는 23호로 귀환하고, 주양주는 1년 체류 시험을 위해 톈궁에 남아 탕훙보·우이와 24호 임무를 수행합니다. 3명은 조만간 둥펑 착륙장으로 돌아옵니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/11-28/10739295.shtml",
+   "py": "běi jīng shí jiān 11 yuè 28 rì ， shén zhōu èr shí sān hào hé shén zhōu èr shí sì hào háng tiān yuán jìn xíng jiāojiē yí shì ， yí jiāo le zhōng guó kōng jiān zhàn de yàoshi 。 shǒu míng wài jí háng tiān yuán mù hǎn mò dé · qí shàng · ā lǐ jiāng chéng zuò shén zhōu èr shí sān hào fēi chuán fǎn huí ， háng tiān yuán zhū yáng zhù jiāng liú guǐ wán chéng yī nián qī zài guǐ zhù liú shì yàn ， yǔ zhǐ lìng zhǎng tāng hóng bō 、 háng tiān yuán wǔ yì gòng tóng zhí xíng shén zhōu èr shí sì hào zài rén fēi xíng rèn wù 。"
   },
   {
    "id": 2,
-   "tag": "中新网 科技",
-   "date": "11-27 21:49",
-   "title": "中国首个空间太阳能电站实验基地在重庆揭牌",
-   "hz": "11月27日，重庆大学空间太阳能电站实验基地揭牌，这是中国首个空间太阳能电站实验基地。该校“空间能源无线传输双星计划”同步发布，计划2027至2029年由能量星、接收星两颗卫星完成“发电—传能—载荷使用”的在轨试验。",
-   "ko": "11월 27일 충칭대학에 중국 첫 우주태양광발전소 실험기지가 문을 열었습니다. 같은 날 발표된 ‘우주에너지 무선전송 쌍둥이 위성 계획’은 2027~2029년 발전위성과 수신위성 2기로 발전-전송-활용 전 과정을 궤도에서 시험합니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/11-27/10739049.shtml",
-   "py": "11 yuè 27 rì ， chóng qìng dà xué kōng jiān tài yáng néng diàn zhàn shí yàn jī dì jiē pái ， zhè shì zhōng guó shǒu gè kōng jiān tài yáng néng diàn zhàn shí yàn jī dì 。 gāi xiào “ kōng jiān néng yuán wú xiàn chuán shū shuāng xīng jì huà ” tóng bù fā bù ， jì huà 2027 zhì 2029 nián yóu néng liàng xīng 、 jiē shōu xīng liǎng kē wèi xīng wán chéng “ fā diàn — chuán néng — zài hè shǐ yòng ” de zài guǐ shì yàn 。"
+   "tag": "中新网 文化",
+   "date": "11-28 20:26",
+   "title": "2026贺岁档拉开大幕 “跟着电影游中国”海外放映启航",
+   "hz": "2026年贺岁档于11月27日开启，已有超五十部中外影片定档，《复仇者联盟5》内地定档12月16日、《沙丘3》定档12月31日。“跟着电影游中国”2026—2027年海外文旅机构放映27日在斯里兰卡科伦坡启动，计划累计放映不少于750场。",
+   "ko": "2026년 연말 영화 시즌(11/27~12/31)이 시작됐습니다. 50편 넘는 중외 영화가 개봉을 확정했고 ‘어벤져스5’는 12월 16일, ‘듄3’는 12월 31일 중국 개봉입니다. ‘영화로 중국 여행하기’ 해외 상영도 27일 스리랑카 콜롬보에서 출발해 750회 이상 상영을 계획합니다.",
+   "link": "https://www.chinanews.com.cn/cul/2026/11-28/10739381.shtml",
+   "py": "2026 nián hè suì dàng yú 11 yuè 27 rì kāi qǐ ， yǐ yǒu chāo wǔ shí bù zhōng wài yǐng piàn dìng dàng ， 《 fù chóu zhě lián méng 5 》 nèi dì dìng dàng 12 yuè 16 rì 、 《 shā qiū 3 》 dìng dàng 12 yuè 31 rì 。 “ gēn zhe diànyǐng yóu zhōng guó ” 2026 — 2027 nián hǎi wài wén lǚ jī gòu fàng yìng 27 rì zài sī lǐ lán kǎ kē lún pō qǐ dòng ， jì huà lèi jì fàng yìng bù shǎo yú 750 chǎng 。"
   },
   {
    "id": 3,
-   "tag": "中新网 财经",
-   "date": "11-27 21:15",
-   "title": "中国央行将大额存单认购起点金额下调一半",
-   "hz": "中国央行27日发布《大额存单管理办法》，个人投资人认购起点金额由不低于20万元降至不低于10万元，机构投资人由不低于1000万元降至不低于500万元。办法同时拓宽转让渠道，自2027年3月21日起施行。",
-   "ko": "중국 인민은행이 27일 《대액정기예금 관리방법》을 발표했습니다. 개인 가입 최저금액을 20만 위안에서 10만 위안으로, 기관은 1000만 위안에서 500만 위안으로 절반 낮췄고 양도 채널도 넓혔습니다. 2027년 3월 21일 시행입니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/11-27/10739059.shtml",
-   "py": "zhōng guó yāng háng 27 rì fā bù 《 dà é cún dān guǎn lǐ bàn fǎ 》 ， gè rén tóu zī rén rèn gòu qǐ diǎn jīn é yóu bù dī yú 20 wàn yuán jiàng zhì bù dī yú 10 wàn yuán ， jī gòu tóu zī rén yóu bù dī yú 1000 wàn yuán jiàng zhì bù dī yú 500 wàn yuán 。 bàn fǎ tóng shí tuò kuān zhuǎn ràng qú dào ， zì 2027 nián 3 yuè 21 rì qǐ shī xíng 。"
+   "tag": "中新网 大湾区",
+   "date": "11-26 21:25",
+   "title": "2026粤港澳大湾区服务贸易大会在广州开幕",
+   "hz": "2026粤港澳大湾区服务贸易大会11月26日至28日在广州广交会展馆举行，650余家企业和机构参展，展览面积4万平方米，规模创历届之最。“AI+服务贸易”对接活动上51个服贸项目现场签约。",
+   "ko": "2026 광둥-홍콩-마카오 대만구 서비스무역대회가 11월 26~28일 광저우에서 열렸습니다. 650여 개 기업·기관이 참가하고 전시 면적 4만㎡로 역대 최대 규모이며, ‘AI+서비스무역’ 현장에서 51개 프로젝트가 계약됐습니다.",
+   "link": "https://www.chinanews.com/dwq/2026/11-26/10738428.shtml",
+   "py": "2026 yuè gǎng ào dà wān qū fú wù mào yì dà huì 11 yuè 26 rì zhì 28 rì zài guǎng zhōu guǎng jiāo huì zhǎn guǎn jǔ xíng ， 650 yú jiā qǐ yè hé jī gòu cān zhǎn ， zhǎn lǎn miàn jī 4 wàn píng fāng mǐ ， guī mó chuàng lì jiè zhī zuì 。 “ A I + fú wù mào yì ” duì jiē huó dòng shàng 51 gè fú mào xiàng mù xiàn chǎng qiān yuē 。"
   },
   {
    "id": 4,
-   "tag": "中新网 产业",
-   "date": "11-27 21:24",
-   "title": "浙江将推进6G创新发展部省协同试点",
-   "hz": "浙江省27日发布会介绍，今年1至10月规上工业增加值、数字经济核心产业制造业增加值同比分别增长7.6%、15.9%。浙江已列入首批6G创新发展部省协同试点，下一步将开展6G组网试验和试点部署。",
-   "ko": "저장성은 27일 브리핑에서 1~10월 규모이상 공업 부가가치가 전년 대비 7.6%, 디지털경제 핵심산업 제조업은 15.9% 늘었다고 밝혔습니다. 저장성은 첫 6G 부성 협동 시범 지역으로 선정돼 6G 네트워크 시험에 나섭니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/11-27/10739051.shtml",
-   "py": "zhè jiāng shěng 27 rì fā bù huì jiè shào ， jīn nián 1 zhì 10 yuè guī shàng gōng yè zēng jiā zhí 、 shù zì jīng jì hé xīn chǎn yè zhì zào yè zēng jiā zhí tóng bǐ fēn bié zēng zhǎng 7 . 6 % 、 15 . 9 % 。 zhè jiāng yǐ liè rù shǒu pī 6 G chuàng xīn fā zhǎn bù shěng xié tóng shì diǎn ， xià yī bù jiāng kāi zhǎn 6 G zǔ wǎng shì yàn hé shì diǎn bù shǔ 。"
+   "tag": "中新网 国际",
+   "date": "11-28 21:46",
+   "title": "俄罗斯堪察加半岛发生6.8级地震 震源深度200公里",
+   "hz": "中国地震台网正式测定：11月28日21时15分在俄罗斯堪察加半岛（北纬53.75度、东经158.20度）发生6.8级地震，震源深度200公里。",
+   "ko": "중국지진대망 측정 결과 11월 28일 21시 15분(베이징 시간) 러시아 캄차카반도(북위 53.75도·동경 158.20도)에서 규모 6.8 지진이 발생했습니다. 진원 깊이는 200km입니다.",
+   "link": "https://www.chinanews.com/gj/2026/11-28/10739446.shtml",
+   "py": "zhōng guó dì zhèn tái wǎng zhèng shì cè dìng ： 11 yuè 28 rì 21 shí 15 fēn zài é luó sī kān chá jiā bàn dǎo （ běi wěi 53 . 75 dù 、 dōng jīng 158 . 20 dù ） fā shēng 6 . 8 jí dì zhèn ， zhèn yuán shēn dù 200 gōng lǐ 。"
   },
   {
    "id": 5,
-   "tag": "中新网 体育",
-   "date": "11-27 21:20",
-   "title": "2026粤港澳大湾区海洋运动会在惠州开幕",
-   "hz": "2026粤港澳大湾区海洋运动会27日在惠州开幕，帆船比赛同日开赛。本届赛事由广东五市联办，设海上、环湖环岛、沙滩三大板块共10个竞赛项目，11月21日铁人三项已在汕尾率先开赛。",
-   "ko": "2026 광둥-홍콩-마카오 대만구 해양체육대회가 27일 후이저우에서 개막하고 같은 날 요트 경기가 시작됐습니다. 광둥 5개 도시가 공동 개최하며 해상·호수·해변 3개 부문 10개 종목이 열립니다. 11월 21일 철인3종은 산웨이에서 먼저 시작됐습니다.",
-   "link": "https://www.chinanews.com.cn/ty/2026/11-27/10739025.shtml",
-   "py": "2026 yuè gǎng ào dà wān qū hǎi yáng yùn dòng huì 27 rì zài huì zhōu kāi mù ， fān chuán bǐ sài tóng rì kāi sài 。 běn jiè sài shì yóu guǎng dōng wǔ shì lián bàn ， shè hǎi shàng 、 huán hú huán dǎo 、 shā tān sān dà bǎn kuài gòng 10 gè jìng sài xiàng mù ， 11 yuè 21 rì tiě rén sān xiàng yǐ zài shàn wěi shuài xiān kāi sài 。"
+   "tag": "中新网 国际",
+   "date": "11-29 00:28",
+   "title": "美方被曝正施压以色列落实加沙停火协议",
+   "hz": "据以色列方面28日消息，美国主导的“和平委员会”加沙高级代表姆拉德诺夫致信以色列看守政府总理内塔尼亚胡，要求严格履行“20点计划”和2025年10月签署的停火协议，执行进度严重滞后。以安全内阁将于29日开会审议加沙相关措施。",
+   "ko": "미국 주도 ‘평화위원회’의 가자 고위대표 믈라데노프가 네타냐후 이스라엘 총리에게 서한을 보내 ‘20개 항 계획’과 2025년 10월 정전 협정 이행을 촉구했습니다. 이행 진척이 크게 뒤처졌다는 지적이며 이스라엘 안보내각은 29일 관련 조치를 심의합니다.",
+   "link": "https://www.chinanews.com.cn/gj/2026/11-29/10739466.shtml",
+   "py": "jù yǐ sè liè fāng miàn 28 rì xiāo xī ， měi guó zhǔ dǎo de “ hé píng wěi yuán huì ” jiā shā gāo jí dài biǎo mǔ lā dé nuò fū zhì xìn yǐ sè liè kàn shǒu zhèng fǔ zǒng lǐ nèi tǎ ní yà hú ， yào qiú yán gé lǚ xíng “ 20 diǎn jì huà ” hé 2025 nián 10 yuè qiān shǔ de tíng huǒ xié yì ， zhí xíng jìn dù yán zhòng zhì hòu 。 yǐ ān quán nèi gé jiāng yú 29 rì kāi huì shěn yì jiā shā xiāng guān cuò shī 。"
   },
   {
    "id": 6,
-   "tag": "中新网 文化",
-   "date": "11-27 20:51",
-   "title": "“2026未来之境：科技+艺术”展览重庆开幕",
-   "hz": "11月27日，“2026未来之境：科技+艺术”第六届四川美术学院与电子科技大学教学科研共创作品联展在重庆开幕。展览以“脉冲：算力触感与艺术生成”为主题，聚焦具身感知、生成系统与人机触感。",
-   "ko": "11월 27일 충칭에서 ‘2026 미래의 경지: 과학기술+예술’ 전시가 개막했습니다. 쓰촨미술학원과 전자과학기술대학의 공동 창작전으로, 올해 주제는 ‘펄스: 연산의 촉감과 예술 생성’이며 생성형 창작과 인간-기계 상호작용을 다룹니다.",
-   "link": "https://www.chinanews.com.cn/sh/shipin/cns-d/2026/11-27/news1076196.shtml",
-   "py": "11 yuè 27 rì ， “ 2026 wèi lái zhī jìng ： kē jì + yì shù ” dì liù jiè sì chuān měi shù xué yuàn yǔ diàn zi kē jì dà xué jiào xué kē yán gòng chuàng zuò pǐn lián zhǎn zài chóng qìng kāi mù 。 zhǎn lǎn yǐ “ mài chōng ： suàn lì chù gǎn yǔ yì shù shēng chéng ” wéi zhǔ tí ， jù jiāo jù shēn gǎn zhī 、 shēng chéng xì tǒng yǔ rén jī chù gǎn 。"
+   "tag": "中新网 社会",
+   "date": "11-28 22:34",
+   "title": "水利部：强化防范应对极端性水旱灾害",
+   "hz": "受超强厄尔尼诺影响，水旱灾害防御面临极为不利的气候条件。黄河上游内蒙古河段已出现首凌，预计12月上中旬出现首封，长江、太湖、松花江流域也存在发生流域性洪水的风险。水利部动态滚动研判，强化对极端性洪水、干旱、旱涝急转的防范应对。",
+   "ko": "초강력 엘니뇨의 영향으로 수해·가뭄 대응 여건이 매우 불리해졌습니다. 황허 상류 내몽골 구간에 첫 유빙이 나타났고 12월 상중순 첫 결빙이 예상됩니다. 창장·타이후·쑹화장 유역에도 유역 홍수 위험이 있어 수리부가 극한 홍수·가뭄·급전환 대응을 강화합니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/11-28/10739463.shtml",
+   "py": "shòu chāo qiáng è ěr ní nuò yǐng xiǎng ， shuǐ hàn zāi hài fáng yù miàn lín jí wèi bù lì de qì hòu tiáo jiàn 。 huáng hé shàng yóu nèi méng gǔ hé duàn yǐ chū xiàn shǒu líng ， yù jì 12 yuè shàng zhōng xún chū xiàn shǒu fēng ， zhǎng jiāng 、 tài hú 、 sōng huā jiāng liú yù yě cún zài fā shēng liú yù xìng hóng shuǐ de fēng xiǎn 。 shuǐ lì bù dòng tài gǔn dòng yán pàn ， qiáng huà duì jí duān xìng hóng shuǐ 、 gàn hàn 、 hàn lào jí zhuǎn de fáng fàn yīng duì 。"
   },
   {
    "id": 7,
-   "tag": "中新网 图片",
-   "date": "11-27 21:45",
-   "title": "初冬西湖层林染 锦绣江南入画来",
-   "hz": "11月27日，杭州西湖风景名胜区北山街、苏堤、九溪烟树等景点林木斑斓，苏堤红枫迎来最佳观赏期。银杏金黄、枫叶透红，初冬的西湖把“层林尽染”四个字画成了实景。",
-   "ko": "11월 27일 항저우 시후(서호) 풍경구의 베이산제·쑤디·주시옌수 등지의 나무들이 알록달록 물들었습니다. 쑤디의 단풍이 절정이고 은행잎은 노랗게, 단풍은 붉게 물들어 초겨울 서호가 한 폭의 그림이 됐습니다.",
-   "link": "https://www.chinanews.com.cn/tp/2026/11-27/10739045.shtml",
-   "py": "11 yuè 27 rì ， háng zhōu xī hú fēng jǐng míng shèng qū běi shān jiē 、 sū dī 、 jiǔ xī yān shù děng jǐng diǎn lín mù bān lán ， sū dī hóng fēng yíng lái zuì jiā guān shǎng qī 。 yín xìng jīn huáng 、 fēng yè tòu hóng ， chū dōng de xī hú bǎ “ céng lín jǐn rǎn ” sì gè zì huà chéng le shí jǐng 。"
+   "tag": "央广网 广电",
+   "date": "11-28 10:33",
+   "title": "广电总局新规施行：有线及交互式网络电视不得播放开机广告",
+   "hz": "《有线广播电视运营服务管理规定》《交互式网络电视运营服务管理暂行规定》自11月27日起施行，要求坚持直播优先、开机看全屏直播，不得播放开机广告，并在首页设立免费专区、精简收费栏目。",
+   "ko": "유선방송·IPTV 운영 서비스 관리 규정이 11월 27일부터 시행됐습니다. 방송 우선 원칙에 따라 전원을 켜면 바로 전체 화면 생방송이 나와야 하고 부팅 광고는 금지됩니다. 홈에는 무료 전용관을 두고 유료 항목은 줄여야 합니다.",
+   "link": "https://china.cnr.cn/news/20261128/t20261128_527886032.shtml",
+   "py": "《 yǒu xiàn guǎng bō diàn shì yùn yíng fú wù guǎn lǐ guī dìng 》 《 jiāo hù shì wǎng luò diàn shì yùn yíng fú wù guǎn lǐ zàn xíng guī dìng 》 zì 11 yuè 27 rì qǐ shī xíng ， yào qiú jiān chí zhí bō yōu xiān 、 kāi jī kàn quán píng zhí bō ， bù dé bō fàng kāi jī guǎng gào ， bìng zài shǒu yè shè lì miǎn fèi zhuān qū 、 jīng jiǎn shōu fèi lán mù 。"
   },
   {
    "id": 8,
-   "tag": "中新网 财经",
-   "date": "11-27 14:59",
-   "title": "提振消费 需纠正“不敢花”的简化叙事",
-   "hz": "今年前三季度社会消费品零售总额同比增长1.1%，服务零售额增长5.0%；10月社零同比增长0.4%。文章认为，消费正从商品向服务迁移，京沪等地服务消费占比已接近发达经济体60%的水平，不能简单解读为“不敢花钱”。",
-   "ko": "올해 1~3분기 사회소비품 소매총액은 전년 대비 1.1%, 서비스 소매액은 5.0% 늘었고 10월 소매총액은 0.4% 증가했습니다. 기사는 소비가 상품에서 서비스로 옮겨가는 중이며 베이징·상하이의 서비스 소비 비중이 선진국 수준(60%)에 가깝다며 “돈을 못 쓴다”는 단순 해석을 경계합니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/11-27/10738725.shtml",
-   "py": "jīn nián qián sān jì dù shè huì xiāo fèi pǐn líng shòu zǒng é tóng bǐ zēng zhǎng 1 . 1 % ， fú wù líng shòu é zēng zhǎng 5 . 0 % ； 10 yuè shè líng tóng bǐ zēng zhǎng 0 . 4 % 。 wén zhāng rèn wéi ， xiāo fèi zhèng cóng shāng pǐn xiàng fú wù qiān yí ， jīng hù děng dì fú wù xiāo fèi zhàn bǐ yǐ jiē jìn fā dá jīng jì tǐ 60 % de shuǐ píng ， bù néng jiǎn dān jiě dú wèi “ bù gǎn huā qián ” 。"
+   "tag": "人民日报海外版 文化",
+   "date": "11-28",
+   "title": "罗马尼亚汉学家白罗米获第三届兰花奖“友好使者奖”",
+   "hz": "第三届兰花奖颁奖典礼11月20日在北京举行，罗马尼亚汉学家、翻译家白罗米获“友好使者奖”。她翻译《庄子》《荀子》与莫言、余华的作品，推动中文进入罗马尼亚国民教育体系，并牵头修订《欧洲汉语能力标准》。",
+   "ko": "제3회 난화상 시상식이 11월 20일 베이징에서 열려 루마니아 한학자·번역가 루미니차 버런(白罗米)이 ‘우호 사절상’을 받았습니다. 《장자》《순자》와 모옌·위화 작품을 번역했고, 루마니아 국민교육과정에 중국어를 넣는 데 힘썼으며 《유럽 중국어 능력 기준》 개정을 이끌었습니다.",
+   "link": "https://paper.people.com.cn/rmrbhwb/pc/content/202611/28/content_30193581.html",
+   "py": "dì sān jiè lán huā jiǎng bān jiǎng diǎn lǐ 11 yuè 20 rì zài běi jīng jǔ xíng ， luó mǎ ní yà hàn xué jiā 、 fān yì jiā bái luó mǐ huò “ yǒu hǎo shǐ zhě jiǎng ” 。 tā fān yì 《 zhuāng zi 》 《 xún zi 》 yǔ mò yán 、 yú huá de zuò pǐn ， tuī dòng zhōng wén jìn rù luó mǎ ní yà guó mín jiào yù tǐ xì ， bìng qiān tóu xiū dìng 《 ōu zhōu hàn yǔ néng lì biāo zhǔn 》 。"
   }
  ]
 }
