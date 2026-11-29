@@ -55210,7 +55210,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       var seen = !!D.watched[f.id];
       return '<button class="v1612-film" type="button" data-film="' + i + '">' +
         '<span class="v1612-poster" style="--c1:' + f.c1 + ';--c2:' + f.c2 + ';--ink:' + f.ink + '"><i>' + f.poster + '</i><em>REAL CINEMA</em></span>' +
-        '<span class="v1612-finfo"><b>' + esc(f.hz) + ' · ' + esc(f.ko) + '</b><small>' + f.genre + ' · ' + f.min + '분 · ★' + f.stars.toFixed(1) + '</small>' +
+        '<span class="v1612-finfo"><b>' + esc(f.hz) + ' · ' + esc(f.ko) + '</b><small>' + f.genre + ' · 단편 · ★' + f.stars.toFixed(1) + '</small>' +
         '<em>' + esc(f.en) + '</em><span class="v1612-tagline"><span class="v1612-tag">창작 단편</span><span class="v1612-tag">중국어 대사 ' + f.lines.length + '문장</span><span class="v1612-tag">🎁 +' + f.xp + 'XP</span>' +
         (seen ? '<span class="v1612-tag seen">✓ 관람 완료</span>' : '') + '</span></span>' +
         '<span class="v1612-go">' + (seen ? '다시 보기' : '관람') + '</span></button>';
@@ -55258,7 +55258,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     var h2 = el.querySelector('h2');
     if (h2) h2.innerHTML = '🎬 ' + esc(f.hz);
     var sb = el.querySelector('.v12-sub');
-    if (sb) sb.innerHTML = esc(f.ko) + ' · ' + f.genre + ' · 창작 단편 ' + f.min + '분';
+    if (sb) sb.innerHTML = esc(f.ko) + ' · ' + f.genre + ' · 창작 단편';
     body.innerHTML =
       '<div class="v1612-player">' +
       '<div class="v1612-ptop"><button type="button" class="v1612-back" data-back>← 상영작</button>' +
@@ -56135,6 +56135,8 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 })();
 </script>
 <!--V1612CINEMA-END-->
+
+
 
 
 
