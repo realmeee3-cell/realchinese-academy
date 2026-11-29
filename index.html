@@ -54674,7 +54674,8 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       '#v1612MartBar .mb-tx b{font-size:12px;color:#ffe6b4;white-space:nowrap}',
       '#v1612MartBar .mb-tx small{font-size:9px;color:#b79b72;white-space:nowrap}',
       '#v1612MartBar button{min-height:32px;padding:0 13px;border-radius:99px;font-size:11px;font-weight:800;background:linear-gradient(150deg,#c9962f,#8a5f1f);color:#fff8e8}',
-      'body.modal-open #v1612MartBar{opacity:0;pointer-events:none}'
+      'body.modal-open #v1612MartBar{opacity:0;pointer-events:none}',
+      '#sitBar.show button{pointer-events:auto;position:relative;z-index:73}'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -55880,10 +55881,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       g.add(box(3.1, 0.1, 0.1, goldM, CX, 3.02, C.z0 - 0.2));
     } catch (e) {}
     /* 옥상 네온 */
-    var roofNeon = sign(6.8, 0.8, [{ t: '🎬 真实影院 · CINEMA', c: '#ffe9c0', s: .42, glow: '#ff5a4a' }], { bg: '#1a080a', borderColor: '#ff4a5a' });
-    roofNeon.position.set(CX, C.h + 0.38, C.z0 - 0.5);
-    roofNeon.rotation.y = Math.PI;
-    g.add(roofNeon);
+    /* 옥상에는 팝콘 조형만 (간판은 마퀴가 담당) */
     /* 큰 팝콘 조형 (옥상) */
     try {
       var pc = new T.Mesh(new T.CylinderGeometry(0.55, 0.35, 0.9, 12), mat(0xf7f0e0));
@@ -55967,7 +55965,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (!V15 || !V15.zoneOverride || V15.zoneOverride.__v1612) return;
       var prev = V15.zoneOverride;
       var fn = function (x, z) {
-        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 7.6 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
+        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 12.5 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
         return prev ? prev(x, z) : '';
       };
       fn.__v1612 = true;
@@ -55979,7 +55977,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (!window.V10 || typeof V10.zoneName !== 'function' || V10.zoneName.__v1612) return;
       var prev = V10.zoneName;
       var fn = function (x, z) {
-        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 7.6 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
+        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 12.5 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
         return prev(x, z);
       };
       fn.__v1612 = true;
@@ -56137,6 +56135,9 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 })();
 </script>
 <!--V1612CINEMA-END-->
+
+
+
 
 
 
