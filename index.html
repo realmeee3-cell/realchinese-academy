@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#f0e6d2" />
+<meta name="theme-color" content="#1f1612" />
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-29-v16.10-audioguard-single-sound" />
+<meta name="app-build" content="2026-11-29-v16.11-pwa-install" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="리얼중국어" />
+<meta name="application-name" content="리얼중국어" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
 <title>리얼통번역 중국어 학원 · 3D 캠퍼스</title>
 <style>
 :root{
@@ -2178,6 +2186,129 @@ body.modal-open #seatPrompt { display: none !important; }
 .v15-tone-curve i:nth-child(4n+3){background:linear-gradient(180deg,#ffd9a0,#c98a3f)}
 .v15-mic-note{font-size:10.5px;color:#8a7a63;line-height:1.5;margin-top:5px}
 
+/* ===================== v16.11 · 홈 화면 앱 설치 (PWA) ===================== */
+.chip.install{background:linear-gradient(150deg,#33231a,#1f1612);color:#f4e3c2;
+  border:1px solid rgba(201,154,63,.5);box-shadow:0 12px 26px -18px rgba(31,22,18,.9)}
+.chip.install b{color:#f7edd8;font-weight:700}
+.chip.install:hover{filter:brightness(1.12)}
+.chip.install:active{transform:scale(.96)}
+.chip.install .ico-inst{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+@media (max-width:760px){ #topbar #chipInstall{display:none} }
+
+#moreSheet #moreInstall{background:linear-gradient(150deg,#33231a,#1f1612);color:#f7edd8;
+  border:1px solid rgba(201,154,63,.42);gap:9px;padding:9px 10px}
+#moreInstall .mi-seal{width:30px;height:30px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(150deg,#8d2a1e,#5c1a12);color:#f7f0e3;border:1px solid rgba(232,196,119,.55);
+  font-family:var(--serif);font-size:15px;line-height:1}
+#moreInstall .mi-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+#moreInstall .mi-tx b{font-size:12.5px;color:#fbf2de}
+#moreInstall .mi-tx small{font-size:9.5px;color:#c9ad80;letter-spacing:.02em}
+#moreInstall .mi-go{margin-left:auto;color:#c9ad80;font-size:15px;line-height:1}
+
+.install-modal .sheet{width:min(430px,100%);background:linear-gradient(170deg,#fffaf0,#f2e6d1);
+  border:1px solid rgba(160,120,70,.26)}
+.install-modal h2{font-size:20px}
+.inst-card{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:16px;margin:2px 0 14px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(180,150,110,.3)}
+.inst-card img{width:44px;height:44px;border-radius:12px;flex:0 0 auto;box-shadow:0 8px 18px -10px rgba(60,30,10,.7)}
+.inst-card-tx{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.inst-card-tx b{font-size:13px;color:#33281c;letter-spacing:.01em}
+.inst-card-tx small{font-size:10.5px;color:#8a7658;letter-spacing:.04em}
+.inst-free{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.06em;color:#7a5a12;
+  padding:4px 9px;border-radius:99px;background:rgba(201,154,63,.18);border:1px solid rgba(201,154,63,.4)}
+.inst-steps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.inst-step{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:14px;
+  background:rgba(255,255,255,.66);border:1px solid rgba(180,150,110,.26)}
+.inst-num{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:#8d2a1e;color:#fdf6e8;font-size:11px;font-weight:800;letter-spacing:0}
+.inst-step p{margin:1px 0 0;font-size:12px;line-height:1.6;color:#4b4034;word-break:keep-all}
+.inst-step p b{color:#2f2a23}
+.inst-step .glyph{display:inline-flex;vertical-align:-4px;margin:0 3px}
+.inst-step .glyph svg{width:17px;height:17px;fill:none;stroke:#8d2a1e;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.inst-note{font-size:10.5px;color:#8a7a63;line-height:1.6;margin:10px 0 0;text-align:center}
+.install-modal .btn-primary{background:linear-gradient(150deg,#a9422f,#7a2318);box-shadow:0 16px 30px -16px rgba(122,35,24,.85)}
+.install-modal .hidden{display:none !important}
+@media (max-width:760px){
+  .install-modal .sheet{padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+  .inst-step p{font-size:11.5px}
+}
+
+/* ===================== v16.11 · 야외 채집 & 전당포 ===================== */
+#gemBar{position:fixed;left:50%;bottom:calc(352px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  z-index:47;width:max-content;display:flex;align-items:center;gap:9px;padding:8px 8px 8px 12px;border-radius:99px;
+  background:var(--glass-2);border:1px solid rgba(255,255,255,.72);box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:all .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+#gemBar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#gemBar .gb-ic{width:30px;height:30px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:15px;color:#fff8e8;background:linear-gradient(150deg,#8d2a1e,#5c1a12);
+  border:1px solid rgba(232,196,119,.6);text-shadow:0 0 8px rgba(255,220,150,.7)}
+#gemBar .gb-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0;overflow:hidden}
+#gemBar .gb-tx b{font-size:12.5px;color:var(--ink);white-space:nowrap}
+#gemBar .gb-tx small{font-size:9.5px;color:#8b7c66;letter-spacing:.02em;white-space:nowrap}
+#gemBar button{height:34px;padding:0 14px;border-radius:99px;flex-shrink:0;
+  background:linear-gradient(150deg,#c99a3f,#8a5f2c);color:#fff9ec;font-size:11.5px;font-weight:800}
+@media (max-width:760px){
+  #gemBar{bottom:calc(330px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+  #gemBar .gb-tx small{display:none}
+}
+
+#gemCard{position:fixed;left:50%;top:calc(104px + env(safe-area-inset-top));transform:translate(-50%,-8px) scale(.97);
+  z-index:86;width:min(330px,88vw);display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;
+  background:var(--glass-2);border:1px solid rgba(232,196,119,.6);box-shadow:0 24px 46px -24px rgba(50,38,24,.75);
+  opacity:0;pointer-events:none;transition:all .32s cubic-bezier(.2,.85,.25,1)}
+#gemCard.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#gemCard .gc-ico{width:38px;height:38px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;font-size:17px;
+  color:#fff8e8;background:linear-gradient(150deg,#8d2a1e,#5c1a12);border:1px solid rgba(232,196,119,.6);
+  text-shadow:0 0 10px rgba(255,220,150,.8)}
+#gemCard .gc-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+#gemCard .gc-tx b{font-family:var(--serif);font-size:17px;color:#33281c;letter-spacing:.02em}
+#gemCard .gc-tx span{font-size:11px;color:#9a7c4e;letter-spacing:.04em}
+#gemCard .gc-tx small{font-size:11.5px;color:#4b4034;margin-top:1px}
+#gemCard #gcSpeak{margin-left:auto;flex:0 0 auto;width:36px;height:36px;border-radius:50%;font-size:14px;
+  background:rgba(141,42,30,.1);border:1px solid rgba(141,42,30,.22);color:#8d2a1e}
+@media (max-width:760px){
+  /* 퀵버튼(왼쪽 열)을 가리지 않게 오른쪽 위에 붙인다 */
+  #gemCard{top:calc(120px + env(safe-area-inset-top));left:auto;right:10px;width:min(286px,80vw);
+    transform:translate(10px,-8px) scale(.97)}
+  #gemCard.show{transform:translate(0,0) scale(1)}
+}
+#gemBar.lift{bottom:calc(412px + env(safe-area-inset-bottom))}
+@media (max-width:760px){ #gemBar.lift{bottom:calc(388px + env(safe-area-inset-bottom))} }
+
+.gem-modal .sheet{width:min(460px,100%);background:linear-gradient(170deg,#fffdf7,#f4ead8)}
+.gem-sum{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;margin:2px 0 10px;
+  background:linear-gradient(150deg,rgba(201,154,63,.16),rgba(141,42,30,.08));border:1px solid rgba(201,154,63,.36)}
+.gem-sum b{font-size:15px;color:#5b3a12;letter-spacing:.02em}
+.gem-sum span{margin-left:auto;font-size:11px;color:#8a6c3f;text-align:right;line-height:1.4}
+.gem-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;max-height:46vh;overflow:auto;padding-right:2px}
+.gem-row{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:14px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(190,168,132,.34)}
+.gem-row .gr-ico{width:32px;height:32px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;font-size:14px;
+  color:#fff8e8;background:linear-gradient(150deg,#8d2a1e,#5c1a12);border:1px solid rgba(232,196,119,.5)}
+.gem-row .gr-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0;flex:1 1 auto}
+.gem-row .gr-tx b,.gem-row .gr-tx small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gem-row .gr-tx b{font-size:12.5px;color:#33281c}
+.gem-row .gr-tx b em{font-style:normal;color:#8d2a1e;font-weight:800;margin-left:5px}
+.gem-row .gr-tx small{font-size:10.5px;color:#8a7658}
+.gem-row .gr-pr{margin-left:auto;flex:0 0 auto;font-size:10px;color:#8a6c3f;text-align:right;line-height:1.35;white-space:nowrap}
+.gem-row .gr-pr b{display:block;font-size:11px;color:#7a5a12}
+.gem-row .gr-btns{display:flex;flex-direction:column;gap:4px;flex:0 0 auto}
+.gem-row .gr-btns button{min-height:26px;padding:0 9px;border-radius:10px;font-size:10.5px;font-weight:800;
+  background:rgba(141,42,30,.1);color:#8d2a1e;border:1px solid rgba(141,42,30,.24);line-height:1}
+@media (max-width:400px){
+  .gem-row{gap:7px;padding:8px 9px}
+  .gem-row .gr-ico{width:28px;height:28px;font-size:12.5px;border-radius:9px}
+  .gem-row .gr-tx b{font-size:12px}
+  .gem-row .gr-tx small{font-size:10px}
+  .gem-row .gr-pr{font-size:9.5px}
+}
+.gem-empty{padding:18px 12px;border-radius:15px;text-align:center;font-size:12px;line-height:1.7;color:#7d6c55;
+  background:rgba(255,255,255,.6);border:1px dashed rgba(190,168,132,.6)}
+.gem-modal .btn-primary{background:linear-gradient(150deg,#c99a3f,#8a5f2c);box-shadow:0 16px 30px -16px rgba(138,95,44,.85)}
+
+
+
 </style>
 </head>
 <body>
@@ -2201,6 +2332,7 @@ body.modal-open #seatPrompt { display: none !important; }
       </div>
     </div>
     <div class="chips">
+      <button class="chip install hidden" id="chipInstall" type="button" title="홈 화면에 앱으로 설치" aria-label="홈 화면에 앱으로 설치"><svg class="ico-inst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v10.5"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 19.5h15"/></svg><b>앱 설치</b></button>
       <button class="chip coin" id="chipGold" title="보유 골드 · 아이템 상점 열기" aria-label="보유 골드 · 아이템 상점 열기"><span class="cico" aria-hidden="true">🪙</span><b id="goldNum">0</b><em class="lvbadge" id="chipLv">Lv.1</em></button>
       <button class="chip-icon" id="chipGuest" title="방명록" aria-label="방명록 열기"><span aria-hidden="true">📝</span></button>
       <button class="chip hidden" id="chipStand" title="일어나기">🪑 일어나기</button>
@@ -2699,11 +2831,53 @@ body.modal-open #seatPrompt { display: none !important; }
     <b style="font-size:11px;letter-spacing:.12em;color:#9a8d79">더보기 · MORE</b>
     <button id="moreClose" style="min-height:26px;padding:0 8px;border-radius:9px;font-size:11px">✕</button>
   </div>
+  <button id="moreInstall" class="hidden" type="button"><span class="mi-seal" aria-hidden="true">汉</span><span class="mi-tx"><b>앱으로 설치</b><small>홈 화면에 추가 · 무료</small></span><span class="mi-go" aria-hidden="true">›</span></button>
+  <button id="moreGems" type="button"><span aria-hidden="true">💎</span> 채집 가방 · 전당포</button>
   <button id="moreBoard" type="button"><span aria-hidden="true">📋</span> 소통 게시판</button>
   <button id="moreMini" type="button"><span aria-hidden="true">🕹️</span> 미니게임</button>
   <button id="morePet" type="button"><span aria-hidden="true">🐾</span> 펫 꾸미기</button>
   <button id="moreJob" type="button"><span aria-hidden="true">💼</span> 아르바이트</button>
   <button id="moreDirector" type="button"><span aria-hidden="true">👩‍🏫</span> 원장 소개</button>
+</div>
+
+<div class="modal install-modal" id="installModal">
+  <div class="sheet">
+    <h2>홈 화면에 앱으로 설치</h2>
+    <p class="sub">주소창 없는 전체 화면으로 열립니다. 설치비는 없고 홈 화면에 아이콘 하나가 늘어나요.</p>
+    <div class="inst-card">
+      <img src="./icon-192.png" width="44" height="44" alt="리얼중국어 앱 아이콘" />
+      <div class="inst-card-tx"><b>리얼통번역 중국어 학원</b><small>리얼중국어 · 3D 캠퍼스</small></div>
+      <span class="inst-free">무료</span>
+    </div>
+    <ol class="inst-steps" id="instSteps"></ol>
+    <button class="btn-primary" id="instNativeGo" type="button">지금 설치하기</button>
+    <button class="btn-ghost" id="instClose" type="button">닫기</button>
+    <p class="inst-note">안드로이드 크롬·엣지, 아이폰 사파리·크롬에서 설치할 수 있어요.</p>
+  </div>
+</div>
+
+<div id="gemBar">
+  <span class="gb-ic" id="gemBarIco" aria-hidden="true">◆</span>
+  <span class="gb-tx"><b id="gemBarName">玉石</b><small id="gemBarSub">yù shí · 옥돌 · 45G</small></span>
+  <button id="gemPickBtn" type="button">채집 采集</button>
+</div>
+
+<div id="gemCard" role="status" aria-live="polite">
+  <span class="gc-ico" id="gcIco" aria-hidden="true">◆</span>
+  <div class="gc-tx"><b id="gcHz">玉石</b><span id="gcPy">yù shí</span><small id="gcKo">옥돌 · 45G</small></div>
+  <button id="gcSpeak" type="button" aria-label="발음 듣기" title="발음 듣기">🔊</button>
+</div>
+
+<div class="modal gem-modal" id="gemModal">
+  <div class="sheet">
+    <h2>💎 채집 가방 · 전당포</h2>
+    <p class="sub">야외에서 주운 보석·약초를 골드로 바꿔요 · 宝石典当行</p>
+    <div class="gem-sum" id="gemSum"></div>
+    <div class="gem-list" id="gemList"></div>
+    <button class="btn-primary" id="gemSellAll" type="button">모두 팔기</button>
+    <button class="btn-ghost" id="gemClose" type="button">닫기</button>
+    <p class="small-note">보석은 정원·학원 광장·성수 광장·아파트 단지·한강공원에서 일정 시간마다 다시 생겨요.</p>
+  </div>
 </div>
 
 <div id="petBar">
@@ -22000,9 +22174,9 @@ window.V12 = (function () {
      🏢 아파트 단지 + 분양 + 판다
      ================================================================= */
   const APTS = [
-    { id: 'studio', icon: '🏡', name: '18평 원룸 스튜디오', price: 200, floor: 3, size: '실속형 · 1인 가구', x: -78, z: 12, w: 12, d: 10, h: 18 },
-    { id: 'suite', icon: '🏠', name: '25평 리얼 스위트', price: 500, floor: 9, size: '거실+침실 2 · 신혼/가족', x: -78, z: 50, w: 12, d: 12, h: 30 },
-    { id: 'pent', icon: '🏙️', name: '34평 스카이 펜트하우스', price: 1000, floor: 21, size: '최상층 · 파노라마 뷰', x: -58, z: 14, w: 12, d: 12, h: 46 },
+    { id: 'studio', icon: '🏡', name: '18평 원룸 스튜디오', price: 900, floor: 3, size: '실속형 · 1인 가구', x: -78, z: 12, w: 12, d: 10, h: 18 },
+    { id: 'suite', icon: '🏠', name: '25평 리얼 스위트', price: 2200, floor: 9, size: '거실+침실 2 · 신혼/가족', x: -78, z: 50, w: 12, d: 12, h: 30 },
+    { id: 'pent', icon: '🏙️', name: '34평 스카이 펜트하우스', price: 4500, floor: 21, size: '최상층 · 파노라마 뷰', x: -58, z: 14, w: 12, d: 12, h: 46 },
   ];
   V12.APTS = APTS;
 
@@ -23693,7 +23867,7 @@ window.V12 = (function () {
         <div class="v12-row"><button class="v12-btn primary" id="aptEnter">🏠 입주하기 · 내 집 들어가기</button></div>`;
     })() : '';
     const body = `<div class="apt-list">${rows}</div>${my}
-      <div class="small-note">골드는 퀴즈·알바·오늘의 임무로 모을 수 있어요. 분양 정보는 이 기기에 저장됩니다.</div>
+      <div class="small-note">골드는 퀴즈·알바·오늘의 임무, 그리고 야외에서 채집한 보석을 전당포에 팔아 모을 수 있어요. 분양 정보는 이 기기에 저장됩니다.</div>
       <div class="v12-row" style="margin-top:8px"><button class="v12-btn" id="aptPanda">🐼 판다 포토존 가기</button></div>`;
     sheet('realtyModal', '🏢 리얼 아파트 분양', body, '골드로 내 집 마련 · 真实公寓 销售处').classList.add('show');
     V12.syncModalState();
@@ -53459,11 +53633,709 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 </script>
 <!--V169SALT-END-->
 
+<!--V1611-GEMS-START-->
+<script id="v1611gems">
+/* =====================================================================
+   v16.11 GEMS — 💎 야외 채집 & 전당포(되팔기)
+   ---------------------------------------------------------------------
+   · 정원 · 학원 광장 · 성수 광장 · 아파트 단지 · 한강공원에
+     반짝이는 보석/약초를 띄우고, 일정 시간이 지나면 다시 생긴다
+   · 가까이 가면 [채집] 바가 뜨고, 3D 오브젝트를 눌러도 된다(멀면 걸어간다)
+   · 채집하면 汉字 · 병음 · 뜻 카드 + AudioGuard 단일 발음(speak)
+   · 전당포(더보기 → 채집 가방)에서 개별/일괄로 골드에 판다 (localStorage)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var V12 = window.V12;
+  if (!V12) return;
+  var M = (window.V1611G = window.V1611G || { errors: [], version: '16.11', spots: [], ready: false });
+  var E = function (m) { try { if (M.errors.length < 80) M.errors.push(String(m).slice(0, 160)); } catch (e) {} };
 
+  var KEY = 'rtb_gems_v1';
 
+  /* ---------------- 보석 등급 ---------------- */
+  var TYPES = [
+    { id: 'jade', hz: '玉石', py: 'yù shí', ko: '옥돌', price: 45, w: 26, color: 0x8fc3a4, ico: '◆', shape: 'rock', rare: 0 },
+    { id: 'crystal', hz: '水晶', py: 'shuǐ jīng', ko: '수정', price: 70, w: 22, color: 0xcfe9f7, ico: '◇', shape: 'crystal', rare: 0 },
+    { id: 'amber', hz: '琥珀', py: 'hǔ pò', ko: '호박', price: 95, w: 18, color: 0xffb45e, ico: '●', shape: 'rock', rare: 0 },
+    { id: 'pearl', hz: '珍珠', py: 'zhēn zhū', ko: '진주', price: 130, w: 16, color: 0xfdf7ea, ico: '◍', shape: 'pearl', rare: 0 },
+    { id: 'gold', hz: '金矿石', py: 'jīn kuàng shí', ko: '금광석', price: 200, w: 12, color: 0xffcf45, ico: '◆', shape: 'rock', rare: 0 },
+    { id: 'jadeite', hz: '翡翠', py: 'fěi cuì', ko: '비취', price: 420, w: 4, color: 0x35c98f, ico: '❖', shape: 'crystal', rare: 1 },
+    { id: 'ginseng', hz: '山参', py: 'shān shēn', ko: '산삼', price: 560, w: 2, color: 0xd9c48a, ico: '✿', shape: 'herb', rare: 2 }
+  ];
+  var TYPE_MAP = {};
+  TYPES.forEach(function (t) { TYPE_MAP[t.id] = t; });
 
+  /* ---------------- 채집 지점 (야외) ---------------- */
+  var SPOTS = [
+    { id: 'g1', x: 4.6, z: 24.6, zone: '리얼 정원', rare: 0 },
+    { id: 'g2', x: 12.4, z: 27.2, zone: '리얼 정원', rare: 0 },
+    { id: 'g3', x: -3.4, z: 17.2, zone: '리얼 정원', rare: 1 },
+    { id: 'g4', x: 7.2, z: 33.0, zone: '정원 산책로', rare: 0 },
+    { id: 'p1', x: 18.2, z: 76.6, zone: '리얼학원 광장', rare: 0 },
+    { id: 'p2', x: 24.6, z: 82.2, zone: '리얼학원 광장', rare: 0 },
+    { id: 's1', x: -52.6, z: -30.4, zone: '성수 광장', rare: 2 },
+    { id: 's2', x: -58.2, z: -34.6, zone: '성수 광장', rare: 1 },
+    { id: 'a1', x: -70.5, z: 30.2, zone: '아파트 단지', rare: 0 },
+    { id: 'a2', x: -60.4, z: 26.4, zone: '아파트 단지', rare: 0 },
+    { id: 'h1', x: 60.0, z: -40.5, zone: '한강공원', rare: 1 },
+    { id: 'h2', x: 75.0, z: -36.2, zone: '한강공원', rare: 2 },
+    { id: 'h3', x: 90.2, z: -44.0, zone: '한강공원', rare: 2 },
+    { id: 'r1', x: 34.2, z: 58.5, zone: '리얼 상가거리', rare: 0 }
+  ];
 
+  /* ---------------- 저장 ---------------- */
+  var S = { bag: {}, sold: 0, earned: 0, picked: 0 };
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && typeof o === 'object') {
+        S.bag = (o.bag && typeof o.bag === 'object') ? o.bag : {};
+        S.sold = Math.max(0, Number(o.sold) || 0);
+        S.earned = Math.max(0, Number(o.earned) || 0);
+        S.picked = Math.max(0, Number(o.picked) || 0);
+        Object.keys(S.bag).forEach(function (k) {
+          if (!TYPE_MAP[k] || !(Number(S.bag[k]) > 0)) delete S.bag[k];
+          else S.bag[k] = Math.floor(Number(S.bag[k]));
+        });
+      }
+    } catch (e) { E('load:' + e.message); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ bag: S.bag, sold: S.sold, earned: S.earned, picked: S.picked, at: Date.now() })); } catch (e) {}
+  }
+  function bagCount() {
+    var n = 0;
+    Object.keys(S.bag).forEach(function (k) { n += S.bag[k]; });
+    return n;
+  }
+  function bagValue() {
+    var v = 0;
+    Object.keys(S.bag).forEach(function (k) { v += (TYPE_MAP[k] ? TYPE_MAP[k].price : 0) * S.bag[k]; });
+    return v;
+  }
+  function goldNow() { try { return (typeof Gold !== 'undefined' && Gold) ? Gold.gold : 0; } catch (e) { return 0; } }
+  function goldAdd(n) {
+    try { if (typeof Gold !== 'undefined' && Gold && Gold.add) { Gold.add(n); return true; } } catch (e) {}
+    try { if (window.V16 && V16.gold) { V16.gold(n); return true; } } catch (e) {}
+    return false;
+  }
+  function playerPos() {
+    try { if (typeof Player !== 'undefined' && Player && Player.pos) return Player.pos; } catch (e) {}
+    return null;
+  }
+  function sayMsg(title, sub, ms) {
+    try { if (typeof window.say === 'function') { window.say(title, sub, ms); return; } } catch (e) {}
+    try { if (window.V12 && V12.say) { V12.say(title, sub, ms); return; } } catch (e) {}
+  }
+  function toastMsg(t, ms) { try { if (typeof toast === 'function') toast(t, ms || 2200); } catch (e) {} }
+  function coinSound() { try { if (window.Sound && Sound.coin) Sound.coin(); } catch (e) {} }
+  function wrongSound() { try { if (window.Sound && Sound.wrong) Sound.wrong(); } catch (e) {} }
 
+  /* ---------------- 3D 오브젝트 ---------------- */
+  function sceneRef() {
+    try { if (typeof scene !== 'undefined' && scene) return scene; } catch (e) {}
+    return window.scene || null;
+  }
+  var T = null;
+  function three() { if (!T) T = window.THREE || (typeof THREE !== 'undefined' ? THREE : null); return T; }
 
+  function glowTexture(hex) {
+    var TH = three();
+    var c = document.createElement('canvas');
+    c.width = c.height = 128;
+    var g = c.getContext('2d');
+    var grd = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+    var col = '#' + ('000000' + hex.toString(16)).slice(-6);
+    grd.addColorStop(0, 'rgba(255,255,255,.95)');
+    grd.addColorStop(0.35, col);
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 128, 128);
+    var tex = new TH.CanvasTexture(c);
+    return tex;
+  }
+
+  function buildGemMesh(spot, type) {
+    var TH = three();
+    var g = new TH.Group();
+    var mat = new TH.MeshStandardMaterial({
+      color: type.color, emissive: type.color, emissiveIntensity: 0.55,
+      roughness: 0.22, metalness: 0.35
+    });
+    var body;
+    if (type.shape === 'crystal') {
+      body = new TH.Mesh(new TH.OctahedronGeometry(0.34, 0), mat);
+      body.scale.set(0.8, 1.45, 0.8);
+    } else if (type.shape === 'pearl') {
+      body = new TH.Mesh(new TH.SphereGeometry(0.26, 16, 12), mat);
+    } else if (type.shape === 'herb') {
+      body = new TH.Group();
+      for (var i = 0; i < 3; i++) {
+        var leaf = new TH.Mesh(new TH.ConeGeometry(0.1, 0.52, 6), mat);
+        leaf.position.set(Math.cos(i * 2.1) * 0.13, 0.26, Math.sin(i * 2.1) * 0.13);
+        leaf.rotation.z = Math.cos(i * 2.1) * 0.22;
+        body.add(leaf);
+      }
+    } else {
+      body = new TH.Mesh(new TH.DodecahedronGeometry(0.3, 0), mat);
+      body.scale.set(1.15, 0.85, 1.0);
+    }
+    body.position.y = type.shape === 'herb' ? 0 : 0.02;
+    try { body.traverse(function (o) { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); } catch (e) {}
+    g.add(body);
+
+    /* 반짝임 */
+    var sprite = new TH.Sprite(new TH.SpriteMaterial({
+      map: spot.glowTex || (spot.glowTex = glowTexture(type.color)),
+      color: 0xffffff, transparent: true, opacity: 0.55,
+      blending: TH.AdditiveBlending, depthWrite: false
+    }));
+    sprite.scale.set(1.5, 1.5, 1.5);
+    g.add(sprite);
+
+    /* 바닥 표시 */
+    var ring = new TH.Mesh(
+      new TH.TorusGeometry(0.5, 0.022, 6, 24),
+      new TH.MeshBasicMaterial({ color: 0xf3dca8, transparent: true, opacity: 0.5 })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.02;
+    g.add(ring);
+
+    var hitBox = new TH.Mesh(new TH.SphereGeometry(0.6, 10, 8), new TH.MeshBasicMaterial({ visible: false }));
+    hitBox.position.y = 0.16;
+    g.add(hitBox);
+    g.userData.hit = hitBox;
+
+    g.position.set(spot.x, 0.34, spot.z);
+    g.userData.gem = spot.id;
+    g.userData.spin = body;
+    g.userData.sprite = sprite;
+    g.userData.ring = ring;
+    return g;
+  }
+
+  function pickType(spot) {
+    var boost = 1 + (spot.rare || 0) * 1.6;
+    var total = 0, roll = 0, i;
+    var ws = TYPES.map(function (t, idx) {
+      var w = t.w * (t.rare ? boost : 1);
+      if (spot.rare >= 2 && t.rare === 2) w *= 1.4;
+      total += w;
+      return w;
+    });
+    roll = Math.random() * total;
+    for (i = 0; i < TYPES.length; i++) { roll -= ws[i]; if (roll <= 0) return TYPES[i]; }
+    return TYPES[0];
+  }
+
+  function respawnDelay(spot, type) {
+    var base = type.rare === 2 ? 150000 : (type.rare === 1 ? 110000 : 65000);
+    var jitter = (spot.rare || 0) * 8000;
+    return base + jitter + Math.round(Math.random() * 25000);
+  }
+
+  /* ---------------- 히트(탭) 등록 ---------------- */
+  function hitsArr() { try { return (window.V10 && V10.hits) || null; } catch (e) { return null; } }
+  function setHit(spot, on) {
+    var arr = hitsArr();
+    if (!arr || !spot.hitMesh) return;
+    var i = arr.indexOf(spot.hitMesh);
+    if (on && i < 0) arr.push(spot.hitMesh);
+    if (!on && i >= 0) arr.splice(i, 1);
+  }
+
+  /* ---------------- 채집 ---------------- */
+  var cardTimer = 0, cardShownAt = 0;
+  function showCard(type, extra) {
+    var card = document.getElementById('gemCard');
+    if (!card) return;
+    var ico = document.getElementById('gcIco');
+    var hz = document.getElementById('gcHz');
+    var py = document.getElementById('gcPy');
+    var ko = document.getElementById('gcKo');
+    if (ico) ico.textContent = type.ico;
+    if (hz) hz.textContent = type.hz;
+    if (py) py.textContent = type.py;
+    if (ko) ko.textContent = type.ko + ' · ' + type.price + 'G' + (extra || '');
+    card.classList.add('show');
+    cardShownAt = Date.now();
+    if (cardTimer) clearTimeout(cardTimer);
+    cardTimer = setTimeout(function () { card.classList.remove('show'); }, 3400);
+  }
+
+  function speakGem(type, btn) {
+    try {
+      if (typeof speak === 'function') return speak(type.hz, btn || null, { who: '원장' });
+    } catch (e) { E('speak:' + e.message); }
+    try { if (typeof TTS === 'function') return TTS(type.hz + ' ' + type.py); } catch (e) {}
+    return false;
+  }
+
+  function collect(spot, opts) {
+    if (!spot || !spot.alive) return false;
+    var p = playerPos();
+    if (p) {
+      var d = Math.hypot(p.x - spot.x, p.z - spot.z);
+      if (d > 3.4) {
+        if (!(opts && opts.silent)) {
+          try { if (typeof Player !== 'undefined' && Player && Player.walkTarget && window.THREE) Player.walkTarget = new THREE.Vector3(spot.x, 0, spot.z); } catch (e) {}
+          toastMsg('가까이 가면 채집할 수 있어요', 1600);
+        }
+        return false;
+      }
+    }
+    var type = spot.type || TYPES[0];
+    spot.alive = false;
+    spot.respawnAt = Date.now() + respawnDelay(spot, type);
+    if (spot.group) spot.group.visible = false;
+    setHit(spot, false);
+    S.bag[type.id] = (S.bag[type.id] || 0) + 1;
+    S.picked += 1;
+    save();
+    M.last = type.id;
+
+    showCard(type);
+    speakGem(type, document.getElementById('gcSpeak'));
+    toastMsg('◆ ' + type.hz + ' ' + type.ko + ' 주웠습니다 · 전당포 ' + type.price + 'G', 2400);
+    coinSound();
+    try { if (typeof Level !== 'undefined' && Level && Level.add) Level.add(8, 'gather'); } catch (e) {}
+    try { if (window.FX && FX.sparkle) FX.sparkle(); } catch (e) {}
+    refreshBar(true);
+    if (M.panelOpen) renderPanel();
+    return true;
+  }
+
+  /* ---------------- 근접 바 ---------------- */
+  var near = null;
+  function refreshBar(force) {
+    var bar = document.getElementById('gemBar');
+    if (!bar) return;
+    var p = playerPos();
+    var best = null, bd = 3.0;
+    SPOTS.forEach(function (s) {
+      if (!s.alive || !p) return;
+      var d = Math.hypot(p.x - s.x, p.z - s.z);
+      if (d < bd) { bd = d; best = s; }
+    });
+    if (!best) { bar.classList.remove('show'); near = null; return; }
+    near = best;
+    /* 고양이 밥 · 카페 · 서점 · 노래방 바와 겹치지 않게 위로 올린다 */
+    var lift = false;
+    ['petBar', 'cafeBar', 'bookBar', 'ktvBar', 'talkBar'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.classList.contains('show')) lift = true;
+    });
+    bar.classList.toggle('lift', lift);
+    var type = best.type || TYPES[0];
+    var ico = document.getElementById('gemBarIco');
+    var nm = document.getElementById('gemBarName');
+    var sub = document.getElementById('gemBarSub');
+    if (ico) ico.textContent = type.ico;
+    if (nm) nm.textContent = type.hz + ' · ' + type.ko;
+    if (sub) sub.textContent = type.py + ' · ' + type.price + 'G';
+    if (force !== 'quiet' || !bar.classList.contains('show')) bar.classList.add('show');
+  }
+
+  /* ---------------- 리스폰 & 애니메이션 ---------------- */
+  function tick() {
+    var now = Date.now();
+    SPOTS.forEach(function (s) {
+      if (!s.alive && s.group && now >= s.respawnAt) {
+        var type = pickType(s);
+        s.type = type;
+        var mesh = buildGemMesh(s, type);
+        var parent = s.group.parent;
+        if (parent) parent.remove(s.group);
+        try { disposeGroup(s.group); } catch (e) {}
+        s.group = mesh;
+        s.hitMesh = mesh.userData.hit;
+        V12.hit(s.hitMesh, 'v12:gem:' + s.id);
+        if (parent) parent.add(mesh);
+        s.alive = true;
+        setHit(s, true);
+      }
+      if (s.alive && s.group) {
+        var t = now * 0.001;
+        var ph = (s.id.charCodeAt(1) || 0) * 0.7;
+        s.group.position.y = 0.34 + Math.sin(t * 1.7 + ph) * 0.07;
+        s.group.rotation.y = t * 0.9 + ph;
+        if (s.group.userData.ring) {
+          s.group.userData.ring.rotation.z = -t * 1.3;
+          s.group.userData.ring.material.opacity = 0.35 + Math.sin(t * 2.2 + ph) * 0.16;
+        }
+        if (s.group.userData.sprite) {
+          s.group.userData.sprite.material.opacity = 0.38 + Math.sin(t * 2.6 + ph) * 0.2;
+        }
+      }
+    });
+    refreshBar('quiet');
+  }
+
+  function disposeGroup(g) {
+    try {
+      g.traverse(function (o) {
+        if (o.geometry) o.geometry.dispose && o.geometry.dispose();
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------- 전당포 패널 ---------------- */
+  function renderPanel() {
+    var list = document.getElementById('gemList');
+    var sum = document.getElementById('gemSum');
+    var allBtn = document.getElementById('gemSellAll');
+    if (!list) return;
+    var n = bagCount(), v = bagValue();
+    if (sum) {
+      sum.innerHTML = '<b>보유 ' + n + '개</b><span>예상 매입가 <b>' + v.toLocaleString() + 'G</b><br>지금 골드 ' + goldNow().toLocaleString() + 'G</span>';
+    }
+    if (!n) {
+      list.innerHTML = '<div class="gem-empty">아직 주운 보석이 없어요.<br>정원 · 학원 광장 · 성수 광장 · 아파트 단지 · 한강공원에서<br>반짝이는 돌을 찾아 [채집]을 눌러 보세요.</div>';
+    } else {
+      var rows = [];
+      TYPES.forEach(function (t) {
+        var c = S.bag[t.id] || 0;
+        if (!c) return;
+        rows.push(
+          '<div class="gem-row" data-gem="' + t.id + '">' +
+            '<span class="gr-ico" aria-hidden="true">' + t.ico + '</span>' +
+            '<span class="gr-tx"><b>' + t.hz + '<em>' + t.ko + '</em></b><small>' + t.py + ' · ' + c + '개</small></span>' +
+            '<span class="gr-pr">' + t.price + 'G × ' + c + '<b>' + (t.price * c).toLocaleString() + 'G</b></span>' +
+            '<span class="gr-btns">' +
+              '<button type="button" data-sell="' + t.id + '" data-all="1">전부</button>' +
+              '<button type="button" data-sell="' + t.id + '" data-all="0">1개</button>' +
+            '</span>' +
+          '</div>'
+        );
+      });
+      list.innerHTML = rows.join('');
+      list.querySelectorAll('[data-sell]').forEach(function (b) {
+        b.onclick = function () { sell(b.getAttribute('data-sell'), b.getAttribute('data-all') === '1'); };
+      });
+    }
+    if (allBtn) {
+      allBtn.textContent = n ? ('모두 팔기 · ' + v.toLocaleString() + 'G') : '모두 팔기';
+      allBtn.disabled = !n;
+      allBtn.style.opacity = n ? '1' : '.5';
+    }
+  }
+
+  function sell(id, all) {
+    var t = TYPE_MAP[id];
+    if (!t) return false;
+    var have = S.bag[id] || 0;
+    if (!have) return false;
+    var count = all ? have : 1;
+    var price = t.price * count;
+    S.bag[id] = have - count;
+    if (!S.bag[id]) delete S.bag[id];
+    S.sold += count;
+    S.earned += price;
+    save();
+    goldAdd(price);
+    coinSound();
+    toastMsg(t.hz + ' ' + count + '개 · +' + price.toLocaleString() + 'G', 2000);
+    renderPanel();
+    return true;
+  }
+
+  function sellAll() {
+    var v = bagValue();
+    if (!v) { wrongSound(); toastMsg('팔 보석이 없어요', 1600); return 0; }
+    var n = bagCount();
+    S.bag = {};
+    S.sold += n;
+    S.earned += v;
+    save();
+    goldAdd(v);
+    coinSound();
+    sayMsg('전당포 매입 완료', n + '개 · +' + v.toLocaleString() + 'G', 2600);
+    renderPanel();
+    return v;
+  }
+
+  function openPanel() {
+    var m = document.getElementById('gemModal');
+    if (!m) return;
+    M.panelOpen = true;
+    renderPanel();
+    m.classList.add('show');
+  }
+  function closePanel() {
+    var m = document.getElementById('gemModal');
+    if (m) m.classList.remove('show');
+    M.panelOpen = false;
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function place() {
+    var sc = sceneRef();
+    var TH = three();
+    if (!sc || !TH) { E('no-scene'); return false; }
+    var placed = 0;
+    SPOTS.forEach(function (s) {
+      var ok = true;
+      try { ok = !(window.V13 && V13.walkable) || V13.walkable(s.x, s.z); } catch (e) { ok = true; }
+      s.type = pickType(s);
+      var g = buildGemMesh(s, s.type);
+      g.visible = true;
+      sc.add(g);
+      s.group = g;
+      s.hitMesh = g.userData.hit;
+      s.alive = true;
+      s.respawnAt = 0;
+      s.walkable = ok;
+      V12.hit(s.hitMesh, 'v12:gem:' + s.id);
+      if (window.V12 && V12.tapHandlers) {
+        V12.tapHandlers['gem:' + s.id] = function () { collect(s); };
+      }
+      placed++;
+    });
+    M.spots = SPOTS;
+    M.placed = placed;
+    return placed > 0;
+  }
+
+  function wire() {
+    var pickBtn = document.getElementById('gemPickBtn');
+    if (pickBtn) pickBtn.onclick = function () { if (near) collect(near); else refreshBar(); };
+    var speakBtn = document.getElementById('gcSpeak');
+    if (speakBtn) speakBtn.onclick = function () {
+      var t = TYPE_MAP[M.last] || TYPES[0];
+      speakGem(t, speakBtn);
+    };
+    var card = document.getElementById('gemCard');
+    if (card) card.addEventListener('click', function (e) {
+      if (Date.now() - cardShownAt < 800) return;      /* 채집 버튼 클릭이 카드까지 닿아 닫히는 것 방지 */
+      if (e.target === card) card.classList.remove('show');
+    });
+    var close = document.getElementById('gemClose');
+    if (close) close.onclick = closePanel;
+    var modal = document.getElementById('gemModal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closePanel(); });
+    var all = document.getElementById('gemSellAll');
+    if (all) all.onclick = function () { sellAll(); };
+    var more = document.getElementById('moreGems');
+    if (more) more.onclick = function () {
+      var sheet = document.getElementById('moreSheet');
+      if (sheet) sheet.classList.remove('show');
+      openPanel();
+    };
+  }
+
+  function boot() {
+    try { load(); } catch (e) {}
+    try { wire(); } catch (e) { E('wire:' + e.message); }
+    var tries = 0;
+    (function attempt() {
+      tries++;
+      var ok = false;
+      try { ok = place(); } catch (e) { E('place:' + e.message); }
+      if (ok) {
+        M.ready = true;
+        setInterval(tick, 120);
+        try { M.debug = SPOTS.map(function (s) { return s.id + ':' + (s.walkable ? 'ok' : 'off'); }).join(' '); } catch (e) {}
+        return;
+      }
+      if (tries < 12) setTimeout(attempt, 700);
+    })();
+  }
+
+  /* 테스트/확장용 */
+  M.collect = function (id) { var s = SPOTS.filter(function (x) { return x.id === id; })[0]; return collect(s, { silent: true }); };
+  M.near = function () { return near ? near.id : null; };
+  M.open = openPanel;
+  M.sell = sell;
+  M.sellAll = sellAll;
+  M.bag = function () { return { bag: S.bag, count: bagCount(), value: bagValue(), sold: S.sold, earned: S.earned }; };
+  M.give = function (id, n) { if (!TYPE_MAP[id]) return false; S.bag[id] = (S.bag[id] || 0) + (n || 1); save(); if (M.panelOpen) renderPanel(); return true; };
+  M.spawn = function (id) { var s = SPOTS.filter(function (x) { return x.id === id; })[0]; if (!s) return false; s.respawnAt = 0; if (!s.alive) { s.alive = false; tick(); } return true; };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<!--V1611-GEMS-END-->
+
+<script>
+/* ===================== v16.11 · 📲 홈 화면 앱 설치 (PWA) =====================
+   · 서비스워커(sw.js) 등록 — 네트워크 우선, 오프라인에서만 캐시
+   · 앱 모드(standalone)로 열렸으면 설치 버튼은 저절로 숨김
+   · 안드로이드·크롬: beforeinstallprompt 로 네이티브 설치창
+   · 아이폰 사파리 등: 공유 → 홈 화면에 추가 2~3단계 안내 */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var UA = navigator.userAgent || '';
+  var mq = function (q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } };
+
+  var G = {
+    share: '<span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3.6v10.8"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M6 11.4H4.6v8.9h14.8v-8.9H18"/></svg></span>',
+    plus: '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.2"/><path d="M12 8.6v6.8"/><path d="M8.6 12h6.8"/></svg></span>',
+    dots: '<span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.8" r="1.3"/></svg></span>',
+    install: '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="3.4" y="4.6" width="17.2" height="12" rx="2.2"/><path d="M12 7.8v5.6"/><path d="M9.6 11l2.4 2.4 2.4-2.4"/><path d="M8.6 20h6.8"/></svg></span>'
+  };
+
+  var PWA = window.PWA = {
+    deferred: null,
+    installed: false,
+    ios: /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    mobile: /Android|iPhone|iPad|iPod|Mobile/.test(UA),
+
+    standalone: function () {
+      return mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)') || navigator.standalone === true;
+    },
+
+    init: function () {
+      var chip = $('chipInstall');
+      if (chip) chip.addEventListener('click', function () { PWA.ask(); });
+      var more = $('moreInstall');
+      if (more) more.addEventListener('click', function () {
+        var sheet = $('moreSheet');
+        if (sheet) sheet.classList.remove('show');
+        PWA.ask();
+      });
+      var close = $('instClose');
+      if (close) close.addEventListener('click', function () { PWA.close(); });
+      var modal = $('installModal');
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) PWA.close(); });
+      var go = $('instNativeGo');
+      if (go) go.addEventListener('click', function () { PWA.nativePrompt(); });
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        PWA.deferred = e;
+        PWA.refresh();
+      });
+      window.addEventListener('appinstalled', function () {
+        PWA.installed = true;
+        PWA.deferred = null;
+        PWA.close();
+        PWA.refresh();
+        try { if (window.toast) toast('홈 화면에 앱으로 설치했어요', 2600); } catch (e) {}
+      });
+      try {
+        var dq = window.matchMedia('(display-mode: standalone)');
+        if (dq && dq.addEventListener) dq.addEventListener('change', function () { PWA.refresh(); });
+      } catch (e) {}
+
+      PWA.refresh();
+      PWA.registerSW();
+      PWA.hintOnce();
+      try { document.documentElement.classList.toggle('pwa-standalone', PWA.standalone()); } catch (e) {}
+    },
+
+    registerSW: function () {
+      if (!('serviceWorker' in navigator)) return;
+      var okHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!okHost) return;                       /* file:// 로 열었을 때는 등록하지 않는다 */
+      var reg = function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+          try { console.info('[pwa] 서비스워커 등록 실패:', err && err.message); } catch (e) {}
+        });
+      };
+      if (document.readyState === 'complete') reg();
+      else window.addEventListener('load', reg);
+    },
+
+    refresh: function () {
+      var show = !this.installed && !this.standalone();
+      ['chipInstall', 'moreInstall'].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.classList.toggle('hidden', !show);
+      });
+      try { document.documentElement.classList.toggle('pwa-standalone', this.standalone()); } catch (e) {}
+    },
+
+    ask: function () {
+      if (this.installed || this.standalone()) {
+        try { if (window.toast) toast('이미 앱 모드로 열려 있어요', 2000); } catch (e) {}
+        return;
+      }
+      if (this.deferred) return this.nativePrompt();
+      this.openGuide();
+    },
+
+    nativePrompt: function () {
+      var d = this.deferred;
+      if (!d) return this.openGuide();
+      this.deferred = null;
+      try {
+        d.prompt();
+        d.userChoice.then(function (res) {
+          if (res && res.outcome === 'accepted') {
+            PWA.installed = true;
+            PWA.refresh();
+            try { if (window.toast) toast('앱을 설치하고 있어요', 2400); } catch (e) {}
+          }
+        }).catch(function () {});
+      } catch (e) { this.openGuide(); }
+    },
+
+    openGuide: function () {
+      var box = $('instSteps');
+      if (box) box.innerHTML = this.stepsHTML();
+      var go = $('instNativeGo');
+      if (go) go.classList.toggle('hidden', !this.deferred);
+      var m = $('installModal');
+      if (m) m.classList.add('show');
+    },
+
+    close: function () {
+      var m = $('installModal');
+      if (m) m.classList.remove('show');
+    },
+
+    stepsHTML: function () {
+      var list;
+      if (this.deferred) {
+        list = [
+          '아래 <b>지금 설치하기</b>를 누르세요.',
+          '브라우저 확인 창에서 <b>설치</b>를 선택하면 끝납니다.'
+        ];
+      } else if (this.ios) {
+        list = [
+          '브라우저의 ' + G.share + ' <b>공유</b> 버튼을 누르세요. 사파리는 화면 아래, 크롬은 오른쪽 위에 있어요.',
+          '목록을 내려 ' + G.plus + ' <b>홈 화면에 추가</b>를 선택하세요.',
+          '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'
+        ];
+      } else if (this.mobile) {
+        list = [
+          '브라우저 오른쪽 위 ' + G.dots + ' <b>메뉴</b>를 여세요.',
+          '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.',
+          '확인을 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'
+        ];
+      } else {
+        list = [
+          '주소창 오른쪽의 ' + G.install + ' <b>설치</b> 아이콘을 누르세요. 보이지 않으면 메뉴에서 <b>앱 설치</b>를 고르세요.',
+          '확인 창에서 <b>설치</b>를 선택하면 앱처럼 열립니다.'
+        ];
+      }
+      return list.map(function (t, i) {
+        return '<li class="inst-step"><span class="inst-num">' + (i + 1) + '</span><p>' + t + '</p></li>';
+      }).join('');
+    },
+
+    hintOnce: function () {
+      try {
+        if (this.standalone() || !this.mobile) return;
+        if (localStorage.getItem('rc.pwa.hint') === '1') return;
+        setTimeout(function () {
+          try { localStorage.setItem('rc.pwa.hint', '1'); } catch (e) {}
+          if (PWA.installed || PWA.standalone()) return;
+          try { if (window.toast) toast('홈 화면에 앱으로 설치할 수 있어요 · 더보기 → 앱 설치', 3600); } catch (e) {}
+        }, 4200);
+      } catch (e) {}
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { PWA.init(); });
+  else PWA.init();
+})();
+</script>
 </body>
 </html>
