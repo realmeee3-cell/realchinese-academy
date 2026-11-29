@@ -56008,7 +56008,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (d < 3.4 && inRoom && !busy) bar.classList.add('show');
       else bar.classList.remove('show');
       /* 다가가면 한 번은 매점 창이 저절로 열린다 */
-      if (d < 1.7 && inRoom && !busy && !M.autoOpenLatch) {
+      if (d < 2.4 && inRoom && !busy && !M.autoOpenLatch) {
         M.autoOpenLatch = true;
         openStore();
       } else if (d > 3.6) M.autoOpenLatch = false;
@@ -56135,6 +56135,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 })();
 </script>
 <!--V1612CINEMA-END-->
+
 
 
 
