@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-29-v16.11-pwa-install" />
+<meta name="app-build" content="2026-11-29-v16.12-cinema" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54337,5 +54337,1833 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   else PWA.init();
 })();
 </script>
+<!--V1612CINEMA-START-->
+<script id="v1612cinema">
+/* =====================================================================
+   v16.12 CINEMA — 🎬 真实影院 (중국 영화관) + 🍿 小卖部 (영화관 매점)
+   ---------------------------------------------------------------------
+   · 야외 상가거리·광장 옆에 짓는 진짜 3D 중국 영화관 (걸어 들어가는 실내)
+   · 로비 매점 카운터(小卖部) — 팝콘·콜라·나초·흑당밀크티·오징어·나초 주문
+   · 상영관: 대형 스크린 · 빨간 극장 좌석 24석(착석 가능) · 커튼 · 조명
+   · 상영작 6편: 전부 창작 단편(저작권 안전) — 캔버스 시네마 장면 +
+     AudioGuard 단일 중국어 대사(speak) + 中文/拼音/한국어 자막 토글
+   · 관람 완료 XP·평판·골드·기분 보상, 명대사 카드 저장·발음 듣기
+   · 외부 영상 임베드 없이 100% 오프라인·PWA 동작 (유료 API 0원)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var M = (window.V1612 = window.V1612 || { version: '16.12', errors: [], ready: false, built: false });
+  if (M.__started) return;
+  M.__started = true;
+  function E(m) { try { if (M.errors.length < 80) M.errors.push(String(m).slice(0, 180)); console.warn('[v1612]', m); } catch (e) {} }
+  var V12 = window.V12, V14 = window.V14, V15 = window.V15, V16 = window.V16;
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function toast(t, ms) { try { if (typeof window.toast === 'function') window.toast(t, ms || 2400); } catch (e) {} }
+  function sayMsg(a, b, ms) { try { if (V12 && V12.say) V12.say(a, b, ms); } catch (e) {} }
+  function speakHz(t) { try { if (typeof window.speak === 'function') window.speak(String(t)); } catch (e) {} }
+  function goldNow() { try { return (typeof Gold !== 'undefined' && Gold) ? (Gold.gold || 0) : 0; } catch (e) { return 0; } }
+  function spendGold(n) {
+    try { if (V16 && V16.spend) return !!V16.spend(n); } catch (e) {}
+    try { if (typeof Gold !== 'undefined' && Gold && Gold.spend) return !!Gold.spend(n); } catch (e) {}
+    return false;
+  }
+  function addGold(n) {
+    try { if (V16 && V16.gold) { V16.gold(n); return true; } } catch (e) {}
+    try { if (typeof Gold !== 'undefined' && Gold && Gold.add) { Gold.add(n); return true; } } catch (e) {}
+    return false;
+  }
+  function addXp(n) { try { if (V16 && V16.xp) V16.xp(n); else if (typeof Level !== 'undefined' && Level) Level.add(n, 'cinema'); } catch (e) {} }
+  function addRep(n) {
+    try {
+      var sd = V16 && V16.simsData;
+      if (!sd) return false;
+      sd.rep = clamp((Number(sd.rep) || 0) + n, 0, 99999);
+      if (V16.sims && V16.sims.render) { try { V16.sims.render(); } catch (e) {} }
+      if (V16.sims && V16.sims.save) { try { V16.sims.save(); } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+  function feedMe(food, energy) {
+    try { if (V166 && V166.feed) return V166.feed(food, energy); } catch (e) {}
+    try { if (window.V166 && window.V166.feed) return window.V166.feed(food, energy); } catch (e) {}
+    return null;
+  }
+
+  /* =================================================================
+     1) 상영작 — 전부 이 앱을 위한 창작 단편 (저작권 안전)
+     ================================================================= */
+  var FILMS = [
+    {
+      id: 'rooftop', hz: '那年夏天的天台', ko: '그해 여름, 옥상', en: 'THE ROOFTOP OF THAT SUMMER',
+      genre: '청춘 로맨스', min: 14, stars: 4.8, c1: '#f6b77a', c2: '#c9563f', ink: '#fff4dd',
+      poster: '夏天', xp: 32, rep: 12, gold: 12, mood: 9,
+      quotes: [1, 6],
+      lines: [
+        { h: '天台的风，比教室里舒服多了。', p: 'Tiāntái de fēng, bǐ jiàoshì lǐ shūfu duō le.', k: '옥상 바람이 교실보다 훨씬 좋아.', s: 'rooftop' },
+        { h: '你每天都来这里看书吗？', p: 'Nǐ měi tiān dōu lái zhèlǐ kànshū ma?', k: '너 매일 여기 와서 책 봐?', s: 'rooftop' },
+        { h: '嗯，因为这里安静，而且能看到整个城市。', p: 'Ńg, yīnwèi zhèlǐ ānjìng, érqiě néng kàndào zhěnggè chéngshì.', k: '응, 여기가 조용하고 도시 전체가 보이니까.', s: 'city' },
+        { h: '那……我以后可以跟你一起吗？', p: 'Nà…… wǒ yǐhòu kěyǐ gēn nǐ yìqǐ ma?', k: '그럼…… 앞으로 너랑 같이 있어도 돼?', s: 'rooftop' },
+        { h: '可以啊，不过你要帮我带一瓶汽水。', p: 'Kěyǐ a, búguò nǐ yào bāng wǒ dài yì píng qìshuǐ.', k: '좋아, 대신 탄산수 한 병 사 와야 해.', s: 'soda' },
+        { h: '毕业以后，我们还会再见面吗？', p: 'Bìyè yǐhòu, wǒmen hái huì zài jiànmiàn ma?', k: '졸업 후에도 우리 다시 만날 수 있을까?', s: 'graduation' },
+        { h: '会的。夏天的风，每年都会回来。', p: 'Huì de. Xiàtiān de fēng, měi nián dōu huì huílái.', k: '그럼. 여름 바람은 매년 돌아오니까.', s: 'rooftop' }
+      ]
+    },
+    {
+      id: 'sword', hz: '剑影·江南', ko: '검영·강남', en: 'SHADOW OF THE SWORD',
+      genre: '무협', min: 18, stars: 4.7, c1: '#2d4a44', c2: '#0c1a1c', ink: '#eaf3dc',
+      poster: '剑影', xp: 34, rep: 14, gold: 12, mood: 8,
+      quotes: [0, 6],
+      lines: [
+        { h: '江湖很大，人心更深。', p: 'Jiānghú hěn dà, rénxīn gèng shēn.', k: '강호는 넓고, 사람 마음은 더 깊다.', s: 'mountain' },
+        { h: '你为什么要跟着我？', p: 'Nǐ wèishénme yào gēnzhe wǒ?', k: '왜 나를 따라오는 거지?', s: 'bamboo' },
+        { h: '因为你手里的剑，是我师父的。', p: 'Yīnwèi nǐ shǒu lǐ de jiàn, shì wǒ shīfu de.', k: '네 손의 검은 내 스승님의 것이니까.', s: 'bamboo' },
+        { h: '这把剑早就没有主人了。', p: 'Zhè bǎ jiàn zǎo jiù méiyǒu zhǔrén le.', k: '이 검은 오래전에 주인이 없어졌어.', s: 'bamboo' },
+        { h: '那就让它选一次吧。', p: 'Nà jiù ràng tā xuǎn yí cì ba.', k: '그럼 이번엔 검에게 고르게 하지.', s: 'duel' },
+        { h: '竹林里的风，停了。', p: 'Zhúlín lǐ de fēng, tíng le.', k: '대숲의 바람이 멈췄다.', s: 'bamboo' },
+        { h: '胜负不重要，重要的是你还站着。', p: 'Shèngfù bú zhòngyào, zhòngyào de shì nǐ hái zhànzhe.', k: '승패는 중요하지 않아. 중요한 건 네가 아직 서 있다는 것.', s: 'mountain' }
+      ]
+    },
+    {
+      id: 'noodle', hz: '妈妈的一碗面', ko: '엄마의 국수 한 그릇', en: 'A BOWL OF NOODLES',
+      genre: '가족 드라마', min: 12, stars: 4.9, c1: '#7a4a32', c2: '#2f1c14', ink: '#ffe9c4',
+      poster: '一碗面', xp: 30, rep: 12, gold: 10, mood: 10,
+      quotes: [5, 2],
+      lines: [
+        { h: '妈，我回来了。', p: 'Mā, wǒ huílái le.', k: '엄마, 다녀왔어요.', s: 'kitchen' },
+        { h: '洗手，面马上就好。', p: 'Xǐ shǒu, miàn mǎshàng jiù hǎo.', k: '손 씻어, 국수 금방 돼.', s: 'kitchen' },
+        { h: '还是家里的面最好吃。', p: 'Háishi jiālǐ de miàn zuì hǎochī.', k: '역시 집 국수가 제일 맛있어.', s: 'table' },
+        { h: '在外面吃不好吧？', p: 'Zài wàimiàn chī bù hǎo ba?', k: '밖에서 잘 못 먹었지?', s: 'table' },
+        { h: '嗯，所以我想家了。', p: 'Ńg, suǒyǐ wǒ xiǎng jiā le.', k: '응, 그래서 집이 생각났어.', s: 'table' },
+        { h: '想家就打电话，不要只会忍着。', p: 'Xiǎng jiā jiù dǎ diànhuà, búyào zhǐ huì rěnzhe.', k: '보고 싶으면 전화해, 참기만 하지 말고.', s: 'kitchen' },
+        { h: '好。下次我早点回来。', p: 'Hǎo. Xià cì wǒ zǎodiǎn huílái.', k: '응. 다음엔 더 일찍 올게.', s: 'kitchen' }
+      ]
+    },
+    {
+      id: 'shanghai', hz: '上海午夜', ko: '상하이 자정', en: 'MIDNIGHT IN SHANGHAI',
+      genre: '모던 멜로', min: 16, stars: 4.6, c1: '#1d2b4a', c2: '#090f1e', ink: '#d8f0ff',
+      poster: '上海', xp: 34, rep: 14, gold: 14, mood: 9,
+      quotes: [0, 6],
+      lines: [
+        { h: '午夜的外滩，还是这么亮。', p: 'Wǔyè de Wàitān, háishi zhème liàng.', k: '자정의 와이탄은 여전히 이렇게 밝네.', s: 'bund' },
+        { h: '你在等谁？', p: 'Nǐ zài děng shuí?', k: '누구를 기다려?', s: 'bund' },
+        { h: '等一个说会回来的人。', p: 'Děng yí ge shuō huì huílái de rén.', k: '돌아온다고 한 사람.', s: 'street' },
+        { h: '上海这么大，找一个人不容易。', p: 'Shànghǎi zhème dà, zhǎo yí ge rén bù róngyì.', k: '상하이가 이렇게 큰데 사람 찾기 쉽지 않아.', s: 'bund' },
+        { h: '我知道，所以我只在这里等。', p: 'Wǒ zhīdào, suǒyǐ wǒ zhǐ zài zhèlǐ děng.', k: '알아, 그래서 나는 여기서만 기다려.', s: 'bund' },
+        { h: '如果他不来呢？', p: 'Rúguǒ tā bù lái ne?', k: '그가 안 오면?', s: 'street' },
+        { h: '那这座城市，就当我一个人的。', p: 'Nà zhè zuò chéngshì, jiù dāng wǒ yí ge rén de.', k: '그럼 이 도시는 내 한 사람의 것이지.', s: 'bund' }
+      ]
+    },
+    {
+      id: 'panda', hz: '熊猫邮差', ko: '판다 우체부', en: 'THE PANDA POSTMAN',
+      genre: '애니메이션', min: 11, stars: 4.9, c1: '#8fc7dc', c2: '#3f7a5a', ink: '#f2fff4',
+      poster: '熊猫', xp: 28, rep: 12, gold: 10, mood: 11,
+      quotes: [5, 2],
+      lines: [
+        { h: '在山的那一边，有一间小小的邮局。', p: 'Zài shān de nà yì biān, yǒu yì jiān xiǎoxiǎo de yóujú.', k: '산 너머에 작은 우체국이 있어요.', s: 'forest' },
+        { h: '熊猫邮差每天背着信，走过竹林。', p: 'Xióngmāo yóuchāi měi tiān bēizhe xìn, zǒuguò zhúlín.', k: '판다 우체부는 매일 편지를 지고 대숲을 걸어요.', s: 'forest' },
+        { h: '这封信，要送到最远的村子。', p: 'Zhè fēng xìn, yào sòng dào zuì yuǎn de cūnzi.', k: '이 편지는 가장 먼 마을로 가야 해요.', s: 'village' },
+        { h: '下雨了，可是信不能湿。', p: 'Xià yǔ le, kěshì xìn bù néng shī.', k: '비가 왔지만 편지는 젖으면 안 돼요.', s: 'rainforest' },
+        { h: '终于到了！谢谢你，小熊猫。', p: 'Zhōngyú dào le! Xièxie nǐ, xiǎo xióngmāo.', k: '드디어 도착! 고마워, 꼬마 판다.', s: 'village' },
+        { h: '不客气。每一封信，都是一个拥抱。', p: 'Bú kèqi. Měi yì fēng xìn, dōu shì yí ge yōngbào.', k: '천만에요. 편지 한 통은 모두 안아 주는 마음이에요.', s: 'forest' }
+      ]
+    },
+    {
+      id: 'train', hz: '回家的火车', ko: '집으로 가는 기차', en: 'THE TRAIN HOME',
+      genre: '로드 무비', min: 15, stars: 4.8, c1: '#2a3446', c2: '#7a5a44', ink: '#fff2dc',
+      poster: '回家', xp: 32, rep: 13, gold: 12, mood: 10,
+      quotes: [5, 6],
+      lines: [
+        { h: '这是最后一班回家的火车。', p: 'Zhè shì zuìhòu yì bān huíjiā de huǒchē.', k: '막차 고향행 기차예요.', s: 'train' },
+        { h: '窗外的雪，一直没有停。', p: 'Chuāngwài de xuě, yìzhí méiyǒu tíng.', k: '창밖의 눈은 그치지 않네요.', s: 'snow' },
+        { h: '你也是回家过年吗？', p: 'Nǐ yě shì huíjiā guònián ma?', k: '너도 고향에 설 쇠러 가?', s: 'train' },
+        { h: '是啊，三年没回去了。', p: 'Shì a, sān nián méi huíqù le.', k: '응, 3년 동안 못 갔어.', s: 'train' },
+        { h: '家里还有人等你吗？', p: 'Jiālǐ hái yǒu rén děng nǐ ma?', k: '집에 아직 너를 기다리는 사람이 있어?', s: 'snow' },
+        { h: '有。我妈一定在门口等。', p: 'Yǒu. Wǒ mā yídìng zài ménkǒu děng.', k: '응. 우리 엄마가 분명 문 앞에서 기다리실 거야.', s: 'station' },
+        { h: '那这趟车，真值得。', p: 'Nà zhè tàng chē, zhēn zhídé.', k: '그럼 이번 기차, 정말 가치 있네.', s: 'snow' }
+      ]
+    }
+  ];
+  var FILM_MAP = {};
+  FILMS.forEach(function (f) { FILM_MAP[f.id] = f; });
+
+  /* =================================================================
+     2) 저장 (기분 · 관람 기록 · 명대사 카드)
+     ================================================================= */
+  var KEY = 'rtb_cinema_v1';
+  var D = { watched: {}, cards: [], mood: 62, orders: 0, tickets: 0, watchedAt: 0 };
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && typeof o === 'object') {
+        D.watched = (o.watched && typeof o.watched === 'object') ? o.watched : {};
+        D.cards = Array.isArray(o.cards) ? o.cards.slice(0, 30) : [];
+        D.mood = clamp(Number(o.mood) || 62, 0, 100);
+        D.orders = Math.max(0, Number(o.orders) || 0);
+        D.tickets = Math.max(0, Number(o.tickets) || 0);
+        D.watchedAt = Number(o.watchedAt) || 0;
+      }
+    } catch (e) { E('load:' + e.message); }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        watched: D.watched, cards: D.cards.slice(0, 30), mood: Math.round(D.mood),
+        orders: D.orders, tickets: D.tickets, watchedAt: Date.now()
+      }));
+    } catch (e) { E('save:' + e.message); }
+  }
+  load();
+  function watchedCount() { return Object.keys(D.watched).length; }
+  function addMood(n) { D.mood = clamp(D.mood + n, 0, 100); save(); }
+
+  /* =================================================================
+     3) 매점 메뉴 (小卖部)
+     ================================================================= */
+  var SNACKS = [
+    {
+      id: 'caramel', ic: '🍿', name: '카라멜 팝콘', hz: '焦糖爆米花', py: 'jiāotáng bàomǐhuā', ko: '카라멜 팝콘',
+      price: 8, food: 18, energy: 6, mood: 8,
+      order: '我要一份焦糖爆米花，谢谢。', opy: 'wǒ yào yí fèn jiāotáng bàomǐhuā, xièxie.', oko: '카라멜 팝콘 하나 주세요.'
+    },
+    {
+      id: 'butter', ic: '🍿', name: '버터 팝콘', hz: '奶油爆米花', py: 'nǎiyóu bàomǐhuā', ko: '버터 팝콘',
+      price: 8, food: 18, energy: 6, mood: 8,
+      order: '来一份奶油爆米花吧。', opy: 'lái yí fèn nǎiyóu bàomǐhuā ba.', oko: '버터 팝콘 하나 주세요.'
+    },
+    {
+      id: 'milktea', ic: '🧋', name: '흑당 밀크티', hz: '黑糖奶茶', py: 'hēitáng nǎichá', ko: '흑당 밀크티',
+      price: 10, food: 14, energy: 14, mood: 10,
+      order: '一杯黑糖奶茶，少冰。', opy: 'yì bēi hēitáng nǎichá, shǎo bīng.', oko: '흑당 밀크티 한 잔, 얼음 적게요.'
+    },
+    {
+      id: 'cola', ic: '🥤', name: '콜라', hz: '可乐', py: 'kělè', ko: '콜라',
+      price: 5, food: 6, energy: 16, mood: 6,
+      order: '我要一杯冰可乐。', opy: 'wǒ yào yì bēi bīng kělè.', oko: '아이스콜라 한 잔 주세요.'
+    },
+    {
+      id: 'squid', ic: '🦑', name: '버터구이 오징어', hz: '烤鱿鱼', py: 'kǎo yóuyú', ko: '구운 오징어',
+      price: 12, food: 24, energy: 10, mood: 8,
+      order: '一份烤鱿鱼，多放点辣。', opy: 'yí fèn kǎo yóuyú, duō fàng diǎn là.', oko: '오징어 한 마리, 매운맛 조금 더요.'
+    },
+    {
+      id: 'nachos', ic: '🌮', name: '나초', hz: '玉米片', py: 'yùmǐ piàn', ko: '나초',
+      price: 9, food: 16, energy: 8, mood: 10,
+      order: '一份玉米片，加奶酪酱。', opy: 'yí fèn yùmǐ piàn, jiā nǎilào jiàng.', oko: '나초 하나, 치즈소스 추가요.'
+    }
+  ];
+  var SNACK_MAP = {};
+  SNACKS.forEach(function (s) { SNACK_MAP[s.id] = s; });
+
+  /* =================================================================
+     4) 3D 건물 · 상영관 · 매점 카운터
+     ================================================================= */
+  var C = { x0: 51, x1: 67, z0: 53, z1: 66, h: 7.0 };
+  var CX = (C.x0 + C.x1) / 2;             // 59
+  var CZ = (C.z0 + C.z1) / 2;             // 59.5
+  var DOOR = { at: 59, w: 2.6 };
+  var SCR = { x: CX, y: 3.35, z: C.z1 - 0.55, w: 11.2, h: 4.4 };
+  var COUNTER = { x: 54.15, z: 55.35 };
+  var seatsMade = false;
+  var seatList = [];
+
+  function css() {
+    if ($('v1612css')) return;
+    var st = document.createElement('style');
+    st.id = 'v1612css';
+    st.textContent = [
+      /* ---- 공통 시네마 시트 ---- */
+      '.v1612-sheet{width:min(780px,96vw) !important;max-height:92vh !important;background:linear-gradient(168deg,#1c0f12,#2b151a 46%,#150b0e) !important;color:#f6e8d2;border:1px solid rgba(242,193,78,.38);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}',
+      '.v1612-sheet h2{color:#f7d79a !important;font-family:var(--serif);letter-spacing:.02em}',
+      '.v1612-sheet .v12-sub{color:#c9ae86 !important}',
+      '.v1612-sheet .v12-x{background:rgba(242,193,78,.12) !important;color:#f7d79a !important;border:1px solid rgba(242,193,78,.35) !important}',
+      '.v1612-sheet .v16-body,.v1612-sheet .v12-body{padding-top:2px}',
+      /* ---- 상단 상태 ---- */
+      '.v1612-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:9px 11px;border-radius:13px;background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.22)}',
+      '.v1612-top .st{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#e7d2ab}',
+      '.v1612-top .st b{color:#ffe2a4;font-size:13px}',
+      '.v1612-top .grow{flex:1 1 auto}',
+      '.v1612-tab{min-height:32px;padding:0 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(242,193,78,.28);color:#e8d3ac}',
+      '.v1612-tab.on{background:linear-gradient(150deg,#c9962f,#8a5f1f);color:#fff8e8;border-color:rgba(255,230,170,.6)}',
+      /* ---- 영화 카드 ---- */
+      '.v1612-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}',
+      '@media (max-width:560px){.v1612-grid{grid-template-columns:1fr}}',
+      '.v1612-film{display:flex;align-items:stretch;gap:9px;text-align:left;padding:8px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(242,193,78,.22);min-height:96px;transition:transform .15s ease,border-color .2s}',
+      '.v1612-film:active{transform:scale(.985)}',
+      '.v1612-film:hover{border-color:rgba(242,193,78,.55)}',
+      '.v1612-poster{width:66px;flex:0 0 66px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid rgba(255,235,190,.45);box-shadow:inset 0 0 22px rgba(0,0,0,.35);position:relative;overflow:hidden}',
+      '.v1612-poster:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,240,200,.32);border-radius:6px}',
+      '.v1612-poster i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.05;color:var(--ink);text-align:center;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.5);writing-mode:vertical-rl;height:44px}',
+      '.v1612-poster em{font-style:normal;font-size:6.5px;letter-spacing:.12em;color:rgba(255,245,220,.8)}',
+      '.v1612-finfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;justify-content:center;padding:2px 0}',
+      '.v1612-finfo b{font-size:13.5px;color:#ffe9c0;line-height:1.25}',
+      '.v1612-finfo small{font-size:10.5px;color:#c9ab7e}',
+      '.v1612-finfo em{font-style:normal;font-size:10px;color:#a98f68;margin-top:1px}',
+      '.v1612-tagline{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}',
+      '.v1612-tag{font-size:9px;padding:2px 6px;border-radius:99px;background:rgba(242,193,78,.13);border:1px solid rgba(242,193,78,.3);color:#e8cf9e}',
+      '.v1612-tag.seen{background:rgba(120,190,140,.16);border-color:rgba(120,190,140,.4);color:#bfe8c8}',
+      '.v1612-go{align-self:center;flex:0 0 auto;min-height:34px;padding:0 12px;border-radius:99px;background:linear-gradient(150deg,#c9962f,#8a5f1f);color:#fff8e8;font-size:11.5px;font-weight:800}',
+      '.v1612-note{font-size:10.5px;line-height:1.55;color:#a99372;margin-top:10px}',
+      /* ---- 명대사 카드 ---- */
+      '.v1612-cards{display:flex;flex-direction:column;gap:7px}',
+      '.v1612-card{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(242,193,78,.22);text-align:left}',
+      '.v1612-card b{display:block;font-family:var(--serif);font-size:16px;color:#ffe6b4;line-height:1.4}',
+      '.v1612-card span{display:block;font-size:10.5px;color:#c5a877;margin-top:2px}',
+      '.v1612-card small{display:block;font-size:11px;color:#d9c4a0;margin-top:2px}',
+      '.v1612-card .row{display:flex;gap:6px;margin-top:6px}',
+      '.v1612-mini{min-height:30px;padding:0 10px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.32);color:#ffe2a4}',
+      /* ---- 플레이어 ---- */
+      '.v1612-player{display:flex;flex-direction:column;gap:7px}',
+      '.v1612-ptop{display:flex;align-items:center;gap:8px}',
+      '.v1612-back{min-height:30px;padding:0 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(242,193,78,.3);color:#f0dcb6;white-space:nowrap;flex:0 0 auto}',
+      '.v1612-ptitle{flex:1 1 auto;min-width:0}',
+      '.v1612-ptitle b{display:block;font-family:var(--serif);font-size:16px;color:#ffe6b4;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.v1612-ptitle small{display:block;font-size:10px;color:#b79b72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.v1612-stage{position:relative;border-radius:10px;overflow:hidden;border:2px solid #b8913f;background:#000;box-shadow:0 12px 30px -14px #000}',
+      '.v1612-stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}',
+      '.v1612-badge{position:absolute;left:8px;top:8px;font-size:8.5px;letter-spacing:.14em;color:rgba(255,236,200,.82);background:rgba(20,8,10,.55);padding:3px 7px;border-radius:99px;border:1px solid rgba(255,220,160,.25);pointer-events:none}',
+      '.v1612-subs{min-height:86px;padding:8px 10px;border-radius:10px;background:#0c0709;border:1px solid rgba(242,193,78,.28);display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center}',
+      '.v1612-subs .shz{font-family:var(--serif);font-size:18px;font-weight:800;color:#fff3d6;line-height:1.45}',
+      '.v1612-subs .spy{font-size:10.5px;color:#d9b578;letter-spacing:.02em;line-height:1.4}',
+      '.v1612-subs .sko{font-size:11.5px;color:#cbb99c;line-height:1.45}',
+      '.v1612-subs.off{opacity:.45}',
+      '.v1612-prog{height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}',
+      '.v1612-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2c14e,#c9962f);transition:width .2s linear}',
+      '.v1612-meta{display:flex;justify-content:space-between;font-size:9.5px;color:#a98f68;padding:0 2px}',
+      '.v1612-ctrl{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}',
+      '@media (max-width:560px){.v1612-ctrl{grid-template-columns:repeat(3,1fr)}.v1612-subs{min-height:92px}.v1612-subs .shz{font-size:16px}}',
+      '.v1612-ctrl button{min-height:38px;border-radius:10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.075);border:1px solid rgba(242,193,78,.26);color:#f0dcb6;padding:0 4px;line-height:1.15}',
+      '.v1612-ctrl button.main{background:linear-gradient(150deg,#c9962f,#8a5f1f);color:#fff8e8;border-color:rgba(255,230,170,.6)}',
+      '.v1612-ctrl button.on{background:rgba(242,193,78,.2);border-color:rgba(242,193,78,.6);color:#ffe6b4}',
+      '.v1612-tip{font-size:9.5px;color:#9a8467;line-height:1.5;text-align:center}',
+      /* ---- 관람 완료 ---- */
+      '.v1612-fin{display:none;padding:10px 12px;border-radius:12px;background:linear-gradient(150deg,rgba(242,193,78,.2),rgba(150,40,40,.18));border:1px solid rgba(242,193,78,.5);text-align:center}',
+      '.v1612-fin.show{display:block}',
+      '.v1612-fin b{display:block;font-size:14px;color:#ffe6b4}',
+      '.v1612-fin span{display:block;font-size:11px;color:#e3c898;margin-top:3px}',
+      '.v1612-fin small{display:block;font-size:10px;color:#b79b72;margin-top:3px;line-height:1.5}',
+      '.v1612-fin button{margin-top:7px;min-height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(242,193,78,.36);color:#ffe6b4;font-size:11px;font-weight:700}',
+      /* ---- 매점 ---- */
+      '.v1612-store-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px;padding:9px 11px;border-radius:13px;background:linear-gradient(150deg,rgba(242,193,78,.13),rgba(150,40,40,.1));border:1px solid rgba(242,193,78,.28)}',
+      '.v1612-store-head .s{font-size:11px;color:#e8d3ac}',
+      '.v1612-store-head .s b{color:#ffe2a4;font-size:12.5px}',
+      '.v1612-store-head .gold{margin-left:auto;font-size:12px;color:#ffd98a;font-weight:800}',
+      '.v1612-menu{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+      '@media (max-width:520px){.v1612-menu{grid-template-columns:1fr}}',
+      '.v1612-snack{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.24);text-align:left;min-height:74px}',
+      '.v1612-snack:hover{border-color:rgba(242,193,78,.6)}',
+      '.v1612-snack .n{font-size:12.5px;color:#ffe9c0;font-weight:700}',
+      '.v1612-snack .h{font-family:var(--serif);font-size:12px;color:#e6c48c}',
+      '.v1612-snack .p{font-size:9px;color:#b79b72}',
+      '.v1612-snack .b{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}',
+      '.v1612-snack .b i{font-style:normal;font-size:9px;color:#e3c898;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.25);border-radius:99px;padding:1px 6px}',
+      '.v1612-snack .price{margin-top:3px;font-size:11px;font-weight:800;color:#ffd98a}',
+      '.v1612-receipt{display:none;margin-top:10px;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.055);border:1px dashed rgba(242,193,78,.45);text-align:left}',
+      '.v1612-receipt.show{display:block}',
+      '.v1612-receipt .r1{font-family:var(--serif);font-size:15px;color:#ffe6b4}',
+      '.v1612-receipt .r2{font-size:10px;color:#c9a877;margin-top:1px}',
+      '.v1612-receipt .r3{font-size:11.5px;color:#e0cdae;margin-top:3px}',
+      '.v1612-receipt .r4{font-size:10px;color:#9fd0a8;margin-top:4px}',
+      '.v1612-receipt .row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}',
+      '.v1612-store-tip{font-size:10px;color:#a99372;line-height:1.55;margin-top:8px}',
+      /* ---- 매점 근접 바 ---- */
+      '#v1612MartBar{position:fixed;left:50%;top:calc(148px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:82;width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:9px;padding:7px 8px 7px 11px;border-radius:99px;background:linear-gradient(150deg,rgba(46,20,24,.96),rgba(28,12,15,.96));border:1px solid rgba(242,193,78,.5);box-shadow:0 18px 38px -20px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:all .26s cubic-bezier(.2,.8,.2,1)}',
+      '#v1612MartBar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}',
+      '#v1612MartBar .mb-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(242,193,78,.16);border:1px solid rgba(242,193,78,.4)}',
+      '#v1612MartBar .mb-tx{display:flex;flex-direction:column;line-height:1.2;min-width:0}',
+      '#v1612MartBar .mb-tx b{font-size:12px;color:#ffe6b4;white-space:nowrap}',
+      '#v1612MartBar .mb-tx small{font-size:9px;color:#b79b72;white-space:nowrap}',
+      '#v1612MartBar button{min-height:32px;padding:0 13px;border-radius:99px;font-size:11px;font-weight:800;background:linear-gradient(150deg,#c9962f,#8a5f1f);color:#fff8e8}',
+      'body.modal-open #v1612MartBar{opacity:0;pointer-events:none}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* =================================================================
+     5) 장면 그리기 — 캔버스 시네마 (외부 영상 없이 100% 자체 동작)
+     ================================================================= */
+  function grad(c, w, h, a, b) {
+    var g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, a); g.addColorStop(1, b);
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }
+  function sun(c, x, y, r, col, glow) {
+    var g = c.createRadialGradient(x, y, 2, x, y, r * 3.2);
+    g.addColorStop(0, col); g.addColorStop(0.28, glow || 'rgba(255,220,160,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 3.2, 0, 6.2832); c.fill();
+    c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill();
+  }
+  function clouds(c, w, h, t, y0, alpha, col) {
+    c.save(); c.globalAlpha = alpha === undefined ? 0.55 : alpha; c.fillStyle = col || '#fff6e8';
+    for (var i = 0; i < 5; i++) {
+      var x = ((t * (7 + i * 2) + i * 190) % (w + 260)) - 130;
+      var y = y0 + (i % 3) * 24;
+      var s = 0.7 + (i % 4) * 0.18;
+      c.beginPath();
+      c.arc(x, y, 26 * s, 0, 6.2832); c.arc(x + 30 * s, y + 5, 20 * s, 0, 6.2832);
+      c.arc(x - 28 * s, y + 7, 18 * s, 0, 6.2832); c.arc(x + 6 * s, y - 11, 20 * s, 0, 6.2832);
+      c.fill();
+    }
+    c.restore();
+  }
+  function skyline(c, w, h, baseY, col, seed, win, alpha) {
+    c.save(); c.globalAlpha = alpha === undefined ? 1 : alpha;
+    var rnd = mulberry(seed || 7);
+    var x = -10;
+    while (x < w + 20) {
+      var bw = 24 + rnd() * 52, bh = 40 + rnd() * 120;
+      c.fillStyle = col;
+      c.fillRect(x, baseY - bh, bw, bh + 30);
+      if (win) {
+        c.fillStyle = win;
+        for (var yy = baseY - bh + 10; yy < baseY - 6; yy += 13) {
+          for (var xx = x + 6; xx < x + bw - 6; xx += 12) {
+            if (rnd() > 0.55) c.globalAlpha = (alpha === undefined ? 1 : alpha) * (0.35 + rnd() * 0.55), c.fillRect(xx, yy, 4, 5);
+          }
+        }
+        c.globalAlpha = alpha === undefined ? 1 : alpha;
+      }
+      x += bw + 6 + rnd() * 10;
+    }
+    c.restore();
+  }
+  function mulberry(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hills(c, w, h, baseY, amp, col, seed, alpha) {
+    c.save(); c.globalAlpha = alpha === undefined ? 1 : alpha; c.fillStyle = col;
+    c.beginPath(); c.moveTo(0, baseY);
+    var rnd = mulberry(seed || 3);
+    for (var x = 0; x <= w; x += 24) c.lineTo(x, baseY - Math.abs(Math.sin(x * 0.006 + seed) * amp) - rnd() * 10);
+    c.lineTo(w, h); c.lineTo(0, h); c.closePath(); c.fill(); c.restore();
+  }
+  function bamboo(c, w, h, t, count, col) {
+    for (var i = 0; i < count; i++) {
+      var x = (i * 97) % w;
+      var sway = Math.sin(t * 0.7 + i) * 5;
+      c.strokeStyle = col; c.lineWidth = 5 + (i % 3) * 2; c.globalAlpha = 0.5 + (i % 4) * 0.12;
+      c.beginPath(); c.moveTo(x, h + 10); c.quadraticCurveTo(x + sway, h * 0.5, x + sway * 1.6, -10); c.stroke();
+      c.globalAlpha = 0.85;
+      for (var y = 40 + (i % 5) * 40; y < h; y += 90) {
+        c.beginPath(); c.moveTo(x + sway * 0.5, y); c.lineTo(x + 26, y - 12); c.stroke();
+        c.beginPath(); c.moveTo(x + sway * 0.5, y + 12); c.lineTo(x - 22, y + 2); c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+  }
+  function rain(c, w, h, t, n, col) {
+    c.strokeStyle = col || 'rgba(210,230,255,.55)'; c.lineWidth = 1.3;
+    for (var i = 0; i < n; i++) {
+      var x = (i * 73 + t * 260) % (w + 120) - 60;
+      var y = (i * 137 + t * 520) % (h + 60) - 30;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - 5, y + 16); c.stroke();
+    }
+  }
+  function snowflakes(c, w, h, t, n, col) {
+    c.fillStyle = col || 'rgba(255,255,255,.8)';
+    for (var i = 0; i < n; i++) {
+      var x = (i * 61 + Math.sin(t * 0.5 + i) * 20 + t * 12) % w;
+      var y = (i * 97 + t * (18 + (i % 5) * 5)) % h;
+      c.beginPath(); c.arc(x, y, 1.3 + (i % 3) * 0.7, 0, 6.2832); c.fill();
+    }
+  }
+  function petals(c, w, h, t, n, col) {
+    c.fillStyle = col || 'rgba(255,220,180,.85)';
+    for (var i = 0; i < n; i++) {
+      var x = (i * 83 + t * (30 + i % 7)) % (w + 40) - 20;
+      var y = (i * 57 + t * (24 + i % 9)) % (h + 20) - 10;
+      c.save(); c.translate(x, y); c.rotate(t + i);
+      c.beginPath(); c.ellipse(0, 0, 3.4, 1.7, 0, 0, 6.2832); c.fill(); c.restore();
+    }
+  }
+  function person(c, x, y, s, col, pose) {
+    c.save(); c.fillStyle = col || 'rgba(30,24,26,.85)';
+    c.beginPath(); c.arc(x, y - 26 * s, 6.5 * s, 0, 6.2832); c.fill();
+    c.beginPath(); c.moveTo(x - 6 * s, y - 18 * s); c.quadraticCurveTo(x, y - 24 * s, x + 6 * s, y - 18 * s);
+    c.lineTo(x + 9 * s, y); c.lineTo(x - 9 * s, y); c.closePath(); c.fill();
+    if (pose === 'sit') { c.fillRect(x - 12 * s, y - 6 * s, 20 * s, 4 * s); }
+    c.restore();
+  }
+  function vignette(c, w, h) {
+    var g = c.createRadialGradient(w / 2, h / 2, h * 0.34, w / 2, h / 2, h * 0.85);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+  }
+  function textureGrain(c, w, h, t) {
+    c.save(); c.globalAlpha = 0.05; c.fillStyle = '#fff';
+    for (var i = 0; i < 16; i++) {
+      var x = (i * 149 + t * 37) % w, y = (i * 89 + t * 23) % h;
+      c.fillRect(x, y, 2, 2);
+    }
+    c.restore();
+  }
+
+  var SCENES = {
+    rooftop: function (c, w, h, t, f) {
+      grad(c, w, h, '#f6c08a', '#a84f3c');
+      sun(c, w * 0.72, h * 0.34, 46, '#ffe9b8', 'rgba(255,190,120,.5)');
+      clouds(c, w, h, t, h * 0.24, 0.5, '#fff0d8');
+      skyline(c, w, h, h * 0.70, '#8a5a4a', 11, 'rgba(255,225,170,.65)', 0.85);
+      c.fillStyle = '#7a4238'; c.fillRect(0, h * 0.70, w, h * 0.30);
+      c.fillStyle = 'rgba(60,30,26,.55)';
+      for (var x = 0; x < w; x += 42) c.fillRect(x, h * 0.70, 3, h * 0.30);
+      c.strokeStyle = 'rgba(255,230,190,.7)'; c.lineWidth = 4;
+      c.beginPath(); c.moveTo(0, h * 0.68); c.lineTo(w, h * 0.68); c.stroke();
+      for (var i = 0; i < 8; i++) { c.beginPath(); c.moveTo(i * w / 8, h * 0.68); c.lineTo(i * w / 8, h * 0.74); c.stroke(); }
+      person(c, w * 0.40, h * 0.92, 2.6, 'rgba(38,28,30,.9)');
+      person(c, w * 0.54, h * 0.91, 2.4, 'rgba(52,36,38,.9)');
+      petals(c, w, h, t, 14, 'rgba(255,235,210,.8)');
+    },
+    city: function (c, w, h, t, f) {
+      grad(c, w, h, '#f2b98c', '#5a4a6a');
+      sun(c, w * 0.2, h * 0.28, 32, '#ffe6c0', 'rgba(255,200,150,.4)');
+      clouds(c, w, h, t, h * 0.18, 0.4, '#ffe8d8');
+      skyline(c, w, h, h * 0.78, '#5a4a5e', 21, 'rgba(255,225,170,.75)', 0.95);
+      c.fillStyle = 'rgba(40,28,36,.9)'; c.fillRect(0, h * 0.86, w, h * 0.14);
+      petals(c, w, h, t, 8, 'rgba(255,220,190,.6)');
+    },
+    soda: function (c, w, h, t, f) {
+      grad(c, w, h, '#f6d9a8', '#c97a52');
+      c.fillStyle = 'rgba(255,250,230,.9)'; c.fillRect(w * 0.36, h * 0.30, w * 0.28, h * 0.46);
+      c.fillStyle = 'rgba(240,120,60,.9)'; c.fillRect(w * 0.42, h * 0.42, w * 0.16, h * 0.30);
+      c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(w * 0.44, h * 0.44, w * 0.05, h * 0.24);
+      c.strokeStyle = 'rgba(90,50,30,.6)'; c.lineWidth = 5; c.strokeRect(w * 0.36, h * 0.30, w * 0.28, h * 0.46);
+      for (var i = 0; i < 10; i++) { c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(w * (0.45 + (i % 4) * 0.03), h * (0.7 - i * 0.03), 2 + (i % 3), 0, 6.2832); c.fill(); }
+      petals(c, w, h, t, 6, 'rgba(255,250,220,.75)');
+    },
+    graduation: function (c, w, h, t, f) {
+      grad(c, w, h, '#cfe2ea', '#e9cf9f');
+      skyline(c, w, h, h * 0.62, '#8a8a8a', 31, 'rgba(255,245,200,.5)', 0.55);
+      c.fillStyle = '#b9a07a'; c.fillRect(0, h * 0.68, w, h * 0.32);
+      c.fillStyle = 'rgba(255,255,255,.75)'; c.fillRect(w * 0.18, h * 0.38, w * 0.64, h * 0.30);
+      c.fillStyle = 'rgba(150,60,60,.55)'; c.fillRect(w * 0.18, h * 0.38, w * 0.64, h * 0.05);
+      petals(c, w, h, t, 30, 'rgba(255,240,210,.9)');
+      person(c, w * 0.46, h * 0.9, 2.2, 'rgba(44,34,40,.85)');
+      person(c, w * 0.56, h * 0.9, 2.1, 'rgba(60,42,46,.85)');
+    },
+    mountain: function (c, w, h, t, f) {
+      grad(c, w, h, '#d8e6dc', '#6f8f86');
+      sun(c, w * 0.78, h * 0.24, 30, '#fff3d8', 'rgba(255,240,210,.35)');
+      hills(c, w, h, h * 0.62, 80, 'rgba(70,96,86,.55)', 4);
+      hills(c, w, h, h * 0.74, 60, 'rgba(44,66,58,.8)', 9);
+      hills(c, w, h, h * 0.88, 40, 'rgba(26,42,38,.95)', 15);
+      clouds(c, w, h, t, h * 0.42, 0.28, '#ffffff');
+    },
+    bamboo: function (c, w, h, t, f) {
+      grad(c, w, h, '#cfe0cf', '#2c4a3a');
+      c.fillStyle = 'rgba(255,255,230,.28)'; c.beginPath(); c.arc(w * 0.7, h * 0.2, 60, 0, 6.2832); c.fill();
+      bamboo(c, w, h, t, 9, '#1e3a2a');
+      c.fillStyle = 'rgba(20,34,26,.55)'; c.fillRect(0, h * 0.86, w, h * 0.14);
+      person(c, w * 0.45, h * 0.92, 2.0, 'rgba(18,26,22,.9)');
+      person(c, w * 0.55, h * 0.92, 2.0, 'rgba(24,32,28,.9)');
+    },
+    duel: function (c, w, h, t, f) {
+      grad(c, w, h, '#1a2e2a', '#0a1210');
+      hills(c, w, h, h * 0.7, 50, 'rgba(30,50,44,.9)', 6);
+      c.strokeStyle = 'rgba(255,240,200,.85)'; c.lineWidth = 3;
+      var a = Math.sin(t * 3) * 0.5;
+      c.beginPath(); c.moveTo(w * 0.38, h * 0.82); c.lineTo(w * 0.56 + a * 40, h * 0.34); c.stroke();
+      c.beginPath(); c.moveTo(w * 0.62, h * 0.82); c.lineTo(w * 0.46 + a * 40, h * 0.34); c.stroke();
+      person(c, w * 0.34, h * 0.9, 2.4, 'rgba(8,12,10,.95)');
+      person(c, w * 0.66, h * 0.9, 2.4, 'rgba(8,12,10,.95)');
+      c.fillStyle = 'rgba(255,230,160,' + (0.35 + Math.abs(Math.sin(t * 4)) * 0.6) + ')';
+      c.beginPath(); c.arc(w * 0.5, h * 0.56, 4, 0, 6.2832); c.fill();
+    },
+    kitchen: function (c, w, h, t, f) {
+      grad(c, w, h, '#4a3326', '#231710');
+      c.fillStyle = 'rgba(255,214,150,.20)'; c.fillRect(w * 0.1, h * 0.2, w * 0.34, h * 0.4);
+      c.fillStyle = 'rgba(255,238,200,.75)'; c.fillRect(w * 0.12, h * 0.22, w * 0.30, h * 0.36);
+      c.fillStyle = 'rgba(60,38,26,.9)'; c.fillRect(0, h * 0.72, w, h * 0.28);
+      c.fillStyle = 'rgba(200,200,200,.55)'; c.fillRect(w * 0.55, h * 0.42, w * 0.34, h * 0.3);
+      c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(w * 0.6, h * 0.45, w * 0.24, h * 0.24);
+      for (var i = 0; i < 4; i++) {
+        var y = h * 0.6 - ((t * 30 + i * 26) % 120);
+        c.fillStyle = 'rgba(255,255,255,' + (0.18 - i * 0.02) + ')';
+        c.beginPath(); c.arc(w * 0.66 + Math.sin(t + i) * 10, y, 12 + i * 3, 0, 6.2832); c.fill();
+      }
+      person(c, w * 0.32, h * 0.9, 2.3, 'rgba(30,20,16,.9)');
+    },
+    table: function (c, w, h, t, f) {
+      grad(c, w, h, '#3a2a20', '#160f0b');
+      c.fillStyle = 'rgba(120,84,54,.9)'; c.fillRect(0, h * 0.62, w, h * 0.38);
+      c.fillStyle = 'rgba(255,240,215,.95)';
+      c.beginPath(); c.ellipse(w * 0.5, h * 0.62, w * 0.20, h * 0.075, 0, 0, 6.2832); c.fill();
+      c.fillStyle = 'rgba(240,190,120,.9)';
+      c.beginPath(); c.ellipse(w * 0.5, h * 0.595, w * 0.16, h * 0.052, 0, 0, 6.2832); c.fill();
+      c.strokeStyle = 'rgba(120,70,40,.8)'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(w * 0.30, h * 0.52); c.lineTo(w * 0.40, h * 0.76); c.stroke();
+      c.beginPath(); c.moveTo(w * 0.70, h * 0.52); c.lineTo(w * 0.60, h * 0.76); c.stroke();
+      for (var i = 0; i < 5; i++) {
+        var y = h * 0.55 - ((t * 18 + i * 20) % 90);
+        c.fillStyle = 'rgba(255,255,255,' + (0.14 - i * 0.015) + ')';
+        c.beginPath(); c.arc(w * (0.46 + i * 0.02), y, 10 + i * 2, 0, 6.2832); c.fill();
+      }
+    },
+    bund: function (c, w, h, t, f) {
+      grad(c, w, h, '#0a1226', '#1d2b4a');
+      for (var i = 0; i < 40; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.15 + (i % 5) * 0.1) + ')'; c.fillRect((i * 97) % w, (i * 53) % (h * 0.4), 2, 2); }
+      c.fillStyle = 'rgba(255,215,140,.9)'; c.beginPath(); c.arc(w * 0.82, h * 0.2, 22, 0, 6.2832); c.fill();
+      skyline(c, w, h, h * 0.66, '#111a30', 12, 'rgba(255,200,110,.85)', 1);
+      c.fillStyle = '#0a1424'; c.fillRect(0, h * 0.66, w, h * 0.1);
+      c.fillStyle = 'rgba(255,205,120,.16)';
+      for (var k = 0; k < 26; k++) c.fillRect((k * 71 + Math.sin(t + k) * 6) % w, h * 0.68, 3, h * 0.3);
+      c.fillStyle = 'rgba(6,10,20,.92)'; c.fillRect(0, h * 0.78, w, h * 0.22);
+      c.fillStyle = 'rgba(255,70,130,.85)'; c.fillRect(w * 0.12, h * 0.2, 3, h * 0.16);
+      c.fillStyle = 'rgba(90,220,255,.8)'; c.fillRect(w * 0.24, h * 0.26, 2, h * 0.1);
+    },
+    street: function (c, w, h, t, f) {
+      grad(c, w, h, '#101626', '#0a0c14');
+      c.fillStyle = 'rgba(20,26,40,.95)'; c.fillRect(0, 0, w, h * 0.7);
+      var neon = ['rgba(255,70,140,.9)', 'rgba(80,220,255,.85)', 'rgba(255,200,80,.85)', 'rgba(150,120,255,.85)'];
+      for (var i = 0; i < 9; i++) {
+        var x = 20 + (i * 97) % (w - 40), y = 30 + (i * 61) % (h * 0.5);
+        c.fillStyle = neon[i % 4]; c.fillRect(x, y, 8, 40 + (i % 3) * 26);
+        c.globalAlpha = 0.12; c.fillRect(x - 10, y - 6, 28, 60 + (i % 3) * 26); c.globalAlpha = 1;
+      }
+      c.fillStyle = 'rgba(6,8,14,.95)'; c.fillRect(0, h * 0.7, w, h * 0.3);
+      c.fillStyle = 'rgba(255,215,140,.2)'; c.fillRect(0, h * 0.72, w, 4);
+      rain(c, w, h, t, 42, 'rgba(200,220,255,.35)');
+      person(c, w * 0.5, h * 0.92, 2.4, 'rgba(10,12,18,.95)');
+    },
+    forest: function (c, w, h, t, f) {
+      grad(c, w, h, '#bfe0e8', '#4f8a6a');
+      sun(c, w * 0.24, h * 0.2, 26, '#fff6d8', 'rgba(255,250,210,.4)');
+      hills(c, w, h, h * 0.6, 40, 'rgba(90,140,110,.6)', 8);
+      bamboo(c, w, h, t, 7, 'rgba(40,90,60,.65)');
+      c.fillStyle = 'rgba(40,70,50,.9)'; c.fillRect(0, h * 0.84, w, h * 0.16);
+      /* 판다 실루엣 */
+      c.fillStyle = 'rgba(20,26,24,.85)';
+      c.beginPath(); c.arc(w * 0.52, h * 0.68, 26, 0, 6.2832); c.fill();
+      c.beginPath(); c.arc(w * 0.52 - 14, h * 0.61, 8, 0, 6.2832); c.fill();
+      c.beginPath(); c.arc(w * 0.52 + 14, h * 0.61, 8, 0, 6.2832); c.fill();
+      c.fillStyle = 'rgba(240,240,230,.8)';
+      c.beginPath(); c.arc(w * 0.52, h * 0.69, 17, 0, 6.2832); c.fill();
+      c.fillStyle = 'rgba(20,26,24,.85)';
+      c.beginPath(); c.arc(w * 0.52 - 7, h * 0.68, 4, 0, 6.2832); c.fill();
+      c.beginPath(); c.arc(w * 0.52 + 7, h * 0.68, 4, 0, 6.2832); c.fill();
+      for (var i = 0; i < 12; i++) {
+        var x = (i * 67 + Math.sin(t * 1.4 + i) * 16) % w, y = h * 0.4 + (i * 37) % (h * 0.4);
+        c.fillStyle = 'rgba(255,240,150,' + (0.25 + Math.abs(Math.sin(t * 2 + i)) * 0.6) + ')';
+        c.beginPath(); c.arc(x, y, 2, 0, 6.2832); c.fill();
+      }
+    },
+    village: function (c, w, h, t, f) {
+      grad(c, w, h, '#d8e8e0', '#8aa88a');
+      hills(c, w, h, h * 0.56, 54, 'rgba(110,140,110,.55)', 5);
+      hills(c, w, h, h * 0.72, 34, 'rgba(70,100,76,.8)', 10);
+      c.fillStyle = 'rgba(230,225,205,.95)';
+      for (var i = 0; i < 4; i++) {
+        var x = w * (0.12 + i * 0.22), y = h * 0.78;
+        c.fillRect(x, y - 34, 54, 40);
+        c.beginPath(); c.moveTo(x - 8, y - 34); c.lineTo(x + 27, y - 58); c.lineTo(x + 62, y - 34); c.closePath(); c.fill();
+      }
+      c.fillStyle = 'rgba(60,80,60,.9)'; c.fillRect(0, h * 0.86, w, h * 0.14);
+      petalFall(c, w, h, t);
+    },
+    rainforest: function (c, w, h, t, f) {
+      grad(c, w, h, '#6a8a7a', '#22382c');
+      bamboo(c, w, h, t, 8, 'rgba(36,60,44,.8)');
+      c.fillStyle = 'rgba(40,70,52,.95)'; c.fillRect(0, h * 0.82, w, h * 0.18);
+      rain(c, w, h, t, 70, 'rgba(200,230,235,.6)');
+      person(c, w * 0.5, h * 0.9, 1.9, 'rgba(16,24,18,.9)');
+    },
+    train: function (c, w, h, t, f) {
+      grad(c, w, h, '#1a2230', '#3a4a60');
+      c.fillStyle = 'rgba(40,52,66,.95)'; c.fillRect(0, 0, w, h);
+      c.fillStyle = 'rgba(8,12,18,.96)'; c.fillRect(0, h * 0.72, w, h * 0.28);
+      /* 창문 */
+      c.fillStyle = 'rgba(12,18,26,.95)'; c.fillRect(w * 0.06, h * 0.1, w * 0.88, h * 0.5);
+      c.strokeStyle = 'rgba(200,220,240,.35)'; c.lineWidth = 4; c.strokeRect(w * 0.06, h * 0.1, w * 0.88, h * 0.5);
+      c.save(); c.beginPath(); c.rect(w * 0.065, h * 0.105, w * 0.87, h * 0.49); c.clip();
+      grad(c, w, h, '#20344a', '#0e1826');
+      hills(c, w, h, h * 0.5, 40, 'rgba(40,60,80,.9)', 13);
+      snowflakes(c, w, h, t * 2.4, 50);
+      c.restore();
+      c.fillStyle = 'rgba(255,214,150,.14)'; c.fillRect(w * 0.1, h * 0.2, w * 0.8, h * 0.2);
+      person(c, w * 0.34, h * 0.9, 2.6, 'rgba(14,18,24,.95)', 'sit');
+      person(c, w * 0.58, h * 0.9, 2.6, 'rgba(20,24,30,.95)', 'sit');
+      c.fillStyle = 'rgba(255,230,180,.5)'; c.fillRect(w * 0.78, h * 0.14, 3, 22);
+    },
+    snow: function (c, w, h, t, f) {
+      grad(c, w, h, '#1a2230', '#6a7a8a');
+      c.fillStyle = 'rgba(20,26,36,.7)'; c.fillRect(0, h * 0.62, w, h * 0.38);
+      hills(c, w, h, h * 0.6, 40, 'rgba(230,238,245,.55)', 17);
+      c.fillStyle = 'rgba(14,18,24,.9)'; c.fillRect(0, h * 0.78, w, h * 0.22);
+      c.fillStyle = 'rgba(255,214,140,.85)';
+      c.fillRect(w * 0.18, h * 0.58, 26, 22); c.fillRect(w * 0.68, h * 0.62, 22, 18);
+      c.fillStyle = 'rgba(255,214,140,.18)';
+      c.beginPath(); c.arc(w * 0.19, h * 0.6, 42, 0, 6.2832); c.fill();
+      snowflakes(c, w, h, t, 90);
+    },
+    station: function (c, w, h, t, f) {
+      grad(c, w, h, '#2a3444', '#5a6a7a');
+      c.fillStyle = 'rgba(12,18,26,.9)'; c.fillRect(0, h * 0.28, w, h * 0.1);
+      c.fillStyle = 'rgba(255,214,150,.75)';
+      for (var i = 0; i < 6; i++) c.fillRect(60 + i * 120, h * 0.17, 3, 26);
+      c.fillStyle = 'rgba(40,50,60,.95)'; c.fillRect(0, h * 0.62, w, h * 0.38);
+      c.fillStyle = 'rgba(240,240,235,.85)';
+      c.fillRect(w * 0.2, h * 0.5, w * 0.6, h * 0.12);
+      c.fillStyle = 'rgba(60,70,80,.9)'; c.fillRect(w * 0.2, h * 0.53, w * 0.6, h * 0.02);
+      person(c, w * 0.48, h * 0.9, 2.4, 'rgba(14,18,24,.95)');
+      person(c, w * 0.56, h * 0.91, 2.1, 'rgba(20,24,30,.95)');
+      snowflakes(c, w, h, t * 1.3, 40);
+    }
+  };
+  function petalFall(c, w, h, t) {
+    petals(c, w, h, t, 18, 'rgba(255,248,220,.85)');
+  }
+
+  function drawFrame(cv, f, sceneKey, t) {
+    var c = cv.getContext('2d');
+    if (!c) return;
+    var w = cv.width, h = cv.height;
+    c.clearRect(0, 0, w, h);
+    var fn = SCENES[sceneKey] || SCENES.rooftop;
+    try { fn(c, w, h, t, f); } catch (e) { grad(c, w, h, '#2a1418', '#0d0709'); }
+    /* 상단·하단 레터박스 + 워터마크 */
+    c.fillStyle = 'rgba(0,0,0,.55)';
+    c.fillRect(0, 0, w, h * 0.055); c.fillRect(0, h * 0.945, w, h * 0.055);
+    c.fillStyle = 'rgba(255,236,200,.5)';
+    c.font = '600 11px "Noto Sans CJK KR",sans-serif';
+    c.textAlign = 'right';
+    c.fillText('真实影院 · REAL CINEMA', w - 14, h * 0.94);
+    c.textAlign = 'left';
+    c.fillText(f.hz, 14, h * 0.94);
+    vignette(c, w, h);
+    textureGrain(c, w, h, t);
+  }
+
+  /* =================================================================
+     6) 플레이어 엔진 (자막 · 타이머 · 완료 보상)
+     ================================================================= */
+  var P = { film: null, idx: 0, playing: false, timer: 0, raf: 0, t0: 0, sub: 'all', fin: false, el: null, cv: null, last: 0 };
+  function lineMs(l) { return Math.max(3800, 2100 + l.h.length * 290); }
+  var SUB_MODES = ['all', 'cn_ko', 'cn', 'ko'];
+  var SUB_LABEL = { all: '자막 中·拼·韓', cn_ko: '자막 中·韓', cn: '자막 中文', ko: '자막 한국어' };
+
+  function stopAll() {
+    P.playing = false;
+    if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+    if (P.raf) { cancelAnimationFrame(P.raf); P.raf = 0; }
+    try { if (window.AudioGuard) AudioGuard.stop(); } catch (e) {}
+  }
+  function loop(ts) {
+    if (!P.film || !P.cv) return;
+    if (!P.el || !P.el.classList.contains('show')) { P.raf = 0; return; }
+    var t = (ts - P.t0) / 1000;
+    if (!isFinite(t) || t < 0) t = 0;
+    drawFrame(P.cv, P.film, P.film.lines[P.idx].s, t);
+    P.raf = requestAnimationFrame(loop);
+  }
+  function startLoop() {
+    if (P.raf) return;
+    P.t0 = performance.now();
+    P.raf = requestAnimationFrame(loop);
+  }
+  function renderSubs() {
+    if (!P.el) return;
+    var f = P.film, l = f.lines[P.idx];
+    var box = P.el.querySelector('#v1612Subs');
+    if (!box) return;
+    var mode = P.sub;
+    var hz = (mode === 'ko') ? '' : l.h;
+    var py = (mode === 'all') ? l.p : '';
+    var ko = (mode === 'all' || mode === 'cn_ko' || mode === 'ko') ? l.k : '';
+    box.innerHTML =
+      (hz ? '<div class="shz">' + esc(hz) + '</div>' : '') +
+      (py ? '<div class="spy">' + esc(py) + '</div>' : '') +
+      (ko ? '<div class="sko">' + esc(ko) + '</div>' : '');
+    var idx = P.el.querySelector('#v1612Idx');
+    if (idx) idx.textContent = (P.idx + 1) + ' / ' + f.lines.length;
+    var sc = P.el.querySelector('#v1612Scene');
+    if (sc) sc.textContent = sceneName(l.s);
+    var bar = P.el.querySelector('#v1612Bar');
+    if (bar) bar.style.width = Math.round(((P.idx + (P.fin ? 1 : 0)) / f.lines.length) * 100) + '%';
+    var qb = P.el.querySelector('[data-quote]');
+    if (qb) {
+      var has = D.cards.some(function (x) { return x.hz === l.h && x.film === f.id; });
+      qb.classList.toggle('on', has);
+      qb.textContent = has ? '📌 저장됨' : '📌 명대사';
+    }
+  }
+  function sceneName(k) {
+    var N = { rooftop: '옥상 · 天台', city: '도시 전경 · 城市', soda: '탄산수 · 汽水', graduation: '졸업 · 毕业', mountain: '산 · 山', bamboo: '대숲 · 竹林', duel: '대결 · 对决', kitchen: '부엌 · 厨房', table: '식탁 · 饭桌', bund: '와이탄 · 外滩', street: '네온 거리 · 霓虹街', forest: '대숲 · 竹林', village: '마을 · 村子', rainforest: '비 오는 숲 · 雨林', train: '기차 안 · 车厢', snow: '눈 내리는 밖 · 雪景', station: '역 · 车站' };
+    return N[k] || k;
+  }
+  function sayLine(l) {
+    try { if (window.AudioGuard) AudioGuard.begin('cinema', null); } catch (e) {}
+    speakHz(l.h);
+  }
+  function startLine(i, speakNow) {
+    if (!P.film) return;
+    P.idx = clamp(i, 0, P.film.lines.length - 1);
+    P.fin = false;
+    var l = P.film.lines[P.idx];
+    renderSubs();
+    var fin = P.el ? P.el.querySelector('.v1612-fin') : null;
+    if (fin) fin.classList.remove('show');
+    if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+    if (speakNow !== false) sayLine(l);
+    if (!P.cv) return;
+    drawFrame(P.cv, P.film, l.s, 0);
+    if (P.playing) {
+      P.timer = setTimeout(function () {
+        if (!P.playing || !P.film) return;
+        if (P.idx < P.film.lines.length - 1) startLine(P.idx + 1, true);
+        else finishFilm();
+      }, lineMs(l));
+    }
+  }
+  function playPause(force) {
+    if (!P.film) return;
+    var want = (force === undefined) ? !P.playing : !!force;
+    P.playing = want;
+    var b = P.el ? P.el.querySelector('[data-play]') : null;
+    if (b) { b.textContent = want ? '⏸ 일시정지' : '▶ 재생'; b.classList.toggle('main', !want); }
+    if (want) {
+      if (P.fin) { P.fin = false; P.idx = 0; }
+      startLoop(); startLine(P.idx, true);
+    }
+    else {
+      if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+      try { if (window.AudioGuard) AudioGuard.stop(); } catch (e) {}
+    }
+  }
+  function finishFilm() {
+    if (!P.film) return;
+    P.playing = false;
+    if (P.timer) { clearTimeout(P.timer); P.timer = 0; }
+    try { if (window.AudioGuard) AudioGuard.stop(); } catch (e) {}
+    var f = P.film;
+    var first = !D.watched[f.id];
+    D.watched[f.id] = Date.now();
+    D.mood = clamp(D.mood + (first ? f.mood : 3), 0, 100);
+    save();
+    var xp = first ? f.xp : 6, rep = first ? f.rep : 2, gold = first ? f.gold : 2;
+    addXp(xp); addRep(rep); addGold(gold);
+    P.fin = true;
+    renderSubs();
+    var fin = P.el ? P.el.querySelector('.v1612-fin') : null;
+    if (fin) {
+      fin.innerHTML = '<b>🎬 관람 완료 · 观影完成</b>' +
+        '<span>' + (first ? '+ ' + xp + ' XP · 평판 +' + rep + ' · +' + gold + 'G · 기분 +' + f.mood : '재관람 + ' + xp + ' XP · +' + gold + 'G') + '</span>' +
+        '<small>「' + esc(f.hz) + '」을 끝까지 봤어요. 명대사를 카드로 저장해 두면 언제든 발음으로 들을 수 있어요.</small>' +
+        '<button type="button" data-back>다른 영화 보기</button>';
+      fin.classList.add('show');
+      try { fin.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      var bb = fin.querySelector('[data-back]');
+      if (bb) bb.onclick = function () { openFilms('films'); };
+    }
+    var pb = P.el ? P.el.querySelector('[data-play]') : null;
+    if (pb) { pb.textContent = '▶ 다시 보기'; pb.classList.add('main'); }
+    toast('🎬 ' + f.hz + ' 관람 완료 · 평판 +' + rep, 3000);
+    try { if (window.Sound && Sound.levelUp) Sound.levelUp(); } catch (e) {}
+  }
+
+  /* =================================================================
+     7) 모달 — 상영작 목록 / 명대사 카드
+     ================================================================= */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (ch) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]; }); }
+  function sheetEl() {
+    var el = V16.modal('v1612Films', '🎬 真实影院', '중국 영화 상영관 · 真实影院 1관');
+    var sh = el.querySelector('.sheet');
+    if (sh) sh.classList.add('v1612-sheet');
+    return el;
+  }
+  function statsLine() {
+    var me = { food: 66, energy: 72 };
+    try { var st = (window.V166 && V166.state) ? V166.state() : null; if (st && st.me) { me.food = st.me.food; me.energy = st.me.energy; } } catch (e) {}
+    return '<span class="st">🪙 <b>' + goldNow() + 'G</b></span>' +
+      '<span class="st">😊 기분 <b>' + Math.round(D.mood) + '</b></span>' +
+      '<span class="st">🍿 <b>' + Math.round(me.food) + '</b></span>' +
+      '<span class="st">⚡ <b>' + Math.round(me.energy) + '</b></span>' +
+      '<span class="st">🎟️ 관람 <b>' + watchedCount() + '/6</b></span>';
+  }
+  function openFilms(tab) {
+    stopAll();
+    css();
+    var el = sheetEl();
+    var body = V16.bodyOf(el);
+    if (!body) return;
+    if (tab === 'cards') { renderCards(el, body); }
+    else { renderList(el, body); }
+    V16.open(el);
+    try { var sc0 = el.querySelector('.sheet'); if (sc0) sc0.scrollTop = 0; } catch (e) {}
+    if (!el.__v1612obs) {
+      el.__v1612obs = 1;
+      try {
+        var mo = new MutationObserver(function () {
+          if (!el.classList.contains('show')) stopAll();
+        });
+        mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+      } catch (e) {}
+    }
+  }
+  function renderList(el, body) {
+    var films = FILMS.map(function (f, i) {
+      var seen = !!D.watched[f.id];
+      return '<button class="v1612-film" type="button" data-film="' + i + '">' +
+        '<span class="v1612-poster" style="--c1:' + f.c1 + ';--c2:' + f.c2 + ';--ink:' + f.ink + '"><i>' + f.poster + '</i><em>REAL CINEMA</em></span>' +
+        '<span class="v1612-finfo"><b>' + esc(f.hz) + ' · ' + esc(f.ko) + '</b><small>' + f.genre + ' · ' + f.min + '분 · ★' + f.stars.toFixed(1) + '</small>' +
+        '<em>' + esc(f.en) + '</em><span class="v1612-tagline"><span class="v1612-tag">창작 단편</span><span class="v1612-tag">중국어 대사 ' + f.lines.length + '문장</span><span class="v1612-tag">🎁 +' + f.xp + 'XP</span>' +
+        (seen ? '<span class="v1612-tag seen">✓ 관람 완료</span>' : '') + '</span></span>' +
+        '<span class="v1612-go">' + (seen ? '다시 보기' : '관람') + '</span></button>';
+    }).join('');
+    body.innerHTML =
+      '<div class="v1612-top">' + statsLine() + '<span class="grow"></span>' +
+      '<button type="button" class="v1612-tab on" data-tab="films">🎬 상영작</button>' +
+      '<button type="button" class="v1612-tab" data-tab="cards">📌 명대사 ' + D.cards.length + '</button></div>' +
+      '<div class="v1612-grid">' + films + '</div>' +
+      '<div class="v1612-note">모든 작품은 이 앱을 위해 만든 창작 단편이라 저작권 걱정 없이 볼 수 있어요. 화면을 누르거나 좌석에 앉으면 상영관이 열립니다. 대사는 기기 음성(중국어)으로 읽어 주고, 자막은 中文·拼音·한국어로 바꿀 수 있어요.</div>';
+    body.querySelectorAll('[data-film]').forEach(function (b) {
+      b.onclick = function () { openFilm(Number(b.getAttribute('data-film'))); };
+    });
+    body.querySelector('[data-tab="cards"]').onclick = function () { openFilms('cards'); };
+  }
+  function renderCards(el, body) {
+    var list = D.cards.map(function (c) {
+      return '<div class="v1612-card"><b>' + esc(c.hz) + '</b><span>' + esc(c.py) + '</span><small>' + esc(c.ko) + ' · ' + esc(c.filmKo || '') + '</small>' +
+        '<div class="row"><button type="button" class="v1612-mini" data-say="' + esc(c.hz) + '">🔊 발음</button></div></div>';
+    }).join('');
+    body.innerHTML =
+      '<div class="v1612-top">' + statsLine() + '<span class="grow"></span>' +
+      '<button type="button" class="v1612-tab" data-tab="films">🎬 상영작</button>' +
+      '<button type="button" class="v1612-tab on" data-tab="cards">📌 명대사 ' + D.cards.length + '</button></div>' +
+      (D.cards.length ? '<div class="v1612-cards">' + list + '</div>' : '<div class="v1612-note">아직 저장한 명대사가 없어요. 영화를 보다가 <b>📌 명대사</b>를 누르면 여기에 모입니다.</div>') +
+      '<div class="v1612-note">명대사 카드는 이 기기에 저장돼요. 카드를 누르면 중국어 발음을 다시 들을 수 있습니다.</div>';
+    body.querySelectorAll('[data-say]').forEach(function (b) {
+      b.onclick = function () { speakHz(b.getAttribute('data-say')); };
+    });
+    var tf = body.querySelector('[data-tab="films"]');
+    if (tf) tf.onclick = function () { openFilms('films'); };
+  }
+
+  /* =================================================================
+     8) 플레이어 화면
+     ================================================================= */
+  function openFilm(i) {
+    var f = FILMS[i];
+    if (!f) return;
+    stopAll();
+    css();
+    var el = sheetEl();
+    var body = V16.bodyOf(el);
+    if (!body) return;
+    var h2 = el.querySelector('h2');
+    if (h2) h2.innerHTML = '🎬 ' + esc(f.hz);
+    var sb = el.querySelector('.v12-sub');
+    if (sb) sb.innerHTML = esc(f.ko) + ' · ' + f.genre + ' · 창작 단편 ' + f.min + '분';
+    body.innerHTML =
+      '<div class="v1612-player">' +
+      '<div class="v1612-ptop"><button type="button" class="v1612-back" data-back>← 상영작</button>' +
+      '<div class="v1612-ptitle"><b>' + esc(f.ko) + '</b><small>' + esc(f.en) + ' · ' + f.lines.length + '문장</small></div></div>' +
+      '<div class="v1612-stage"><canvas id="v1612Canvas" width="800" height="450"></canvas><div class="v1612-badge">真实影院 · SCREEN 1 · 中国电影</div></div>' +
+      '<div class="v1612-subs" id="v1612Subs"></div>' +
+      '<div class="v1612-prog"><i id="v1612Bar"></i></div>' +
+      '<div class="v1612-meta"><span id="v1612Idx">1 / ' + f.lines.length + '</span><span id="v1612Scene"></span></div>' +
+      '<div class="v1612-ctrl">' +
+      '<button type="button" data-prev>⏮ 이전</button>' +
+      '<button type="button" data-play class="main">⏸ 일시정지</button>' +
+      '<button type="button" data-next>다음 ⏭</button>' +
+      '<button type="button" data-say>🔊 발음</button>' +
+      '<button type="button" data-sub>' + SUB_LABEL[P.sub] + '</button>' +
+      '<button type="button" data-quote>📌 명대사</button>' +
+      '</div>' +
+      '<div class="v1612-fin"></div>' +
+      '<div class="v1612-tip">일시정지·다음 대사로 천천히 따라 읽어 보세요. 자막 버튼을 누르면 中文 · 拼音 · 한국어 표시가 바뀝니다.</div>' +
+      '</div>';
+    P.film = f; P.idx = 0; P.fin = false; P.el = el;
+    P.cv = $('v1612Canvas');
+    P.t0 = performance.now();
+    P.playing = true;
+    var pb = body.querySelector('[data-play]');
+    if (pb) { pb.textContent = '⏸ 일시정지'; pb.classList.add('main'); }
+    body.querySelector('[data-back]').onclick = function () { stopAll(); openFilms('films'); };
+    body.querySelector('[data-play]').onclick = function () { playPause(); };
+    body.querySelector('[data-prev]').onclick = function () { startLine(P.idx - 1, true); };
+    body.querySelector('[data-next]').onclick = function () {
+      if (P.idx < f.lines.length - 1) startLine(P.idx + 1, true);
+      else finishFilm();
+    };
+    body.querySelector('[data-say]').onclick = function () { sayLine(f.lines[P.idx]); };
+    body.querySelector('[data-sub]').onclick = function () {
+      var k = SUB_MODES.indexOf(P.sub);
+      P.sub = SUB_MODES[(k + 1) % SUB_MODES.length];
+      this.textContent = SUB_LABEL[P.sub];
+      renderSubs();
+    };
+    body.querySelector('[data-quote]').onclick = function () { saveQuote(); };
+    V16.open(el);
+    try { var sc1 = el.querySelector('.sheet'); if (sc1) sc1.scrollTop = 0; } catch (e) {}
+    renderSubs();
+    startLine(0, true);
+    startLoop();
+    if (!el.__v1612obs) {
+      el.__v1612obs = 1;
+      try {
+        var mo = new MutationObserver(function () { if (!el.classList.contains('show')) stopAll(); });
+        mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+      } catch (e) {}
+    }
+  }
+  function saveQuote() {
+    if (!P.film) return;
+    var f = P.film, l = f.lines[P.idx];
+    var has = D.cards.some(function (x) { return x.hz === l.h && x.film === f.id; });
+    if (has) { toast('이미 저장한 명대사예요', 1800); return; }
+    D.cards.unshift({ hz: l.h, py: l.p, ko: l.k, film: f.id, filmKo: f.hz + ' · ' + f.ko, at: Date.now() });
+    if (D.cards.length > 30) D.cards.length = 30;
+    save();
+    renderSubs();
+    toast('📌 명대사 카드에 저장했어요', 2000);
+    try { if (window.Sound && Sound.coin) Sound.coin(); } catch (e) {}
+  }
+
+  /* =================================================================
+     9) 매점 모달
+     ================================================================= */
+  function openStore() {
+    css();
+    var el = V16.modal('v1612Store', '🍿 小卖部', '真实影院 매점 · 팝콘·콜라·나초 주문');
+    var sh = el.querySelector('.sheet');
+    if (sh) sh.classList.add('v1612-sheet');
+    var body = V16.bodyOf(el);
+    if (!body) return;
+    var cards = SNACKS.map(function (s) {
+      return '<button type="button" class="v1612-snack" data-snack="' + s.id + '">' +
+        '<span class="n">' + s.ic + ' ' + esc(s.name) + '</span>' +
+        '<span class="h">' + esc(s.hz) + '</span><span class="p">' + esc(s.py) + '</span>' +
+        '<span class="b"><i>🍜 +' + s.food + '</i><i>⚡ +' + s.energy + '</i><i>😊 +' + s.mood + '</i></span>' +
+        '<span class="price">' + s.price + ' G · 주문 点单</span></button>';
+    }).join('');
+    var me = { food: 66, energy: 72 };
+    try { var st = (window.V166 && V166.state) ? V166.state() : null; if (st && st.me) { me.food = st.me.food; me.energy = st.me.energy; } } catch (e) {}
+    body.innerHTML =
+      '<div class="v1612-store-head" id="v1612Stats">' +
+      '<span class="s">🍜 <b>' + Math.round(me.food) + '</b></span><span class="s">⚡ <b>' + Math.round(me.energy) + '</b></span>' +
+      '<span class="s">😊 <b>' + Math.round(D.mood) + '</b></span><span class="gold" id="v1612Gold">🪙 ' + goldNow() + 'G</span></div>' +
+      '<div class="v1612-menu">' + cards + '</div>' +
+      '<div class="v1612-receipt" id="v1612Receipt"></div>' +
+      '<div class="v1612-store-tip">메뉴를 누르면 바로 주문돼요. 중국어 주문 문장을 읽어 주고, 포만감·에너지·기분이 올라갑니다. 영화관 로비 카운터 앞에서도 열 수 있어요.</div>';
+    body.querySelectorAll('[data-snack]').forEach(function (b) {
+      b.onclick = function () { buySnack(b.getAttribute('data-snack')); };
+    });
+    V16.open(el);
+    try { var sc2 = el.querySelector('.sheet'); if (sc2) sc2.scrollTop = 0; } catch (e) {}
+    M.storeOpen = true;
+  }
+  function buySnack(id) {
+    var s = SNACK_MAP[id];
+    if (!s) return;
+    if (!spendGold(s.price)) {
+      toast('골드가 부족해요 · ' + s.price + 'G 필요 (지금 ' + goldNow() + 'G)', 2600);
+      try { if (window.Sound && Sound.wrong) Sound.wrong(); } catch (e) {}
+      return;
+    }
+    var fed = feedMe(s.food, s.energy);
+    D.mood = clamp(D.mood + s.mood, 0, 100);
+    D.orders += 1;
+    save();
+    try { if (window.Sound && Sound.coin) Sound.coin(); } catch (e) {}
+    sayLine({ h: s.order });
+    var rc = $('v1612Receipt');
+    if (rc) {
+      rc.classList.add('show');
+      rc.innerHTML = '<div class="r1">' + s.ic + ' ' + esc(s.hz) + ' <small style="font-size:10px;color:#b79b72">' + esc(s.py) + '</small></div>' +
+        '<div class="r2">주문 点单 · 我要…</div>' +
+        '<div class="r3">' + esc(s.order) + '<br><span style="color:#c9a877;font-size:10px">' + esc(s.opy) + '</span><br>' + esc(s.oko) + '</div>' +
+        '<div class="r4">🍜 포만감 +' + s.food + ' · ⚡ 에너지 +' + s.energy + ' · 😊 기분 +' + s.mood + (fed ? ' (현재 ' + fed.food + ' / ' + fed.energy + ')' : '') + ' · 🪙 -' + s.price + 'G</div>' +
+        '<div class="row"><button type="button" class="v1612-mini" data-again="' + s.id + '">🔊 주문 문장 다시 듣기</button></div>';
+      var ag = rc.querySelector('[data-again]');
+      if (ag) ag.onclick = function () { speakHz(s.order); };
+      try { rc.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+    var gEl = $('v1612Gold'); if (gEl) gEl.textContent = '🪙 ' + goldNow() + 'G';
+    var stEl = $('v1612Stats');
+    if (stEl) {
+      var me = { food: 66, energy: 72 };
+      try { var st = (window.V166 && V166.state) ? V166.state() : null; if (st && st.me) { me.food = st.me.food; me.energy = st.me.energy; } } catch (e) {}
+      stEl.innerHTML = '<span class="s">🍜 <b>' + Math.round(me.food) + '</b></span><span class="s">⚡ <b>' + Math.round(me.energy) + '</b></span>' +
+        '<span class="s">😊 <b>' + Math.round(D.mood) + '</b></span><span class="gold">🪙 ' + goldNow() + 'G</span>';
+    }
+    sayMsg('🍿 ' + s.hz, s.ko + ' · 포만감 +' + s.food + ' · 기분 +' + s.mood, 2600);
+    toast('🍿 ' + s.name + ' 주문 완료! 포만감 +' + s.food + ' · 기분 +' + s.mood, 2400);
+  }
+
+  /* =================================================================
+     10) 3D 건물 + 실내 + 좌석
+     ================================================================= */
+  function build() {
+    if (M.built) return true;
+    if (!V15 || !V14 || !V12 || !window.THREE) return false;
+    try {
+      var T = window.THREE;
+      var mat = V15.mat, emat = V15.emat, basic = V15.basic, box = V15.box, cyl = V15.cyl, tex = V15.tex, sign = V15.sign;
+      var goldM = emat(0x8a6a20, 0xf2c14e, 0.9);
+      var redM = mat(0x8f1f26, { roughness: .72 });
+      var darkM = mat(0x24100f, { roughness: .9 });
+      var carpetM = mat(0x6a1119, { roughness: .95 });
+
+      var built = V15.shop({
+        id: 'cinema', name: '真实影院', cn: 'REAL CINEMA · 中国电影',
+        x0: C.x0, x1: C.x1, z0: C.z0, z1: C.z1, h: C.h, side: 's', at: DOOR.at, doorW: DOOR.w,
+        colors: {
+          wall: 0x6b1d23, trim: 0x2a1214, sign: 0x2a0b0e, accent: 0xf2c14e,
+          glass: 0xffd9a0, inner: 0x4a1c22, ceil: 0x1d1013, pad: 0x8a2028, door: 0x7a1820
+        },
+        floor: 'concrete',
+        enter: { msg: '🎬 真实影院 입장', sub: '중국 영화 상영관 · 中国电影院' },
+        props: interiorProps
+      });
+      if (!built || !built.group) return false;
+      M.room = built.room;
+      cutDoor(built.group);
+      clearSite();
+      exterior(built.group, mat, emat, basic, box, cyl, tex, sign);
+      seatsAndScreen(built.group);
+      addHits(built.group);
+      addMenuEntries();
+      wrapZone();
+      M.builtAt = Date.now();
+      M.built = true;
+      M.ready = true;
+      return true;
+    } catch (e) {
+      E('build:' + e.message);
+      return false;
+    }
+  }
+
+  /* V15.shop 이 그린 앞면 '통벽'을 지우고 진짜 문 구멍을 낸다 */
+  function cutDoor(g) {
+    try {
+      var T = window.THREE;
+      var W = C.x1 - C.x0 + 0.36;
+      g.traverse(function (o) {
+        if (!o.isMesh || !o.geometry || o.geometry.type !== 'BoxGeometry') return;
+        var p = o.geometry.parameters || {};
+        if (Math.abs((p.width || 0) - W) > 0.3) return;
+        if (Math.abs((p.height || 0) - C.h) > 0.3) return;
+        if ((p.depth || 0) > 0.4) return;
+        var wp = new T.Vector3();
+        o.getWorldPosition(wp);
+        if (Math.abs(wp.z - (C.z0 - 0.18)) < 0.5) o.visible = false;
+      });
+      var wallM = V15.mat(0x6b1d23, { roughness: .9 });
+      var z = C.z0 - 0.18, half = DOOR.w / 2 + 0.06;
+      var xL = C.x0 - 0.18, xR = C.x1 + 0.18;
+      var lw = (CX - half) - xL, rw = xR - (CX + half);
+      if (lw > 0.1) g.add(V15.box(lw, C.h, 0.22, wallM, xL + lw / 2, C.h / 2, z));
+      if (rw > 0.1) g.add(V15.box(rw, C.h, 0.22, wallM, xR - rw / 2, C.h / 2, z));
+      g.add(V15.box(half * 2, C.h - 2.95, 0.22, wallM, CX, 2.95 + (C.h - 2.95) / 2, z));
+      var goldM = V15.emat(0x8a6a20, 0xf2c14e, 1.0);
+      g.add(V15.box(0.16, 3.0, 0.28, goldM, CX - half, 1.5, z - 0.04));
+      g.add(V15.box(0.16, 3.0, 0.28, goldM, CX + half, 1.5, z - 0.04));
+      g.add(V15.box(half * 2 + 0.16, 0.16, 0.28, goldM, CX, 3.02, z - 0.04));
+    } catch (e) { E('cutDoor:' + e.message); }
+  }
+
+  /* 공사 전 이 자리에 있던 가로수·가로등·소품을 치운다 */
+  function clearSite(wide) {
+    var zLow = (wide === false) ? C.z0 - 1.0 : C.z0 - 8.4;
+    try {
+      var T = window.THREE;
+      /* 인스턴스로 심어진 나무·가로등은 그 인스턴스만 0 크기로 */
+      scene.traverse(function (o) {
+        if (!o.isInstancedMesh || !o.visible) return;
+        var p = o;
+        while (p) { if (p.name && String(p.name).indexOf('cinema') >= 0) return; p = p.parent; }
+        var im = new T.Matrix4(), wm = new T.Matrix4(), lp = new T.Vector3(), lq = new T.Quaternion(), ls = new T.Vector3(), wp = new T.Vector3();
+        var changed = false;
+        try {
+          for (var i = 0; i < o.count; i++) {
+            o.getMatrixAt(i, im);
+            wm.multiplyMatrices(o.matrixWorld, im);
+            wm.decompose(wp, lq, ls);
+            if (wp.x > C.x0 - 1.6 && wp.x < C.x1 + 1.6 && wp.z > zLow && wp.z < C.z1 + 1.6 && wp.y < 6.2) {
+              im.decompose(lp, lq, ls);
+              ls.set(0.0001, 0.0001, 0.0001);
+              im.compose(lp, lq, ls);
+              o.setMatrixAt(i, im);
+              changed = true;
+            }
+          }
+          if (changed) o.instanceMatrix.needsUpdate = true;
+        } catch (e) {}
+      });
+      scene.traverse(function (o) {
+        if (!o.isMesh || !o.visible) return;
+        var p = o, i = 0;
+        while (p && i++ < 9) { if (p.name && String(p.name).indexOf('cinema') >= 0) return; p = p.parent; }
+        var b;
+        try { b = new T.Box3().setFromObject(o); } catch (e) { return; }
+        if (!isFinite(b.min.x)) return;
+        if (b.max.x - b.min.x > 18 || b.max.z - b.min.z > 18) return;
+        var mx = (b.min.x + b.max.x) / 2, mz = (b.min.z + b.max.z) / 2;
+        if (mx > C.x0 - 1.6 && mx < C.x1 + 1.6 && mz > zLow && mz < C.z1 + 1.6 && b.min.y < 8) o.visible = false;
+      });
+    } catch (e) { E('clear:' + e.message); }
+    try {
+      if (typeof obstacles !== 'undefined' && obstacles) {
+        for (var k = obstacles.length - 1; k >= 0; k--) {
+          var ob = obstacles[k];
+          if (ob && ob.x > C.x0 - 1.6 && ob.x < C.x1 + 1.6 && ob.z > zLow && ob.z < C.z1 + 1.6) obstacles.splice(k, 1);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function interiorProps(g, cx, cz, box, cyl, std, basic) {
+    if (!g) return;
+    var T = window.THREE;
+    var mat = V15.mat, emat = V15.emat, tex = V15.tex, sign = V15.sign;
+    var goldM = emat(0x8a6a20, 0xf2c14e, 0.9);
+    var darkM = mat(0x24100f, { roughness: .9 });
+    /* 붉은 카펫 */
+    var carpet = new T.Mesh(new T.PlaneGeometry(C.x1 - C.x0 - 0.7, C.z1 - C.z0 - 0.7),
+      mat(0x65101a, { roughness: .96 }));
+    carpet.rotation.x = -Math.PI / 2;
+    carpet.position.set(CX, 0.045, CZ);
+    g.add(carpet);
+    /* 카펫 양쪽 통로 금색 라인 */
+    [-1, 1].forEach(function (s2) {
+      g.add(V15.box(0.09, 0.012, C.z1 - C.z0 - 1.0, emat(0x7a5a18, 0xd8a63a, 0.3), CX + s2 * 6.05, 0.055, CZ));
+    });
+
+    /* 무대 */
+    g.add(box(12.4, 0.24, 1.5, mat(0x2a1014), CX, 0.12, SCR.z - 1.1));
+    g.add(box(12.6, 0.06, 1.6, emat(0x5a1418, 0xd8323a, 0.35), CX, 0.25, SCR.z - 1.1));
+
+    /* 스크린 프레임 */
+    g.add(box(SCR.w + 0.7, SCR.h + 0.7, 0.26, darkM, SCR.x, SCR.y, SCR.z + 0.1));
+    var screenTex = tex(1024, 424, function (c, w, h) {
+      var gr = c.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#1b0b0e'); gr.addColorStop(0.5, '#3a1218'); gr.addColorStop(1, '#12080a');
+      c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      c.textAlign = 'center';
+      c.shadowColor = 'rgba(242,193,78,.8)'; c.shadowBlur = 28;
+      c.fillStyle = '#f7d79a'; c.font = '900 ' + Math.round(h * 0.17) + 'px "Noto Sans CJK KR",sans-serif';
+      c.fillText('真实影院', w / 2, h * 0.34);
+      c.shadowBlur = 10;
+      c.fillStyle = '#ffe9c0'; c.font = '700 ' + Math.round(h * 0.075) + 'px "Noto Sans CJK KR",sans-serif';
+      c.fillText('今日上映 · 中国电影', w / 2, h * 0.52);
+      c.font = '700 ' + Math.round(h * 0.062) + 'px "Noto Sans CJK KR",sans-serif';
+      c.fillStyle = 'rgba(255,230,190,.9)';
+      c.fillText('那年夏天 · 剑影 · 一碗面 · 上海午夜 · 熊猫 · 回家', w / 2, h * 0.68);
+      c.fillStyle = 'rgba(242,193,78,.55)'; c.fillRect(w * 0.26, h * 0.78, w * 0.48, 2);
+      c.fillStyle = 'rgba(255,236,200,.45)'; c.font = '600 ' + Math.round(h * 0.038) + 'px "Noto Sans CJK KR",sans-serif';
+      c.fillText('REAL CINEMA · SCREEN 1 · 24 SEATS', w / 2, h * 0.87);
+    });
+    var screen = new T.Mesh(new T.PlaneGeometry(SCR.w, SCR.h), new T.MeshBasicMaterial({ map: screenTex }));
+    screen.position.set(SCR.x, SCR.y, SCR.z - 0.14);
+    screen.rotation.y = Math.PI;
+    g.add(screen);
+    /* 스크린 위 조명 */
+    g.add(box(SCR.w + 0.2, 0.08, 0.08, emat(0xffe0a0, 0xffc14d, 0.8), SCR.x, SCR.y + SCR.h / 2 + 0.45, SCR.z - 0.15));
+
+    /* 좌우 커튼 */
+    [-1, 1].forEach(function (s) {
+      var x = CX + s * (SCR.w / 2 + 0.55);
+      for (var i = 0; i < 7; i++) {
+        g.add(box(0.28, SCR.h + 0.5, 0.34, mat(0x5e0f16, { roughness: .95 }), x + s * (i % 2) * 0.16, SCR.y, SCR.z - 0.4 - i * 0.02));
+      }
+      g.add(box(0.5, SCR.h + 0.9, 0.5, emat(0x5e0f16, 0xd8323a, 0.18), x + s * 0.35, SCR.y, SCR.z - 0.2));
+    });
+
+    /* 로비 샹들리에 · 천장 조명 */
+    try {
+      var chY = 6.45;
+      var lamp = new T.Mesh(new T.PlaneGeometry(8.4, 3.2), basic(0xffe6b8, { transparent: true, opacity: .5 }));
+      lamp.rotation.x = Math.PI / 2; lamp.position.set(CX, chY, 55.4); g.add(lamp);
+      g.add(cyl(0.035, 0.035, 1.15, mat(0x8a6a20, { metalness: .6 }), CX, 5.9, 55.4, 8));
+      for (var ci = 0; ci < 6; ci++) {
+        var a = ci / 6 * Math.PI * 2;
+        g.add(new T.Mesh(new T.SphereGeometry(0.09, 6, 5), emat(0xfff2cc, 0xffd98a, 1.1)).translateX(CX + Math.cos(a) * 0.55).translateY(5.35).translateZ(55.4 + Math.sin(a) * 0.55));
+      }
+      g.add(box(0.7, 0.1, 0.7, emat(0x8a6a20, 0xf2c14e, .65), CX, 5.32, 55.4));
+      /* 로비 벽 금색 걸레받이 */
+      var halfD = DOOR.w / 2 + 0.25;
+      g.add(box((CX - halfD) - (C.x0 + 0.6), 0.07, 0.06, emat(0x7a5a18, 0xc9962f, .35), (C.x0 + 0.6 + CX - halfD) / 2, 1.15, C.z0 + 0.52));
+      g.add(box((C.x1 - 0.6) - (CX + halfD), 0.07, 0.06, emat(0x7a5a18, 0xc9962f, .35), (CX + halfD + C.x1 - 0.6) / 2, 1.15, C.z0 + 0.52));
+      g.add(box(0.06, 0.07, 3.6, emat(0x7a5a18, 0xc9962f, .35), C.x0 + 0.58, 1.15, 55.4));
+      g.add(box(0.06, 0.07, 3.6, emat(0x7a5a18, 0xc9962f, .35), C.x1 - 0.58, 1.15, 55.4));
+    } catch (e) {}
+    /* 로비 → 상영관 안내 */
+    var lobbySign = sign(3.4, 0.7, [
+      { t: '🎟️ 售票处 · 매표소  →', c: '#ffe9c0', s: .38 },
+      { t: '小卖部 · 매점  ←', c: '#e8b24a', s: .3 }
+    ], { bg: '#260d10', borderColor: '#c9962f' });
+    lobbySign.position.set(CX, 3.45, C.z0 + 0.9);
+    lobbySign.rotation.y = 0;
+    g.add(lobbySign);
+    /* 상영관 벽등 · 천장 간접조명 */
+    [-1, 1].forEach(function (s) {
+      for (var k = 0; k < 4; k++) {
+        g.add(box(0.16, 0.34, 0.14, emat(0xffe6b0, 0xffc14d, .75), CX + s * 7.0, 2.9, 57.6 + k * 2.1));
+      }
+      g.add(box(0.14, 0.07, 9.6, emat(0xffe0a0, 0xffc14d, .55), CX + s * 4.6, 6.32, 59.8));
+    });
+
+    /* 매표소 부스 (동쪽) */
+    var boothX = 63.6, boothZ = 55.3;
+    g.add(box(3.0, 1.15, 1.0, mat(0x3a1a1e), boothX, 0.58, boothZ));
+    g.add(box(3.2, 0.08, 1.15, goldM, boothX, 1.19, boothZ));
+    g.add(box(2.2, 1.5, 0.1, new T.MeshStandardMaterial({ color: 0x9fd8e8, transparent: true, opacity: .38, roughness: .1 }), boothX, 1.95, boothZ - 0.42));
+    g.add(box(2.4, 0.12, 0.18, emat(0xffe0a0, 0xffc14d, 0.6), boothX, 2.75, boothZ - 0.42));
+    var tkSign = sign(2.2, 0.55, [{ t: '🎟️ 售票处 TICKETS', c: '#ffe9c0', s: .4 }], { bg: '#2a0d10', borderColor: '#c9962f' });
+    tkSign.position.set(boothX, 3.15, boothZ - 0.44);
+    g.add(tkSign);
+
+    /* 매점 카운터 (서쪽) — 3D 小卖部 */
+    var wx = 52.75, wz = COUNTER.z;
+    g.add(box(3.9, 1.06, 1.05, mat(0x3a1a1e), wx + 0.9, 0.53, wz));
+    g.add(box(4.05, 0.09, 1.2, goldM, wx + 0.9, 1.11, wz));
+    /* 유리 진열장 */
+    g.add(box(2.4, 0.62, 0.86, new T.MeshStandardMaterial({ color: 0xbfe8f4, transparent: true, opacity: .3, roughness: .05 }), wx + 0.9, 1.44, wz));
+    for (var i = 0; i < 9; i++) {
+      var pcorn = new T.Mesh(new T.SphereGeometry(0.075, 7, 5), mat(i % 2 ? 0xffd9a0 : 0xf7e6c4));
+      pcorn.position.set(wx + 0.15 + (i % 4) * 0.34, 1.3 + Math.floor(i / 4) * 0.12, wz - 0.2 + (i % 2) * 0.16);
+      g.add(pcorn);
+    }
+    /* 팝콘 기계 */
+    g.add(box(0.95, 1.05, 0.72, mat(0xd8323a), wx - 0.5, 1.55, wz - 0.05));
+    g.add(box(0.8, 0.4, 0.6, new T.MeshStandardMaterial({ color: 0xfff7e0, transparent: true, opacity: .55, roughness: .1 }), wx - 0.5, 1.9, wz - 0.05));
+    g.add(box(0.9, 0.08, 0.66, goldM, wx - 0.5, 2.14, wz - 0.05));
+    /* 음료 디스펜서 */
+    g.add(box(0.9, 1.3, 0.6, mat(0x1f2a34), wx + 2.5, 1.6, wz - 0.1));
+    [0xd8323a, 0xf2c14e, 0x5aa9e6].forEach(function (col, k) {
+      g.add(box(0.16, 0.3, 0.1, emat(col, col, .6), wx + 2.25 + k * 0.25, 1.95, wz - 0.42));
+    });
+    /* 메뉴 보드 (벽) */
+    var menuTex = tex(620, 420, function (c, w, h) {
+      c.fillStyle = '#1d0b0e'; c.fillRect(0, 0, w, h);
+      c.strokeStyle = '#c9962f'; c.lineWidth = 8; c.strokeRect(10, 10, w - 20, h - 20);
+      c.textAlign = 'center'; c.fillStyle = '#f7d79a'; c.font = '900 54px "Noto Sans CJK KR",sans-serif';
+      c.fillText('小卖部 · 菜单', w / 2, 78);
+      c.font = '700 34px "Noto Sans CJK KR",sans-serif';
+      c.textAlign = 'left';
+      SNACKS.forEach(function (s, i) {
+        var y = 148 + i * 44;
+        c.fillStyle = '#ffe9c0'; c.fillText(s.hz, 42, y);
+        c.textAlign = 'right'; c.fillStyle = '#e8b24a'; c.fillText(s.price + ' G', w - 42, y);
+        c.textAlign = 'left';
+      });
+    });
+    var menuMesh = new T.Mesh(new T.PlaneGeometry(3.4, 2.3), new T.MeshBasicMaterial({ map: menuTex }));
+    menuMesh.position.set(C.x0 + 0.62, 3.3, wz);
+    menuMesh.rotation.y = Math.PI / 2;
+    g.add(menuMesh);
+    /* 매점 간판 */
+    var martSign = sign(2.6, 0.62, [{ t: '🍿 小卖部 · 매점', c: '#ffe9c0', s: .42 }], { bg: '#2a0d10', borderColor: '#c9962f' });
+    martSign.position.set(wx + 0.9, 4.65, wz + 0.02);
+    martSign.rotation.y = Math.PI / 2;
+    g.add(martSign);
+
+    /* 카운터 앞면 사인 · 뒤쪽 진열 */
+    try {
+      var cs = sign(1.7, 0.42, [{ t: '🍿 小卖部 · 매점', c: '#ffe9c0', s: .4 }], { bg: '#2a0d10', borderColor: '#c9962f' });
+      cs.position.set(wx + 2.86, 0.72, wz);
+      cs.rotation.y = -Math.PI / 2;
+      g.add(cs);
+      for (var bxi = 0; bxi < 4; bxi++) {
+        for (var byi = 0; byi < 3; byi++) {
+          g.add(box(0.34, 0.3, 0.26, mat([0xe8543a, 0xf2c14e, 0x5aa9e6, 0x8ed081][(bxi + byi) % 4], { roughness: .7 }), wx - 0.9 + bxi * 0.42, 1.55 + byi * 0.36, wz - 0.72));
+        }
+      }
+    } catch (e) {}
+    /* 점원 */
+    try {
+      var clerk = V14.makeCrowd({
+        x: 53.25, z: wz + 0.95, name: '小美', yaw: Math.PI * 0.5,
+        shirt: 0x8a1f26, pants: 0x241416, skin: 0xf3d0ae, hair: 0x241a16
+      });
+      if (clerk && clerk.root) clerk.root.name = 'cinema-clerk';
+    } catch (e) { E('clerk:' + e.message); }
+    /* 매점 카운터 충돌 */
+    try { if (typeof addObstacle === 'function') { addObstacle(wx + 0.9, wz, 1.5); addObstacle(boothX, boothZ, 1.1); } } catch (e) {}
+  }
+
+  function seatsAndScreen(g) {
+    if (!g || seatsMade) return;
+    var T = window.THREE;
+    seatsMade = true;
+    var xs = [53.6, 55.15, 56.7, 58.25, 59.8, 61.35, 62.9, 64.45];
+    var rows = [62.55, 60.55, 58.55];
+    var red = new T.MeshStandardMaterial({ color: 0x9a1f26, roughness: .78, emissive: 0x3a0a0d, emissiveIntensity: .5 });
+    var redDark = new T.MeshStandardMaterial({ color: 0x6e1219, roughness: .8 });
+    var seatGeo = new T.BoxGeometry(0.86, 0.16, 0.72);
+    var backGeo = new T.BoxGeometry(0.86, 0.74, 0.16);
+    var armGeo = new T.BoxGeometry(0.09, 0.5, 0.74);
+    var base = new T.InstancedMesh(seatGeo, red, xs.length * rows.length);
+    var back = new T.InstancedMesh(backGeo, red, xs.length * rows.length);
+    var arms = new T.InstancedMesh(armGeo, redDark, xs.length * rows.length * 2);
+    var dummy = new T.Object3D();
+    var n = 0, a = 0;
+    rows.forEach(function (z, ri) {
+      xs.forEach(function (x, ci) {
+        var y = 0.46 + ri * 0.02;
+        dummy.position.set(x, y, z); dummy.rotation.set(0, 0, 0); dummy.updateMatrix(); base.setMatrixAt(n, dummy.matrix);
+        dummy.position.set(x, y + 0.42, z + 0.31); dummy.updateMatrix(); back.setMatrixAt(n, dummy.matrix);
+        [-0.47, 0.47].forEach(function (dx, k) {
+          dummy.position.set(x + dx, y + 0.2, z); dummy.updateMatrix(); arms.setMatrixAt(a++, dummy.matrix);
+        });
+        n++;
+        /* 좌석 등록 (착석 가능) */
+        try {
+          var id = 'cin' + ri + '_' + ci;
+          var label = '真实影院 ' + (['A', 'B', 'C'][ri] || 'A') + '열 ' + (ci + 1) + '번';
+          registerSeat(id, 'cinema', x, z, Math.PI, label, false);
+          var hit = new T.Mesh(new T.BoxGeometry(0.9, 1.1, 0.85),
+            new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+          hit.position.set(x, 0.55, z);
+          hit.userData.seatId = id;
+          g.add(hit);
+          try { seatHits.push(hit); } catch (e2) {}
+          seatList.push({ id: id, x: x, z: z, row: ri, col: ci });
+        } catch (e) { E('seat:' + e.message); }
+      });
+    });
+    base.instanceMatrix.needsUpdate = true; back.instanceMatrix.needsUpdate = true; arms.instanceMatrix.needsUpdate = true;
+    g.add(base, back, arms);
+    /* 좌석 번호 조명 (통로) */
+    try {
+      [-1, 1].forEach(function (s) {
+        for (var r = 0; r < rows.length; r++) {
+          g.add(V15.box(0.12, 0.08, 0.12, V15.emat(0xf2c14e, 0xf2c14e, .9), CX + s * 7.05, 0.35, rows[r]));
+        }
+      });
+    } catch (e) {}
+    M.seats = seatList.length;
+  }
+
+  function exterior(g, mat, emat, basic, box, cyl, tex, sign) {
+    if (!g) return;
+    var T = window.THREE;
+    var goldM = emat(0x8a6a20, 0xf2c14e, 1.0);
+    /* ---- 앞 광장 (포장) ---- */
+    try {
+      var paveTex = tex(256, 256, function (c, w, h) {
+        c.fillStyle = '#8f8578'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2;
+        for (var x = 0; x <= w; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+        for (var y = 0; y <= h; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+        c.strokeStyle = 'rgba(242,193,78,.35)'; c.lineWidth = 6;
+        c.strokeRect(6, 6, w - 12, h - 12);
+      });
+      var pave = new T.Mesh(new T.PlaneGeometry(24, 11),
+        new T.MeshStandardMaterial({ map: paveTex, roughness: .95, color: 0xd8d0c0 }));
+      pave.rotation.x = -Math.PI / 2;
+      pave.position.set(CX, 0.025, C.z0 - 5.6);
+      g.add(pave);
+      var trim = new T.Mesh(new T.PlaneGeometry(24.4, 0.24), emat(0x8a6a20, 0xc9962f, .5));
+      trim.rotation.x = -Math.PI / 2; trim.position.set(CX, 0.032, C.z0 - 0.7); g.add(trim);
+      var star = new T.Mesh(new T.RingGeometry(1.15, 1.35, 5), emat(0x8a6a20, 0xf2c14e, .55));
+      star.rotation.x = -Math.PI / 2; star.position.set(CX, 0.035, C.z0 - 5.4); g.add(star);
+    } catch (e) {}
+    /* ---- 파사드 장식 : 기둥 · 금색 띠 · 벽등 ---- */
+    try {
+      for (var px = -7; px <= 7; px += 2.8) {
+        g.add(box(0.34, C.h, 0.3, mat(0x7a2229, { roughness: .85 }), CX + px, C.h / 2, C.z0 - 0.22));
+        g.add(box(0.44, 0.12, 0.34, goldM, CX + px, C.h - 0.1, C.z0 - 0.24));
+      }
+      g.add(box(C.x1 - C.x0 + 0.2, 0.2, 0.26, goldM, CX, 6.35, C.z0 - 0.25));
+      [-4.6, -2.3, 2.3, 4.6].forEach(function (dx) {
+        g.add(box(0.18, 0.42, 0.16, emat(0xffe9c0, 0xffd98a, .9), CX + dx, 3.35, C.z0 - 0.32));
+        var halo = new T.Mesh(new T.CircleGeometry(0.42, 12), basic(0xffd98a, { transparent: true, opacity: .12, depthWrite: false }));
+        halo.position.set(CX + dx, 3.35, C.z0 - 0.35); halo.rotation.y = Math.PI; g.add(halo);
+      });
+    } catch (e) {}
+    /* 입구 캐노피 */
+    g.add(box(7.6, 0.16, 2.8, mat(0x3a1216), CX, 3.85, C.z0 - 1.4));
+    g.add(box(7.8, 0.08, 3.0, goldM, CX, 3.75, C.z0 - 1.4));
+    /* 전구 줄 */
+    for (var i = 0; i < 11; i++) {
+      var x = CX - 3.5 + i * 0.7;
+      g.add(new T.Mesh(new T.SphereGeometry(0.075, 6, 5), emat(0xfff3c8, 0xffd98a, 1.1)).translateY(3.63).translateZ(C.z0 - 0.28).translateX(x));
+      g.add(new T.Mesh(new T.SphereGeometry(0.075, 6, 5), emat(0xfff3c8, 0xffd98a, 1.1)).translateY(3.63).translateZ(C.z0 - 2.55).translateX(x));
+    }
+    /* 마퀴 간판 — 캐노피 바로 위 */
+    var marq = sign(7.2, 1.24, [
+      { t: '真实影院', c: '#ffe9c0', s: .44, glow: '#f2c14e', y: .3 },
+      { t: 'REAL CINEMA · 中国电影馆', c: '#e8b24a', s: .15, y: .62 },
+      { t: '今日上映 6 部 · 오늘 상영 6편', c: '#ffd9a0', s: .14, y: .81 }
+    ], { bg: '#250a0d', borderColor: '#f2c14e' });
+    marq.position.set(CX, 5.42, C.z0 - 0.42);
+    marq.rotation.y = Math.PI;
+    g.add(marq);
+    /* 세로 네온 「电影」 */
+    try {
+      var vt = tex(160, 520, function (c, w, h) {
+        c.fillStyle = '#1c0608'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(242,193,78,.8)'; c.lineWidth = 5; c.strokeRect(6, 6, w - 12, h - 12);
+        c.textAlign = 'center'; c.fillStyle = '#ffd9a0'; c.shadowColor = '#ff3a4a'; c.shadowBlur = 18;
+        c.font = '900 62px "Noto Sans CJK KR",sans-serif';
+        ['电', '影', '院'].forEach(function (ch, i) { c.fillText(ch, w / 2, 105 + i * 135); });
+      });
+      var vs = new T.Mesh(new T.PlaneGeometry(0.86, 2.9), new T.MeshBasicMaterial({ map: vt }));
+      vs.position.set(CX - 5.0, 3.6, C.z0 - 0.33); vs.rotation.y = Math.PI; g.add(vs);
+      var vs2 = vs.clone(); vs2.position.set(CX + 5.0, 3.6, C.z0 - 0.33); g.add(vs2);
+    } catch (e) {}
+    /* 세로 네온 */
+    [-1, 1].forEach(function (s) {
+      g.add(box(0.12, 3.6, 0.12, emat(0xff4a5a, 0xff2f4a, 1.2), CX + s * 4.4, 2.6, C.z0 - 0.18));
+      g.add(box(0.12, 3.6, 0.12, emat(0xf2c14e, 0xf2c14e, 1.0), CX + s * 7.2, 2.6, C.z0 - 0.18));
+    });
+    /* 영화 포스터 라이트박스 2개 */
+    [FILMS[0], FILMS[1]].forEach(function (f, k) {
+      var pTex = tex(300, 440, function (c, w, h) {
+        var gr = c.createLinearGradient(0, 0, w, h);
+        gr.addColorStop(0, f.c1); gr.addColorStop(1, f.c2);
+        c.fillStyle = gr; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(255,240,200,.7)'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, h - 20);
+        c.textAlign = 'center'; c.fillStyle = f.ink;
+        c.font = '900 54px "Noto Sans CJK KR",sans-serif';
+        c.fillText(f.hz.slice(0, 3), w / 2, 150);
+        c.fillText(f.hz.slice(3), w / 2, 220);
+        c.font = '700 26px "Noto Sans CJK KR",sans-serif';
+        c.fillText(f.ko, w / 2, 330);
+        c.font = '600 18px "Noto Sans CJK KR",sans-serif';
+        c.fillStyle = 'rgba(255,245,220,.8)';
+        c.fillText('NOW SHOWING', w / 2, 380);
+      });
+      g.add(box(1.7, 2.45, 0.1, goldM, CX + (k ? 3.0 : -3.0), 2.2, C.z0 - 0.27));
+      var pl = new T.Mesh(new T.PlaneGeometry(1.55, 2.3), new T.MeshBasicMaterial({ map: pTex }));
+      pl.position.set(CX + (k ? 3.0 : -3.0), 2.2, C.z0 - 0.34);
+      pl.rotation.y = Math.PI;
+      g.add(pl);
+    });
+    /* 레드 카펫 */
+    var carpet = new T.Mesh(new T.PlaneGeometry(4.2, 7.6), mat(0x7a141d, { roughness: .96 }));
+    carpet.rotation.x = -Math.PI / 2;
+    carpet.position.set(CX, 0.03, C.z0 - 3.9);
+    g.add(carpet);
+    g.add(box(0.08, 0.02, 7.6, emat(0xc9962f, 0xc9962f, .5), CX - 2.1, 0.045, C.z0 - 3.9));
+    g.add(box(0.08, 0.02, 7.6, emat(0xc9962f, 0xc9962f, .5), CX + 2.1, 0.045, C.z0 - 3.9));
+    /* 문 앞 로프 스탠드 */
+    [-2.7, 2.7].forEach(function (dx) {
+      g.add(cyl(0.06, 0.07, 0.95, mat(0x8a6a20, { metalness: .6 }), CX + dx, 0.47, C.z0 - 3.4, 8));
+      g.add(cyl(0.1, 0.1, 0.06, goldM, CX + dx, 0.96, C.z0 - 3.4, 10));
+    });
+    /* 좌우 영화 포스터 (빈 벽 채우기) */
+    try {
+      [FILMS[2], FILMS[3]].forEach(function (f, k) {
+        var pT = tex(260, 380, function (c, w, h) {
+          var gr = c.createLinearGradient(0, 0, w, h);
+          gr.addColorStop(0, f.c1); gr.addColorStop(1, f.c2);
+          c.fillStyle = gr; c.fillRect(0, 0, w, h);
+          c.strokeStyle = 'rgba(255,240,200,.6)'; c.lineWidth = 5; c.strokeRect(8, 8, w - 16, h - 16);
+          c.textAlign = 'center'; c.fillStyle = f.ink;
+          c.font = '900 44px "Noto Sans CJK KR",sans-serif';
+          c.fillText(f.hz, w / 2, 120);
+          c.font = '700 20px "Noto Sans CJK KR",sans-serif';
+          c.fillText(f.ko, w / 2, 175);
+          c.font = '600 15px "Noto Sans CJK KR",sans-serif';
+          c.fillStyle = 'rgba(255,245,220,.75)';
+          c.fillText('NOW SHOWING', w / 2, 300);
+        });
+        var side = k ? 1 : -1;
+        var px2 = CX + side * 6.4;
+        g.add(box(1.4, 2.25, 0.1, mat(0x2a1214), px2, 2.15, C.z0 - 0.26));
+        var pm = new T.Mesh(new T.PlaneGeometry(1.25, 2.1), new T.MeshBasicMaterial({ map: pT }));
+        pm.position.set(px2, 2.15, C.z0 - 0.33); pm.rotation.y = Math.PI; g.add(pm);
+      });
+    } catch (e) {}
+    /* 문 안쪽 환한 로비 빛 */
+    try {
+      var glow = new T.Mesh(new T.PlaneGeometry(3.0, 2.9), basic(0xffdca0, { transparent: true, opacity: .18, depthWrite: false }));
+      glow.position.set(CX, 1.9, C.z0 + 0.55); g.add(glow);
+      g.add(box(3.1, 0.1, 0.1, goldM, CX, 3.02, C.z0 - 0.2));
+    } catch (e) {}
+    /* 옥상 네온 */
+    var roofNeon = sign(6.8, 0.8, [{ t: '🎬 真实影院 · CINEMA', c: '#ffe9c0', s: .42, glow: '#ff5a4a' }], { bg: '#1a080a', borderColor: '#ff4a5a' });
+    roofNeon.position.set(CX, C.h + 0.38, C.z0 - 0.5);
+    roofNeon.rotation.y = Math.PI;
+    g.add(roofNeon);
+    /* 큰 팝콘 조형 (옥상) */
+    try {
+      var pc = new T.Mesh(new T.CylinderGeometry(0.55, 0.35, 0.9, 12), mat(0xf7f0e0));
+      pc.position.set(CX + 4.6, C.h + 1.0, C.z0 + 1.6);
+      g.add(pc);
+      for (var k = 0; k < 9; k++) {
+        var s = new T.Mesh(new T.SphereGeometry(0.2, 8, 6), emat(0xffe9b0, 0xffd27a, .5));
+        s.position.set(CX + 4.6 + Math.cos(k) * 0.38, C.h + 1.5 + Math.sin(k * 2) * 0.16, C.z0 + 1.6 + Math.sin(k) * 0.3);
+        g.add(s);
+      }
+    } catch (e) {}
+    /* 바깥 입구 조명 */
+    [-1, 1].forEach(function (s) {
+      g.add(cyl(0.12, 0.12, 0.08, emat(0xfff3c8, 0xffd98a, 1.0), CX + s * 2.2, 0.08, C.z0 - 3.0, 10));
+    });
+    M.extras = true;
+  }
+
+  function addHits(g) {
+    if (!g || !V12 || !V12.hit) return;
+    try {
+      var T = window.THREE;
+      /* 스크린 */
+      var sh = new T.Mesh(new T.BoxGeometry(SCR.w + 0.6, SCR.h + 0.6, 0.4),
+        new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      sh.position.set(SCR.x, SCR.y, SCR.z - 0.45);
+      g.add(sh);
+      V12.hit(sh, 'v1612:films');
+      V12.tapHandlers['v1612:films'] = function () { openFilms('films'); };
+      /* 매점 카운터 */
+      var mh = new T.Mesh(new T.BoxGeometry(4.2, 2.2, 1.6),
+        new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      mh.position.set(COUNTER.x + 0.9, 1.1, COUNTER.z);
+      g.add(mh);
+      V12.hit(mh, 'v1612:store');
+      V12.tapHandlers['v1612:store'] = function () { openStore(); };
+      /* 매표소 */
+      var th = new T.Mesh(new T.BoxGeometry(3.2, 2.0, 1.4),
+        new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      th.position.set(63.6, 1.0, 55.3);
+      g.add(th);
+      V12.hit(th, 'v1612:films');
+    } catch (e) { E('hits:' + e.message); }
+  }
+
+  /* =================================================================
+     11) 메뉴 · 워프 · 구역 이름 · 매점 근접 바
+     ================================================================= */
+  function addMenuEntries() {
+    try {
+      var warp = $('warpList');
+      if (warp && !warp.__v1612) {
+        warp.__v1612 = 1;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'wp-opt';
+        b.innerHTML = '<span class="wp-ic">🎬</span><span class="wp-tx"><b>중국 영화관</b><small>真实影院 · 상영관·매점</small></span>';
+        b.onclick = function () {
+          try { V13.teleport(59, 56.2, 0, Math.PI); } catch (e) {}
+          try { if (window.Warp && Warp.toggle(false)) {} } catch (e) {}
+          try { var w = $('warpMenu'); if (w) w.classList.remove('show'); } catch (e) {}
+          sayMsg('🎬 真实影院', '중국 영화관 · 매표소와 매점이 있어요', 2600);
+        };
+        warp.insertBefore(b, warp.firstChild);
+      }
+      var more = $('moreSheet');
+      if (more && !more.__v1612) {
+        more.__v1612 = 1;
+        var m = document.createElement('button');
+        m.type = 'button';
+        m.innerHTML = '<span aria-hidden="true">🎬</span> 중국 영화관 · 真实影院';
+        m.onclick = function () {
+          more.classList.remove('show');
+          try { openFilms('films'); } catch (e) {}
+        };
+        try { more.insertBefore(m, more.children[1] || null); } catch (e) { more.appendChild(m); }
+      }
+    } catch (e) { E('menu:' + e.message); }
+  }
+  function wrapZone() {
+    try {
+      if (!V15 || !V15.zoneOverride || V15.zoneOverride.__v1612) return;
+      var prev = V15.zoneOverride;
+      var fn = function (x, z) {
+        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 7.6 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
+        return prev ? prev(x, z) : '';
+      };
+      fn.__v1612 = true;
+      V15.zoneOverride = fn;
+    } catch (e) { E('zone:' + e.message); }
+  }
+  function hookZoneName() {
+    try {
+      if (!window.V10 || typeof V10.zoneName !== 'function' || V10.zoneName.__v1612) return;
+      var prev = V10.zoneName;
+      var fn = function (x, z) {
+        if (x > C.x0 - 3.2 && x < C.x1 + 3.2 && z > C.z0 - 7.6 && z < C.z1 + 0.4) return '真实影院 · 중국 영화관';
+        return prev(x, z);
+      };
+      fn.__v1612 = true;
+      V10.zoneName = fn;
+    } catch (e) { E('zoneName:' + e.message); }
+  }
+  function ensureBar() {
+    var bar = $('v1612MartBar');
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'v1612MartBar';
+    bar.innerHTML = '<span class="mb-ic">🍿</span><span class="mb-tx"><b>小卖部 · 매점</b><small>팝콘 · 콜라 · 나초 · 흑당밀크티</small></span><button type="button">주문하기</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('button').onclick = function () { openStore(); };
+    return bar;
+  }
+  var lastNear = 0;
+  function watchMart() {
+    var now = performance.now();
+    if (now - lastNear < 320) return;
+    lastNear = now;
+    try {
+      if (typeof Player === 'undefined' || !Player || !Player.pos) return;
+      var d = Math.hypot(Player.pos.x - (COUNTER.x + 0.9), Player.pos.z - COUNTER.z);
+      var inRoom = Player.pos.x > C.x0 && Player.pos.x < C.x1 && Player.pos.z > C.z0 && Player.pos.z < C.z1;
+      var bar = ensureBar();
+      var busy = document.body.classList.contains('modal-open');
+      if (d < 3.4 && inRoom && !busy) bar.classList.add('show');
+      else bar.classList.remove('show');
+      /* 다가가면 한 번은 매점 창이 저절로 열린다 */
+      if (d < 1.7 && inRoom && !busy && !M.autoOpenLatch) {
+        M.autoOpenLatch = true;
+        openStore();
+      } else if (d > 3.6) M.autoOpenLatch = false;
+    } catch (e) {}
+  }
+
+  /* =================================================================
+     11.5) 벽 충돌 — V15 상점 벽은 구 월드에서 충돌에 안 잡히므로
+           영화관만 확실히 막는다 (문·실내는 통과)
+     ================================================================= */
+  function cinemaWalkable(x, z) {
+    if (x > C.x0 - 0.45 && x < C.x1 + 0.45 && z > C.z0 - 0.45 && z < C.z1 + 0.45) {
+      if (x > C.x0 + 0.55 && x < C.x1 - 0.55 && z > C.z0 + 0.55 && z < C.z1 - 0.55) return true;
+      if (Math.abs(x - CX) < 1.25 && z > C.z0 - 1.3 && z < C.z0 + 0.95) return true;
+      return false;
+    }
+    return null;
+  }
+  function installWalkGuard() {
+    try {
+      if (!V13 || typeof V13.walkable !== 'function' || V13.walkable.__v1612) return;
+      var w = V13.walkable;
+      var fn = function (x, z) { var r = cinemaWalkable(x, z); return r === null ? w(x, z) : r; };
+      fn.__v1612 = true;
+      V13.walkable = fn;
+    } catch (e) { E('walkGuard:' + e.message); }
+  }
+  function installCollisionGuard() {
+    try {
+      if (typeof window.resolveCollision !== 'function' || window.resolveCollision.__v1612) return;
+      var c = window.resolveCollision;
+      var fn = function (p, pz, px) {
+        c(p, pz, px);
+        if (!p) return;
+        var r = cinemaWalkable(p.x, p.z);
+        if (r !== false) return;
+        if (typeof px === 'number' && cinemaWalkable(px, p.z) !== false) { p.x = px; if (cinemaWalkable(p.x, p.z) === false && typeof pz === 'number') p.z = pz; return; }
+        if (typeof pz === 'number' && cinemaWalkable(p.x, pz) !== false) { p.z = pz; return; }
+        if (typeof px === 'number') p.x = px;
+        if (typeof pz === 'number') p.z = pz;
+      };
+      fn.__v1612 = true;
+      window.resolveCollision = fn;
+    } catch (e) { E('collideGuard:' + e.message); }
+  }
+
+  /* =================================================================
+     12) 좌석 착석 → 상영관 / 카메라
+     ================================================================= */
+  function wrapSeat() {
+    try {
+      var U = (typeof UI !== 'undefined' && UI) ? UI : window.UI;
+      if (!U || U.__v1612) return;
+      var prev = U.onSeated;
+      U.onSeated = function (s) {
+        try { if (prev) prev.apply(this, arguments); } catch (e) {}
+        if (!s || s.kind !== 'cinema') return;
+        try {
+          var camZ = Math.min(s.pos.z + 1.0, SCR.z - 2.3);
+          Cam.lock = {
+            pos: new THREE.Vector3(s.pos.x, 2.0, camZ),
+            look: new THREE.Vector3(CX, 3.1, SCR.z - 0.8)
+          };
+        } catch (e2) {
+          try { if (window.Cam) { window.Cam.lock = { pos: new THREE.Vector3(s.pos.x, 2.0, Math.min(s.pos.z + 1.0, SCR.z - 2.3)), look: new THREE.Vector3(CX, 3.1, SCR.z - 0.8) }; } } catch (e3) {}
+        }
+        setTimeout(function () { try { openFilms('films'); } catch (e) {} }, 420);
+      };
+      U.__v1612 = true;
+    } catch (e) { E('seatHook:' + e.message); }
+  }
+
+  /* =================================================================
+     13) 부팅
+     ================================================================= */
+  function boot() {
+    try { css(); } catch (e) {}
+    try {
+      if (!build()) {
+        setTimeout(boot, 1200);
+        return;
+      }
+    } catch (e) { E('bootBuild:' + e.message); }
+    try { wrapSeat(); } catch (e) {}
+    try { installWalkGuard(); installCollisionGuard(); } catch (e) {}
+    try { hookZoneName(); } catch (e) {}
+    try { addMenuEntries(); } catch (e) {}
+    try { watchMart(); setInterval(watchMart, 420); } catch (e) {}
+    M.ready = true;
+  }
+  setTimeout(boot, 2500);
+  setInterval(function () {
+    try {
+      if (!M.built) build();
+      else {
+        addMenuEntries(); wrapZone(); wrapSeat(); installWalkGuard(); installCollisionGuard(); hookZoneName();
+        if (Date.now() - (M.lastClear || 0) > 8000) { M.lastClear = Date.now(); try { clearSite(false); } catch (e) {} }
+      }
+    } catch (e) {}
+  }, 5000);
+
+  /* =================================================================
+     14) 테스트용 공개 API
+     ================================================================= */
+  M.films = FILMS;
+  M.snacks = SNACKS;
+  M.open = openFilms;
+  M.openFilm = openFilm;
+  M.openStore = openStore;
+  M.buy = buySnack;
+  M.state = function () {
+    return {
+      built: !!M.built, ready: !!M.ready, seats: seatList.length, watched: D.watched,
+      cards: D.cards, mood: Math.round(D.mood), orders: D.orders, errors: M.errors.slice(0, 8),
+      player: P.film ? { film: P.film.id, idx: P.idx, playing: P.playing, sub: P.sub, fin: P.fin } : null,
+      pos: [C.x0, C.x1, C.z0, C.z1], counter: [COUNTER.x, COUNTER.z]
+    };
+  };
+  M.drawFrame = drawFrame;
+  M.startLine = startLine;
+  M.finish = finishFilm;
+  M.stop = stopAll;
+  M.remove = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1612CINEMA-END-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </body>
 </html>
