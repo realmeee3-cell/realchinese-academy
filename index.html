@@ -57803,28 +57803,28 @@ window.G14 = (function () {
 
         /* ---- 포차 기둥 4개 ---- */
         [[-0.98, 0.86], [0.98, 0.86], [-0.98, -0.62], [0.98, -0.62]].forEach(function (p) {
-          root.add(cyl(0.045, 0.05, 2.12, M2(woodDark, 0.85), p[0], 1.06, p[1], 8));
-          root.add(cyl(0.06, 0.06, 0.05, M2(gold, 0.45), p[0], 2.1, p[1], 8));
+          root.add(cyl(0.045, 0.05, 2.42, M2(woodDark, 0.85), p[0], 1.21, p[1], 8));
+          root.add(cyl(0.06, 0.06, 0.05, M2(gold, 0.45), p[0], 2.4, p[1], 8));
         });
 
         /* ---- 빨간 줄무늬 천막 ---- */
-        root.add(box(2.3, 0.05, 1.95, M2(redDark, 0.9), 0, 2.15, 0.12));
+        root.add(box(2.3, 0.05, 1.95, M2(redDark, 0.9), 0, 2.45, 0.12));
         for (let i = 0; i < 8; i++) {
-          root.add(box(0.29, 0.09, 1.97, M2(i % 2 ? cream : red, 0.8), -1.015 + i * 0.29, 2.2, 0.12));
+          root.add(box(0.29, 0.09, 1.97, M2(i % 2 ? cream : red, 0.8), -1.015 + i * 0.29, 2.5, 0.12));
         }
         /* 천막 앞 처마 · 줄무늬 발(幔) */
-        root.add(box(2.3, 0.06, 0.1, M2(redDark, 0.85), 0, 2.17, 1.1));
+        root.add(box(2.3, 0.06, 0.1, M2(redDark, 0.85), 0, 2.47, 1.1));
         for (let i = 0; i < 8; i++) {
-          root.add(box(0.28, 0.26, 0.045, M2(i % 2 ? cream : red, 0.82), -1.015 + i * 0.29, 2.0, 1.08));
+          root.add(box(0.28, 0.26, 0.045, M2(i % 2 ? cream : red, 0.82), -1.015 + i * 0.29, 2.3, 1.08));
         }
         /* 옆 발 */
         [-1.16, 1.16].forEach(function (x) {
-          root.add(box(0.05, 0.22, 1.93, M2(red, 0.85), x, 2.02, 0.12));
+          root.add(box(0.05, 0.22, 1.93, M2(red, 0.85), x, 2.32, 0.12));
         });
         /* 전구 줄 */
         for (let i = 0; i < 7; i++) {
           const b = new THREE.Mesh(new THREE.SphereGeometry(0.042, 6, 5), glow(i % 2 ? 0xffd88a : 0xfff3cf));
-          b.position.set(-0.87 + i * 0.29, 1.86, 1.03);
+          b.position.set(-0.87 + i * 0.29, 2.16, 1.03);
           root.add(b);
         }
 
@@ -57951,14 +57951,14 @@ window.G14 = (function () {
         /* ---- 붉은 등 ---- */
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), glow(0xff7a5a));
         lamp.scale.set(1, 0.85, 1);
-        lamp.position.set(-1.0, 1.86, 1.02);
+        lamp.position.set(-1.0, 2.16, 1.02);
         root.add(lamp);
-        root.add(cyl(0.012, 0.012, 0.16, M2(0x3a2620, 0.6), -1.0, 2.0, 1.02, 5));
+        root.add(cyl(0.012, 0.012, 0.16, M2(0x3a2620, 0.6), -1.0, 2.3, 1.02, 5));
 
         /* ---- 누르면 열리는 판 · 충돌 ---- */
-        const hit = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.5, 2.1),
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.7, 2.1),
           new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
-        hit.position.set(0, 1.28, 0.15);
+        hit.position.set(0, 1.35, 0.15);
         root.add(hit);
         V12.hit(hit, 'v1617:bungeo');
         V14.addSolid(PX - 1.2, PX + 1.2, PZ - 1.0, PZ + 0.95, 'v1617bungeo');
