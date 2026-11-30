@@ -57347,9 +57347,12 @@ window.G14 = (function () {
     var tabs = $('studyTabs');
     if (tabs && !$('tabG14')) {
       var b = document.createElement('button');
-      b.className = 'tab'; b.type = 'button'; b.id = 'tabG14'; b.textContent = '📘 HSK 종합 문법';
+      b.className = 'tab'; b.type = 'button'; b.id = 'tabG14'; b.textContent = '📘 HSK 문법';
+      b.title = 'HSK 종합 문법 55포인트 + 실전 40제';
       b.onclick = function (e) { e.stopPropagation(); closePanels(); open('book'); };
-      tabs.appendChild(b);
+      /* 두 번째 자리에 놓아 가로 스크롤 없이 바로 보이게 */
+      var ref = tabs.children[1] || null;
+      tabs.insertBefore(b, ref);
     }
     // ② 더보기 시트
     var more = $('moreSheet');
