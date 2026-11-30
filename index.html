@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-30-v16.13-winter" />
+<meta name="app-build" content="2026-11-30-v16.14-grammar" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2163,6 +2163,173 @@ body.modal-open #seatPrompt { display: none !important; }
 .v15-hsk-write textarea{width:100%;min-height:150px;border-radius:12px;border:1px solid rgba(94,80,62,.2);background:#fffdf7;padding:9px;font-size:12.5px;line-height:1.7;resize:vertical;font-family:inherit}
 .v15-hsk-model{margin-top:8px;padding:9px 11px;border-radius:12px;background:#f6f2e6;font-size:11.5px;line-height:1.8;white-space:pre-wrap}
 
+/* ---------- v16.14 📘 HSK 종합 문법 ---------- */
+.g14-sheet{width:min(640px,100%);height:min(760px,92vh);height:min(760px,92dvh);max-height:92vh;max-height:92dvh;
+  display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:26px}
+.g14-head{display:flex;align-items:center;gap:10px;padding:14px 10px 10px 18px;flex:0 0 auto;
+  border-bottom:1px solid rgba(94,80,62,.13);background:linear-gradient(160deg,#fffdf7,#f7ecd9)}
+.g14-tt{flex:1;min-width:0;font-family:var(--serif);font-size:15.5px;line-height:1.25;color:#2f2a23;letter-spacing:.01em}
+.g14-tt small{display:block;margin-top:3px;font-family:var(--sans);font-size:8.5px;letter-spacing:.13em;color:#9a8d79;font-weight:700}
+.g14-x{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:rgba(94,80,62,.07);
+  color:#6d6151;font-size:14px;display:grid;place-items:center}
+.g14-x:active{transform:scale(.94)}
+.g14-tabs{display:flex;align-items:center;gap:6px;padding:8px 12px;flex:0 0 auto;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid rgba(94,80,62,.1);background:#fffdf8}
+.g14-tabs::-webkit-scrollbar{display:none}
+.g14-tab{flex:0 0 auto;height:32px;padding:0 13px;border-radius:99px;font-size:11.5px;font-weight:700;color:#6d6151;
+  background:rgba(94,80,62,.06);border:1px solid rgba(94,80,62,.1);white-space:nowrap}
+.g14-tab.on{background:linear-gradient(150deg,#3a322a,#221b15);color:#fdf6e6;border-color:#221b15}
+.g14-score{margin-left:auto;flex:0 0 auto;font-size:10.5px;color:#8b7c66;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.g14-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 22px;
+  overscroll-behavior:contain}
+.g14-body::-webkit-scrollbar{width:6px}
+.g14-body::-webkit-scrollbar-thumb{background:rgba(94,80,62,.22);border-radius:99px}
+
+/* 장 목록 */
+.g14-intro{padding:10px 12px;border-radius:14px;background:rgba(201,154,63,.1);border:1px solid rgba(201,154,63,.22);
+  font-size:11px;line-height:1.65;color:#7d6a4e;margin-bottom:10px}
+.g14-intro b{color:#8e5a2c}
+.g14-ch{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 12px;margin-bottom:7px;
+  border-radius:15px;background:#fffdf7;border:1px solid rgba(94,80,62,.13)}
+.g14-ch:active{transform:scale(.995);background:#fdf7ea}
+.g14-no{width:36px;height:36px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:13px;
+  font-weight:800;color:#fdf4e6;background:linear-gradient(150deg,#b0552f,#8a4322);font-variant-numeric:tabular-nums}
+.g14-ch.cn .g14-no{background:linear-gradient(150deg,#4f6a7a,#37505e)}
+.g14-ch-tx{flex:1;min-width:0}
+.g14-ch-tx b{display:block;font-size:13px;color:#2f2a23;line-height:1.35;word-break:keep-all}
+.g14-ch-tx span{display:block;margin-top:2px;font-size:10.5px;color:#8b7c66;line-height:1.45}
+.g14-ch-tx em{display:block;margin-top:3px;font-style:normal;font-size:9.5px;letter-spacing:.05em;color:#a39885}
+.g14-cnt{flex:0 0 auto;font-size:9.5px;color:#9a8d79;text-align:right;line-height:1.45;font-variant-numeric:tabular-nums;
+  white-space:nowrap;padding-left:12px}
+.g14-cnt b{display:block;font-size:11.5px;color:#6d6151;line-height:1.25}
+
+/* 장 상세 · 포인트 */
+.g14-back{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 8px;border-radius:99px;
+  font-size:11px;font-weight:700;color:#6d6151;background:rgba(94,80,62,.07);margin-bottom:9px}
+.g14-lead{font-size:11.5px;line-height:1.8;color:#6d6151;padding:10px 12px;border-radius:13px;
+  background:rgba(94,80,62,.05);margin-bottom:10px;word-break:keep-all}
+.g14-pt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:10px 11px;margin-bottom:6px;
+  border-radius:13px;background:#fffdf7;border:1px solid rgba(94,80,62,.12)}
+.g14-pt:active{background:#fdf7ea}
+.g14-pt .pid{flex:0 0 auto;min-width:26px;font-size:10px;font-weight:800;color:#b0552f;letter-spacing:.02em;padding-top:1px}
+.g14-pt .ptx{flex:1;min-width:0}
+.g14-pt b{display:block;font-size:12.5px;line-height:1.4;color:#2f2a23;word-break:keep-all}
+.g14-pt small{display:block;margin-top:2px;font-size:10px;color:#8b7c66;line-height:1.45}
+.g14-pt i{flex:0 0 auto;font-style:normal;font-size:12px;color:#8b7c66}
+.g14-pt.read{border-color:rgba(127,156,122,.5);background:#f7fbf4}
+
+/* 포인트 상세 */
+.g14-ptt{font-family:var(--serif);font-size:18px;line-height:1.3;color:#2f2a23;margin:2px 0 4px;word-break:keep-all}
+.g14-cn{font-size:12.5px;color:#8a5a3c;letter-spacing:.02em;margin-bottom:6px}
+.g14-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.g14-badges span{font-size:9.5px;padding:3px 8px;border-radius:99px;background:rgba(127,156,122,.16);color:#4f6a4c;letter-spacing:.03em}
+.g14-tagline{font-size:11px;line-height:1.7;color:#7d705e;padding:8px 11px;border-left:3px solid rgba(176,85,47,.5);
+  background:rgba(255,253,247,.8);border-radius:0 10px 10px 0;margin-bottom:11px;word-break:keep-all}
+.g14-formula{border-radius:14px;padding:11px 12px;margin:0 0 12px;background:linear-gradient(150deg,#fdf3e2,#f6e6cc);
+  border:1px dashed rgba(176,85,47,.45)}
+.g14-formula .fl{font-size:9px;letter-spacing:.16em;color:#a4713f;font-weight:800;margin-bottom:5px}
+.g14-formula .fx{font-size:13.5px;line-height:1.7;color:#7c3418;font-weight:700;word-break:break-word}
+.g14-formula .fn{margin-top:6px;font-size:10.5px;line-height:1.65;color:#8a6a4a}
+.g14-p{font-size:12px;line-height:1.85;color:#4a4133;margin:0 0 10px;word-break:keep-all}
+.g14-p b{color:#7c3418}
+.g14-h{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;color:#9a8d79;font-weight:800;margin:14px 0 7px}
+.g14-h::after{content:'';flex:1;height:1px;background:rgba(94,80,62,.12)}
+.g14-ex{padding:9px 11px 10px;border-radius:13px;background:#fffdf8;border:1px solid rgba(94,80,62,.12);margin-bottom:6px}
+.g14-ex-top{display:flex;align-items:flex-start;gap:8px}
+.g14-ex-hz{flex:1;min-width:0;font-family:var(--serif);font-size:15px;line-height:1.6;color:#2f2a23;word-break:break-word}
+.g14-ex-hz b{color:#b0552f}
+.g14-spk{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(127,156,122,.16);color:#4f6a4c;
+  font-size:13px;display:grid;place-items:center}
+.g14-spk:active{transform:scale(.93)}
+.g14-spk.speaking{background:#4f6a4c;color:#fbf8ef}
+.g14-ex-py{margin-top:3px;font-size:10.5px;letter-spacing:.02em;color:#a4713f;line-height:1.5}
+.g14-ex-ko{margin-top:2px;font-size:11.5px;color:#5d5448;line-height:1.6;word-break:keep-all}
+.g14-ex-nt{margin-top:4px;font-size:10px;color:#9a8d79;line-height:1.55;word-break:keep-all}
+.g14-warn{list-style:none;margin:0;padding:0}
+.g14-warn li{position:relative;padding:6px 0 6px 16px;font-size:11.5px;line-height:1.7;color:#5d5448;word-break:keep-all;
+  border-bottom:1px dashed rgba(94,80,62,.1)}
+.g14-warn li:last-child{border-bottom:none}
+.g14-warn li::before{content:'·';position:absolute;left:4px;top:5px;color:#b0552f;font-weight:800}
+.g14-warn li b{color:#7c3418}
+.g14-err{padding:8px 11px;border-radius:12px;background:rgba(193,112,79,.07);border:1px solid rgba(193,112,79,.18);margin-bottom:5px}
+.g14-err .ex-w{font-size:11.5px;line-height:1.6;color:#a8543a;text-decoration:line-through;text-decoration-thickness:1px}
+.g14-err .ex-o{margin-top:2px;font-size:12px;line-height:1.6;color:#3f6b4a;font-weight:700}
+.g14-err .ex-y{margin-top:2px;font-size:10px;line-height:1.55;color:#8b7c66}
+.g14-tip{padding:9px 11px;border-radius:12px;background:rgba(201,154,63,.12);border:1px solid rgba(201,154,63,.26);
+  font-size:11px;line-height:1.75;color:#7d6a4e;word-break:keep-all}
+.g14-tip b{display:block;font-size:10px;letter-spacing:.1em;color:#a4713f;margin-bottom:3px}
+.g14-nav{display:flex;gap:6px;margin-top:14px}
+.g14-nav button{flex:1;min-height:40px;border-radius:12px;font-size:11.5px;font-weight:700;color:#6d6151;
+  background:rgba(94,80,62,.07);border:1px solid rgba(94,80,62,.1)}
+.g14-nav button.solid{background:linear-gradient(150deg,#3a322a,#221b15);color:#fdf6e6;border-color:#221b15}
+
+/* 실전 40제 */
+.g14-qtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.g14-prog{flex:1;height:7px;border-radius:99px;background:rgba(94,80,62,.12);overflow:hidden}
+.g14-prog i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#7f9c7a,#4f6a4c);transition:width .3s}
+.g14-qstat{flex:0 0 auto;font-size:10.5px;color:#8b7c66;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.g14-qcard{padding:12px 12px 13px;border-radius:15px;background:#fffdf8;border:1px solid rgba(94,80,62,.14);margin-bottom:9px}
+.g14-qkind{display:inline-block;font-size:9px;letter-spacing:.12em;font-weight:800;color:#8a5a3c;
+  background:rgba(176,85,47,.11);padding:3px 8px;border-radius:99px;margin-bottom:7px}
+.g14-qtext{font-family:var(--serif);font-size:15px;line-height:1.75;color:#2f2a23;word-break:break-word}
+.g14-qopts{display:grid;gap:5px;margin-top:9px}
+.g14-opt{text-align:left;min-height:40px;padding:7px 11px;border-radius:11px;font-size:13px;line-height:1.5;
+  background:#fffdf7;border:1px solid rgba(94,80,62,.16);color:#3a322a;display:flex;align-items:center;gap:8px}
+.g14-opt i{font-style:normal;font-size:10px;color:#a39885;flex:0 0 auto}
+.g14-opt.ok{background:#e6f5e8;border-color:#4fae72;color:#2f5a3a}
+.g14-opt.no{background:#fbe4e0;border-color:#c85a4a;color:#8f3a2b}
+.g14-opt.dim{opacity:.55}
+.g14-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.g14-chip{min-height:34px;padding:5px 11px;border-radius:10px;font-size:13px;background:#fffdf7;
+  border:1px solid rgba(94,80,62,.18);color:#3a322a}
+.g14-chip.used{opacity:.35;pointer-events:none;border-style:dashed}
+.g14-slot{min-height:44px;margin-top:9px;padding:8px 10px;border-radius:11px;border:1px dashed rgba(94,80,62,.3);
+  background:rgba(255,253,247,.7);font-family:var(--serif);font-size:14px;line-height:1.6;color:#2f2a23;
+  display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.g14-slot .tb{background:rgba(94,80,62,.08);border-radius:8px;padding:3px 7px;font-size:13px;cursor:pointer}
+.g14-slot .ph{font-size:11px;color:#b0a693;font-family:var(--sans)}
+.g14-input{width:100%;min-height:44px;margin-top:9px;padding:9px 11px;border-radius:11px;font-size:13.5px;line-height:1.6;
+  border:1px solid rgba(94,80,62,.2);background:#fffdf7;color:#2f2a23;font-family:inherit;resize:vertical}
+.g14-input:focus{outline:none;border-color:rgba(127,156,122,.85);box-shadow:0 0 0 3px rgba(127,156,122,.13)}
+.g14-acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.g14-acts button{min-height:38px;padding:0 14px;border-radius:11px;font-size:11.5px;font-weight:700;color:#6d6151;
+  background:rgba(94,80,62,.07);border:1px solid rgba(94,80,62,.1)}
+.g14-acts button.solid{background:linear-gradient(150deg,#7f9c7a,#4f6a4c);color:#fbf8ef;border-color:#4f6a4c}
+.g14-fb{margin-top:9px;padding:8px 11px;border-radius:11px;font-size:11.5px;line-height:1.7;word-break:keep-all}
+.g14-fb.good{background:#e6f5e8;color:#2f5a3a;border:1px solid rgba(79,174,114,.45)}
+.g14-fb.bad{background:#fbeae5;color:#8f3a2b;border:1px solid rgba(200,90,74,.35)}
+.g14-fb b{font-weight:800}
+.g14-fb .ans{display:block;margin-top:3px;font-family:var(--serif);font-size:14px;color:#2f2a23}
+.g14-done{text-align:center;padding:16px 12px;border-radius:16px;background:linear-gradient(150deg,#fdf3e2,#f4e3c6);
+  border:1px solid rgba(201,154,63,.3)}
+.g14-done .big{font-family:var(--serif);font-size:30px;color:#2f2a23;line-height:1.2}
+.g14-done .big small{font-size:13px;color:#8b7c66}
+.g14-done p{margin:6px 0 0;font-size:11.5px;line-height:1.7;color:#7d6a4e}
+.g14-row{display:flex;gap:6px;margin-top:10px}
+.g14-row button{flex:1;min-height:42px;border-radius:12px;font-size:12px;font-weight:700;color:#6d6151;
+  background:rgba(94,80,62,.07);border:1px solid rgba(94,80,62,.12)}
+.g14-row button.solid{background:linear-gradient(150deg,#3a322a,#221b15);color:#fdf6e6;border-color:#221b15}
+.g14-fine{font-size:10px;color:#a39885;line-height:1.6;margin-top:10px;text-align:center}
+.g14-wrongbox{border-radius:13px;background:#fffdf7;border:1px solid rgba(94,80,62,.12);padding:4px 11px}
+.g14-wr{padding:7px 0;border-bottom:1px dashed rgba(94,80,62,.12)}
+.g14-wr:last-child{border-bottom:none}
+.g14-wr b{display:block;font-size:10px;letter-spacing:.08em;color:#a4713f;margin-bottom:2px}
+.g14-wr span{display:block;font-size:11.5px;line-height:1.6;color:#4a4133;word-break:keep-all}
+.g14-wr em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;line-height:1.55;color:#2f5a3a}
+
+/* 좁은 화면 */
+@media (max-width:480px){
+  .g14-sheet{height:94vh;height:94dvh;max-height:94vh;max-height:94dvh;border-radius:22px}
+  .g14-head{padding:12px 8px 9px 14px}
+  .g14-tt{font-size:14px}
+  .g14-body{padding:10px 11px 18px}
+  .g14-ptt{font-size:16.5px}
+  .g14-qtext{font-size:14px}
+  .g14-ex-hz{font-size:14px}
+  .g14-opt{font-size:12.5px;min-height:42px}
+  .g14-tt small{font-size:8px}
+}
+
 /* ---------- 저장 · 기타 ---------- */
 .v15-save-code{width:100%;min-height:96px;border-radius:12px;border:1px solid rgba(94,80,62,.2);background:#fffdf7;padding:9px;
   font-size:10px;font-family:ui-monospace,Menlo,monospace;word-break:break-all;resize:vertical}
@@ -3154,6 +3321,22 @@ body.modal-open #seatPrompt { display: none !important; }
       <span class="mb-tx"><b>모두 완료 보너스 +15G</b><small id="missionBonusNote">남은 임무를 확인해 보세요</small></span>
     </div>
     <button class="btn-ghost" id="missionDone" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- ===================== v16.14 📘 HSK 종합 문법 ===================== -->
+<div class="modal g14-modal" id="grammarModal">
+  <div class="sheet g14-sheet" role="dialog" aria-modal="true" aria-label="HSK 종합 문법">
+    <div class="g14-head">
+      <div class="g14-tt">📘 HSK 종합 문법<small>COMPREHENSIVE GRAMMAR · 综合语法</small></div>
+      <button class="g14-x" id="g14Close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="g14-tabs">
+      <button class="g14-tab on" type="button" data-g14tab="book">📖 문법 55</button>
+      <button class="g14-tab" type="button" data-g14tab="quiz">📝 실전 40제</button>
+      <span class="g14-score" id="g14Score"></span>
+    </div>
+    <div class="g14-body" id="g14Body"></div>
   </div>
 </div>
 
@@ -4974,6 +5157,8 @@ window.V9_CLASSROOM = {
     c.fillStyle = '#7a6d58'; c.font = '500 22px "Noto Sans CJK KR",sans-serif';
     c.fillText('주 3회 · 줌 수업', w / 2, 566);
     c.fillText('소수정예 8명', w / 2, 600);
+    c.fillStyle = '#b0552f'; c.font = '600 22px "Noto Sans CJK KR",sans-serif';
+    c.fillText('터치 → 종합문법', w / 2, 634);
     c.fillStyle = '#b0552f'; c.fillRect(48, 650, w - 96, 4);
     c.fillStyle = '#8a6f4f'; c.font = '500 20px "Noto Sans CJK KR",sans-serif';
     c.fillText('open.kakao.com', w / 2, 700);
@@ -4982,6 +5167,9 @@ window.V9_CLASSROOM = {
   banner.position.set(-1.95, 1.3, -4.6);
   banner.rotation.y = -Math.PI / 2;
   scene.add(banner);
+  // v16.14 — 배너를 누르면 HSK 종합 문법이 열린다
+  banner.userData.g14 = 1;
+  (window.G14_HITS = window.G14_HITS || []).push(banner);
   const bStand = new THREE.Group();
   bStand.add(cyl(0.022, 0.022, 2.2, MAT.metalDark, -0.28, 1.1, 0, 6));
   bStand.add(cyl(0.022, 0.022, 2.2, MAT.metalDark, 0.28, 1.1, 0, 6));
@@ -7381,7 +7569,7 @@ function handleTap(cx, cy) {
   const r = canvas.getBoundingClientRect();
   const ndc = { x: ((cx - r.left) / r.width) * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 };
   raycaster.setFromCamera(ndc, camera);
-  const groundHits = raycaster.intersectObjects([floor, ...cafeHits, ...seatHits, ...ktvHits, ...bookHits, ...MART_HITS, ...GYM_HITS, ...(window.V10 ? V10.hits : [])], false);
+  const groundHits = raycaster.intersectObjects([floor, ...cafeHits, ...seatHits, ...ktvHits, ...bookHits, ...MART_HITS, ...GYM_HITS, ...(window.G14_HITS || []), ...(window.V10 ? V10.hits : [])], false);
   // 아바타(NPC·같은 방 친구)를 누르면 대화
   const roots = [];
   Net.remotes.forEach((rm) => roots.push({ root: rm.avatar.root, kind: 'remote', r: rm }));
@@ -7416,6 +7604,7 @@ function handleTap(cx, cy) {
   if (h.object.userData.cafe) { openCafeMenu(); return; }
   if (h.object.userData.ktvHit) { Ktv.open(); return; }
   if (h.object.userData.bookShelf) { Book.open(); return; }
+  if (h.object.userData.g14) { try { if (window.G14) G14.open('book'); } catch (e) {} return; }
   if (h.object.userData.gymHit) {
     const gid = h.object.userData.gymHit;
     const geq = GYM_EQ_MAP[gid];
@@ -56312,7 +56501,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   }
 
   /* ---------------- 3D 부스 ---------------- */
-  const PX = -54.2, PZ = -34.6;            /* 성수역 광장 서쪽 — 구름딸기(11/25~29 종료) 자리를 이어받음 */
+  const PX = -54.7, PZ = -34.6;            /* 성수역 광장 서쪽 — 구름딸기(11/25~29 종료) 자리를 이어받음 · v16.14 소금빵 부스와 통행 폭 0.5m 확보 */
   const B = { built: false, group: null };
   function build() {
     if (B.built) return;
@@ -56659,6 +56848,528 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 })();
 </script>
 <!--V1613WINTER-END-->
+
+<!--V1614GRAMMAR-START-->
+<script>
+window.G14_DATA = {"ver":"16.14","title":"HSK 종합 문법","chapters":[{"no":"01","kr":"문장 성분과 어순","cn":"句子成分与语序","en":"SENTENCE COMPONENTS & WORD ORDER","range":"HSK 1–3 · 전 급수 공통 기초","lead":"중국어 문법의 절반은 '어디에 무엇이 놓이는가'로 결정된다. 한국어처럼 조사가 발달하지 않았기 때문에 성분의 자리와 표지(的·地·得)가 곧 문법이다. 이 장에서는 문장을 여섯 성분으로 분해하고, 시간·장소·방식이 동사 앞에서 어떤 순서로 늘어서는지, 관형어와 부사어와 보어가 각각 어디에 붙는지를 한 번에 정리한다. 이후 모든 장은 이 좌표 위에 놓인다.","goals":["여섯 성분으로 문장을 분해하고 표시할 수 있다","시간→장소→방식→동작의 부사어 순서를 몸에 익힌다","的·地·得의 자리와 역할을 구별한다","주술술어문으로 '화제+설명' 문장을 만든다","의문문 4종을 상황에 맞게 고른다","어순 오류의 원인을 스스로 진단한다"],"points":[{"pid":"1.1","kr":"문장 성분 여섯 가지","cn":"六大句子成分","level":"HSK 1–2","tag":"주어·술어·목적어·관형어·부사어·보어 — 모든 문장은 이 여섯 칸으로 설명된다","formula":{"label":"도해","text":"［관형어］ + 주어 + ［부사어］ + 술어 + 보어 + ［관형어］ + 목적어","note":"보어는 목적어보다 앞에 온다. '동사 + 보어 + 목적어'가 중국어의 기본 골격이다."},"ex":[{"hz":"**她的**男朋友是韩国人。","py":"tā de nán péng you shì Hán guó rén.","ko":"그녀의 남자친구는 한국인이다.","note":"관형어 她的 + 주어 男朋友 + 술어 是 + 목적어 韩国人."},{"hz":"他昨天**在图书馆**看了**一天**书。","py":"tā zuó tiān zài tú shū guǎn kàn le yì tiān shū.","ko":"그는 어제 도서관에서 하루 종일 책을 봤다.","note":"부사어(장소) + 술어 + 보어(시량) + 목적어. 보어가 목적어 앞에 있다."},{"hz":"他跑**得比我快**。","py":"tā pǎo de bǐ wǒ kuài.","ko":"그는 나보다 빨리 뛴다.","note":"정도보어 得比我快가 동사 跑 뒤에서 정도를 보충한다."}],"warn":["같은 문장에서 한 성분이 빠지면 다른 성분이 그 자리를 채운다. '**他昨天来了**'는 술어만 남은 문장이고, '**昨天**'은 부사어이면서 동시에 화제가 된다.","관형어와 부사어의 구별은 '무엇을 꾸미는가'로 끝난다. 명사를 꾸미면 관형어, 동사·형용사를 꾸미면 부사어다.","한국어는 '도서관에서 책을 하루 종일 봤다'처럼 보어가 목적어 뒤로 갈 수 있지만, 중국어는 **동사 + 보어 + 목적어** 순서를 지킨다."],"say":["중국어 문장은 **주어 + 술어**를 뼈대로 하고, 술어가 동사일 때 목적어가 뒤따른다. 여기에 명사 앞에서 수식하는 **관형어**, 동사·형용사 앞에서 수식하는 **부사어**, 동사·형용사 뒤에서 보충하는 **보어**가 붙는다. 수식어는 항상 '꾸미는 말 뒤, 꾸밈을 받는 말 앞'에 온다."]},{"pid":"1.2","kr":"어순의 원리 — 시간에서 동작으로","cn":"语序原则","level":"HSK 1–3","tag":"중국어는 '큰 것에서 작은 것', '먼저 일어난 것에서 나중 것'으로 흐른다","formula":{"label":"어순","text":"주어 + ［시간］ + ［장소］ + ［방식·대상］ + 동작 + 보어 + 목적어","note":"시간 표현은 주어 앞에도 올 수 있다. 我**明天**去北京 = **明天**我去北京."},"ex":[{"hz":"我**每天早上七点**在家里吃早饭。","py":"wǒ měi tiān zǎo shang qī diǎn zài jiā lǐ chī zǎo fàn.","ko":"나는 매일 아침 7시에 집에서 아침을 먹는다.","note":"시간(每天早上七点) → 장소(在家里) → 동작(吃)."},{"hz":"她**从北京**坐飞机来上海。","py":"tā cóng Běi jīng zuò fēi jī lái Shàng hǎi.","ko":"그녀는 베이징에서 비행기를 타고 상하이에 왔다.","note":"출발점(从北京) → 도구(坐飞机) → 동작(来)."},{"hz":"他**用手机**给妈妈打了一个电话。","py":"tā yòng shǒu jī gěi mā ma dǎ le yí ge diàn huà.","ko":"그는 휴대폰으로 엄마에게 전화를 한 통 했다.","note":"도구(用手机) → 대상(给妈妈) → 동작."},{"hz":"请大家**把书**打开。","py":"qǐng dà jiā bǎ shū dǎ kāi.","ko":"모두 책을 펴 주세요.","note":"把 목적어를 동사 앞으로 끌어낸 문장. 5장에서 자세히 다룬다."}],"warn":["**부정부사는 동사 바로 앞**이 원칙이다. 我昨天**没**去 (○) / 我昨天去**没**了 (×).","**능원동사는 시간 부사어 뒤, 동사 앞**에 온다. 他明天**能**来 (○) / 他**能**明天来 (×).","처소를 나타내는 在·从·往은 동사 앞에만 온다. 보어처럼 뒤에 쓰는 在는 '결과'를 말할 때다(4장)."],"say":["부사어가 여러 개 겹칠 때 순서는 **시간 → 장소 → 방식·도구 → 동작**이다. 화자는 시간의 틀을 먼저 세우고, 장소를 정한 뒤, 어떤 방식으로 했는지를 말하고, 마지막에 동작을 놓는다. 이 순서를 뒤집으면 문법적으로 틀린 문장은 아니어도 원어민이 멈칫하는 문장이 된다."]},{"pid":"1.3","kr":"的 · 地 · 得 — 세 표지의 자리","cn":"的、地、得","level":"HSK 2–4","tag":"앞에서 꾸미면 的·地, 뒤에서 보충하면 得","ex":[{"hz":"这是一本**很有意思的**书。","py":"zhè shì yì běn hěn yǒu yì si de shū.","ko":"이것은 아주 재미있는 책이다.","note":"很有意思가 书를 꾸민다 → 的."},{"hz":"她**认真地**回答了老师的问题。","py":"tā rèn zhēn de huí dá le lǎo shī de wèn tí.","ko":"그녀는 진지하게 선생님의 질문에 대답했다.","note":"认真地가 동사 回答를 꾸민다 → 地."},{"hz":"她唱**得**很好听。","py":"tā chàng de hěn hǎo tīng.","ko":"그녀는 노래를 아주 잘 부른다.","note":"동사 唱 뒤에서 정도를 보충한다 → 得."},{"hz":"他高兴**得**跳了起来。","py":"tā gāo xìng de tiào le qǐ lái.","ko":"그는 기뻐서 펄쩍 뛰었다.","note":"형용사 高兴 뒤에서 결과 정도를 보충한다 → 得."}],"err":{"title":"표지 오류 교정","items":[{"x":"她认真得回答问题。","o":"她认真地回答问题。","why":"동사를 꾸미면 地."},{"x":"他跑地很快。","o":"他跑得很快。","why":"동사 뒤 보어 앞은 得."},{"x":"这是一本很有意思地书。","o":"这是一本很有意思的书。","why":"명사를 꾸미면 的."}]},"tip":{"t":"시험 포인트","x":"HSK 4급부터 '得' 자리에 的를 넣은 오답이 단골로 나온다. 빈칸 앞이 동사이고 뒤에 형용사가 오면 **得**을 먼저 의심하라. 반대로 빈칸 뒤가 명사면 **的**이다."},"say":["이 세 글자는 발음이 같거나 비슷해 초급 학습자가 가장 많이 혼동한다. 기능은 완전히 다르다. **的**은 명사를 꾸미는 관형어 뒤, **地**는 동사·형용사를 꾸미는 부사어 뒤, **得**은 동사·형용사 뒤에서 정도·가능을 보충하는 보어 앞에 온다. 즉 的·地는 '꾸미는 말' 쪽에, 得은 '꾸밈을 받는 말' 쪽에 붙는다."],"formula":{"label":"공식 · 의·지·득의 자리","text":"［관형어］+ 的 + 명사 / ［부사어］+ 地 + 동사 / 동사 + 得 + 정도보어","note":"꾸미는 말은 앞, 보충하는 말은 뒤. 得만 동사 뒤에 온다."}},{"pid":"1.4","kr":"주술술어문 — 화제와 설명","cn":"主谓谓语句","level":"HSK 3–4","tag":"큰 주어(화제)를 앞세우고, 작은 주어로 설명한다","formula":{"label":"구조","text":"대주어(화제) + ［소주어 + 술어］ — 이 책은 / 나는 / 그 일은","note":"대주어와 소주어 사이에 的를 넣을 수 없다. 我的书没看过 (×)."},"ex":[{"hz":"那本书我**没看过**。","py":"nà běn shū wǒ méi kàn guo.","ko":"그 책은 나는 본 적이 없다.","note":"대주어 那本书 + 소주어 我 + 술어 没看过."},{"hz":"这件事我**不清楚**。","py":"zhè jiàn shì wǒ bù qīng chu.","ko":"이 일은 나는 잘 모른다.","note":"화제를 앞세워 강조한다."},{"hz":"他中文**说得非常流利**。","py":"tā Zhōng wén shuō de fēi cháng liú lì.","ko":"그는 중국어를 아주 유창하게 한다.","note":"대주어 他 + 소주어 中文 + 술어 说得流利."},{"hz":"什么事情他**都能干出来**。","py":"shén me shì qing tā dōu néng gàn chū lái.","ko":"어떤 일이든 그는 다 해낼 수 있다.","note":"의문대사의 비의문 용법(任指)과 결합한 형태."}],"warn":["대주어는 목적어가 앞으로 나온 것과 구별해야 한다. 那本书我看过는 '그 책을 나는 봤다'로, 목적어 那本书가 화제로 이동한 **목적어 전치**이기도 하다.","소주어가 신체 부위일 때가 많다. 他**头疼** · 她**眼睛很大** — 한국어 '그는 머리가 아프다'와 같은 구조."],"say":["중국어는 '이 문장의 주어는 무엇인가'보다 '무엇에 대해 말하는가'가 중요할 때가 많다. 이때 문장 전체의 주어(대주어)를 앞에 두고, 그에 대한 설명을 주술 구조로 이어 붙인다. 한국어로 옮길 때는 '~은/는 …한다'로 자연스럽게 풀린다."]},{"pid":"1.5","kr":"문장 유형과 의문문 4종","cn":"句子类型与疑问句","level":"HSK 1–2","tag":"吗 · 정반의문 · 의문대사 · 생략의문 — 네 가지로 모든 질문을 만든다","ex":[{"hz":"你**是**学生**吗**？","py":"nǐ shì xué sheng ma?","ko":"너는 학생이니?","note":"가장 중립적인 예/아니오 질문."},{"hz":"你**去不去**？","py":"nǐ qù bu qù?","ko":"너 갈 거야?","note":"정반의문. 去不去처럼 동사를 반복한다."},{"hz":"你**什么时候**来的？","py":"nǐ shén me shí hou lái de?","ko":"너 언제 왔어?","note":"의문대사 + 是…的 강조."},{"hz":"我明天有事，**你呢**？","py":"wǒ míng tiān yǒu shì, nǐ ne?","ko":"나는 내일 일이 있는데, 너는?","note":"呢는 앞 문장을 받아 질문을 생략한다."},{"hz":"我们**一起**去吃饭**吧**。","py":"wǒ men yì qǐ qù chī fàn ba.","ko":"우리 같이 밥 먹으러 가자.","note":"권유·제안의 吧."}],"err":{"title":"의문문 오류","items":[{"x":"你是学生呢？","o":"你是学生吗？","why":"예·아니오 질문에는 吗."},{"x":"你去不去吗？","o":"你去不去？","why":"정반의문에 吗를 겹치지 않는다."},{"x":"你什么时候来吗？","o":"你什么时候来？","why":"의문대사가 있으면 吗를 쓰지 않는다."}]},"tip":{"t":"시험 포인트","x":"의문대사(谁·什么·哪儿·怎么·几·多少)가 들어 있으면 문장 끝에 **吗를 쓰지 않는다**. 이 규칙 하나로 HSK 1–2급 어법 문제의 상당수를 소거할 수 있다."},"say":["문장은 어기(語氣)에 따라 진술·의문·명령·감탄으로 나뉜다. 그중 의문문은 네 가지 틀이 전부다. ① 문장 끝에 **吗** ② 술어를 'A不A'로 반복 ③ 의문대사 사용 ④ 呢로 끝내는 생략의문. **吧**는 확인·권유, **啊**는 감탄·친근감을 더한다."],"formula":{"label":"공식 · 의문문 4종","text":"……吗？ / 주어 + V不V？ / 什么·谁·哪儿·怎么？ / (……呢？)","note":"평서문 어순 그대로 끝만 바꾼다."}}]},{"no":"02","kr":"품사 총정리","cn":"词类总览","en":"PARTS OF SPEECH","range":"HSK 1–6 · 품사 12종","lead":"품사는 단어의 '직업'이다. 같은 단어라도 문장에서 명사로도 동사로도 쓰인다. 이 장은 명사·대사·수사·양사에서 출발해 동사·형용사·능원동사를 거쳐 부사·개사·접속사·조사·어기조사까지, HSK 1~6급에 등장하는 품사 12종을 한 번에 정리한다. 특히 능원동사 7종, 부사 30여 개, 개사 12종은 HSK 어법 문제의 절반을 차지하므로 표로 비교해 외운다.","goals":["명사·대사·수사·양사의 결합 규칙을 안다","동사·형용사의 중첩과 제약을 구별한다","능원동사 会·能·可以·想·要·应该·得을 상황별로 고른다","부사의 위치와 就·才·都·也·又·再·还의 차이를 안다","개사 12종의 용법과 把·被·对·给의 통사적 차이를 안다","접속사·조사·어기조사를 정확히 배치한다"],"points":[{"pid":"2.1","kr":"명사와 대사","cn":"名词与代词","level":"HSK 1–2","tag":"명사는 수식을 받고, 대사는 문장에서 명사를 대신한다","ex":[{"hz":"**我的**妈妈是老师。","py":"wǒ de mā ma shì lǎo shī.","ko":"우리 엄마는 선생님이다.","note":"소유 관형어 我的. 가족·신체 부위 앞에서는 的를 생략하기도 한다(我妈妈)."},{"hz":"他们都是**这个学校**的学生。","py":"tā men dōu shì zhè ge xué xiào de xué sheng.","ko":"그들은 모두 이 학교 학생이다.","note":"지시대사 这个 + 양사 个로 대상을 특정한다."},{"hz":"**谁**都想去。","py":"shéi dōu xiǎng qù.","ko":"누구나 가고 싶어 한다.","note":"의문대사 谁 + 都 = '누구나'. 임의 용법."},{"hz":"这件事**什么**时候都可以。","py":"zhè jiàn shì shén me shí hou dōu kě yǐ.","ko":"이 일은 언제든 다 된다.","note":"什么时候 + 都 = '언제든'."}],"warn":["형용사 술어에 是를 넣지 않는다. 我**是**很好 (×) — '나는 아주 건강하다'는 我很好.","'여러 명의 친구'는 很多朋友. 们는 사람 명사·대사 뒤에만 붙인다."],"say":["명사는 사람·사물·시간·처소를 가리킨다. 복수 표지 **们**는 사람을 가리킬 때만 붙인다(朋友们 ○ / 书们 ×). 셀 수 있는 명사는 수사+양사의 수식을 받고, 단독으로 쓰이면 총칭이 된다. 대사는 인칭·지시·의문 세 갈래이며, 의문대사는 의문 외에 **임의(任指)**·**포괄**의 뜻으로도 쓰인다."],"formula":{"label":"공식 · 명사구","text":"수사 + 양사 + 명사 (三本书) / 대사는 명사 자리를 그대로 대신한다","note":""}},{"pid":"2.2","kr":"수사와 양사","cn":"数词与量词","level":"HSK 1–3","tag":"중국어는 '수사 + 양사 + 명사' 순서를 반드시 지킨다","ex":[{"hz":"我们班有**十个**学生。","py":"wǒ men bān yǒu shí ge xué sheng.","ko":"우리 반에는 학생이 열 명 있다.","note":"수사 + 양사 个 + 명사."},{"hz":"我买了**两本**书和**三支**笔。","py":"wǒ mǎi le liǎng běn shū hé sān zhī bǐ.","ko":"나는 책 두 권과 펜 세 자루를 샀다.","note":"양사 앞에서는 二가 아니라 两."},{"hz":"他在这儿住了**三年**。","py":"tā zài zhèr zhù le sān nián.","ko":"그는 여기서 3년 살았다.","note":"연도·시간 명사는 양사 없이 수사를 바로 붙인다."},{"hz":"教室里**一个人**也没有。","py":"jiào shì lǐ yí ge rén yě méi yǒu.","ko":"교실에는 한 사람도 없다.","note":"수량사가 명사 앞에서 '한 사람'을 특정한다."}],"warn":["**二 vs 两**: 二月(○) 两月(×) · 两个人(○) 二个人(×) · 第二(○).","**几 vs 多少**: 几는 10 이하·적은 수, 多少는 10 이상이거나 불특정 다수.","**多·来·左右**: 二十**多**个(20여 개) · 三十**来**岁(30여 살) · 一百**左右**(100쯤)."],"say":["한국어는 '책 세 권'처럼 수사가 뒤에 오지만 중국어는 **三本书**처럼 수사와 양사가 명사 앞에 온다. 양사는 명사의 성질에 따라 달라지고, 확실하지 않을 때는 범용 양사 **个**를 쓴다. 수사 二는 서수·계산에서, 两은 양사 앞에서 쓴다."],"formula":{"label":"공식 · 수량 표현","text":"수사 + 양사 + 명사 — 一个人 · 两本书 · 三杯茶","note":"한국어와 어순이 반대다."}},{"pid":"2.3","kr":"동사와 중첩","cn":"动词与重叠","level":"HSK 2–4","tag":"동작을 가볍게 반복하면 '조금·한번'의 뜻이 된다","ex":[{"hz":"这件事让我再**想想**。","py":"zhè jiàn shì ràng wǒ zài xiǎng xiang.","ko":"이 일은 나를 한 번 더 생각하게 한다.","note":"단음절 중첩 AA = 잠깐 생각해 보다."},{"hz":"每个人都可以**说一说**自己的想法。","py":"měi ge rén dōu kě yǐ shuō yi shuō zì jǐ de xiǎng fa.","ko":"누구나 자기 생각을 한번 말해 볼 수 있다.","note":"A一A는 AA보다 한 박자 여유 있다."},{"hz":"大家一起**讨论讨论**这个问题。","py":"dà jiā yì qǐ tǎo lùn tǎo lùn zhè ge wèn tí.","ko":"다 같이 이 문제를 토론해 봅시다.","note":"이음절 ABAB. 讨论一讨论는 부자연스럽다."},{"hz":"我想了想他的话，觉得有道理。","py":"wǒ xiǎng le xiǎng tā de huà, jué de yǒu dào lǐ.","ko":"나는 그의 말을 곰곰이 생각해 보고 일리가 있다고 느꼈다.","note":"이미 한 동작이면 A了A."}],"warn":["중첩은 **기본형이 이미 짧은 동작**일 때 자연스럽다. 是·有·在·像 같은 상태동사는 중첩하지 않는다.","중첩형 뒤에 了를 붙이지 않는다. 想想了 (×). 완료를 말하려면 想了想."],"say":["동사는 동작·상태·심리를 나타낸다. 중국어 동사에는 시제 변화가 없고, 대신 **了·着·过**가 상을 표시한다(3장). 동사를 중첩하면 동작을 **짧게·가볍게** 한다는 뜻이 붙는다. 단음절은 AA 또는 A一A, 이음절은 ABAB로 중첩하고, 이미 한 동작에는 A了A를 쓴다."],"formula":{"label":"공식 · 동사 중첩","text":"AA / A一A / ABAB — 看看 · 看一看 · 休息休息","note":"'조금·잠깐'의 가벼운 뜻."}},{"pid":"2.4","kr":"형용사 — 술어와 수식의 두 얼굴","cn":"形容词","level":"HSK 1–3","tag":"형용사는 그 자체로 술어가 된다. 是를 붙이지 않는다","ex":[{"hz":"这个房间**很干净**。","py":"zhè ge fáng jiān hěn gān jìng.","ko":"이 방은 아주 깨끗하다.","note":"형용사 술어. 很은 '매우'보다 문장을 완성하는 역할이 크다."},{"hz":"我喜欢**干净的房间**。","py":"wǒ xǐ huan gān jìng de fáng jiān.","ko":"나는 깨끗한 방을 좋아한다.","note":"관형어로 쓸 때는 很을 넣지 않는다. 很干净的房间은 대조의 뉘앙스."},{"hz":"她每天都穿得**漂漂亮亮**的。","py":"tā měi tiān dōu chuān de piào piào liàng liàng de.","ko":"그녀는 매일 예쁘게 입는다.","note":"AABB 중첩 + 的. 묘사가 생생해진다."},{"hz":"你的脸红红的，怎么了？","py":"nǐ de liǎn hóng hóng de, zěn me le?","ko":"얼굴이 빨개졌는데, 왜 그래?","note":"AA 중첩은 '약간 그러한 상태'를 그린다."}],"err":{"title":"형용사 오류","items":[{"x":"我是很忙。","o":"我很忙。","why":"형용사 술어에 是를 쓰지 않는다."},{"x":"这个房间干净干净。","o":"这个房间干干净净的。","why":"형용사 중첩은 AABB가 기본."},{"x":"他很高很高的人。","o":"他是一个很高的人。","why":"관형어로 쓸 때 很을 겹쳐 쓰지 않는다."}]},"say":["중국어 형용사는 영어처럼 be동사를 필요로 하지 않는다. **我很忙**이 완전한 문장이다. 형용사가 명사를 꾸밀 때는 的를 붙이고, 술어로 쓰일 때는 정도부사 很을 붙여 비교의 뉘앙스를 없앤다. 중첩하면 정도가 강해지고 묘사적이 된다."],"formula":{"label":"공식 · 형용사 술어","text":"주어 + (很) + 형용사 / 형용사 + 的 + 명사","note":"是를 넣지 않는다(我是很好 ×)."}},{"pid":"2.5","kr":"능원동사 7종 — 会·能·可以·想·要·应该·得","cn":"能愿动词","level":"HSK 1–4","tag":"같은 '할 수 있다'도 근거가 다르면 다른 단어를 쓴다","ex":[{"hz":"他**会**打篮球，**不会**游泳。","py":"tā huì dǎ lán qiú, bú huì yóu yǒng.","ko":"그는 농구를 할 줄 알고, 수영은 못한다.","note":"학습으로 익힌 능력 → 会."},{"hz":"小王身体好了，**能**来上课了。","py":"Xiǎo Wáng shēn tǐ hǎo le, néng lái shàng kè le.","ko":"샤오왕은 몸이 나아서 수업에 올 수 있게 되었다.","note":"상황이 허락함 → 能."},{"hz":"上班时间**不能**请假。","py":"shàng bān shí jiān bù néng qǐng jià.","ko":"근무 시간에는 휴가를 낼 수 없다.","note":"규정상 불가 → 不能."},{"hz":"我**想**去看电影。","py":"wǒ xiǎng qù kàn diàn yǐng.","ko":"나는 영화를 보러 가고 싶다.","note":"바람 → 想. 要보다 부드럽다."},{"hz":"我们**要**认真学习。","py":"wǒ men yào rèn zhēn xué xí.","ko":"우리는 열심히 공부해야 한다.","note":"의지·당위 → 要."},{"hz":"时间不早了，我**该**走了。","py":"shí jiān bù zǎo le, wǒ gāi zǒu le.","ko":"시간이 늦었으니 이제 가야겠다.","note":"당위 → 该/应该."},{"hz":"最近太累了，今天我得早点儿睡觉。","py":"zuì jìn tài lèi le, jīn tiān wǒ děi zǎo diǎnr shuì jiào.","ko":"요즘 너무 피곤해서 오늘은 일찍 자야 한다.","note":"외부 조건에 의한 필요 → 得(děi)."}],"err":{"title":"능원동사 오류","items":[{"x":"我明天没会来。","o":"我明天不能来。","why":"会의 부정은 不会."},{"x":"你会不会能开车？","o":"你会不会开车？","why":"능원동사를 겹쳐 쓰지 않는다."},{"x":"他应该不来。","o":"他应该不会来。","why":"추측의 부정은 应该不会."}]},"tip":{"t":"시험 포인트","x":"HSK 4급 독해에서 '규정·상황 때문에 안 된다'는 맥락이면 **不能**, '능력이 없다'는 맥락이면 **不会**가 정답이다. 시간·규정·조건 같은 단서가 있으면 能을 고른다."},"say":["능원동사는 동사 앞에서 가능·의지·필요를 표시한다. 가장 많이 틀리는 지점은 **会와 能**, **想과 要**의 구별이다. 会는 학습으로 얻은 능력, 能은 조건·상황이 허락함, 可以는 허가·가능, 想은 바람, 要는 강한 의지·필요, 应该는 당위, 得(děi)는 외부 조건에 의한 필요다."],"formula":{"label":"공식 · 능원동사","text":"능원동사 + 동사 / 부정 不 + 능원동사","note":"会(습득) · 能(조건) · 可以(허가) · 想/要(의향) · 应该(당위) · 得(필요)"}},{"pid":"2.6","kr":"부사 ① 시간 — 就·才·已经·刚·正在","cn":"时间副词","level":"HSK 2–4","tag":"같은 시간도 화자의 평가에 따라 就가 되고 才가 된다","ex":[{"hz":"他昨天**十二点才**睡觉。","py":"tā zuó tiān shí èr diǎn cái shuì jiào.","ko":"그는 어제 12시에야 잤다.","note":"늦다는 평가 → 才."},{"hz":"**现在才**八点，别急。","py":"xiàn zài cái bā diǎn, bié jí.","ko":"지금 겨우 8시야, 서두르지 마.","note":"이르다는 평가에는 才 + '겨우'."},{"hz":"他**已经**走了。","py":"tā yǐ jīng zǒu le.","ko":"그는 이미 떠났다.","note":"완료 → 已经 … 了."},{"hz":"妈妈**在**洗衣服**呢**。","py":"mā ma zài xǐ yī fu ne.","ko":"엄마는 빨래를 하고 있다.","note":"진행 → 在 … 呢."},{"hz":"外面**正**下雨**呢**。","py":"wài miàn zhèng xià yǔ ne.","ko":"밖에 지금 비가 오고 있다.","note":"正은 진행의 순간성을 강조한다."},{"hz":"他**刚**回来，你等一会儿。","py":"tā gāng huí lái, nǐ děng yí huìr.","ko":"그가 막 돌아왔으니 조금 기다려.","note":"직전 → 刚."}],"err":{"title":"시간부사 위치","items":[{"x":"他昨天睡觉十二点才了。","o":"他昨天十二点才睡觉。","why":"시간부사는 동사 앞."},{"x":"我在吃饭呢在。","o":"我在吃饭呢。","why":"在는 동사 앞, 呢는 문말."},{"x":"他刚已经走了。","o":"他刚走。","why":"刚과 已经은 함께 쓰지 않는다."}]},"say":["시간부사는 동사 앞에서 시점을 표시한다. **已经**은 완료, **刚(刚刚)**은 직전, **正在·在**는 진행이다. 문제는 **就와 才**다. 둘 다 '그때서야'로 번역되지만, 就는 '예상보다 이르게·빠르게', 才는 '예상보다 늦게·많이 걸려'라는 화자의 평가를 담는다."],"formula":{"label":"공식 · 시간부사","text":"주어 + 时间副词 + 동사 — 就(이르다) · 才(늦다) · 已经 · 刚 · 正在","note":""}},{"pid":"2.7","kr":"부사 ② 범위·빈도 — 都·也·只·又·再·还","cn":"范围与频率副词","level":"HSK 1–4","tag":"都는 전부, 也는 같음, 只는 한정, 又는 이미, 再는 앞으로, 还는 계속","ex":[{"hz":"这些书**都**非常新。","py":"zhè xiē shū dōu fēi cháng xīn.","ko":"이 책들은 모두 아주 새것이다.","note":"복수 대상 전체 → 都."},{"hz":"他会唱歌，**也**会写歌。","py":"tā huì chàng gē, yě huì xiě gē.","ko":"그는 노래도 부르고 작곡도 한다.","note":"같은 성질의 추가 → 也."},{"hz":"他**只**吃菜，不吃米饭。","py":"tā zhǐ chī cài, bù chī mǐ fàn.","ko":"그는 반찬만 먹고 밥은 안 먹는다.","note":"한정 → 只."},{"hz":"你怎么**又**不高兴了？","py":"nǐ zěn me yòu bù gāo xìng le?","ko":"너 왜 또 기분이 안 좋아졌어?","note":"이미 일어난 반복 → 又."},{"hz":"衣服没洗干净，我**再**洗一遍。","py":"yī fu méi xǐ gān jìng, wǒ zài xǐ yí biàn.","ko":"옷이 깨끗이 안 빨려서 다시 한 번 빨래할게.","note":"앞으로의 반복 → 再."},{"hz":"桌子上**还**有一支笔。","py":"zhuō zi shàng hái yǒu yì zhī bǐ.","ko":"책상 위에 펜이 하나 더 있다.","note":"추가·지속 → 还."}],"warn":["都는 보통 **주어 뒤·동사 앞**에 온다. 我们**都**是学生 (○) / 都我们是学生 (×).","부정문에서 都가 '전부'를 부정하면 都不, '일부만'을 부정하면 不都다. 我们**不都**是学生 = 모두가 학생인 것은 아니다."],"err":{"title":"범위·빈도 오류","items":[{"x":"明天我又来。","o":"明天我再来。","why":"미래의 반복은 再."},{"x":"他再迟到了。","o":"他又迟到了。","why":"이미 일어난 일은 又."},{"x":"我吃饭再。","o":"我再吃饭。","why":"再는 동사 앞."}]},"say":["이 여섯 부사는 HSK 전 급수에서 반복 출제된다. 핵심은 **무엇을 포괄하는가**다. 都는 앞에 나온 복수 대상 전체, 也는 '마찬가지로', 只는 '오직', 又는 **이미 일어난** 반복, 再는 **앞으로 일어날** 반복, 还는 상태의 지속·추가다."],"formula":{"label":"공식 · 범위·빈도","text":"주어 + 都/也/只 + 동사 · 又(과거 반복) · 再(미래 반복) · 还(지속·추가)","note":""}},{"pid":"2.8","kr":"개사 ① 시간·장소·방향 — 在·从·往·向·离","cn":"介词（时间·处所·方向）","level":"HSK 1–3","tag":"개사는 동사 앞에서 명사와 동사의 관계를 정한다","ex":[{"hz":"他**在**中国学习中文。","py":"tā zài Zhōng guó xué xí Zhōng wén.","ko":"그는 중국에서 중국어를 공부한다.","note":"在 + 처소 + 동사."},{"hz":"**从**北京到上海，坐飞机要两个半小时。","py":"cóng Běi jīng dào Shàng hǎi, zuò fēi jī yào liǎng ge bàn xiǎo shí.","ko":"베이징에서 상하이까지 비행기로 2시간 반 걸린다.","note":"从 A 到 B = A에서 B까지."},{"hz":"图书馆**离**这儿不远。","py":"tú shū guǎn lí zhèr bù yuǎn.","ko":"도서관은 여기서 멀지 않다.","note":"离 + 기준점 + 거리."},{"hz":"**往**前走五分钟就到了。","py":"wǎng qián zǒu wǔ fēn zhōng jiù dào le.","ko":"앞으로 5분만 걸으면 도착한다.","note":"往 + 방향 + 동사."},{"hz":"**向**老师问好。","py":"xiàng lǎo shī wèn hǎo.","ko":"선생님께 안부를 여쭙다.","note":"向은 사람 대상에도 쓸 수 있다."}],"warn":["在 뒤에 '집·학교' 같은 **구체적 처소**가 와야 한다. 我在学习在教室 (×) — 처소는 동사 앞이다.","동사 뒤의 在는 보어로, 결과·상태를 말한다. 书放**在**桌子上 — 4장 결과보어에서 다룬다."],"say":["개사는 명사(구)를 동사에 연결한다. 한국어 조사와 비슷하지만 **항상 동사(형용사) 앞**에 놓인다. 在는 처소·시간, 从은 기점, 往·向은 방향, 离는 거리·시간적 간격을 나타낸다. 在·从 뒤에는 처소·시간 명사가 와야 하며, 개사구만으로 문장을 끝낼 수 없다."],"formula":{"label":"공식 · 개사 ①","text":"在/从/往/向/离 + 명사 + 동사 — 在图书馆看书","note":"개사구는 동사 앞에 온다."}},{"pid":"2.9","kr":"개사 ② 대상·비교 — 对·给·跟·比·为","cn":"介词（对象·比较）","level":"HSK 2–4","tag":"누구에게·무엇에 대한 태도인지 개사가 정한다","ex":[{"hz":"我**对**她不满意。","py":"wǒ duì tā bù mǎn yì.","ko":"나는 그녀에게 불만이 있다.","note":"对 + 대상 + 태도(형용사)."},{"hz":"这家商店的工作人员**对**顾客非常友好。","py":"zhè jiā shāng diàn de gōng zuò rén yuán duì gù kè fēi cháng yǒu hǎo.","ko":"이 가게 직원들은 손님에게 매우 친절하다.","note":"对 + 대상 + 형용사 술어."},{"hz":"妈妈生日那天，她**给**妈妈买了一个包。","py":"mā ma shēng rì nà tiān, tā gěi mā ma mǎi le yí ge bāo.","ko":"엄마 생신 날, 그녀는 엄마에게 가방을 사 드렸다.","note":"给 + 수혜자 + 동작."},{"hz":"他**比**我小。","py":"tā bǐ wǒ xiǎo.","ko":"그는 나보다 어리다.","note":"比 + 비교 대상 + 형용사. 5장 비교문 참조."},{"hz":"**为了**通过考试，她提前准备了很长时间。","py":"wèi le tōng guò kǎo shì, tā tí qián zhǔn bèi le hěn cháng shí jiān.","ko":"시험에 합격하기 위해 그녀는 미리 오랫동안 준비했다.","note":"为了 + 목적."}],"err":{"title":"개사 오류","items":[{"x":"我给他很满意。","o":"我对她很满意。","why":"태도는 对."},{"x":"他比我很大。","o":"他比我大。","why":"比 뒤 형용사에 很을 쓰지 않는다."},{"x":"我给她打电话了给她。","o":"我给她打电话了。","why":"개사구는 동사 앞."}]},"tip":{"t":"시험 포인트","x":"比 문장에서 형용사 앞에 **很·非常을 쓰지 않는다**. 他比我**很**高 (×) / 他比我高**得多** (○). 정도를 말하려면 '比 + A + 형용사 + 一点儿/一些/多了'를 쓴다."},"say":["对는 '~에 대해'라는 태도, 给는 '~에게 주다·해 주다'라는 수혜, 跟은 '~와 함께·~와', 比는 비교의 기준, 为는 목적·원인을 나타낸다. 对와 给는 한국어 '에게'로 겹쳐 번역되지만, **对는 태도, 给는 전달·이익**이라는 점이 다르다."],"formula":{"label":"공식 · 개사 ②","text":"对/给/跟/为 + 명사 + 동사 · A 比 B + 형용사","note":""}},{"pid":"2.10","kr":"접속사 — 단어와 문장을 잇는 두 층","cn":"连词","level":"HSK 2–4","tag":"和는 단어, 或者·还是는 선택, 但是·而且는 문장","ex":[{"hz":"你坐火车**还是**坐飞机？","py":"nǐ zuò huǒ chē hái shi zuò fēi jī?","ko":"너는 기차를 타고 가니, 비행기를 타고 가니?","note":"의문문의 선택 → 还是."},{"hz":"叫他王老师**或**王先生都行。","py":"jiào tā Wáng lǎo shī huò Wáng xiān sheng dōu xíng.","ko":"그를 왕 선생님이나 왕 씨라고 불러도 된다.","note":"평서문의 선택 → 或/或者."},{"hz":"他是韩国人，**但是**中文说得很好。","py":"tā shì Hán guó rén, dàn shì Zhōng wén shuō de hěn hǎo.","ko":"그는 한국인이지만 중국어를 아주 잘한다.","note":"전환 → 但是."},{"hz":"她**不但**聪明，**而且**很努力。","py":"tā bú dàn cōng ming, ér qiě hěn nǔ lì.","ko":"그녀는 영리할 뿐만 아니라 매우 노력한다.","note":"점층 → 不但…而且."},{"hz":"**因为**下雨，**所以**我们没去。","py":"yīn wèi xià yǔ, suǒ yǐ wǒ men méi qù.","ko":"비가 와서 우리는 가지 않았다.","note":"인과 → 因为…所以."}],"warn":["和를 문장 사이에 쓰지 않는다. 我去了和他也去了 (×) → 我去了，他也去了 (○).","因为와 所以는 **하나만 써도** 인과가 성립한다. 둘 다 쓰면 강조된다."],"say":["접속사는 크게 **단어·구를 잇는 것**(和·跟·或者)과 **문장(분절)을 잇는 것**(但是·而且·因为)으로 나뉜다. 和는 명사구만 연결하고 분절은 연결하지 못한다. 선택에서는 **或者**(서술·평서)와 **还是**(의문)를 구별한다."],"formula":{"label":"공식 · 접속사","text":"和(명사 연결) · 或者(평서 선택) / 还是(의문 선택) · 但是·而且(문장 연결)","note":""}},{"pid":"2.11","kr":"조사 — 구조·상·기타","cn":"助词","level":"HSK 1–4","tag":"조사는 단어에 붙어 문법 기능만 담당하는 최소 단위다","ex":[{"hz":"这是大卫**的**中文课本。","py":"zhè shì Dà wèi de Zhōng wén kè běn.","ko":"이것은 데이비드의 중국어 교재다.","note":"소유·한정의 的."},{"hz":"姐姐在认真**地**画画儿。","py":"jiě jie zài rèn zhēn de huà huàr.","ko":"언니는 진지하게 그림을 그리고 있다.","note":"부사어 표지 地."},{"hz":"他的足球踢**得**好吗？","py":"tā de zú qiú tī de hǎo ma?","ko":"그는 축구를 잘 차니?","note":"보어 표지 得."},{"hz":"我学过英语、日语**等**三门外语。","py":"wǒ xué guo Yīng yǔ, Rì yǔ děng sān mén wài yǔ.","ko":"나는 영어, 일본어 등 세 개 외국어를 배운 적이 있다.","note":"等 = 열거 후 '등'."},{"hz":"我**所**知道的情况就是这些。","py":"wǒ suǒ zhī dào de qíng kuàng jiù shì zhè xiē.","ko":"내가 아는 상황은 이것이 전부다.","note":"所 + 동사 + 的 = '~하는 바'. 문어체."}],"err":{"title":"조사 오류","items":[{"x":"他跑地很快。","o":"他跑得很快。","why":"보어 앞은 得."},{"x":"我学过的中文很好。","o":"我的中文很好。","why":"소유는 的."},{"x":"三个学生们。","o":"三个学生。","why":"수량사 뒤에는 们를 쓰지 않는다."}]},"say":["조사는 발음이 약하고 뜻이 없지만 문장 구조를 결정한다. **구조조사** 的·地·得, **상조사** 了·着·过, **기타** 们(복수)·等(열거)·所(동작의 대상화)가 있다. 상조사는 3장에서 따로 다룬다."],"formula":{"label":"공식 · 조사","text":"的(관형) · 地(부사) · 得(보어) · 了·着·过(상) · 吗·呢·吧(어기)","note":""}},{"pid":"2.12","kr":"어기조사 — 문장의 표정","cn":"语气助词","level":"HSK 1–3","tag":"같은 문장도 吗·呢·吧·啊에 따라 질문이 되고 권유가 된다","ex":[{"hz":"你是学生**吗**？","py":"nǐ shì xué sheng ma?","ko":"너는 학생이니?","note":"중립적 예·아니오 질문."},{"hz":"他睡觉**呢**。","py":"tā shuì jiào ne.","ko":"그는 자고 있다.","note":"진행 + 呢. 친근한 설명."},{"hz":"谁能帮我**呢**？","py":"shéi néng bāng wǒ ne?","ko":"누가 나를 도와줄 수 있을까?","note":"의문대사 + 呢 = 곤란한 어조."},{"hz":"快走**吧**。","py":"kuài zǒu ba.","ko":"빨리 가자.","note":"권유·재촉의 吧."},{"hz":"你是学生**吧**？","py":"nǐ shì xué sheng ba?","ko":"너 학생이지?","note":"추측·확인의 吧."},{"hz":"**是啊**，我也这么想。","py":"shì a, wǒ yě zhè me xiǎng.","ko":"그래, 나도 그렇게 생각해.","note":"동의·감탄의 啊."}],"warn":["정반의문(你去不去?)에는 吗를 붙이지 않는다. 둘은 같은 기능을 하기 때문이다.","吧는 문장 끝에서 억양이 올라가면 질문, 내려가면 권유다."],"say":["어기조사는 문장 끝에서 화자의 태도를 표시한다. **吗**는 중립적 의문, **呢**는 확인·진행·생략의문, **吧**는 추측·권유, **啊**는 감탄·친근감, **嘛**는 당연함을 강조한다. 문장의 명제는 그대로인데 태도만 바뀐다는 점이 특징이다."],"formula":{"label":"공식 · 어기조사","text":"……吗？(의문) · ……呢？(되물음·진행) · ……吧。(권유) · ……啊(감탄)","note":""}}]},{"no":"03","kr":"시제와 상","cn":"时态与动态","en":"ASPECT: 了 · 着 · 过","range":"HSK 1–4 · 상 표지 4종","lead":"중국어 동사는 변하지 않는다. 대신 了·着·过·正在이 동작의 상태를 표시한다. 이 장은 了를 둘로 나누고(완료와 변화), 着의 지속, 过의 경험, 在·正在의 진행을 각각의 공식과 제약으로 정리한다. 네 표지의 차이를 표 하나로 비교하면 작문에서 了를 넣을 자리가 보이기 시작한다.","goals":["了¹(완료)과 了²(변화)를 구별한다","부정문에서 了를 지우는 규칙을 안다","着의 두 용법(상태 지속·동작 방식)을 쓴다","过로 경험을 말하고 了와 대조한다","在·正在·呢로 진행을 표현한다","네 상 표지를 한 문장에서 구별한다"],"points":[{"pid":"3.1","kr":"了¹ — 동사 뒤의 완료","cn":"动态助词“了”","level":"HSK 1–3","tag":"동사 바로 뒤의 了는 '그 동작이 완료되었다'만 말한다","formula":{"label":"구조","text":"S + 동사 + 了 + (수량) + 목적어   —   부정: 没(有) + 동사","note":"부정문에서는 了를 지우고 没(有)를 쓴다. 我**没**买书 (○) / 我**没**买了书 (×)."},"ex":[{"hz":"他**看了**两本书。","py":"tā kàn le liǎng běn shū.","ko":"그는 책 두 권을 봤다.","note":"완료 + 수량. 수량이 있으면 了가 자연스럽다."},{"hz":"我**买了一本**书。","py":"wǒ mǎi le yì běn shū.","ko":"나는 책 한 권을 샀다.","note":"동사 + 了 + 수량 + 목적어."},{"hz":"我**去了**书店，**没去**图书馆。","py":"wǒ qù le shū diàn, méi qù tú shū guǎn.","ko":"나는 서점에 갔고, 도서관에는 가지 않았다.","note":"긍정은 了, 부정은 没."},{"hz":"他**吃了**面包，还**喝了**牛奶。","py":"tā chī le miàn bāo, hái hē le niú nǎi.","ko":"그는 빵을 먹고 우유도 마셨다.","note":"연속 동작의 완료."},{"hz":"**明天下了课**我就去找你。","py":"míng tiān xià le kè wǒ jiù qù zhǎo nǐ.","ko":"내일 수업이 끝나면 너를 찾아갈게.","note":"미래의 완료에도 了를 쓴다."}],"warn":["**상태동사에는 了¹을 쓰지 않는다**: 是·在·像·觉得·喜欢·需要. 我是了学生 (×).","**반복·습관에는 了¹을 쓰지 않는다**: 我每天**看**书 (○) / 我每天**看了**书 (×).","목적어가 단순하면 '동사 + 了 + 목적어'보다 '동사 + 了 + 수량 + 목적어'가 자연스럽다. 我吃了饭보다 我吃了一碗饭."],"err":{"title":"了¹ 오류","items":[{"x":"我没买了书。","o":"我没买书。","why":"부정문에는 了를 쓰지 않는다."},{"x":"我是了学生。","o":"我是学生。","why":"상태동사에는 了¹ 불가."},{"x":"我每天去了学校。","o":"我每天去学校。","why":"습관에는 了¹ 불가."}]},"tip":{"t":"시험 포인트","x":"HSK 3급 어순 문제에서 了의 위치가 단골이다. 了는 **동사 바로 뒤**, 목적어 앞이다. **我买书了**는 了²(변화)로 '이제 책을 샀다'는 뜻이 되어, 了¹의 '샀다'와 미묘하게 다르다."},"say":["了에는 두 종류가 있다. 동사 뒤에 붙는 **了¹**은 동작의 **완료**를 표시하고, 문장 끝에 오는 **了²**는 상태의 **변화**를 표시한다. 了¹은 시제가 아니라 **상(aspect)**이다. 과거가 아닌 미래에도 쓸 수 있다. **明天下了课我就去找你**처럼 미래의 완료도 了로 표시한다."]},{"pid":"3.2","kr":"了² — 문장 끝의 변화","cn":"语气助词“了”","level":"HSK 1–3","tag":"문장 끝의 了는 '새로운 상황이 생겼다'를 알린다","ex":[{"hz":"雨**小了**。","py":"yǔ xiǎo le.","ko":"비가 약해졌다.","note":"형용사 + 了² = 상태 변화."},{"hz":"我二十岁**了**。","py":"wǒ èr shí suì le.","ko":"나는 스무 살이 되었다.","note":"명사 술어 + 了²."},{"hz":"天**热了**。","py":"tiān rè le.","ko":"날이 더워졌다.","note":"계절·날씨 변화."},{"hz":"今天**是**星期五**了**。","py":"jīn tiān shì xīng qī wǔ le.","ko":"오늘은 금요일이다(벌써).","note":"시간의 진행을 알리는 了²."},{"hz":"我**买了**三本书**了**。","py":"wǒ mǎi le sān běn shū le.","ko":"나는 지금까지 책을 세 권 샀다.","note":"了¹(완료) + 了²(현재까지의 누적)."}],"warn":["**要…了 / 快要…了 / 就要…了**는 모두 '곧 ~하려 한다'이다. 快要는 시간어를 받지 않는다: **快要**下雨了 (○) / **快要**三天了 (×).","부정은 没…了가 아니라 **还没…呢**다. 他还没来呢 = 그는 아직 오지 않았다."],"say":["了²는 문장 끝에서 **상태의 변화**를 표시한다. '원래 그렇지 않았는데 이제 그러하다'는 뜻이다. 형용사 뒤에도, 명사 술어 뒤에도 붙는다. 了¹과 了²가 함께 오면 '지금까지 얼마나 했는가'를 말한다."],"formula":{"label":"공식 · 문장 끝 了²","text":"문장 + 了 — 새로운 상황·변화 (我走了。/ 下雨了。)","note":"부정은 没 + 동사 (…了 없음)."}},{"pid":"3.3","kr":"着 — 지속과 상태","cn":"动态助词“着”","level":"HSK 2–4","tag":"동사 뒤의 着는 동작·상태가 계속되고 있음을 표시한다","ex":[{"hz":"灯**开着**。","py":"dēng kāi zhe.","ko":"불이 켜져 있다.","note":"상태의 지속. 부정은 灯没开着."},{"hz":"桌子上**放着**一本书。","py":"zhuō zi shàng fàng zhe yì běn shū.","ko":"책상 위에 책 한 권이 놓여 있다.","note":"존현문 + 着. 4·5장과 연결된다."},{"hz":"他**看着**电视做饭。","py":"tā kàn zhe diàn shì zuò fàn.","ko":"그는 TV를 보면서 밥을 한다.","note":"앞 동작이 뒤 동작의 방식."},{"hz":"门口**停着**一辆红色的车。","py":"mén kǒu tíng zhe yí liàng hóng sè de chē.","ko":"문 앞에 빨간 차 한 대가 서 있다.","note":"着 + 수량사 + 명사."}],"err":{"title":"着 오류","items":[{"x":"他坐着在椅子上。","o":"他坐在椅子上。","why":"처소 결과는 在."},{"x":"我每天吃着早饭。","o":"我每天吃早饭。","why":"습관적 동작에는 着 불가."},{"x":"灯开着了。","o":"灯开着。","why":"着와 了를 겹치지 않는다."}]},"tip":{"t":"시험 포인트","x":"'~하면서'를 만들 때 한국어 '면서'에 끌려 着를 남용하기 쉽다. **같은 주어의 두 동작**이면 着가 자연스럽지만, 두 사건이 단순히 이어지면 了나 一边…一边을 쓴다."},"say":["着는 두 가지로 쓰인다. ① **상태의 지속**: 门开着, 墙上挂着画 — 동작이 끝난 뒤 그 결과 상태가 유지된다. ② **동작의 방식**: 她笑着说 — 앞 동작이 뒤 동작의 방식·배경이 된다. 진행을 말하는 正在와 달리 着는 '움직임의 순간'보다 '지속되는 상태'에 초점이 있다."],"formula":{"label":"공식 · 지속 着","text":"동사 + 着 (+ 목적어) — 开着 · 站着 · 听着","note":"상태 유지, 진행은 正在."}},{"pid":"3.4","kr":"过 — 경험과 비교","cn":"动态助词“过”","level":"HSK 2–4","tag":"过는 '지금까지 이런 적이 있다'는 경험만 말한다","ex":[{"hz":"我**看过**这本小说。","py":"wǒ kàn guo zhè běn xiǎo shuō.","ko":"나는 이 소설을 읽은 적이 있다.","note":"경험 → 过."},{"hz":"我**没有听说过**这件事。","py":"wǒ méi yǒu tīng shuō guo zhè jiàn shì.","ko":"나는 이 일을 들어본 적이 없다.","note":"부정은 没…过."},{"hz":"你**去没去过**中国？","py":"nǐ qù méi qù guo Zhōng guó?","ko":"너 중국에 가 본 적 있니?","note":"정반의문 + 过."},{"hz":"他**当过**班长。","py":"tā dāng guo bān zhǎng.","ko":"그는 반장을 한 적이 있다.","note":"지위·역할의 경험."}],"err":{"title":"过 오류","items":[{"x":"我明天去过北京。","o":"我明天去北京。","why":"过는 경험, 미래에는 쓰지 않는다."},{"x":"我没去过北京过。","o":"我没去过北京。","why":"부정은 没…过 한 번."},{"x":"我昨天去过了医院。","o":"我昨天去了医院。","why":"특정 시점의 완료는 了."}]},"say":["동사 뒤의 **过**는 과거의 경험을 표시한다. 언제였는지는 중요하지 않고 '경험이 있다/없다'가 핵심이다. 부정은 **没(有)…过**, 의문은 **동사 + 过 + 没有 / 동사 + 没 + 동사 + 过**다. 了는 '그때 그 일이 완료되었다'에, 过는 '인생에 그런 적이 있다'에 초점이 있다."],"formula":{"label":"공식 · 경험 过","text":"동사 + 过 (+ 목적어) — 去过 · 吃过","note":"부정: 没 + 동사 + 过."}},{"pid":"3.5","kr":"在·正在·…呢 — 진행","cn":"进行态","level":"HSK 1–3","tag":"지금 이 순간 하고 있으면 正在, 계속 그 상태면 着","ex":[{"hz":"妈妈**在**洗衣服**呢**。","py":"mā ma zài xǐ yī fu ne.","ko":"엄마는 빨래를 하고 있다.","note":"在 … 呢. 가장 흔한 진행 표현."},{"hz":"外面**正**下雨**呢**。","py":"wài miàn zhèng xià yǔ ne.","ko":"밖에 지금 비가 오고 있다.","note":"正은 순간성 강조."},{"hz":"他**睡觉呢**，我们一会儿再来吧。","py":"tā shuì jiào ne, wǒ men yí huìr zài lái ba.","ko":"그는 자고 있으니 우리 조금 있다가 오자.","note":"문말 呢만으로도 진행."},{"hz":"老师**叫你呢**，你过去看看吧。","py":"lǎo shī jiào nǐ ne, nǐ guò qù kàn kan ba.","ko":"선생님이 너를 부르고 있으니 가서 봐.","note":"呢는 '지금 ~하고 있다'를 알린다."},{"hz":"我**没在**看电视，我在做作业。","py":"wǒ méi zài kàn diàn shì, wǒ zài zuò zuò yè.","ko":"나는 TV 보고 있지 않고 숙제를 하고 있어.","note":"진행의 부정은 没在."}],"warn":["**在는 개사와 부사 두 가지**다. 我在家(개사, '집에 있다') / 我在吃饭(부사, '먹고 있다'). 뒤에 처소 명사가 오면 개사다.","**状态동사는 진행 불가**: 我是学生 (○) / 我正在是学生 (×)."],"tip":{"t":"시험 포인트","x":"독해에서 '요즘 ~하는 중이다'라는 지속적 상황은 **在**, '지금 막 ~하려는 참이다'는 **正**이 자연스럽다. 문장에 这时·现在 같은 시간 단서가 있으면 正在를 먼저 의심하라."},"say":["진행은 **在 / 正 / 正在 + 동사** 또는 문말 **呢**로 표시한다. 正在는 가장 명확하고, 在는 구어적, 正은 '바로 그 순간'을 강조한다. 呢는 진행을 부드럽게 확인하는 역할이다. 진행의 부정은 **没(有)在**이다."],"formula":{"label":"공식 · 진행","text":"(在)/正在 + 동사 (+ 목적어) + (呢) — 我在看书呢","note":""}}]},{"no":"04","kr":"보어 5종","cn":"补语五种","en":"FIVE COMPLEMENTS","range":"HSK 2–6 · 보어 전 범위","lead":"보어는 중국어가 한국어와 가장 크게 갈라지는 지점이다. 한국어는 '잘 먹는다'처럼 부사로 처리하지만 중국어는 동사 뒤에서 결과·방향·가능·정도·수량을 보충한다. 이 장은 다섯 보어를 형태와 의미로 나누고, 가능보어와 정도보어의 得가 어떻게 다른지, 목적어가 있을 때 어순이 어떻게 바뀌는지를 예문으로 확인한다.","goals":["결과보어 8종의 의미를 구별한다","방향보어의 기본 방향과 파생 의미를 안다","가능보어 得/不와 能의 차이를 설명한다","정도보어 得很·极了·死了·不得了를 쓴다","동량·시량 보어의 위치를 안다","목적어가 있을 때 보어 어순을 지킨다"],"points":[{"pid":"4.1","kr":"결과보어 — 동작의 결말","cn":"结果补语","level":"HSK 2–3","tag":"동사 뒤에 형용사·동사를 붙여 '어떻게 되었는가'를 말한다","ex":[{"hz":"你**写错**了两个汉字。","py":"nǐ xiě cuò le liǎng ge Hàn zì.","ko":"너 한자 두 개를 틀리게 썼다.","note":"写 + 错 = 잘못 쓰다."},{"hz":"我**学会**游泳了。","py":"wǒ xué huì yóu yǒng le.","ko":"나는 수영을 배워서 할 수 있게 되었다.","note":"学 + 会 = 배워서 익히다."},{"hz":"**站住**！别跑！","py":"zhàn zhù! bié pǎo!","ko":"멈춰! 도망가지 마!","note":"站 + 住 = 서서 붙잡다."},{"hz":"你**借到**词典没有？","py":"nǐ jiè dào cí diǎn méi yǒu?","ko":"사전을 빌렸니?","note":"借 + 到 = 빌려서 손에 넣다."},{"hz":"今天的练习**做没做完**？","py":"jīn tiān de liàn xí zuò méi zuò wán?","ko":"오늘 연습 문제 다 했니?","note":"정반의문은 동사 + 没 + 동사 + 보어."}],"err":{"title":"결과보어 오류","items":[{"x":"我没写完作业了。","o":"我没写完作业。","why":"부정문에는 了를 쓰지 않는다."},{"x":"他写错了很汉字。","o":"他写错了很多汉字。","why":"보어 뒤에는 了가 아니라 목적어."},{"x":"我学游泳会了。","o":"我学会游泳了。","why":"결과보어는 동사 바로 뒤."}]},"say":["결과보어는 동사 뒤에서 그 동작의 **결과**를 보충한다. 完(끝나다)·好(좋아지다)·错(틀리다)·懂(이해하다)·会(할 수 있게 되다)·到(도달하다)·住(붙잡다)·走(떠나다) 등이 자주 쓰인다. 결과보어가 붙으면 동사만으로는 끝낼 수 없는 문장이 완성된다. 부정은 **没 + 동사 + 보어**다."],"formula":{"label":"공식 · 결과보어","text":"동사 + 完/好/错/懂/到/住/走 (+ 了)","note":"부정은 没 + 동사 + 보어."}},{"pid":"4.2","kr":"방향보어 ① 기본 — 来·去·上·下·进·出·回·过·起","cn":"简单趋向补语","level":"HSK 2–3","tag":"화자를 기준으로 가까워지면 来, 멀어지면 去","ex":[{"hz":"词典明天给你**拿来**。","py":"cí diǎn míng tiān gěi nǐ ná lái.","ko":"사전은 내일 너에게 가져다줄게.","note":"拿 + 来 = (화자 쪽으로) 가져오다."},{"hz":"老师**走进**教室了没有？","py":"lǎo shī zǒu jìn jiào shì le méi yǒu?","ko":"선생님이 교실에 들어오셨니?","note":"走 + 进 = 걸어 들어가다."},{"hz":"他慢慢地**走出**教室**去**了。","py":"tā màn màn de zǒu chū jiào shì qù le.","ko":"그는 천천히 교실 밖으로 나갔다.","note":"처소 목적어는 出과 去 사이에 온다."},{"hz":"我昨天**买回来**了一些水果。","py":"wǒ zuó tiān mǎi huí lái le yì xiē shuǐ guǒ.","ko":"나는 어제 과일을 좀 사 가지고 돌아왔다.","note":"买 + 回来 = 사서 돌아오다."},{"hz":"他从包里**拿出来**了一本书。","py":"tā cóng bāo lǐ ná chū lái le yì běn shū.","ko":"그는 가방에서 책 한 권을 꺼냈다.","note":"拿出来 / 拿出书来 / 拿书出来 세 어순 모두 가능."}],"warn":["**처소 목적어는 来·去 앞**에 온다: 走进教室**去** (○) / 走进去教室 (×).","사물 목적어는 세 자리에 모두 올 수 있다: 拿出来一本书 / 拿出一本书来 / 拿书出来."],"say":["방향보어는 동작이 향하는 방향을 표시한다. 단독으로 쓰이는 来·去·上·下·进·出·回·过·起·开가 있고, 이들이 来·去와 결합한 **复合趋向补语**(进来·出去·回来·起来 등)가 있다. **来는 화자 쪽으로, 去는 화자 반대쪽으로** 움직인다는 점이 핵심이다."],"formula":{"label":"공식 · 방향보어","text":"동사 + 来/去/上/下/进/出/回/过/起 — 进来 · 出去 · 上来","note":"화자 쪽으로 오면 来, 멀어지면 去."}},{"pid":"4.3","kr":"방향보어 ② 파생 의미 — 起来·下去·下来·出来·过来","cn":"趋向补语的引申义","level":"HSK 3–6","tag":"방향이 시간·심리로 옮겨 가면 '시작·지속·발견·회복'이 된다","ex":[{"hz":"我突然**想起来**了。","py":"wǒ tū rán xiǎng qǐ lái le.","ko":"갑자기 생각났다.","note":"想起来 = 기억이 떠오르다."},{"hz":"外面**下起雨来了**。","py":"wài miàn xià qǐ yǔ lái le.","ko":"밖에 비가 내리기 시작했다.","note":"동사 + 起 + 목적어 + 来 = 시작."},{"hz":"天渐渐**黑下来了**。","py":"tiān jiàn jiàn hēi xià lái le.","ko":"날이 점점 어두워졌다.","note":"형용사 + 下来 = 상태의 정착·변화."},{"hz":"请你说**下去**。","py":"qǐng nǐ shuō xià qù.","ko":"계속 말해 주세요.","note":"下去 = 앞으로 계속."},{"hz":"我**看出来**他不太高兴。","py":"wǒ kàn chū lái tā bú tài gāo xìng.","ko":"그가 별로 기분이 좋지 않다는 걸 알아냈다.","note":"看出来 = 눈치채다·간파하다."},{"hz":"她花了十年，**写出来**了一本小说。","py":"tā huā le shí nián, xiě chū lái le yì běn xiǎo shuō.","ko":"그녀는 10년을 들여 소설 한 편을 써냈다.","note":"出来 = 만들어 내다."}],"err":{"title":"파생 방향보어 오류","items":[{"x":"外面下雨起来了。","o":"外面下起雨来了。","why":"목적어는 起와 来 사이."},{"x":"我看起来这件事很难。","o":"我看这件事很难。","why":"看起来는 '보기에'라는 평가 표지."},{"x":"他想了起这件事。","o":"他想起了这件事。","why":"기억은 想起/想起来."}]},"say":["방향보어는 물리적 방향을 넘어 **시간과 심리의 변화**를 나타낸다. 起来는 시작·평가, 下去는 계속, 下来는 지속·정착, 出来는 발견·산출, 过来는 회복·방향 전환, 过去는 상태 이탈을 뜻한다. HSK 5~6급 독해에서 이 파생 의미가 결정적이다."],"formula":{"label":"공식 · 방향보어 파생","text":"동사 + 起来(시작) · 下去(계속) · 下来(이어짐) · 出来(발견) · 过来(회복)","note":""}},{"pid":"4.4","kr":"가능보어 — 得/不로 가능·불가능","cn":"可能补语","level":"HSK 3–5","tag":"동사 + 得/不 + 결과·방향 = '~할 수 있다/없다'","ex":[{"hz":"现在还**买得到**火车票吗？","py":"xiàn zài hái mǎi de dào huǒ chē piào ma?","ko":"지금도 기차표를 살 수 있니?","note":"买得到 = 살 수 있다(구해지다)."},{"hz":"这个包太重了，你**拿不动**。","py":"zhè ge bāo tài zhòng le, nǐ ná bu dòng.","ko":"이 가방은 너무 무거워서 네가 들 수 없다.","note":"拿不动 = 들 수 없다."},{"hz":"我们**吃不完**这么多菜。","py":"wǒ men chī bu wán zhè me duō cài.","ko":"우리는 이렇게 많은 요리를 다 먹을 수 없다.","note":"吃不完 = 다 먹을 수 없다."},{"hz":"这种没有原则的话你可**说不得**。","py":"zhè zhǒng méi yǒu yuán zé de huà nǐ kě shuō bu de.","ko":"이런 원칙 없는 말은 해서는 안 된다.","note":"说不得 = 말할 수 없다·말아서는 안 된다."},{"hz":"黑板上的字你们**看得清楚看不清楚**？","py":"hēi bǎn shàng de zì nǐ men kàn de qīng chu kàn bu qīng chu?","ko":"칠판 글씨가 잘 보이니?","note":"가능보어의 정반의문."}],"err":{"title":"가능보어 오류","items":[{"x":"我买得到了票。","o":"我买得到票。","why":"가능보어 뒤에는 了 불가."},{"x":"他看不见得。","o":"他看不见。","why":"得/不는 보어 앞에 한 번만."},{"x":"你能吃完吗？我吃得完。","o":"我吃得完。","why":"가능보어는 能과 호응하지만 중복은 피한다."}]},"tip":{"t":"시험 포인트","x":"가능보어는 **동사 + 得/不 + 결과·방향** 구조이므로, 빈칸 앞이 동사이고 뒤가 보어면 得/不를 넣는다. '~할 수 있다'를 能으로만 바꾸면 어색한 문장이 되는 경우가 많다(특히 看得懂·听得清·买得到)."},"say":["가능보어는 결과보어·방향보어 앞에 **得**(가능) 또는 **不**(불가능)을 넣어 만든다. 能은 '조건이 허락한다'는 뜻이 강하고, 가능보어는 '동작을 해서 그 결과에 도달할 수 있다'는 뜻이다. 가능보어 뒤에는 了를 쓸 수 없다."],"formula":{"label":"공식 · 가능보어","text":"동사 + 得/不 + 결과·방향 — 看得懂 / 看不懂 / 看不见","note":""}},{"pid":"4.5","kr":"정도보어 — 得 + 很·极了·死了·不得了","cn":"程度补语","level":"HSK 3–5","tag":"형용사·심리동사 뒤에서 정도를 극단까지 밀어붙인다","ex":[{"hz":"考试的时候，大家都**紧张极了**。","py":"kǎo shì de shí hou, dà jiā dōu jǐn zhāng jí le.","ko":"시험 볼 때 모두가 몹시 긴장했다.","note":"형용사 + 极了."},{"hz":"图书馆里**安静得不得了**。","py":"tú shū guǎn lǐ ān jìng de bù dé liǎo.","ko":"도서관 안은 이루 말할 수 없이 조용하다.","note":"得 + 不得了."},{"hz":"他**饿得慌**，你赶紧给他做点儿吃的。","py":"tā è de huāng, nǐ gǎn jǐn gěi tā zuò diǎnr chī de.","ko":"그가 몹시 배고파하니 어서 뭐 좀 해 줘.","note":"得 + 慌 = 몹시 ~하다."},{"hz":"我父母对我的生活能力**放心极了**。","py":"wǒ fù mǔ duì wǒ de shēng huó néng lì fàng xīn jí le.","ko":"부모님은 내 생활 능력을 몹시 믿으신다.","note":"심리동사 + 极了."},{"hz":"别紧张，这个考试**容易得很**。","py":"bié jǐn zhāng, zhè ge kǎo shì róng yì de hěn.","ko":"긴장하지 마, 이 시험은 아주 쉬워.","note":"得 + 很 = 아주."}],"err":{"title":"정도보어 오류","items":[{"x":"他很高兴极了。","o":"他高兴极了。","why":"很과 极了를 함께 쓰지 않는다."},{"x":"我高兴得很高兴。","o":"我高兴得很。","why":"정도보어는 한 번만."},{"x":"她漂亮得极。","o":"她漂亮极了。","why":"极了는 了를 포함한다."}]},"say":["정도보어는 형용사나 심리동사 뒤에 得를 붙여 정도를 보충한다. **得很**(아주), **极了**(극도로), **死了**(죽을 만큼), **得不得了**(이루 말할 수 없이), **得慌**(몹시) 등이 있다. 이들은 감정·상태의 강도를 생생하게 전달하며 구어에서 특히 자주 쓰인다."],"formula":{"label":"공식 · 정도보어","text":"형용사·심리동사 + 得 + 很/极了/死了/不得了 — 高兴得很 · 忙死了","note":"형용사 뒤 得 뒤에는 很이 온다."}},{"pid":"4.6","kr":"수량보어 — 동량과 시량","cn":"数量补语","level":"HSK 2–4","tag":"동작을 몇 번 했는지, 얼마나 오래 했는지 동사 뒤에서 센다","ex":[{"hz":"你**等一下儿**，他马上回来。","py":"nǐ děng yí xiàr, tā mǎ shàng huí lái.","ko":"잠깐만 기다려, 그가 곧 돌아와.","note":"等一下儿 = 잠깐 기다리다."},{"hz":"这些汉字**写三遍**。","py":"zhè xiē Hàn zì xiě sān biàn.","ko":"이 한자들은 세 번씩 써라.","note":"동량 遍 = 처음부터 끝까지 한 번."},{"hz":"我**吃过三次**中国菜。","py":"wǒ chī guo sān cì Zhōng guó cài.","ko":"나는 중국 요리를 세 번 먹어 봤다.","note":"동량 + 목적어 어순."},{"hz":"他**当过五年**医生。","py":"tā dāng guo wǔ nián yī shēng.","ko":"그는 5년 동안 의사로 일한 적이 있다.","note":"시량 5년 + 목적어."},{"hz":"我爷爷**出院三天了**。","py":"wǒ yé ye chū yuàn sān tiān le.","ko":"할아버지가 퇴원한 지 사흘 됐다.","note":"동작 종료 후 경과 시간 + 了."},{"hz":"我**做作业做了两个小时**。","py":"wǒ zuò zuò yè zuò le liǎng ge xiǎo shí.","ko":"나는 숙제를 두 시간 했다.","note":"동사 반복(重动句)으로 시량을 붙인다."}],"warn":["**次는 횟수, 遍는 처음부터 끝까지**다. 这本书我看了三**遍** (통독 3회) / 我去过三**次** (방문 3회).","시량보어 뒤에 的를 넣어 관형어로 만들 수 있다: 他洗了十分钟**的**澡."],"say":["수량보어는 동사 뒤에서 **횟수(동량)**와 **지속 시간(시량)**을 표시한다. 동량은 次·遍·回, 시량은 一会儿·十分钟·三年 등이다. 목적어가 있으면 보어가 목적어보다 앞에 오거나, 동사를 반복해 '동사 + 목적어 + 동사 + 보어'로 쓴다."],"formula":{"label":"공식 · 수량보어","text":"동사 + 数+量(동량) / 时段(시량) — 去了一次 · 等了三天","note":"목적어가 있으면 보어는 목적어 뒤."}},{"pid":"4.7","kr":"보어 5종 총정리","cn":"补语总表","level":"HSK 3–6","tag":"같은 '잘'도 결과·정도·가능·수량으로 나뉜다","ex":[{"hz":"他说中文**说得很流利**。","py":"tā shuō Zhōng wén shuō de hěn liú lì.","ko":"그는 중국어를 아주 유창하게 한다.","note":"重动句: 동사 + 목적어 + 동사 + 得 + 보어."},{"hz":"她唱歌**唱得非常好**。","py":"tā chàng gē chàng de fēi cháng hǎo.","ko":"그녀는 노래를 아주 잘 부른다.","note":"목적어가 있는 정도보어의 표준형."},{"hz":"他作业**交得比我早**。","py":"tā zuò yè jiāo de bǐ wǒ zǎo.","ko":"그는 나보다 숙제를 일찍 냈다.","note":"비교 + 정도보어."},{"hz":"这些衣服**洗得干干净净的**。","py":"zhè xiē yī fu xǐ de gān gān jìng jìng de.","ko":"이 옷들은 아주 깨끗하게 빨았다.","note":"AABB 중첩 + 的로 상태를 묘사."}],"err":{"title":"보어 어순 오류","items":[{"x":"他吃饭吃得很快地。","o":"他吃饭吃得很快。","why":"정도보어 뒤에는 地를 쓰지 않는다."},{"x":"我写汉字写得很好我。","o":"我汉字写得很好。","why":"문장 성분 순서를 지킨다."},{"x":"他跑得比我很快。","o":"他跑得比我快。","why":"比 문장에 很을 쓰지 않는다."}]},"tip":{"t":"시험 포인트","x":"HSK 4급 쓰기에서 '동사 + 목적어 + 得 + 보어' 어순이 자주 요구된다. 목적어가 있으면 **동사를 한 번 더** 쓴다고 기억하라: 他**说**中文**说**得很好."},"say":["보어는 중국어에서 가장 한국어와 다른 문법 범주다. 한국어는 '잘 먹는다'처럼 부사로 처리하지만 중국어는 **동사 뒤**에서 결과·정도·가능·수량을 보충한다. 다섯 종류를 형태로 구별하면 대부분 해결된다.","**得가 두 번 나오는 문장**을 주의하라. 가능보어의 得와 정도보어의 得는 같은 글자지만 기능이 다르다. '그가 중국어를 유창하게 한다'는 **他说中文说得很流利**처럼 동사를 반복해 목적어와 정도보어를 함께 쓴다."],"formula":{"label":"공식 · 보어 5종","text":"결과 · 방향 · 가능 · 정도 · 수량 — 모두 동사 뒤에서 보충한다","note":""}}]},{"no":"05","kr":"특수 구문","cn":"特殊句式","en":"SPECIAL CONSTRUCTIONS","range":"HSK 3–6 · 7대 구문","lead":"把·被·是…的·존현문·연동문·겸어문·비교문은 HSK 4급 이후 독해와 쓰기의 뼈대다. 이 장은 일곱 구문을 각각 공식과 제약으로 정리하고, 서로 바꿀 수 있는 것과 없는 것을 표시한다. 특히 把와 被는 같은 사건을 반대편에서 보는 문장이라는 점을 기억하면 오류의 절반이 사라진다.","goals":["把자문의 목적어·동사 제약을 안다","被·叫·让·被…给의 차이를 구별한다","是…的로 시간·장소·방식을 강조한다","존현문으로 존재와 출현을 묘사한다","연동문과 겸어문의 주어 관계를 안다","네 가지 비교문을 상황에 맞게 고른다"],"points":[{"pid":"5.1","kr":"把자문 — 목적어를 동사 앞으로","cn":"“把”字句","level":"HSK 3–4","tag":"대상에게 무슨 일이 생겼는지 말할 때, 대상을 把로 끌어낸다","formula":{"label":"공식","text":"S + 把 + 목적어 + 동사 + 결과/방향/了","note":"부정부사·능원동사는 把 앞에 온다: 你**别**把窗子开着 · 我**没**把作业交."},"ex":[{"hz":"她**把**作业交**到**办公室了。","py":"tā bǎ zuò yè jiāo dào bàn gōng shì le.","ko":"그녀는 숙제를 사무실에 냈다.","note":"把 + 목적어 + 동사 + 결과보어 到."},{"hz":"我**把**书包忘**在**学校了。","py":"wǒ bǎ shū bāo wàng zài xué xiào le.","ko":"나는 가방을 학교에 두고 왔다.","note":"忘 + 在 + 처소 = 두고 오다."},{"hz":"他**把**洗好的衣服拿**回来**了。","py":"tā bǎ xǐ hǎo de yī fu ná huí lái le.","ko":"그는 빨래한 옷을 가져왔다.","note":"把 + 목적어 + 동사 + 방향보어."},{"hz":"你**把**这本书**再看看**。","py":"nǐ bǎ zhè běn shū zài kàn kan.","ko":"이 책을 다시 한번 읽어 봐.","note":"동사 중첩으로 '가볍게 다시'를 표시."},{"hz":"外面冷，你**别把**窗子**开着**。","py":"wài miàn lěng, nǐ bié bǎ chuāng zi kāi zhe.","ko":"밖이 추우니 창문 열어 두지 마.","note":"부정은 别 + 把. 着로 상태 유지."},{"hz":"水果刀**把**我的手划**破**了。","py":"shuǐ guǒ dāo bǎ wǒ de shǒu huá pò le.","ko":"과일칼이 내 손을 베었다.","note":"무생물 주어의 把 = '~때문에 ~하게 되다'(致使)."}],"err":{"title":"把자문 오류","items":[{"x":"我把一本书买了。","o":"我把那本书买了。","why":"목적어는 정해진 대상이어야 한다."},{"x":"我把作业做。","o":"我把作业做完了。","why":"동사만으로 끝낼 수 없다."},{"x":"我把这件事没告诉他。","o":"我没把这件事告诉他。","why":"부정부사는 把 앞."}]},"tip":{"t":"시험 포인트","x":"把자문은 **결과를 말할 때** 쓴다. 단순히 '책을 샀다'는 我买了书로 충분하고, '그 책을 (끝까지) 다 읽었다'처럼 결과를 강조할 때 我把那本书看完了를 쓴다."},"say":["把자문은 목적어를 **把**로 표시해 동사 앞으로 이동시킨 문장이다. 강조점은 목적어가 아니라 **목적어에 가해진 처치와 그 결과**다. 따라서 동사 뒤에는 반드시 결과보어·방향보어·了·중첩 등 '결말'을 보여 주는 성분이 와야 한다. 목적어는 이미 정해진 대상이어야 한다(这·那·소유 표현)."]},{"pid":"5.2","kr":"被자문 — 피동과 그 변형","cn":"“被”字句","level":"HSK 3–5","tag":"당하는 쪽을 주어로 세우고, 被로 행위자를 끌어온다","formula":{"label":"공식","text":"피동주어 + 被/叫/让 + 행위자 + 동사 + 결과/了","note":"부정·능원동사는 被 앞: 杯子**没**被他打破 · 这件事**能**被解决."},"ex":[{"hz":"我的书**被**同学借**走**了。","py":"wǒ de shū bèi tóng xué jiè zǒu le.","ko":"내 책이 친구에게 빌려졌다(가져갔다).","note":"被 + 행위자 + 동사 + 방향보어."},{"hz":"电脑**被**哥哥修**好**了。","py":"diàn nǎo bèi gē ge xiū hǎo le.","ko":"컴퓨터가 형이 고쳐 주었다.","note":"被 + 행위자 + 결과보어."},{"hz":"他**叫**一辆自行车碰了一下儿。","py":"tā jiào yí liàng zì xíng chē pèng le yí xiàr.","ko":"그는 자전거에 한 번 부딪혔다.","note":"구어의 叫. 행위자 생략 불가."},{"hz":"我的手机**被**人**偷**了。","py":"wǒ de shǒu jī bèi rén tōu le.","ko":"내 휴대폰이 누군가에게 도난당했다.","note":"행위자를 모르면 人으로 둔다."},{"hz":"伞**被他给**落在家里了。","py":"sǎn bèi tā gěi là zài jiā lǐ le.","ko":"우산이 그가 집에 두고 왔다.","note":"被…给… = 피해의 강조."},{"hz":"碗已经**洗**了。","py":"wǎn yǐ jīng xǐ le.","ko":"그릇은 이미 씻었다.","note":"형식 표지 없는 의미상 피동. 주어가 사물이고 동작이 가해진다."}],"err":{"title":"被자문 오류","items":[{"x":"我的书被同学借。","o":"我的书被同学借走了。","why":"동사 뒤에 결과 성분이 필요하다."},{"x":"杯子被他没打破。","o":"杯子没被他打破。","why":"부정은 被 앞."},{"x":"试卷让收走了。","o":"试卷被收走了。","why":"让·叫는 행위자를 생략할 수 없다."},{"x":"我被这件事很高兴。","o":"我为这件事很高兴。","why":"감정의 원인은 为/对, 피동이 아니다."}]},"tip":{"t":"시험 포인트","x":"被자문은 대개 **좋지 않은 결과**에 쓴다. 我的书被同学借走了는 '빌려줬다'보다 '가져가 버렸다'는 뉘앙스다. 좋은 결과에는 被를 잘 쓰지 않는다."},"say":["被자문은 피동의 주어(당하는 대상)를 앞에 세우고 **被 + 행위자**를 동사 앞에 둔다. 구어에서는 **叫·让**이 被를 대신하며, 이때 행위자는 생략할 수 없다. **被…给…** 구문은 피해의 뉘앙스를 강하게 만든다. 한국어 피동처럼 모든 동사에 쓰이지는 않는다."]},{"pid":"5.3","kr":"是…的 강조 구문","cn":"“是……的”句","level":"HSK 2–4","tag":"이미 일어난 일의 시간·장소·방식·행위자를 강조한다","formula":{"label":"공식","text":"S + 是 + [시간/장소/방식] + 동사 + 的","note":"是는 생략 가능하지만 的는 생략할 수 없다."},"ex":[{"hz":"这本书**是**昨天借**的**。","py":"zhè běn shū shì zuó tiān jiè de.","ko":"이 책은 어제 빌린 것이다.","note":"시간 강조."},{"hz":"我们**是**坐飞机来**的**。","py":"wǒ men shì zuò fēi jī lái de.","ko":"우리는 비행기를 타고 왔다.","note":"방식 강조."},{"hz":"今天的晚饭**是**爸爸做**的**。","py":"jīn tiān de wǎn fàn shì bà ba zuò de.","ko":"오늘 저녁은 아빠가 만든 것이다.","note":"행위자 강조."},{"hz":"毕业**是**很不容易**的**。","py":"bì yè shì hěn bù róng yì de.","ko":"졸업은 결코 쉽지 않다.","note":"화자의 평가를 강조하는 是…的."},{"hz":"他**不是**坐地铁来**的**。","py":"tā bú shì zuò dì tiě lái de.","ko":"그는 지하철을 타고 온 것이 아니다.","note":"부정은 不是…的."}],"err":{"title":"是…的 오류","items":[{"x":"我明天是去北京的。","o":"我明天去北京。","why":"미래의 일에는 是…的를 쓰지 않는다."},{"x":"他是昨天来了。","o":"他是昨天来的。","why":"과거 강조는 的로 닫는다."},{"x":"这本书是昨天借吗？","o":"这本书是昨天借的吗？","why":"질문은 的吗."}]},"say":["是…的 구문은 **이미 완료된 일**의 시간·장소·방식·행위자·원인을 강조한다. 是는 동사 앞, 的는 동사 뒤 또는 문말에 온다. 부정은 不是…的다. 주의할 점은 이 구문이 '과거의 사실'만 다룬다는 것이다. 아직 일어나지 않은 일에는 쓸 수 없다."]},{"pid":"5.4","kr":"존현문 — 있는 것을 그린다","cn":"存现句","level":"HSK 3–5","tag":"처소를 먼저 말하고, 거기에 무엇이 있는지를 뒤에 놓는다","ex":[{"hz":"桌子**上放着**一本书。","py":"zhuō zi shàng fàng zhe yì běn shū.","ko":"책상 위에 책 한 권이 놓여 있다.","note":"처소 + 放着 + 수량 + 명사."},{"hz":"办公室**里坐着**一位老师。","py":"bàn gōng shì lǐ zuò zhe yí wèi lǎo shī.","ko":"사무실에 선생님 한 분이 앉아 있다.","note":"사람에는 位를 쓴다."},{"hz":"墙**上写着**几个汉字。","py":"qiáng shàng xiě zhe jǐ ge Hàn zì.","ko":"벽에 한자 몇 개가 쓰여 있다.","note":"着로 결과 상태의 지속."},{"hz":"前边**开来**一辆车。","py":"qián biān kāi lái yí liàng chē.","ko":"앞쪽에서 차 한 대가 왔다.","note":"출현: 처소 + 동사 + 来 + 수량."},{"hz":"我们班**转来**了一位新同学。","py":"wǒ men bān zhuǎn lái le yí wèi xīn tóng xué.","ko":"우리 반에 새 친구가 전학 왔다.","note":"转来 + 了 + 수량."}],"err":{"title":"존현문 오류","items":[{"x":"一本书放在桌子上着。","o":"桌子上放着一本书。","why":"처소가 문두, 着는 동사 뒤."},{"x":"桌子上有放着一本书。","o":"桌子上放着一本书。","why":"有와 着를 겹치지 않는다."},{"x":"办公室里坐一个老师。","o":"办公室里坐着一位老师。","why":"존현문에는 着/了가 필요하다."}]},"say":["존현문은 **처소 + 동사 + 着/了 + 수량 + 명사** 구조로, 어떤 공간에 사람·사물이 존재하거나 나타남을 묘사한다. 한국어 '책상 위에 책이 있다'와 순서가 같아 익히기 쉽다. 동사는 有·是·放着·坐着·写着·开来·走出来처럼 존재·출현을 나타내는 것이어야 한다."],"formula":{"label":"공식 · 존현문","text":"처소 + 有/是 + (수량) + 명사 · 처소 + 동사 + 着 + 명사 — 桌上有一本书","note":""}},{"pid":"5.5","kr":"연동문 — 두 동작을 한 주어로","cn":"连动句","level":"HSK 2–4","tag":"한 주어가 두 동작을 연달아 한다. 순서가 곧 의미다","ex":[{"hz":"她**去**图书馆**借**了一本书。","py":"tā qù tú shū guǎn jiè le yì běn shū.","ko":"그녀는 도서관에 가서 책을 빌렸다.","note":"去가 목적, 借가 실제 동작."},{"hz":"我们**坐**飞机**去**上海。","py":"wǒ men zuò fēi jī qù Shàng hǎi.","ko":"우리는 비행기를 타고 상하이에 간다.","note":"坐가 방식, 去가 동작."},{"hz":"他**唱着**歌**走进**教室。","py":"tā chàng zhe gē zǒu jìn jiào shì.","ko":"그는 노래를 부르며 교실에 들어왔다.","note":"着로 앞 동작이 배경·방식."},{"hz":"老师**有**事**找**你。","py":"lǎo shī yǒu shì zhǎo nǐ.","ko":"선생님이 볼일이 있어 너를 찾는다.","note":"앞 동작이 뒤 동작의 원인."}],"warn":["**来·去 + 목적** 구조가 가장 흔하다: 我去商店买东西 · 他来我家吃饭.","연동문의 두 동사는 **같은 주어**여야 한다. 주어가 다르면 겸어문(5.6)이다."],"say":["연동문은 한 주어가 두 개 이상의 동사구를 이어서 쓰는 문장이다. 앞 동작이 뒤 동작의 **목적·방식·원인·조건**이 된다. 두 동사 사이에 접속사나 쉼표를 넣지 않는다. 순서를 바꾸면 의미가 달라지므로 '먼저 하는 일'이 앞에 온다."],"formula":{"label":"공식 · 연동문","text":"주어 + 동사1 (+목적어) + 동사2 (+목적어) — 去图书馆看书","note":"동작 순서가 곧 의미."}},{"pid":"5.6","kr":"겸어문 — 앞 동사의 목적어가 뒤 동사의 주어","cn":"兼语句","level":"HSK 3–5","tag":"让·叫·请·派·使 뒤의 사람이 다음 동작의 주체가 된다","ex":[{"hz":"妈妈**让**我早点儿回国。","py":"mā ma ràng wǒ zǎo diǎnr huí guó.","ko":"엄마는 나에게 일찍 귀국하라고 했다.","note":"让 + 사람 + 동작."},{"hz":"老板**派**我去北京开会。","py":"lǎo bǎn pài wǒ qù Běi jīng kāi huì.","ko":"사장은 나를 베이징에 회의 가라고 보냈다.","note":"派 = 파견하다."},{"hz":"我**请**他吃一顿饭。","py":"wǒ qǐng tā chī yí dùn fàn.","ko":"나는 그에게 한 끼 대접한다.","note":"请 = 청하다·대접하다."},{"hz":"老师**表扬**我最近有进步。","py":"lǎo shī biǎo yáng wǒ zuì jìn yǒu jìn bù.","ko":"선생님은 내가 요즘 발전했다고 칭찬하셨다.","note":"애증류 겸어문."},{"hz":"明天的考试**让**我睡不着觉。","py":"míng tiān de kǎo shì ràng wǒ shuì bu zháo jiào.","ko":"내일 시험 때문에 잠이 안 온다.","note":"사물 주어 + 让 = '~하게 만들다'."},{"hz":"同学们的热情**使**我很快适应了新的学习环境。","py":"tóng xué men de rè qíng shǐ wǒ hěn kuài shì yìng le xīn de xué xí huán jìng.","ko":"친구들의 열의 덕분에 나는 새 학습 환경에 빨리 적응했다.","note":"使는 문어체, 让은 구어체."}],"err":{"title":"겸어문 오류","items":[{"x":"妈妈让我早点儿回国了。","o":"妈妈让我早点儿回国。","why":"겸어문 뒤에는 了를 붙이지 않는다."},{"x":"我请了他吃饭。","o":"我请他吃饭。","why":"겸어문의 앞 동사 뒤에 了 불가."},{"x":"这件事使我很难过极了。","o":"这件事使我很难过。","why":"겸어문 뒤에 정도보어를 겹치지 않는다."}]},"say":["겸어문은 앞 동사의 목적어가 동시에 뒤 동사의 주어 역할을 하는 문장이다. **使令**(让·叫·请·派·使), **애증**(表扬·批评·喜欢), **존칭·호칭**(称…为) 등이 있다. 한국어 '~에게 …하게 하다'에 해당하며, 让이 가장 범용적이다."],"formula":{"label":"공식 · 겸어문","text":"주어 + 让/叫/请/派/使 + 사람 + 동사 — 妈妈让我回家","note":""}},{"pid":"5.7","kr":"비교문 — 比·没有·不如·跟…一样","cn":"比较句","level":"HSK 1–4","tag":"누가 더 나은가를 말하는 네 가지 틀","formula":{"label":"공식","text":"A + 比 + B + 형용사 (+ 一点儿/多了)   |   A + 没有/不如 + B (+ 형용사)","note":"比 문장의 부정은 不比가 아니라 没有(不如)다."},"ex":[{"hz":"这个房间**比**那个房间**干净**。","py":"zhè ge fáng jiān bǐ nà ge fáng jiān gān jìng.","ko":"이 방이 저 방보다 깨끗하다.","note":"기본형 A 比 B + 형용사."},{"hz":"坐火车**没有**坐飞机**快**。","py":"zuò huǒ chē méi yǒu zuò fēi jī kuài.","ko":"기차가 비행기만큼 빠르지 않다.","note":"열등 비교는 没有."},{"hz":"那件衣服**不如**这件**合适**。","py":"nà jiàn yī fu bù rú zhè jiàn hé shì.","ko":"저 옷은 이 옷만큼 잘 맞지 않다.","note":"不如 = ~만 못하다."},{"hz":"这个包**跟**那个包**一样大**。","py":"zhè ge bāo gēn nà ge bāo yí yàng dà.","ko":"이 가방은 저 가방과 크기가 같다.","note":"동등 비교는 跟…一样."},{"hz":"她的分数**比**我的**还高**。","py":"tā de fēn shù bǐ wǒ de hái gāo.","ko":"그녀의 점수가 내 것보다 더 높다.","note":"比 + 还 = 예상 밖으로 더."},{"hz":"他**比**我**早起**二十分钟。","py":"tā bǐ wǒ zǎo qǐ èr shí fēn zhōng.","ko":"그는 나보다 20분 일찍 일어난다.","note":"比 + 부사(早) + 동사 + 수량."},{"hz":"**跟**西餐**相比**，我认为中餐更适合我。","py":"gēn xī cān xiāng bǐ, wǒ rèn wéi Zhōng cān gèng shì hé wǒ.","ko":"서양 음식과 비교하면, 나에게는 중식이 더 맞는다.","note":"跟…相比 = ~와 비교하면."}],"err":{"title":"비교문 오류","items":[{"x":"他比我很高。","o":"他比我高。","why":"比 문장에 很을 쓰지 않는다."},{"x":"我不比他高。","o":"我没有他高。","why":"열등 비교는 没有."},{"x":"这个跟那个一样很大。","o":"这个跟那个一样大。","why":"一样 뒤에 很 금지."},{"x":"他比我说得好。","o":"他说得比我好。","why":"정도보어 비교는 得 뒤에 比."}]},"tip":{"t":"시험 포인트","x":"比 문장에서 '조금 더'는 **一点儿/一些**, '훨씬 더'는 **多了**다. 他比我高**一点儿** (조금) / 他比我高**多了** (훨씬). 很을 넣으면 오답이다."},"say":["비교문은 네 가지 틀로 정리된다. ① **A 比 B + 형용사** (A가 더 ~) ② **A 没有 B + 형용사** (A가 B만 못하다) ③ **A 不如 B** (A가 B에 못 미치다) ④ **A 跟 B 一样 + 형용사** (A와 B가 같다). 比 뒤에는 很·非常을 쓰지 않고, 정도는 一点儿·一些·多了로 표시한다."]}]},{"no":"06","kr":"접속사와 복문","cn":"复句与关联词","en":"COMPLEX SENTENCES","range":"HSK 2–6 · 9개 관계","lead":"복문은 두 분절의 관계를 접속사로 표시한다. 병렬·점층·선택·인과·조건·가정·양보·전환·목적의 아홉 관계와 그 짝이 되는 접속사를 표로 정리한다. HSK 5~6급 독해에서는 접속사 하나가 문장 전체의 논리를 결정하므로, 짝(只要…就, 只有…才)을 외우는 것이 가장 빠른 길이다.","goals":["병렬 5형식을 구별한다","점층과 역접의 차이를 안다","선택의 还是·或者를 문장 유형에 맞게 쓴다","인과 4형식(因为·由于·既然·因而)을 구별한다","조건·가정 7종의 짝을 외운다","양보·전환·목적을 정확히 연결한다"],"points":[{"pid":"6.1","kr":"병렬 — 둘을 나란히","cn":"并列复句","level":"HSK 2–4","tag":"두 성질·두 상황을 같은 무게로 놓는다","ex":[{"hz":"她做的菜颜色**又**漂亮，味道**又**好。","py":"tā zuò de cài yán sè yòu piào liang, wèi dào yòu hǎo.","ko":"그녀가 만든 요리는 색도 예쁘고 맛도 좋다.","note":"又 + 형용사, 又 + 형용사."},{"hz":"他**既**想喝咖啡，**又**想喝奶茶。","py":"tā jì xiǎng hē kā fēi, yòu xiǎng hē nǎi chá.","ko":"그는 커피도 마시고 싶고 밀크티도 마시고 싶다.","note":"既…又 = 두 바람이 공존."},{"hz":"他**一边**吃饭，**一边**看电视。","py":"tā yì biān chī fàn, yì biān kàn diàn shì.","ko":"그는 밥을 먹으면서 TV를 본다.","note":"같은 주어의 동시 동작."},{"hz":"他**不是**不会这道题，**而是**不认真。","py":"tā bú shì bú huì zhè dào tí, ér shì bù rèn zhēn.","ko":"그는 이 문제를 못 푸는 게 아니라 진지하지 않은 것이다.","note":"앞을 부정하고 뒤를 참값으로 제시."},{"hz":"他今天**一会儿**进，**一会儿**出，忙个不停。","py":"tā jīn tiān yí huìr jìn, yí huìr chū, máng ge bù tíng.","ko":"그는 오늘 들락날락하며 쉴 새 없이 바쁘다.","note":"一会儿…一会儿 = 번갈아."}],"err":{"title":"병렬 오류","items":[{"x":"他一边吃饭，我一边看电视。","o":"他一边吃饭，一边看电视。","why":"一边…一边은 같은 주어."},{"x":"他不是不会，但是不认真。","o":"他不是不会，而是不认真。","why":"앞 부정 + 뒤 참값은 而是."},{"x":"她又漂亮又很聪明。","o":"她又漂亮又聪明。","why":"又 뒤에 很을 겹치지 않는다."}]},"say":["병렬은 두 분절이 대등한 관계다. **又…又**(~하고 ~하다), **既…又**(~이면서 ~하다), **一边…一边**(~하면서 ~하다), **不是…而是**(~이 아니라 ~이다), **一会儿…一会儿**(~했다 ~했다)가 있다. 又…又는 형용사·동사 모두 가능하지만, 既…又는 주로 형용사·추상적 성질에 쓴다."],"formula":{"label":"공식 · 병렬","text":"又…又… · 既…又… · 一边…一边… · 不是…而是…","note":""}},{"pid":"6.2","kr":"점층 — 뒤로 갈수록 강하게","cn":"递进复句","level":"HSK 3–6","tag":"뒤 분절이 앞보다 한 단계 더 나아간다","ex":[{"hz":"她**不仅**不认为自己错了，**还**把责任推给了别人。","py":"tā bù jǐn bú rèn wéi zì jǐ cuò le, hái bǎ zé rèn tuī gěi le bié ren.","ko":"그녀는 자기가 틀렸다고 생각하지 않을 뿐만 아니라 책임을 남에게 떠넘겼다.","note":"부정 + 추가 → 不仅不…还."},{"hz":"他不光会画画儿，**而且**画得非常好。","py":"tā bù guāng huì huà huàr, ér qiě huà de fēi cháng hǎo.","ko":"그는 그림을 그릴 줄 알 뿐만 아니라 아주 잘 그린다.","note":"不光…而且."},{"hz":"他学习的时候非常专心，**甚至**忘了吃饭。","py":"tā xué xí de shí hou fēi cháng zhuān xīn, shèn zhì wàng le chī fàn.","ko":"그는 공부할 때 아주 집중해서 심지어 밥 먹는 것도 잊었다.","note":"甚至 = 극단적 예시."}],"warn":["**不但 뒤에 주어를 반복하지 않는다**: 不但他努力，而且我也努力 (×) → 不但他努力，我也努力 (○).","**反而**는 앞의 예상과 반대되는 결과다. 吃药以后，病**反而**重了."],"say":["점층은 뒤 분절이 앞 분절보다 정도·범위가 더 나아감을 말한다. **不但/不仅/不光…而且/还/也**, **甚至**(심지어), **不但不…反而**(오히려)가 대표적이다. 不但 뒤에는 긍정, 不但不 뒤에는 부정이 온다."],"formula":{"label":"공식 · 점층","text":"不但/不仅…而且/还… · 甚至","note":"뒤가 한 단계 더."}},{"pid":"6.3","kr":"선택 — 둘 중 하나","cn":"选择复句","level":"HSK 2–5","tag":"의문이면 还是, 평서면 或者, 강제 선택은 不是…就是","ex":[{"hz":"你坐火车**还是**坐飞机？","py":"nǐ zuò huǒ chē hái shi zuò fēi jī?","ko":"기차를 타고 갈래, 비행기를 타고 갈래?","note":"의문의 선택."},{"hz":"**或者**吃中餐，**或者**吃西餐，我都可以。","py":"huò zhě chī Zhōng cān, huò zhě chī xī cān, wǒ dōu kě yǐ.","ko":"중식이든 서양식이든 나는 다 좋다.","note":"평서의 선택."},{"hz":"爷爷退休以后，**不是**养花，**就是**养狗。","py":"yé ye tuì xiū yǐ hòu, bú shì yǎng huā, jiù shì yǎng gǒu.","ko":"할아버지는 퇴직 후 꽃을 기르거나 개를 기른다.","note":"둘 중 하나라는 추측."},{"hz":"**要么**你过来，**要么**我过去，反正得见一面。","py":"yào me nǐ guò lái, yào me wǒ guò qù, fǎn zhèng děi jiàn yí miàn.","ko":"네가 오든지 내가 가든지, 어쨌든 한 번 만나야 한다.","note":"要么…要么 = 강한 제안·양자택일."}],"err":{"title":"선택 오류","items":[{"x":"你去或者不去？","o":"你去还是不去？","why":"의문의 선택은 还是."},{"x":"不是你去，就是我去。","o":"不是你去，就是我去。","why":"이 문장은 바른 문장."},{"x":"或者你来，或者我去，好吗？","o":"还是你来，还是我去？","why":"의문이면 还是."}]},"say":["선택은 **의문문의 还是**와 **평서문의 或者**로 갈린다. **不是…就是**는 '둘 중 하나'라는 추측·강제 선택, **要么…要么**는 화자의 제안, **或是…或是**는 문어체의 선택이다."],"formula":{"label":"공식 · 선택","text":"A 还是 B？(의문) · A 或者 B(평서) · 不是 A 就是 B","note":""}},{"pid":"6.4","kr":"인과 — 원인과 결과","cn":"因果复句","level":"HSK 2–5","tag":"이미 일어난 원인은 因为, 새로 안 원인은 既然","ex":[{"hz":"他今天身体不舒服，**所以**没上体育课。","py":"tā jīn tiān shēn tǐ bù shū fu, suǒ yǐ méi shàng tǐ yù kè.","ko":"그는 오늘 몸이 안 좋아서 체육 수업에 빠졌다.","note":"所以만으로도 인과."},{"hz":"**由于**他生病了，**所以**我们打算去看看他。","py":"yóu yú tā shēng bìng le, suǒ yǐ wǒ men dǎ suàn qù kàn kan tā.","ko":"그가 아파서 우리는 병문안을 가려고 한다.","note":"由于는 문어체, 원인을 앞세운다."},{"hz":"**既然**生病了，你**就**好好休息吧。","py":"jì rán shēng bìng le, nǐ jiù hǎo hāo xiū xi ba.","ko":"아픈 이상 푹 쉬어.","note":"既然 = 이미 알려진 전제."},{"hz":"我没有驾照，**因而**不能开车。","py":"wǒ méi yǒu jià zhào, yīn ér bù néng kāi chē.","ko":"나는 면허가 없어서 차를 운전할 수 없다.","note":"因而 = 그 때문에(문어)."}],"warn":["**因为**는 원인, **为了**는 목적이다. 因为下雨没去(원인) / 为了买东西去了(목적).","**既然**은 이미 알고 있는 사실, **因为**는 청자가 모를 수 있는 원인이다."],"say":["인과는 원인과 결과를 잇는다. **因为…所以**는 가장 일반적, **由于…因此/因而**는 문어체, **既然…就**는 '이미 그렇게 되었으니'라는 전제에서 결론을 낸다. 因为와 所以는 하나만 써도 성립한다."],"formula":{"label":"공식 · 인과","text":"因为…所以… · 既然…就… · 之所以…是因为…","note":""}},{"pid":"6.5","kr":"조건과 가정","cn":"条件·假设复句","level":"HSK 2–6","tag":"如果는 가정, 只要는 충분조건, 只有는 필요조건, 无论는 예외 없음","ex":[{"hz":"**要是**明天天气好，我们**就**一起去爬山。","py":"yào shi míng tiān tiān qì hǎo, wǒ men jiù yì qǐ qù pá shān.","ko":"내일 날씨가 좋으면 우리 같이 등산하러 가자.","note":"要是…就 = 만약."},{"hz":"**只有**成为会员，你**才**可以参加这个活动。","py":"zhǐ yǒu chéng wéi huì yuán, nǐ cái kě yǐ cān jiā zhè ge huó dòng.","ko":"회원이 되어야만 이 활동에 참가할 수 있다.","note":"只有…才 = 유일 조건."},{"hz":"你**只要**打开电视，**就**能看见那个明星。","py":"nǐ zhǐ yào dǎ kāi diàn shì, jiù néng kàn jiàn nà ge míng xīng.","ko":"TV만 켜면 그 스타를 볼 수 있다.","note":"只要…就 = 충분 조건."},{"hz":"**不管**遇到什么困难，我们**都**要坚强。","py":"bù guǎn yù dào shén me kùn nan, wǒ men dōu yào jiān qiáng.","ko":"어떤 어려움이 닥쳐도 우리는 강해져야 한다.","note":"不管…都 = 예외 없음."},{"hz":"**一旦**病人出了问题，你作为医生**就**要负责。","py":"yí dàn bìng rén chū le wèn tí, nǐ zuò wéi yī shēng jiù yào fù zé.","ko":"일단 환자에게 문제가 생기면 의사인 네가 책임져야 한다.","note":"一旦…就 = 일단 발생하면."},{"hz":"**除非**大家共同努力，我们**才**有可能完成任务。","py":"chú fēi dà jiā gòng tóng nǔ lì, wǒ men cái yǒu kě néng wán chéng rèn wù.","ko":"모두가 함께 노력하지 않는 한 임무를 완수할 수 없다.","note":"除非…才 = ~하지 않는 한."}],"err":{"title":"조건문 오류","items":[{"x":"只要努力，才能成功。","o":"只要努力，就能成功。","why":"只要는 就와 짝."},{"x":"只有努力，就能成功。","o":"只有努力，才能成功。","why":"只有는 才와 짝."},{"x":"无论你去，我都去。","o":"无论你去不去，我都去。","why":"无论 뒤에는 정반의문·의문대사."},{"x":"如果明天下雨，我们就去。","o":"如果明天下雨，我们就不去。","why":"가정의 결과를 논리적으로."}]},"tip":{"t":"시험 포인트","x":"**只要…就**와 **只有…才**의 짝만 외워도 HSK 4급 조건문 문제는 대부분 해결된다. 只要는 '충분', 只有는 '필수'다. 빈칸 뒤에 才가 보이면 只有를 먼저 찾아라."},"say":["조건·가정은 학습자가 가장 많이 헷갈리는 영역이다. **如果/要是…就**(만약 ~하면), **只要…就**(~하기만 하면), **只有…才**(~해야만), **除非…才/否则**(~하지 않는 한), **无论/不管…都/也**(무엇이든), **一旦…就**(일단 ~하면), **万一**(만에 하나)로 정리된다."],"formula":{"label":"공식 · 조건·가정","text":"如果…就… · 只要…就… · 只有…才… · 无论…都…","note":"짝을 외운다."}},{"pid":"6.6","kr":"양보와 전환","cn":"让步·转折复句","level":"HSK 3–6","tag":"인정하고 돌아서는 虽然, 극단을 가정하는 即使·哪怕","ex":[{"hz":"**尽管**成绩不理想，**可是**他仍然对自己充满信心。","py":"jǐn guǎn chéng jì bù lǐ xiǎng, kě shì tā réng rán duì zì jǐ chōng mǎn xìn xīn.","ko":"성적이 이상적이지 않지만 그는 여전히 자신감이 넘친다.","note":"尽管…可是 = 사실 인정 + 전환."},{"hz":"**即使**下雪，快递**也**会准时送到。","py":"jí shǐ xià xuě, kuài dì yě huì zhǔn shí sòng dào.","ko":"눈이 와도 택배는 제때 도착한다.","note":"即使…也 = 극단 가정."},{"hz":"**哪怕**明天下雪，他**也**会准时来。","py":"nǎ pà míng tiān xià xuě, tā yě huì zhǔn shí lái.","ko":"설령 내일 눈이 와도 그는 제시간에 온다.","note":"哪怕 = 即使의 구어적 강조."},{"hz":"这个玩具贵**是**贵，**不过**孩子很喜欢。","py":"zhè ge wán jù guì shì guì, bú guò hái zi hěn xǐ huan.","ko":"이 장난감은 비싸긴 한데 아이가 좋아한다.","note":"A是A, 不过 = 인정 + 전환."},{"hz":"他才学了一年中文，**却**说得这么流利。","py":"tā cái xué le yì nián Zhōng wén, què shuō de zhè me liú lì.","ko":"그는 중국어를 1년 배웠을 뿐인데 이렇게 유창하게 한다.","note":"却 = 예상 밖의 전환."}],"warn":["**虽然과 但是는 함께 쓸 수 있지만**, 虽然만 쓰고 끝내도 된다. 虽然下雨，我们还是去了.","**即使 뒤에는 사실이 아닌 가정**이 온다. 이미 일어난 사실에는 虽然을 쓴다."],"say":["양보는 '그렇기는 하지만'이라고 인정한 뒤 다른 사실을 말한다. **虽然/尽管…但是/可是/却**, **即使/哪怕…也**가 있다. 전환은 **不过·然而·却**로 앞의 흐름을 꺾는다. 虽然은 사실을 인정하고, 即使는 사실이 아닌 극단을 가정한다."],"formula":{"label":"공식 · 양보·전환","text":"虽然…但是… · 即使…也… · 尽管…还是…","note":""}},{"pid":"6.7","kr":"목적 — 무엇을 위해","cn":"目的复句","level":"HSK 3–5","tag":"为了는 목적을 앞세우고, 以便·好는 수단 뒤에 붙는다","ex":[{"hz":"**为了**买到那双球鞋，他一大早就去排队了。","py":"wèi le mǎi dào nà shuāng qiú xié, tā yí dà zǎo jiù qù pái duì le.","ko":"그 운동화를 사기 위해 그는 아침 일찍 줄을 섰다.","note":"为了 + 동작, 결론이 뒤."},{"hz":"我把文件都分类整理好了，**以便**大家开会使用。","py":"wǒ bǎ wén jiàn dōu fēn lèi zhěng lǐ hǎo le, yǐ biàn dà jiā kāi huì shǐ yòng.","ko":"모두 회의에서 쓰도록 서류를 분류해 두었다.","note":"…, 以便 + 목적."},{"hz":"请你再说一遍，**好**让大家听清楚。","py":"qǐng nǐ zài shuō yí biàn, hǎo ràng dà jiā tīng qīng chu.","ko":"모두 잘 들을 수 있도록 다시 한 번 말해 주세요.","note":"好 = ~하도록(구어)."}],"err":{"title":"목적문 오류","items":[{"x":"为了他生病了，所以没来。","o":"因为他生病了，所以没来。","why":"원인은 因为, 목적은 为了."},{"x":"我去以便买东西。","o":"我去买东西。","why":"以便는 뒤 분절에."},{"x":"为了学习，所以他去中国。","o":"为了学习，他去中国。","why":"为了와 所以를 함께 쓰지 않는다."}]},"say":["목적은 **为了 + 목적, …** 또는 **…, 以便/好 + 목적**으로 표현한다. 为了는 문장 앞에, 以便·好는 뒤 분절 앞에 온다. 为了 뒤에는 명사·동사구가 모두 올 수 있다. **是为了…**는 '~하기 위해서다'로 목적을 강조한다."],"formula":{"label":"공식 · 목적","text":"为了 + 목적, … · …, 以便 …","note":""}}]},{"no":"07","kr":"헷갈리는 문법 12쌍","cn":"易混语法十二组","en":"TWELVE CONFUSABLE PAIRS","range":"HSK 1–6 · 오답 집중","lead":"시험에서 틀리는 문법은 대개 '알고 있지만 구별이 안 되는' 쌍이다. 이 장은 不/没, 就/才, 都/也, 又/再/还, 还是/或者, 一点儿/有点儿, 能/会/可以, 了/过, 把/被, 对/给, 以为/认为, 关于/对于의 열두 쌍을 나란히 놓고, 같은 상황에서 어느 것이 맞는지 예문 두 개로 대조한다.","goals":["열두 쌍의 핵심 차이를 한 문장으로 말한다","같은 문장에서 둘을 바꿨을 때의 의미 차이를 안다","오답 선택지를 소거하는 기준을 갖는다","작문에서 스스로 교정할 수 있다"],"points":[{"pid":"7.1","kr":"不 vs 没","cn":"不 / 没（有）","level":"HSK 1–6","tag":"주관적 부정은 不, 과거 사실의 부정은 没","ex":[{"hz":"我**不**喜欢吃辣的。","py":"wǒ bù xǐ huan chī là de.","ko":"나는 매운 음식을 좋아하지 않는다.","note":"취향·습관의 부정 → 不."},{"hz":"我昨天**没**吃早饭。","py":"wǒ zuó tiān méi chī zǎo fàn.","ko":"나는 어제 아침을 먹지 않았다.","note":"과거 사실의 부정 → 没."}],"tip":{"t":"한 줄 정리","x":"미래의 거부는 不, 과거의 미실행은 没. '안 했다'와 '못 했다'를 구별할 때 没는 결과의 부재를 말한다."},"say":["不는 **의지·습관·성질**을 부정하고, 没는 **이미 일어난 일**이나 **변화**를 부정한다. 형용사 부정은 둘 다 가능하지만, 不冷은 '춥지 않다'(판단), 没冷은 '추워지지 않았다'(변화 없음)다."],"formula":{"label":"공식 · 不 / 没","text":"不 + 동사·형용사(의지·습관) / 没(有) + 동사(과거 사실·변화 없음)","note":""}},{"pid":"7.2","kr":"就 vs 才","cn":"就 / 才","level":"HSK 1–6","tag":"就는 빠름·이름, 才는 느림·늦음을 평가한다","ex":[{"hz":"他八点**就**来了。","py":"tā bā diǎn jiù lái le.","ko":"그는 8시에 벌써 왔다.","note":"예상보다 이름 → 就."},{"hz":"他八点**才**来。","py":"tā bā diǎn cái lái.","ko":"그는 8시에야 왔다.","note":"예상보다 늦음 → 才."}],"tip":{"t":"한 줄 정리","x":"같은 시각도 就면 '일찍', 才면 '늦게'다. 시험에서는 문장 뒤의 了와 함께 才가 오면 '지연'으로 읽는다."},"say":["둘 다 '그때서야'로 번역되지만 화자의 평가가 반대다. **就**는 예상보다 **이르게·빠르게·쉽게**, **才**는 예상보다 **늦게·오래 걸려·어렵게**라는 뜻을 담는다. 才 뒤에는 '겨우'의 수량이 오기도 한다."],"formula":{"label":"공식 · 就 / 才","text":"…就…(예상보다 이르게) / …才…(예상보다 늦게·겨우)","note":""}},{"pid":"7.3","kr":"都 vs 也","cn":"都 / 也","level":"HSK 1–6","tag":"都는 전부, 也는 마찬가지","ex":[{"hz":"我们**都**去了。","py":"wǒ men dōu qù le.","ko":"우리 모두 갔다.","note":"복수 전체 → 都."},{"hz":"我**也**去了。","py":"wǒ yě qù le.","ko":"나도 갔다.","note":"다른 사람과 같음 → 也."}],"tip":{"t":"한 줄 정리","x":"주어가 '우리·모두·여러분'이면 都, '나도·너도'면 也. 都가 也보다 포괄 범위가 넓다."},"say":["都는 앞에 나온 **복수 대상 전체**를 포괄하고, 也는 '다른 것과 마찬가지로'라는 **유사성**을 표시한다. 단수 주어에 都를 쓰면 '심지어'의 강조가 된다."],"formula":{"label":"공식 · 都 / 也","text":"복수 전체 → 都 / 마찬가지 → 也 (주어 뒤·동사 앞)","note":""}},{"pid":"7.4","kr":"又 vs 再 vs 还","cn":"又 / 再 / 还","level":"HSK 1–6","tag":"又는 이미, 再는 앞으로, 还는 계속·추가","ex":[{"hz":"他**又**迟到了。","py":"tā yòu chí dào le.","ko":"그가 또 지각했다.","note":"이미 일어난 반복 → 又."},{"hz":"明天**再**来吧。","py":"míng tiān zài lái ba.","ko":"내일 다시 오세요.","note":"앞으로의 반복 → 再."},{"hz":"他**还**在睡。","py":"tā hái zài shuì.","ko":"그는 아직 자고 있다.","note":"지속 → 还."}],"tip":{"t":"한 줄 정리","x":"문장에 了가 있으면 又, 明天·以后가 있으면 再, 在·着와 함께면 还."},"say":["**又**는 이미 일어난 반복, **再**는 앞으로의 반복, **还**는 상태의 지속이나 추가다. 부정문에서 又는 '또 (안) ~', 再는 '다시는 ~하지 않다'로 쓰인다."],"formula":{"label":"공식 · 又 / 再 / 还","text":"又 + 이미 일어난 반복 / 再 + 앞으로의 반복 / 还 + 지속·추가","note":""}},{"pid":"7.5","kr":"还是 vs 或者","cn":"还是 / 或者","level":"HSK 1–6","tag":"의문의 선택은 还是, 평서의 선택은 或者","ex":[{"hz":"你喝茶**还是**咖啡？","py":"nǐ hē chá hái shi kā fēi?","ko":"차 마실래, 커피 마실래?","note":"질문 → 还是."},{"hz":"茶**或者**咖啡都行。","py":"chá huò zhě kā fēi dōu xíng.","ko":"차든 커피든 다 된다.","note":"평서 → 或者."}],"tip":{"t":"한 줄 정리","x":"물음표가 있으면 还是, 마침표면 或者. 단, '还是…吧'는 평서문에서도 쓰인다."},"say":["**还是**는 질문에서 선택을 물을 때, **或者**는 평서문에서 '또는'을 말할 때 쓴다. 뜻은 같지만 문장 유형이 다르다. 或者는 두 항목이 모두 가능함을, 还是는 하나를 고르게 함을 뜻한다."],"formula":{"label":"공식 · 还是 / 或者","text":"의문의 선택 → A 还是 B？ / 평서의 선택 → A 或者 B","note":""}},{"pid":"7.6","kr":"一点儿 vs 有点儿","cn":"一点儿 / 有点儿","level":"HSK 1–6","tag":"有点儿은 형용사 앞, 一点儿은 비교·요청 뒤","ex":[{"hz":"这件衣服**有点儿**贵。","py":"zhè jiàn yī fu yǒu diǎnr guì.","ko":"이 옷은 좀 비싸다.","note":"형용사 앞 + 부정적 평가."},{"hz":"便宜**一点儿**吧。","py":"pián yi yì diǎnr ba.","ko":"조금 깎아 주세요.","note":"형용사 뒤 + 정도."}],"tip":{"t":"한 줄 정리","x":"有点儿은 문두에서 형용사를 꾸미고, 一点儿은 뒤에서 정도를 낮춘다. 자리를 바꾸면 문장이 틀린다."},"say":["**有点儿**는 형용사 앞에서 '좀 ~하다'(대개 부정적 평가)를, **一点儿**은 형용사 뒤나 명사 앞에서 '조금·약간'을 뜻한다. 一点儿은 비교문·요청·수량에, 有点儿은 화자의 불만족에 가깝다."],"formula":{"label":"공식 · 有点儿 / 一点儿","text":"有点儿 + 형용사(좀 ~하다) / 형용사 + 一点儿(조금 더 ~)","note":""}},{"pid":"7.7","kr":"能 vs 会 vs 可以","cn":"能 / 会 / 可以","level":"HSK 1–6","tag":"능력은 会, 조건은 能, 허가는 可以","ex":[{"hz":"他**会**说中文。","py":"tā huì shuō Zhōng wén.","ko":"그는 중국어를 할 줄 안다.","note":"배워서 익힌 능력 → 会."},{"hz":"今天**不能**去。","py":"jīn tiān bù néng qù.","ko":"오늘은 갈 수 없다.","note":"상황상 불가 → 能."},{"hz":"这里**可以**拍照吗？","py":"zhè lǐ kě yǐ pāi zhào ma?","ko":"여기서 사진 찍어도 되나요?","note":"허가 → 可以."}],"tip":{"t":"한 줄 정리","x":"'할 줄 안다'는 会, '여건이 된다'는 能, '해도 된다'는 可以. 시험에서는 规定·时间 같은 조건 단서를 찾는다."},"say":["**会**는 학습으로 얻은 능력, **能**은 조건·상황이 허락함, **可以**는 허가·가능이다. 부정에서 不会는 '할 줄 모른다', 不能은 '할 수 없다(상황)', 不可以는 '해서는 안 된다'에 가깝다."],"formula":{"label":"공식 · 能 / 会 / 可以","text":"会(배워서 할 수 있다) · 能(조건이 되어 가능) · 可以(허락)","note":""}},{"pid":"7.8","kr":"了 vs 过","cn":"了 / 过","level":"HSK 1–6","tag":"了는 완료, 过는 경험","ex":[{"hz":"我昨天**看了**那部电影。","py":"wǒ zuó tiān kàn le nà bù diàn yǐng.","ko":"나는 어제 그 영화를 봤다.","note":"특정 시점의 완료 → 了."},{"hz":"我**看过**那部电影。","py":"wǒ kàn guo nà bù diàn yǐng.","ko":"나는 그 영화를 본 적이 있다.","note":"경험 → 过."}],"tip":{"t":"한 줄 정리","x":"'어제·지난주'가 있으면 了, '~해 본 적 있다'면 过. 过는 '몇 번'과 잘 어울린다."},"say":["**了**는 그 동작이 **완료**되었음을, **过**는 지금까지 **경험이 있음**을 말한다. 了는 특정 시점의 사건에, 过는 시간을 특정하지 않는 경험에 쓴다. 过 뒤에는 다시 了를 붙이지 않는다."],"formula":{"label":"공식 · 了 / 过","text":"동사 + 了(완료) / 동사 + 过(경험)","note":""}},{"pid":"7.9","kr":"把 vs 被","cn":"把 / 被","level":"HSK 1–6","tag":"把는 내가 당하게, 被는 내가 당함","ex":[{"hz":"我**把**杯子打破了。","py":"wǒ bǎ bēi zi dǎ pò le.","ko":"내가 컵을 깨뜨렸다.","note":"능동 → 把."},{"hz":"杯子**被**我打破了。","py":"bēi zi bèi wǒ dǎ pò le.","ko":"컵이 나 때문에 깨졌다.","note":"피동 → 被."}],"tip":{"t":"한 줄 정리","x":"주어가 행위자면 把, 피해자면 被. 두 문장은 같은 사건을 다른 쪽에서 본 것이다."},"say":["**把**는 주어가 목적어를 **처치**하는 능동문, **被**는 주어가 행위자에게 **당하는** 피동문이다. 같은 사건을 반대편에서 서술한다. 把 뒤 목적어는 정해진 대상, 被 뒤에는 행위자가 온다."],"formula":{"label":"공식 · 把 / 被","text":"A 把 B + 동사 (+결과) / B 被 A + 동사 (+결과)","note":"같은 사건을 양쪽에서 본다."}},{"pid":"7.10","kr":"对 vs 给","cn":"对 / 给","level":"HSK 1–6","tag":"对는 태도, 给는 전달","ex":[{"hz":"我**对**他很有礼貌。","py":"wǒ duì tā hěn yǒu lǐ mào.","ko":"나는 그에게 예의를 갖춘다.","note":"태도 → 对."},{"hz":"我**给**他一本书。","py":"wǒ gěi tā yì běn shū.","ko":"나는 그에게 책 한 권을 준다.","note":"전달 → 给."}],"tip":{"t":"한 줄 정리","x":"뒤에 형용사가 오면 对, 구체적 사물·동작이 오면 给. '给…打电话'는 전달 행위라 给다."},"say":["**对**는 대상에 대한 **태도·평가**, **给**는 대상에게 **주거나 해 주는** 행위다. 한국어 '에게'로 겹쳐 번역되지만, 对 뒤에는 형용사가, 给 뒤에는 이전 동사가 잘 온다."],"formula":{"label":"공식 · 对 / 给","text":"对 + 대상(태도) / 给 + 사람(전달)","note":""}},{"pid":"7.11","kr":"以为 vs 认为","cn":"以为 / 认为","level":"HSK 1–6","tag":"以为는 틀린 믿음, 认为는 판단","ex":[{"hz":"我**以为**他是老师。","py":"wǒ yǐ wéi tā shì lǎo shī.","ko":"나는 그가 선생님인 줄 알았다.","note":"사실과 다른 믿음 → 以为."},{"hz":"我**认为**他是老师。","py":"wǒ rèn wéi tā shì lǎo shī.","ko":"나는 그가 선생님이라고 생각한다.","note":"판단 → 认为."}],"tip":{"t":"한 줄 정리","x":"문장 뒤에 '사실은 달랐다'가 이어지면 以为, 의견을 말하면 认为다."},"say":["**以为**는 '그렇게 알았는데 사실은 달랐다'는 **오판**을, **认为**는 '나는 이렇게 생각한다'는 **판단**을 말한다. 以为 뒤에는 흔히 其实·原来 같은 반전이 따른다."],"formula":{"label":"공식 · 以为 / 认为","text":"以为 = 사실과 다른 믿음 / 认为 = 판단·견해","note":""}},{"pid":"7.12","kr":"关于 vs 对于","cn":"关于 / 对于","level":"HSK 1–6","tag":"关于는 화제, 对于는 대상","ex":[{"hz":"**关于**这个问题，我们还没决定。","py":"guān yú zhè ge wèn tí, wǒ men hái méi jué dìng.","ko":"이 문제에 관해 우리는 아직 결정하지 않았다.","note":"화제 제시 → 关于."},{"hz":"**对于**这个问题，大家很关心。","py":"duì yú zhè ge wèn tí, dà jiā hěn guān xīn.","ko":"이 문제에 대해 모두가 관심이 많다.","note":"대상 지정 → 对于."}],"tip":{"t":"한 줄 정리","x":"'~에 관한 책'은 关于, '~에 대한 태도'는 对于. 关于가 화제를 열고, 对于가 태도의 대상을 정한다."},"say":["**关于**는 '~에 관해서'라는 **화제**를 끌어오고, **对于**는 '~에 대해서'라는 **대상**을 지정한다. 关于는 문두에, 对于는 문두나 동사 앞에 올 수 있다. 关于 뒤에는 명사만, 对于 뒤에는 구도 온다."],"formula":{"label":"공식 · 关于 / 对于","text":"关于 + 화제 / 对于 + 대상","note":""}}]}],"quiz":[{"n":1,"kind":"선택","q":"我昨天（ ）去上课，因为生病了。","why":"과거에 실제로 일어나지 않은 일은 没로 부정한다. 不는 의지·습관의 부정이다.","opts":["不","没","别","莫"],"ans":1,"answer":"② 没"},{"n":2,"kind":"선택","q":"他八点（ ）到，我们等了一个小时。","why":"예상보다 늦게 도착했다는 평가이므로 才. 就라면 '벌써 왔다'가 된다.","opts":["就","才","都","也"],"ans":1,"answer":"② 才"},{"n":3,"kind":"선택","q":"我们班的学生（ ）会说中文。","why":"복수 대상 전체를 포괄하므로 都. 也는 '마찬가지로'라는 뜻이라 여기서는 어색하다.","opts":["都","也","只","再"],"ans":0,"answer":"① 都"},{"n":4,"kind":"선택","q":"今天来不及了，明天（ ）来找你。","why":"앞으로의 반복은 再. 又는 이미 일어난 반복이다.","opts":["又","再","还","也"],"ans":1,"answer":"② 再"},{"n":5,"kind":"선택","q":"你喝咖啡（ ）喝茶？","why":"의문문의 선택은 还是. 或者는 평서문에 쓴다.","opts":["或者","还是","而且","但是"],"ans":1,"answer":"② 还是"},{"n":6,"kind":"선택","q":"这件衣服（ ）贵，我们看看别的吧。","why":"형용사 앞에서 '좀 ~하다'는 有点儿. 一点儿은 형용사 뒤에 온다.","opts":["一点儿","有点儿","一下儿","一会儿"],"ans":1,"answer":"② 有点儿"},{"n":7,"kind":"선택","q":"他跑（ ）比我快。","why":"동사 뒤에서 정도를 보충하는 보어 표지는 得.","opts":["的","地","得","了"],"ans":2,"answer":"③ 得"},{"n":8,"kind":"선택","q":"外面很冷，请（ ）窗户关上。","why":"목적어 窗户를 동사 앞으로 끌어내는 처치문이므로 把.","opts":["被","把","对","给"],"ans":1,"answer":"② 把"},{"n":9,"kind":"선택","q":"你去过北京（ ）？","why":"경험을 묻는 'V过…没有' 형식. 吗를 쓰면 '去过北京吗'도 가능하지만, 过가 있으면 没有가 자연스럽다.","opts":["吗","呢","没有","吧"],"ans":2,"answer":"③ 没有"},{"n":10,"kind":"선택","q":"（ ）这个问题，我们下次再讨论。","why":"화제를 끌어오는 것은 关于. 对于는 대상에 대한 태도를 말할 때 쓴다.","opts":["关于","对于","关于和","对"],"ans":0,"answer":"① 关于"},{"n":11,"kind":"어순","q":"我 / 每天早上 / 在公园 / 跑步","why":"시간 → 장소 → 동작 순서. 부사어는 동사 앞에 온다.","tokens":["我","每天早上","在公园","跑步"],"answer":"我每天早上在公园跑步。","accept":["我每天早上在公园跑步。"]},{"n":12,"kind":"어순","q":"他 / 把 / 作业 / 做完 / 了","why":"把 + 목적어 + 동사 + 결과보어 + 了.","tokens":["他","把","作业","做完","了"],"answer":"他把作业做完了。","accept":["他把作业做完了。"]},{"n":13,"kind":"어순","q":"这 / 本 / 书 / 比 / 那本 / 有意思","why":"비교문 A 比 B + 형용사. 本은 양사.","tokens":["这","本","书","比","那本","有意思"],"answer":"这本书比那本有意思。","accept":["这本书比那本有意思。"]},{"n":14,"kind":"어순","q":"他 / 说 / 中文 / 说得 / 很流利","why":"주술술어문 + 정도보어. 他(대주어) + 中文(소주어) + 说得流利.","tokens":["他","说","中文","说得","很流利"],"answer":"他中文说得很流利。","accept":["他中文说得很流利。","他说中文说得很流利。"]},{"n":15,"kind":"어순","q":"妈妈 / 让 / 我 / 早点儿 / 回家","why":"겸어문: 让 + 목적어(我) + 동작(回家).","tokens":["妈妈","让","我","早点儿","回家"],"answer":"妈妈让我早点儿回家。","accept":["妈妈让我早点儿回家。"]},{"n":16,"kind":"어순","q":"我 / 在 / 图书馆 / 看 / 书 / 呢","why":"在 + 처소 + 동사 + 呢. 진행 표현.","tokens":["我","在","图书馆","看","书","呢"],"answer":"我在图书馆看书呢。","accept":["我在图书馆看书呢。"]},{"n":17,"kind":"어순","q":"他 / 被 / 老师 / 表扬 / 了","why":"피동문: 피동주어 + 被 + 행위자 + 동사 + 了.","tokens":["他","被","老师","表扬","了"],"answer":"他被老师表扬了。","accept":["他被老师表扬了。"]},{"n":18,"kind":"어순","q":"你 / 能 / 不 / 能 / 帮 / 我","why":"정반의문: 능원동사 能 + 不 + 能.","tokens":["你","能","不","能","帮","我"],"answer":"你能不能帮我？","accept":["你能不能帮我？"]},{"n":19,"kind":"교정","q":"我昨天没去了学校。","why":"没로 부정할 때는 了를 쓰지 않는다.","answer":"我昨天没去学校。","bad":"我昨天没去了学校。"},{"n":20,"kind":"교정","q":"他比我很高。","why":"比 문장의 형용사 앞에는 很을 쓰지 않는다.","answer":"他比我高。","bad":"他比我很高。"},{"n":21,"kind":"교정","q":"我把一本书买了。","why":"把의 목적어는 정해진 대상이어야 한다.","answer":"我把那本书买了。","bad":"我把一本书买了。"},{"n":22,"kind":"교정","q":"他跑地很快。","why":"동사 뒤 보어 표지는 得.","answer":"他跑得很快。","bad":"他跑地很快。"},{"n":23,"kind":"교정","q":"我每天去了图书馆。","why":"습관적·반복적 동작에는 了를 쓰지 않는다.","answer":"我每天去图书馆。","bad":"我每天去了图书馆。"},{"n":24,"kind":"교정","q":"我的书被同学借。","why":"被자문의 동사 뒤에는 결과·방향 성분이 필요하다.","answer":"我的书被同学借走了。","bad":"我的书被同学借。"},{"n":25,"kind":"교정","q":"只要努力，才能成功。","why":"只要는 就와 호응한다. 只有…才.","answer":"只要努力，就能成功。","bad":"只要努力，才能成功。"},{"n":26,"kind":"교정","q":"他一边吃饭，我一边看电视。","why":"一边…一边은 같은 주어의 동시 동작에 쓴다.","answer":"他一边吃饭，一边看电视。","bad":"他一边吃饭，我一边看电视。"},{"n":27,"kind":"완성","q":"（ ）明天下雨，我们（ ）不去爬山了。","why":"가정과 결과. 如果…就.","opts":["如果/就","只有/才","哪怕/也"],"answer":"如果……就……","ans":0},{"n":28,"kind":"완성","q":"（ ）你怎么说，我（ ）不会同意。","why":"예외 없는 조건은 无论/不管…都.","opts":["无论/都","因为/所以","只要/就"],"answer":"无论（不管）……都……","ans":0},{"n":29,"kind":"완성","q":"他（ ）会说英语，（ ）会说法语。","why":"점층: 뒤가 앞보다 한 단계 더.","opts":["不但/而且","虽然/但是","一/就"],"answer":"不但……而且……","ans":0},{"n":30,"kind":"완성","q":"（ ）已经决定了，我们（ ）按计划执行吧。","why":"이미 정해진 전제에서 결론을 낸다.","opts":["既然/就","即使/也","只有/才"],"answer":"既然……就……","ans":0},{"n":31,"kind":"완성","q":"这件事（ ）很难，（ ）我一定要做。","why":"극단을 가정해도 결과가 변하지 않음을 말한다.","opts":["即使/也","因为/所以","不但/而且"],"answer":"即使……也……","ans":0},{"n":32,"kind":"완성","q":"他（ ）学了一年中文，（ ）说得很流利。","why":"사실을 인정한 뒤 전환한다.","opts":["虽然/但是","只要/就","无论/都"],"answer":"虽然……但是……","ans":0},{"n":33,"kind":"완성","q":"（ ）天气不好，比赛（ ）照常进行。","why":"양보: 날씨가 나쁘다는 사실을 인정해도 결과는 같다.","opts":["尽管/还是","如果/就","只有/才"],"answer":"尽管……还是……","ans":0},{"n":34,"kind":"완성","q":"请你写清楚，（ ）大家都能看懂。","why":"뒤 분절에서 목적을 말할 때는 以便.","opts":["以便","为了","因为"],"answer":"以便","ans":0},{"n":35,"kind":"선택","q":"我（ ）他来过这里，原来他是第一次来。","why":"사실과 다른 믿음은 以为. 뒤에 반전(原来)이 온다.","opts":["认为","以为","认识","觉得"],"ans":1,"answer":"② 以为"},{"n":36,"kind":"선택","q":"我（ ）这个方案很好。","why":"판단·견해는 认为.","opts":["以为","认为","想","看"],"ans":1,"answer":"② 认为"},{"n":37,"kind":"선택","q":"这本书（ ）那本书一样贵。","why":"동등 비교는 跟…一样.","opts":["比","跟","没有","不如"],"ans":1,"answer":"② 跟"},{"n":38,"kind":"선택","q":"他（ ）我多学了两年。","why":"比 + 수량 + 동사: '나보다 2년 더 배웠다'.","opts":["比","跟","有","不如"],"ans":0,"answer":"① 比"},{"n":39,"kind":"선택","q":"这个房间（ ）那个房间干净。","why":"열등 비교 A 没有 B + 형용사. 뒤에 형용사 干净이 있다.","opts":["比","没有","跟","不如"],"ans":1,"answer":"② 没有"},{"n":40,"kind":"선택","q":"他（ ）着歌走进教室。","why":"연동문 + 着: 唱着歌表示 앞 동작이 뒤 동작의 방식.","opts":["唱","说","听","笑"],"ans":0,"answer":"① 唱"}]};
+</script>
+<script>
+/* =====================================================================
+   v16.14 📘 HSK 종합 문법 — 8장 55포인트 · 실전 40제 (전용 모달)
+   ---------------------------------------------------------------------
+   · grammar_book/ (ch1~ch8) 의 공식·설명·예문 235개·실전 40제를 G14_DATA 로 내장
+   · 장 → 포인트 → 공식 + 설명 + 예문(간체·병음·해석) + 🔊 AudioGuard 단일 발음
+   · 실전 40제: 선택·어순·교정·완성 4유형, 맞히면 골드·XP, 진행은 localStorage
+   ===================================================================== */
+window.G14 = (function () {
+  var D = window.G14_DATA || null;
+  if (!D) return { open: function () {} };
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'rtb_g14_grammar_v1';
+  var GOLD_PER = 4, XP_PER = 10, BONUS = 20;
+  var CIRC = ['①', '②', '③', '④'];
+  var S = {
+    tab: 'book', ch: null, pid: null, more: false,
+    qi: 0, seq: [], order: [], tries: 0, showResult: false,
+    rec: { read: {}, q: {}, pick: {}, gold: 0, bonus: 0, best: 0 }
+  };
+  var SAY = [];
+  var lastKey = '';
+
+  /* ---------------- 저장 ---------------- */
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && typeof o === 'object') {
+        S.rec.read = o.read && typeof o.read === 'object' ? o.read : {};
+        S.rec.q = o.q && typeof o.q === 'object' ? o.q : {};
+        S.rec.pick = o.pick && typeof o.pick === 'object' ? o.pick : {};
+        S.rec.gold = Math.max(0, o.gold | 0);
+        S.rec.bonus = o.bonus ? 1 : 0;
+        S.rec.best = Math.max(0, o.best | 0);
+      }
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S.rec)); } catch (e) {}
+  }
+  load();
+  S.seq = D.quiz.map(function (q, i) { return i; });
+
+  /* ---------------- 공통 ---------------- */
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function norm(s) {
+    return String(s == null ? '' : s).replace(/[\s\u3000]/g, '')
+      .replace(/[。．\.，,、？！?！；;：:"'“”‘’（）()《》〈〉…·、\-—]/g, '');
+  }
+  function totalPoints() { var n = 0; D.chapters.forEach(function (c) { n += c.points.length; }); return n; }
+  function answeredN() { return Object.keys(S.rec.q).length; }
+  function correctN() {
+    var n = 0; Object.keys(S.rec.q).forEach(function (k) { if (S.rec.q[k] && S.rec.q[k].r === 'ok') n++; }); return n;
+  }
+  function readN() { return Object.keys(S.rec.read).length; }
+  function findCh(no) { for (var i = 0; i < D.chapters.length; i++) if (D.chapters[i].no === no) return D.chapters[i]; return null; }
+  function findPt(pid) {
+    for (var i = 0; i < D.chapters.length; i++) {
+      var ps = D.chapters[i].points;
+      for (var j = 0; j < ps.length; j++) if (ps[j].pid === pid) return { ch: D.chapters[i], p: ps[j], i: j };
+    }
+    return null;
+  }
+  function toastMsg(t) { try { if (typeof toast === 'function') toast(t, 2200); } catch (e) {} }
+
+  /* ---------------- 진입 · 닫기 ---------------- */
+  function open(tab) {
+    if (tab === 'quiz') { S.tab = 'quiz'; S.pid = null; S.ch = null; S.showResult = false; }
+    try { if (window.V12 && V12.open) V12.open('grammarModal'); else $('grammarModal').classList.add('show'); } catch (e) {}
+    render();
+  }
+  function close() {
+    try { if (window.V12 && V12.close) V12.close('grammarModal'); else $('grammarModal').classList.remove('show'); } catch (e) {}
+    try { if (window.AudioGuard) AudioGuard.stop(); } catch (e) {}
+  }
+  function closePanels() {
+    ['studyPanel', 'lecturePanel', 'libPanel'].forEach(function (id) {
+      var el = $(id); if (el && id === 'studyPanel') el.classList.add('closed');
+    });
+  }
+
+  /* ---------------- 점수 띠 ---------------- */
+  function paintScore() {
+    var el = $('g14Score'); if (!el) return;
+    if (S.tab === 'quiz') {
+      el.textContent = '정답 ' + correctN() + '/' + answeredN() + ' · ' + S.rec.gold + 'G';
+    } else {
+      el.textContent = '읽음 ' + readN() + '/' + totalPoints();
+    }
+  }
+
+  /* ---------------- 렌더 진입 ---------------- */
+  function render() {
+    var body = $('g14Body'); if (!body) return;
+    var tabs = document.querySelectorAll('#grammarModal [data-g14tab]');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-g14tab') === S.tab);
+    paintScore();
+    SAY = [];
+    var key = S.tab + '|' + (S.ch || '') + '|' + (S.pid || '') + '|' + S.qi + '|' + (S.showResult ? 'R' : '');
+    if (S.tab === 'quiz') renderQuiz(body);
+    else if (S.pid) renderPoint(body);
+    else if (S.ch) renderChapter(body);
+    else renderList(body);
+    if (key !== lastKey) { body.scrollTop = 0; lastKey = key; }
+    bind(body);
+  }
+
+  /* ---------------- 1) 장 목록 ---------------- */
+  function renderList(b) {
+    var h = '<div class="g14-intro">전미 원장의 <b>HSK 종합 문법</b> — 8장 55포인트를 3D 학원에서 그대로 펼쳐 봐요. '
+      + '공식 → 설명 → 예문 순서로 읽고, 마지막 <b>실전 40제</b>로 확인하면 끝.</div>';
+    D.chapters.forEach(function (c) {
+      var rd = c.points.filter(function (p) { return S.rec.read[p.pid]; }).length;
+      h += '<button class="g14-ch" type="button" data-ch="' + esc(c.no) + '">'
+        + '<span class="g14-no">' + esc(c.no) + '</span>'
+        + '<span class="g14-ch-tx"><b>' + esc(c.kr) + '</b><span>' + esc(c.cn) + '</span><em>' + esc(c.range) + '</em></span>'
+        + '<span class="g14-cnt"><b>' + rd + '/' + c.points.length + '</b>읽음</span>'
+        + '</button>';
+    });
+    var ok = correctN(), an = answeredN();
+    h += '<button class="g14-ch cn" type="button" data-ch="08">'
+      + '<span class="g14-no">08</span>'
+      + '<span class="g14-ch-tx"><b>실전 확인 문제 40</b><span>综合语法测试四十题</span><em>선택 16 · 어순 8 · 교정 8 · 완성 8</em></span>'
+      + '<span class="g14-cnt"><b>' + ok + '/40</b>정답<br>푼 문제 ' + an + '</span>'
+      + '</button>';
+    h += '<div class="g14-fine">예문 발음은 🔊 버튼 하나만 재생돼요 (AudioGuard) · 진행은 이 브라우저에 저장됩니다.</div>';
+    b.innerHTML = h;
+  }
+
+  /* ---------------- 2) 장 상세 ---------------- */
+  function renderChapter(b) {
+    var c = findCh(S.ch);
+    if (!c) return renderList(b);
+    var h = '<button class="g14-back" type="button" data-back="list">← 전체 장</button>';
+    h += '<div class="g14-ptt">' + esc(c.no) + '. ' + esc(c.kr) + '</div>';
+    h += '<div class="g14-cn">' + esc(c.cn) + (c.range ? ' · ' + esc(c.range) : '') + '</div>';
+    if (c.lead) h += '<div class="g14-lead">' + md(c.lead) + '</div>';
+    c.points.forEach(function (p) {
+      h += '<button class="g14-pt' + (S.rec.read[p.pid] ? ' read' : '') + '" type="button" data-pt="' + esc(p.pid) + '">'
+        + '<span class="pid">' + esc(p.pid) + '</span>'
+        + '<span class="ptx"><b>' + esc(p.kr) + '</b><small>' + esc(p.cn) + ' · ' + esc(p.level) + '</small></span>'
+        + '<i>' + (S.rec.read[p.pid] ? '✓' : '›') + '</i>'
+        + '</button>';
+    });
+    b.innerHTML = h;
+  }
+
+  /* ---------------- 3) 포인트 상세 ---------------- */
+  function renderPoint(b) {
+    var f = findPt(S.pid);
+    if (!f) { S.pid = null; return S.ch ? renderChapter(b) : renderList(b); }
+    var c = f.ch, p = f.p, idx = f.i;
+    S.rec.read[p.pid] = 1; save();
+    var h = '<button class="g14-back" type="button" data-back="chapter">← ' + esc(c.no) + '. ' + esc(c.kr) + '</button>';
+    h += '<div class="g14-ptt">' + esc(p.kr) + '</div>';
+    h += '<div class="g14-cn">' + esc(p.cn) + '</div>';
+    h += '<div class="g14-badges"><span>' + esc(p.pid) + '</span><span>' + esc(p.level) + '</span>'
+      + '<span>' + esc(c.kr) + '</span></div>';
+    if (p.tag) h += '<div class="g14-tagline">' + md(p.tag) + '</div>';
+    if (p.formula) {
+      var flab = String(p.formula.label || '');
+      h += '<div class="g14-formula"><div class="fl">' + esc(/^공식/.test(flab) ? flab : '공식 · ' + flab) + '</div>'
+        + '<div class="fx">' + md(p.formula.text) + '</div>'
+        + (p.formula.note ? '<div class="fn">' + md(p.formula.note) + '</div>' : '') + '</div>';
+    }
+    (p.say || []).forEach(function (t) { h += '<div class="g14-p">' + md(t) + '</div>'; });
+
+    var exs = p.ex || [];
+    if (exs.length) {
+      var show = S.more ? exs : exs.slice(0, 3);
+      h += '<div class="g14-h">예문 · 例句</div>';
+      show.forEach(function (e) {
+        var k = SAY.push(e.hz) - 1;
+        h += '<div class="g14-ex"><div class="g14-ex-top"><div class="g14-ex-hz">' + md(e.hz) + '</div>'
+          + '<button class="g14-spk" type="button" data-say="' + k + '" aria-label="발음 듣기">🔊</button></div>'
+          + (e.py ? '<div class="g14-ex-py">' + esc(e.py) + '</div>' : '')
+          + (e.ko ? '<div class="g14-ex-ko">' + esc(e.ko) + '</div>' : '')
+          + (e.note ? '<div class="g14-ex-nt">' + md(e.note) + '</div>' : '') + '</div>';
+      });
+      if (exs.length > 3 && !S.more) {
+        h += '<button class="g14-back" type="button" data-more="1">＋ 예문 ' + (exs.length - 3) + '개 더 보기</button>';
+      }
+    }
+    if (p.warn && p.warn.length) {
+      h += '<div class="g14-h">주의할 점</div><ul class="g14-warn">';
+      p.warn.forEach(function (w) { h += '<li>' + md(w) + '</li>'; });
+      h += '</ul>';
+    }
+    if (p.err && p.err.items && p.err.items.length) {
+      h += '<div class="g14-h">' + esc(p.err.title || '흔한 실수') + '</div>';
+      p.err.items.forEach(function (e) {
+        h += '<div class="g14-err"><div class="ex-w">✗ ' + esc(e.x) + '</div>'
+          + '<div class="ex-o">○ ' + esc(e.o) + '</div>'
+          + '<div class="ex-y">' + esc(e.why) + '</div></div>';
+      });
+    }
+    if (p.tip) {
+      h += '<div class="g14-tip"><b>' + esc(p.tip.t || '시험 포인트') + '</b>' + md(p.tip.x) + '</div>';
+    }
+    var prev = c.points[idx - 1], next = c.points[idx + 1];
+    h += '<div class="g14-nav">'
+      + '<button type="button"' + (prev ? ' data-pt="' + esc(prev.pid) + '"' : ' disabled style="opacity:.4"') + '>← ' + (prev ? esc(prev.kr).slice(0, 12) : '이전') + '</button>'
+      + '<button type="button" data-back="chapter">장 목록</button>'
+      + '<button class="solid" type="button"' + (next ? ' data-pt="' + esc(next.pid) + '"' : ' data-ch="' + esc(c.no) + '"') + '>' + (next ? esc(next.kr).slice(0, 12) + ' →' : '다음 장 →') + '</button>'
+      + '</div>';
+    b.innerHTML = h;
+  }
+
+  /* ---------------- 4) 실전 40제 ---------------- */
+  function renderQuiz(b) {
+    var total = D.quiz.length;
+    if (S.showResult || S.qi >= total) return renderResult(b);
+    var q = D.quiz[S.seq[S.qi]];
+    var done = S.rec.q[q.n];
+    var an = answeredN(), ok = correctN();
+    var h = '<div class="g14-qtop"><div class="g14-prog"><i style="width:' + Math.round((S.qi / total) * 100) + '%"></i></div>'
+      + '<span class="g14-qstat">' + (S.qi + 1) + ' / ' + total + '</span></div>';
+    h += '<div class="g14-qcard">';
+    h += '<span class="g14-qkind">' + esc(q.kind) + ' · ' + q.n + '번</span>';
+    if (q.kind === '교정') {
+      h += '<div class="g14-qtext">' + esc(q.q) + '</div>'
+        + '<div class="g14-ex-nt" style="margin-top:6px">틀린 부분을 고쳐 문장 전체를 써 보세요.</div>';
+    } else {
+      h += '<div class="g14-qtext">' + esc(q.q) + '</div>';
+    }
+    if (q.kind === '선택' || q.kind === '완성') {
+      h += '<div class="g14-qopts">';
+      (q.opts || []).forEach(function (o, i) {
+        var cls = 'g14-opt';
+        if (done) {
+          if (i === q.ans) cls += ' ok';
+          else if (S.rec.pick[q.n] === i) cls += ' no';
+          else cls += ' dim';
+        }
+        h += '<button class="' + cls + '" type="button" data-opt="' + i + '"' + (done ? ' disabled' : '') + '>'
+          + '<i>' + (CIRC[i] || '') + '</i><span>' + esc(o) + '</span></button>';
+      });
+      h += '</div>';
+    } else if (q.kind === '어순') {
+      if (!done) {
+        var used = {};
+        S.order.forEach(function (i) { used[i] = 1; });
+        h += '<div class="g14-slot" id="g14Slot">' + (S.order.length
+          ? S.order.map(function (i, k) { return '<span class="tb" data-un="' + k + '">' + esc(q.tokens[i]) + '</span>'; }).join('')
+          : '<span class="ph">단어를 눌러 순서대로 놓아 보세요</span>') + '</div>';
+        h += '<div class="g14-chips" id="g14Bank">';
+        q.tokens.forEach(function (t, i) {
+          h += '<button class="g14-chip' + (used[i] ? ' used' : '') + '" type="button" data-tk="' + i + '">' + esc(t) + '</button>';
+        });
+        h += '</div>';
+        h += '<div class="g14-acts">'
+          + '<button class="solid" type="button" data-check="order">확인</button>'
+          + '<button type="button" data-reset="order">↺ 다시</button>'
+          + '<button type="button" data-reveal="1">정답 보기</button></div>';
+      } else {
+        h += '<div class="g14-ex-py" style="margin-top:8px">' + esc((q.tokens || []).join(' / ')) + '</div>';
+      }
+    } else if (q.kind === '교정') {
+      if (!done) {
+        h += '<textarea class="g14-input" id="g14Fix" rows="2" maxlength="120" placeholder="고친 문장을 중국어로 써 보세요"></textarea>';
+        h += '<div class="g14-acts"><button class="solid" type="button" data-check="fix">확인</button>'
+          + '<button type="button" data-reveal="1">정답 보기</button></div>';
+      }
+    }
+    h += '</div>';
+
+    if (done) {
+      var good = done.r === 'ok';
+      h += '<div class="g14-fb ' + (good ? 'good' : 'bad') + '">'
+        + (good ? '✅ 정답! 🪙 +' + GOLD_PER + 'G · +' + XP_PER + 'XP' : '아쉬워요. 정답과 해설을 확인해요.')
+        + '<span class="ans">' + esc(q.answer || (q.opts || [])[q.ans] || '') + '</span>'
+        + '<span style="display:block;margin-top:3px">' + esc(q.why || '') + '</span></div>';
+      h += '<div class="g14-row"><button class="solid" type="button" data-next="1">' + (S.qi + 1 >= total ? '결과 보기 →' : '다음 문제 →') + '</button>'
+        + '<button type="button" data-jump="ch">문법 보기</button></div>';
+    } else if (S.tries > 0 && S.feedback) {
+      h += '<div class="g14-fb bad">' + esc(S.feedback) + '</div>';
+    }
+    h += '<div class="g14-acts" style="margin-top:10px">'
+      + '<button type="button" data-shuffle="1">🔀 순서 섞기</button>'
+      + '<button type="button" data-result="1">결과 보기</button>'
+      + '<span class="g14-score" style="margin-left:auto">맞힌 문제 ' + ok + ' · 푼 문제 ' + an + '</span></div>';
+    b.innerHTML = h;
+  }
+
+  function renderResult(b) {
+    var total = D.quiz.length, ok = correctN(), an = answeredN();
+    var pct = total ? Math.round((ok / total) * 100) : 0;
+    var msg = pct >= 90 ? '거의 만점이에요. HSK 4~5급 문법은 단단합니다.'
+      : pct >= 70 ? '좋아요. 틀린 유형만 한 번 더 보면 40제가 정리됩니다.'
+      : pct >= 40 ? '기본은 잡혔어요. 틀린 문제의 장을 다시 읽고 오면 훨씬 좋아져요.'
+      : '문법 55포인트를 먼저 훑고 다시 풀어 보세요. 한 장씩이면 금방입니다.';
+    var h = '<div class="g14-done"><div class="big">' + ok + '<small> / ' + total + '</small></div>'
+      + '<p>' + (an < total ? '아직 ' + (total - an) + '문제가 남았어요. ' : '') + msg + '</p>'
+      + '<p style="color:#8e5a2c">정답률 ' + pct + '% · 모은 골드 🪙 ' + S.rec.gold + 'G'
+      + (S.rec.bonus ? ' (완주 보너스 포함)' : '') + '</p></div>';
+    h += '<div class="g14-row"><button class="solid" type="button" data-retry="all">처음부터 다시</button>'
+      + '<button type="button" data-retry="wrong">틀린 문제만</button></div>';
+    h += '<div class="g14-row"><button type="button" data-jump="ch">문법 55 보기</button>'
+      + '<button type="button" data-retry="resume">이어서 풀기</button></div>';
+    var wrong = D.quiz.filter(function (q) { return S.rec.q[q.n] && S.rec.q[q.n].r === 'no'; });
+    if (wrong.length) {
+      h += '<div class="g14-h">다시 볼 문제 ' + wrong.length + '</div>';
+      h += '<div class="g14-wrongbox">';
+      wrong.slice(0, 12).forEach(function (q) {
+        h += '<div class="g14-wr"><b>' + q.n + '. ' + esc(q.kind) + '</b><span>' + esc(q.q) + '</span>'
+          + '<em>정답 ' + esc(q.answer || ((q.opts || [])[q.ans] || '')) + '</em></div>';
+      });
+      if (wrong.length > 12) h += '<div class="g14-fine" style="margin:6px 0 0">외 ' + (wrong.length - 12) + '문제는 「틀린 문제만」으로 이어서 볼 수 있어요.</div>';
+      h += '</div>';
+    }
+    h += '<div class="g14-fine">맞힌 문제마다 🪙 ' + GOLD_PER + 'G · +' + XP_PER + 'XP, 40문제를 모두 맞히면 +' + BONUS + 'G 보너스.</div>';
+    b.innerHTML = h;
+  }
+
+  /* ---------------- 채점 ---------------- */
+  function award(ok) {
+    if (!ok) return;
+    try { Gold.add(GOLD_PER); } catch (e) {}
+    try { Level.add(XP_PER, 'quiz'); } catch (e) {}
+    S.rec.gold += GOLD_PER;
+  }
+  function mark(q, ok, pick) {
+    S.rec.q[q.n] = { r: ok ? 'ok' : 'no' };
+    if (pick !== undefined) S.rec.pick[q.n] = pick;
+    award(ok);
+    if (answeredN() >= D.quiz.length && !S.rec.bonus && correctN() >= D.quiz.length) {
+      S.rec.bonus = 1;
+      try { Gold.add(BONUS); } catch (e) {}
+      S.rec.gold += BONUS;
+      toastMsg('🏆 40제 완주! 보너스 +' + BONUS + 'G');
+    }
+    save();
+  }
+  function next() {
+    S.tries = 0; S.feedback = ''; S.order = [];
+    S.qi++;
+    if (S.qi >= D.quiz.length) S.showResult = true;
+    render();
+  }
+  function startRetry(mode) {
+    S.showResult = false;
+    if (mode === 'all') { S.rec.q = {}; S.rec.pick = {}; S.qi = 0; save(); S.seq = D.quiz.map(function (q, i) { return i; }); }
+    else if (mode === 'wrong') {
+      var wrong = [];
+      D.quiz.forEach(function (q, i) { if (S.rec.q[q.n] && S.rec.q[q.n].r === 'no') wrong.push(i); });
+      if (!wrong.length) { toastMsg('틀린 문제가 없어요. 전부 정답이에요!'); return; }
+      S.seq = wrong; S.qi = 0;
+    } else {
+      // 이어서: 아직 안 푼 문제부터
+      var idx = -1;
+      for (var i = 0; i < S.seq.length; i++) {
+        if (!S.rec.q[D.quiz[S.seq[i]].n]) { idx = i; break; }
+      }
+      S.qi = idx >= 0 ? idx : 0;
+    }
+    S.order = []; S.tries = 0; S.feedback = '';
+    render();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bind(root) {
+    var i;
+    root.querySelectorAll('[data-ch]').forEach(function (el) {
+      el.onclick = function () {
+        var no = el.getAttribute('data-ch');
+        if (no === '08') { S.tab = 'quiz'; S.ch = null; S.pid = null; S.showResult = false; render(); return; }
+        S.ch = no; S.pid = null; S.more = false; render();
+      };
+    });
+    root.querySelectorAll('[data-pt]').forEach(function (el) {
+      el.onclick = function () { S.pid = el.getAttribute('data-pt'); S.more = false; render(); };
+    });
+    root.querySelectorAll('[data-back]').forEach(function (el) {
+      el.onclick = function () {
+        var to = el.getAttribute('data-back');
+        if (to === 'list') { S.ch = null; S.pid = null; }
+        else { S.pid = null; }
+        S.more = false; render();
+      };
+    });
+    root.querySelectorAll('[data-more]').forEach(function (el) {
+      el.onclick = function () { S.more = true; render(); };
+    });
+    root.querySelectorAll('[data-say]').forEach(function (el) {
+      el.onclick = function () {
+        var txt = SAY[Number(el.getAttribute('data-say'))] || '';
+        try { speak(txt, el, { who: '원장' }); } catch (e) {}
+      };
+    });
+    /* 선택 · 완성 */
+    root.querySelectorAll('[data-opt]').forEach(function (el) {
+      el.onclick = function () {
+        var q = D.quiz[S.seq[S.qi]]; if (!q || S.rec.q[q.n]) return;
+        var pick = Number(el.getAttribute('data-opt'));
+        var ok = pick === q.ans;
+        mark(q, ok, pick);
+        render();
+      };
+    });
+    /* 어순 — 단어 놓기 */
+    root.querySelectorAll('[data-tk]').forEach(function (el) {
+      el.onclick = function () {
+        S.order.push(Number(el.getAttribute('data-tk')));
+        render();
+      };
+    });
+    root.querySelectorAll('[data-un]').forEach(function (el) {
+      el.onclick = function () {
+        S.order.splice(Number(el.getAttribute('data-un')), 1);
+        render();
+      };
+    });
+    root.querySelectorAll('[data-reset]').forEach(function (el) {
+      el.onclick = function () { S.order = []; S.tries = 0; S.feedback = ''; render(); };
+    });
+    root.querySelectorAll('[data-check]').forEach(function (el) {
+      el.onclick = function () {
+        var q = D.quiz[S.seq[S.qi]]; if (!q || S.rec.q[q.n]) return;
+        if (el.getAttribute('data-check') === 'order') {
+          if (!S.order.length || S.order.length !== q.tokens.length) {
+            S.feedback = '단어를 모두 놓은 뒤 확인해 주세요.'; render(); return;
+          }
+          var built = S.order.map(function (k) { return q.tokens[k]; }).join('');
+          var ok = (q.accept || [q.answer]).some(function (a) { return norm(a) === norm(built); });
+          S.tries++;
+          if (ok) { mark(q, true); render(); return; }
+          S.feedback = S.tries >= 2
+            ? '정답은 ' + q.answer + ' — 해설: ' + (q.why || '')
+            : '순서가 조금 달라요. 부사어는 동사 앞, 보어는 동사 뒤를 기억하고 한 번 더.';
+          if (S.tries >= 2) { mark(q, false); }
+          render();
+        } else {
+          var inp = $('g14Fix');
+          var v = inp ? inp.value : '';
+          if (!norm(v)) { S.feedback = '고친 문장을 먼저 써 주세요.'; render(); return; }
+          var good = norm(v) === norm(q.answer);
+          S.tries++;
+          if (good) { mark(q, true); render(); return; }
+          S.feedback = S.tries >= 2
+            ? '정답은 ' + q.answer + ' — 해설: ' + (q.why || '')
+            : '조금 달라요. 了·得·比의 자리를 다시 확인해 보세요.';
+          if (S.tries >= 2) mark(q, false);
+          render();
+        }
+      };
+    });
+    root.querySelectorAll('[data-reveal]').forEach(function (el) {
+      el.onclick = function () {
+        var q = D.quiz[S.seq[S.qi]]; if (!q || S.rec.q[q.n]) return;
+        mark(q, false);
+        render();
+      };
+    });
+    root.querySelectorAll('[data-next]').forEach(function (el) {
+      el.onclick = function () { next(); };
+    });
+    root.querySelectorAll('[data-jump]').forEach(function (el) {
+      el.onclick = function () { S.tab = 'book'; S.ch = null; S.pid = null; S.showResult = false; render(); };
+    });
+    root.querySelectorAll('[data-shuffle]').forEach(function (el) {
+      el.onclick = function () {
+        var a = D.quiz.map(function (q, k) { return k; });
+        for (var j = a.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[r]; a[r] = t; }
+        S.seq = a; S.qi = 0; S.order = []; S.tries = 0; S.feedback = ''; S.showResult = false;
+        render();
+      };
+    });
+    root.querySelectorAll('[data-result]').forEach(function (el) {
+      el.onclick = function () { S.showResult = true; render(); };
+    });
+    root.querySelectorAll('[data-retry]').forEach(function (el) {
+      el.onclick = function () { startRetry(el.getAttribute('data-retry')); };
+    });
+  }
+
+  /* ---------------- 탭 · 진입점 ---------------- */
+  function wire() {
+    var closeBtn = $('g14Close');
+    if (closeBtn) closeBtn.onclick = close;
+    document.querySelectorAll('#grammarModal [data-g14tab]').forEach(function (b) {
+      b.onclick = function () {
+        S.tab = b.getAttribute('data-g14tab');
+        if (S.tab === 'quiz') { S.pid = null; S.ch = null; S.showResult = false; }
+        render();
+      };
+    });
+    // ① 공부하기 패널 탭
+    var tabs = $('studyTabs');
+    if (tabs && !$('tabG14')) {
+      var b = document.createElement('button');
+      b.className = 'tab'; b.type = 'button'; b.id = 'tabG14'; b.textContent = '📘 HSK 종합 문법';
+      b.onclick = function (e) { e.stopPropagation(); closePanels(); open('book'); };
+      tabs.appendChild(b);
+    }
+    // ② 더보기 시트
+    var more = $('moreSheet');
+    if (more && !$('moreG14')) {
+      var m = document.createElement('button');
+      m.id = 'moreG14'; m.type = 'button';
+      m.innerHTML = '<span aria-hidden="true">📘</span> HSK 종합 문법 55';
+      m.onclick = function () { try { more.classList.remove('show'); } catch (e) {} open('book'); };
+      more.appendChild(m);
+    }
+  }
+  setTimeout(wire, 2600);
+  setInterval(wire, 4000);
+  if (document.readyState !== 'loading') setTimeout(wire, 400);
+
+  return { open: open, close: close, render: render, state: S, data: D, wire: wire };
+})();
+
+</script>
+<!--V1614GRAMMAR-END-->
 
 
 
