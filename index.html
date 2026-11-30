@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-30-v16.16-coat" />
+<meta name="app-build" content="2026-12-01-v16.17-bungeo" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6184,27 +6184,43 @@ function createAvatar(o = {}) {
   /* 뒤통수 — 목덜미를 감싸고 옆은 두개골 안쪽으로 숨는다 */
   HC(0, -0.062, -0.072, 0.176, 0.172, 0.160);
 
+  /* ============================================================
+     v16.17 — 옆머리(sidebangs) 재수정
+     ------------------------------------------------------------
+     · 예전에는 옆머리 덩어리(z 앞 0.14 · 아래 y -0.26)가 볼 앞과
+       턱 아래까지 내려와 수염처럼 보였다.
+     · 이제는 ① 관자놀이 ② 귀 앞 ③ 턱선 옆 세 덩어리로 나누고
+       앞뒤(z)를 두상 바깥선 쪽으로 밀어, 얼굴 앞면(입 z 0.17)과
+       볼 안쪽으로 파고들지 않게 했다. 아래 끝은 턱선 높이에서 멈춘다.
+     ============================================================ */
+  const SIDE = (sx, opt) => {
+    const o = opt || {};
+    HC(0.120 * sx, 0.046, 0.066, 0.050, 0.058, 0.050, { rz: 0.14 * sx });       /* 관자놀이 옆 */
+    HC(0.140 * sx, -0.052, 0.036, 0.058, 0.112, 0.058, { rz: 0.03 * sx });      /* 귀 앞 ~ 볼 바깥 */
+    HC(0.132 * sx, -0.162, -0.034, 0.050, 0.056, 0.060, { rz: -0.12 * sx });    /* 턱선 옆 끝 */
+    if (o.long) {                                                               /* 긴 스타일만 어깨까지 */
+      HC(0.150 * sx, -0.300, -0.030, 0.048, 0.148, 0.056, { rz: 0.02 * sx });
+      HC(0.140 * sx, -0.478, -0.046, 0.042, 0.126, 0.050, { rz: 0.01 * sx });
+      HC(0.118 * sx, -0.596, -0.052, 0.034, 0.078, 0.042, { rz: 0.01 * sx });
+    }
+  };
+
   if (hairStyle === 'short') {
     /* ✂️ 단발 — 귀를 덮고 턱선에서 안쪽으로 모이는 보브 */
-    [-1, 1].forEach((sx) => {
-      HC(0.104 * sx, -0.030, -0.004, 0.104, 0.180, 0.150, { rz: 0.05 * sx });
-      HC(0.092 * sx, -0.198, 0.004, 0.063, 0.062, 0.101, { rz: -0.14 * sx });
-      HC(0.072 * sx, -0.245, -0.026, 0.046, 0.042, 0.076, { rz: -0.22 * sx });
-    });
-    HC(0, -0.198, -0.058, 0.098, 0.072, 0.094);
+    [-1, 1].forEach((sx) => SIDE(sx));
+    HC(0, -0.196, -0.064, 0.098, 0.070, 0.092);              /* 뒷목 */
     /* 시스루 뱅 — 이마 위쪽만 가볍게, 눈썹은 살린다 */
     HBASE(0.198, 0.140, 0.146);
-    BANGS([[-0.116, 0.088, 0.032], [-0.076, 0.104, 0.032], [-0.042, 0.092, 0.034],
-           [-0.008, 0.102, 0.034], [0.026, 0.092, 0.034], [0.060, 0.102, 0.032],
-           [0.094, 0.094, 0.030], [0.122, 0.090, 0.030]], 0.170);
+    BANGS([[-0.116, 0.100, 0.032], [-0.076, 0.114, 0.032], [-0.042, 0.104, 0.034],
+           [-0.008, 0.112, 0.034], [0.026, 0.104, 0.034], [0.060, 0.112, 0.032],
+           [0.094, 0.106, 0.030], [0.122, 0.102, 0.030]], 0.170);
   } else if (hairStyle === 'layer') {
     /* ✂️ 레이어드 단발 — 옆으로 층이 지는 보브 + 커튼뱅 */
     [-1, 1].forEach((sx) => {
-      HC(0.104 * sx, -0.028, -0.002, 0.104, 0.178, 0.149, { rz: 0.06 * sx });
-      HC(0.100 * sx, -0.192, 0.014, 0.062, 0.058, 0.099, { rz: -0.06 * sx });
-      HC(0.078 * sx, -0.242, -0.028, 0.046, 0.040, 0.074, { rz: -0.26 * sx });
+      SIDE(sx);
+      HC(0.150 * sx, -0.212, -0.022, 0.046, 0.052, 0.058, { rz: -0.22 * sx });  /* 층이 진 끝 */
     });
-    HC(0, -0.202, -0.060, 0.098, 0.070, 0.094);
+    HC(0, -0.200, -0.066, 0.098, 0.070, 0.092);
     /* 커튼뱅 — 가운데 이마를 드러내고 양쪽으로 갈라진다 */
     BANGS([[-0.032, 0.100, 0.034], [-0.066, 0.092, 0.032], [-0.098, 0.086, 0.028],
            [-0.120, 0.094, 0.022], [0.032, 0.100, 0.034], [0.066, 0.092, 0.032],
@@ -6214,17 +6230,12 @@ function createAvatar(o = {}) {
     HC(0, -0.205, -0.082, 0.180, 0.196, 0.126);
     HC(0, -0.400, -0.094, 0.158, 0.156, 0.106);
     HC(0, -0.548, -0.088, 0.124, 0.096, 0.084);
-    [-1, 1].forEach((sx) => {
-      HC(0.106 * sx, -0.036, -0.006, 0.103, 0.176, 0.148, { rz: 0.05 * sx });
-      HC(0.150 * sx, -0.290, -0.026, 0.062, 0.170, 0.108, { rz: 0.03 * sx });
-      HC(0.142 * sx, -0.462, -0.046, 0.052, 0.140, 0.090, { rz: 0.02 * sx });
-      HC(0.118 * sx, -0.578, -0.056, 0.040, 0.086, 0.070, { rz: 0.02 * sx });
-    });
+    [-1, 1].forEach((sx) => SIDE(sx, { long: true }));
     /* 가벼운 사이드 뱅 */
     HBASE(0.198, 0.140, 0.144);
-    BANGS([[-0.114, 0.090, 0.032], [-0.074, 0.106, 0.032], [-0.040, 0.094, 0.034],
-           [-0.006, 0.104, 0.034], [0.028, 0.094, 0.034], [0.062, 0.104, 0.032],
-           [0.096, 0.096, 0.030], [0.122, 0.092, 0.030]], 0.170);
+    BANGS([[-0.114, 0.102, 0.032], [-0.074, 0.114, 0.032], [-0.040, 0.104, 0.034],
+           [-0.006, 0.112, 0.034], [0.028, 0.104, 0.034], [0.062, 0.112, 0.032],
+           [0.096, 0.106, 0.030], [0.122, 0.104, 0.030]], 0.170);
   } else if (hairStyle === 'bun') {
     /* 🥚 묶은 머리 — 뒷머리 번 + 잔머리 */
     const bun = HC(0, 0.130, -0.150, 0.084, 0.080, 0.078);
@@ -6237,27 +6248,29 @@ function createAvatar(o = {}) {
     BANGS([[-0.032, 0.102, 0.034], [-0.066, 0.094, 0.030], [-0.098, 0.088, 0.026],
            [-0.120, 0.096, 0.022], [0.032, 0.102, 0.034], [0.066, 0.094, 0.030],
            [0.098, 0.088, 0.026], [0.120, 0.096, 0.022]], 0.172);
-    /* 목덜미 잔머리 */
-    HC(0, -0.198, -0.050, 0.070, 0.052, 0.066);
-    HC(0.084, -0.182, -0.028, 0.034, 0.048, 0.050, { rz: -0.2 });
-    HC(-0.084, -0.182, -0.028, 0.034, 0.048, 0.050, { rz: 0.2 });
+    /* 목덜미 잔머리 — 턱 앞이 아니라 귀 뒤·목 뒤쪽으로 */
+    HC(0, -0.196, -0.056, 0.070, 0.050, 0.064);
+    HC(0.094, -0.170, -0.064, 0.030, 0.044, 0.042, { rz: -0.18 });
+    HC(-0.094, -0.170, -0.064, 0.030, 0.044, 0.042, { rz: 0.18 });
   } else if (hairStyle === 'side' || hairStyle === 'wave') {
     /* 🌊 사이드 웨이브 — 깊은 가르마 + 한쪽으로 흐르는 S자 웨이브 */
     BANGS([[-0.102, 0.092, 0.028], [-0.070, 0.100, 0.032], [-0.036, 0.090, 0.034],
            [-0.002, 0.100, 0.034], [0.032, 0.090, 0.034], [0.066, 0.100, 0.032],
            [0.098, 0.092, 0.028], [0.118, 0.100, 0.022]], 0.172);
-    /* 오른쪽으로 흐르는 웨이브 */
-    HC(0.118, -0.060, 0.004, 0.072, 0.086, 0.130, { rz: -0.10 });
-    [[0.150, -0.190, 0.004, 0.052, 0.078],
-     [0.138, -0.330, -0.014, 0.048, 0.084],
-     [0.154, -0.462, -0.004, 0.042, 0.078],
-     [0.140, -0.578, 0.010, 0.034, 0.062]].forEach(([x, y, z, r, ry], i) => {
-      HC(x + (i % 2 ? 0.010 : -0.006), y, z, r, ry, r * 0.92, { rz: (i % 2 ? -0.16 : 0.14) });
+    /* 반대쪽(왼쪽)은 귀 앞까지 짧게 정리 */
+    HC(-0.120, 0.046, 0.066, 0.050, 0.058, 0.050, { rz: -0.14 });
+    HC(-0.134, -0.086, 0.014, 0.058, 0.098, 0.056, { rz: -0.02 });
+    HC(-0.126, -0.174, -0.040, 0.046, 0.050, 0.056, { rz: 0.10 });
+    /* 오른쪽으로 흐르는 웨이브 — 가르마에서 두상 바깥으로 */
+    HC(0.124, -0.028, 0.048, 0.062, 0.070, 0.058, { rz: -0.12 });
+    [[0.154, -0.196, -0.010, 0.050, 0.086],
+     [0.150, -0.330, -0.026, 0.046, 0.082],
+     [0.160, -0.462, -0.016, 0.040, 0.076],
+     [0.146, -0.578, 0.000, 0.032, 0.060]].forEach(([x, y, z, r, ry], i) => {
+      HC(x + (i % 2 ? 0.008 : -0.006), y, z, r, ry, r * 0.92, { rz: (i % 2 ? -0.14 : 0.12) });
     });
-    /* 반대쪽은 짧게 정리 */
-    HC(-0.108, -0.078, -0.008, 0.098, 0.154, 0.136, { rz: 0.06 });
-    HC(-0.100, -0.220, -0.038, 0.054, 0.052, 0.080, { rz: -0.16 });
   }
+
   /* V10_CHIBI 눈 — 크고 반짝이는 SD 눈 */
   const whiteM = new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: .38 });
   const irisM = new THREE.MeshStandardMaterial({ color: 0x2b211c, roughness: .34 });
@@ -6306,9 +6319,9 @@ function createAvatar(o = {}) {
   head.add(mouth);
   // 발그레 볼터치
   const blushMat = new THREE.MeshBasicMaterial({ color: 0xf59a95, transparent: true, opacity: .5 });
-  const blushL = new THREE.Mesh(new THREE.CircleGeometry(0.046, 16), blushMat);
-  blushL.position.set(-0.116, -0.048, 0.152); blushL.rotation.y = -0.42;
-  const blushR = blushL.clone(); blushR.position.x = 0.116; blushR.rotation.y = 0.42;
+  const blushL = new THREE.Mesh(new THREE.CircleGeometry(0.040, 16), blushMat);
+  blushL.position.set(-0.103, -0.058, 0.150); blushL.rotation.y = -0.52;
+  const blushR = blushL.clone(); blushR.position.x = 0.103; blushR.rotation.y = 0.52;
   head.add(blushL, blushR);
 
   /* V10_CHIBI2 귀 */
@@ -48808,12 +48821,22 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🏔️', hz: '雪山木屋', py: 'xuěshān mùwū', ko: '설산 산장 — 성수 샤넬 홀리데이 팝업(11/21~12/31 · 성수이로7가길 9)의 눈 덮인 산장 컨셉.' },
     { ic: '🍓', hz: 'XXXL草莓桶', py: 'XXXL cǎoméi tǒng', ko: '딸기 통 케이크 — 4치·700ml 통에 딸기를 가득. “幸福的人先收到” 문구로 돌리는 겨울 선물.' },
     { ic: '🎿', hz: '阿普瑞风', py: 'ā pǔ ruì fēng', ko: '아프레스키 룩 — 위는 운동복, 아래는 정장·새틴으로 절반씩 섞는 겨울 스타일(Après-ski).' },
+    /* v16.17 — 2026-12-01 기준 성수 팝업·중국 최신 트렌드 */
+    { ic: '🐟', hz: '史莱姆鲷鱼烧', py: 'shǐláimǔ diāoyúshāo', ko: '슬라임 붕어빵 — 성수 연무장길 27 팝업(11/20~12/31). 붕어빵 모양 클레이에 팥·슈크림 슬라임을 담아 줘요.' },
+    { ic: '🫘', hz: '红豆派还是奶油派', py: 'hóngdòu pài háishì nǎiyóu pài', ko: '팥파 vs 슈파 — 붕어빵·빵을 고를 때 “你是红豆派还是奶油派?”로 묻는 2026년 겨울 밈.' },
+    { ic: '🥄', hz: '挖着吃', py: 'wā zhe chī', ko: '떠먹기 — 숟가락으로 파먹는 디저트형 밀크티(固体杨枝甘露·桃胶木薯炖奶·蛋糕奶茶).' },
+    { ic: '🌶️', hz: '辣度可选奶茶', py: 'làdù kě xuǎn nǎichá', ko: '맵기 선택 밀크티 — 茉莉奶白 单丛小黄姜의 少辣·正常辣·加辣, 喜茶 川椒滇红.' },
+    { ic: '🍡', hz: '咒语糖葫芦', py: 'zhòuyǔ tánghúlu', ko: '주문 탕후루 — 이름이 36자인 탕후루(杨枝甘露奶酪山楂饼芋泥…). 한 자루 20~28위안.' },
+    { ic: '🚀', hz: '神舟二十三号出舱', py: 'shénzhōu èrshísān hào chūcāng', ko: '선저우 23호 — 11/30 05:21 둥펑 착륙장 착륙, 06:13 우주비행사 3명 무사히 출舱. 첫 중외 합동 비행.' },
+    { ic: '🪙', hz: '金饰克价1103', py: 'jīnshì kèjià yīqiān yībǎi líng sān', ko: '금 장신구 1g 1,103위안 — 11/30 1,100위안을 다시 넘었어요(주대복·노봉상 1,103).' },
+    { ic: '🗓️', hz: '十二月第一天', py: 'shí’èr yuè dì yī tiān', ko: '12월 첫날 — “今年最后一个月” 인사와 연말 계획을 세우는 날.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
     '2026-11-28': ['续火花', '云朵草莓', '喝大水', '低精力', '纯过日子'],
     '2026-11-29': ['覆面系', '盐可颂', '不烧心', '门口新开了一朵茉莉', '贺岁档', '空间站钥匙'],
     '2026-11-30': ['围炉煮茶', '可可奶茶', '雪山木屋', '中餐申遗', 'XXXL草莓桶', '神舟二十三号返回', '阿普瑞风'],
+    '2026-12-01': ['十二月第一天', '史莱姆鲷鱼烧', '红豆派还是奶油派', '挖着吃', '咒语糖葫芦', '辣度可选奶茶', '神舟二十三号出舱'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -49042,6 +49065,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       yeouido: [
         { hz: '二十三号的返回舱择机返回，直播都开了。', py: 'èrshísān hào de fǎnhuícāng zéjī fǎnhuí, zhíbō dōu kāi le.', ko: '23호 귀환 캡슐이 시기를 골라 귀환한다니, 생중계가 다 켜졌어요.' },
         { hz: '非遗大会今天在厦门开幕，一百三十多个国家参加。', py: 'fēiyí dàhuì jīntiān zài Xiàmén kāimù, yìbǎi sānshí duō gè guójiā cānjiā.', ko: '무형유산 총회가 오늘 샤먼에서 개막했어요. 130여 개국이 참가합니다.' },
+      ],
+    },
+    '2026-12-01': {
+      student: [
+        { hz: '十二月第一天，朋友圈都在发“今年最后一个月，好好过”。', py: 'shí’èr yuè dì yī tiān, péngyǒu quān dōu zài fā “jīnnián zuìhòu yí gè yuè, hǎohǎo guò”.', ko: '12월 첫날이라 친구들 타임라인마다 “올해 마지막 달, 잘 보내자”가 올라와요.' },
+        { hz: '你是红豆派还是奶油派？圣水的史莱姆鲷鱼烧两种都有。', py: 'nǐ shì hóngdòu pài háishì nǎiyóu pài? shèngshuǐ de shǐláimǔ diāoyúshāo liǎng zhǒng dōu yǒu.', ko: '팥파예요, 슈크림파예요? 성수 슬라임 붕어빵은 두 가지 다 있어요.' },
+        { hz: '奶茶还能选辣度？我今天点了“少辣”，居然还挺好喝。', py: 'nǎichá hái néng xuǎn làdù? wǒ jīntiān diǎn le “shǎo là”, jūrán hái tǐng hǎohē.', ko: '밀크티도 맵기를 고를 수 있다고? 오늘 “덜 맵게” 시켰는데 의외로 괜찮았어요.' },
+      ],
+      seongsu: [
+        { hz: '延武场街27号新开了“史莱姆鲷鱼烧摊”，开到十二月三十一号，一条六千！', py: 'yánwǔchǎng jiē èrshíqī hào xīn kāi le “shǐláimǔ diāoyúshāo tān”, kāi dào shí’èr yuè sānshíyī hào, yì tiáo liùqiān!', ko: '연무장길 27호에 “슬라임 붕어빵 포차”가 새로 열었어요. 12월 31일까지고 한 마리 6,000원이에요!' },
+        { hz: '不吃也能“捏着玩”的鲷鱼烧，红豆馅和奶油卡仕达各来一条吧。', py: 'bù chī yě néng “niē zhe wán” de diāoyúshāo, hóngdòu xiàn hé nǎiyóu kǎshìdá gè lái yì tiáo ba.', ko: '먹지 않고 “주물러 노는” 붕어빵이에요. 팥소랑 슈크림 하나씩 해요.' },
+        { hz: '店在Play in the Box圣水店前面，十点半到八点半，不用预约。', py: 'diàn zài Play in the Box shèngshuǐ diàn qiánmiàn, shí diǎn bàn dào bā diǎn bàn, búyòng yùyuē.', ko: '가게는 플레이인더박스 성수점 앞이고, 10시 30분부터 8시 30분까지, 예약 없이 들어갈 수 있어요.' },
+      ],
+      gangnam: [
+        { hz: '神舟二十三号的三名航天员今天早上平安出舱了，首次中外联合飞行圆满成功。', py: 'shénzhōu èrshísān hào de sān míng hángtiānyuán jīntiān zǎoshang píng’ān chūcāng le, shǒucì zhōngwài liánhé fēixíng yuánmǎn chénggōng.', ko: '선저우 23호 우주비행사 3명이 오늘 아침 무사히 출舱했어요. 첫 중외 합동 비행이 성공적으로 끝났습니다.' },
+        { hz: '金饰克价又回到一千一百元了，昨天一克涨了十块。', py: 'jīnshì kèjià yòu huídào yìqiān yìbǎi yuán le, zuótiān yì kè zhǎng le shí kuài.', ko: '금 장신구 1g 가격이 다시 1,100위안대로 올라왔어요. 어제 1g에 10위안 올랐어요.' },
+        { hz: '楼下新开了卖“咒语糖葫芦”的，名字三十六个字，念都念不完。', py: 'lóuxià xīn kāi le mài “zhòuyǔ tánghúlu” de, míngzi sānshíliù gè zì, niàn dōu niàn bù wán.', ko: '아래층에 “주문 탕후루” 파는 집이 새로 생겼는데, 이름이 36글자라 다 읽지도 못하겠어요.' },
+      ],
+      teacher: [
+        { hz: '十二月第一天，我们先把这学期的中文目标写在纸上。', py: 'shí’èr yuè dì yī tiān, wǒmen xiān bǎ zhè xuéqī de zhōngwén mùbiāo xiě zài zhǐ shàng.', ko: '12월 첫날이니, 이번 학기 중국어 목표부터 종이에 적어 봐요.' },
+        { hz: '“少辣、正常辣、加辣”——今天点奶茶也能练辣度表达。', py: '“shǎo là, zhèngcháng là, jiā là” — jīntiān diǎn nǎichá yě néng liàn làdù biǎodá.', ko: '“덜 맵게·보통 맵게·더 맵게” — 오늘은 밀크티 주문으로 맵기 표현을 연습해요.' },
+        { hz: '三十六个字的糖葫芦名字，正好练长定语怎么断句。', py: 'sānshíliù gè zì de tánghúlu míngzi, zhèng hǎo liàn cháng dìngyǔ zěnme duànjù.', ko: '서른여섯 글자 탕후루 이름은 긴 수식어를 어디서 끊어 읽는지 연습하기 딱이에요.' },
+      ],
+      cafe: [
+        { hz: '今天开始卖“挖着吃”的固体杨枝甘露，记得找我要勺子。', py: 'jīntiān kāishǐ mài “wā zhe chī” de gùtǐ yángzhīgānlù, jìde zhǎo wǒ yào sháozi.', ko: '오늘부터 “떠먹는” 고체 양즈간루를 팔아요. 숟가락은 저한테 달라고 하세요.' },
+        { hz: '热奶茶也能选辣度了：单丛小黄姜，少辣还是加辣？', py: 'rè nǎichá yě néng xuǎn làdù le: dāncóng xiǎohuángjiāng, shǎo là háishì jiā là?', ko: '따뜻한 밀크티도 맵기를 고를 수 있어요. 단총 샤오황장, 덜 맵게요 더 맵게요?' },
+        { hz: '冬天第一杯要拍照的话，窗边这桌光最好。', py: 'dōngtiān dì yī bēi yào pāizhào de huà, chuāngbiān zhè zhuō guāng zuì hǎo.', ko: '겨울 첫 잔을 사진으로 남길 거면 창가 이 자리 빛이 제일 좋아요.' },
+      ],
+      yeouido: [
+        { hz: '金价又上去了，金饰一克一千一百零三，今天开盘就涨。', py: 'jīnjià yòu shàngqù le, jīnshì yì kè yìqiān yìbǎi líng sān, jīntiān kāipán jiù zhǎng.', ko: '금값이 또 올랐어요. 금 장신구가 1g에 1,103위안이고, 오늘 개장하자마자 상승했어요.' },
+        { hz: '神舟二十三号的返回舱早上五点二十一分着陆，直播我看了。', py: 'shénzhōu èrshísān hào de fǎnhuícāng zǎoshang wǔ diǎn èrshíyī fēn zhuólù, zhíbō wǒ kàn le.', ko: '선저우 23호 귀환 캡슐이 아침 5시 21분에 착륙했어요. 생중계로 봤습니다.' },
+        { hz: '十一月制造业PMI四十九点四，比上月高零点一个百分点。', py: 'shíyī yuè zhìzàoyè PMI sìshíjiǔ diǎn sì, bǐ shàngyuè gāo líng diǎn yī gè bǎifēndiǎn.', ko: '11월 제조업 PMI는 49.4로 전월보다 0.1%포인트 올랐어요.' },
       ],
     },
   };
@@ -57616,6 +57671,412 @@ window.G14 = (function () {
 
 </script>
 <!--V1614GRAMMAR-END-->
+
+<!--V1617BUNGEO-START-->
+<script id="v1617bungeo">
+/* =====================================================================
+   v16.17 BUNGEO — 🐟 성수 슬라임 붕어빵 포차 (2026.11.20 ~ 12.31)
+   ---------------------------------------------------------------------
+   · 실제 슬라라(SLALAA) '슬라임 붕어빵 포차' 팝업(서울 성동구 연무장길 27
+     플레이인더박스 성수점 앞 · 11/20~12/31 · 매일 10:30~20:30 ·
+     예약 없이 자유 입장 · 1마리 6,000 / 2마리 10,000 / 3마리 14,000원 ·
+     팥(红豆馅) · 슈크림(奶油卡仕达)) 모티브
+   · 3D: 빨간 줄무늬 포차 천막 · 붕어빵 틀과 노릇한 붕어빵 · 팥/슈크림 샘플 ·
+         슬라임 봉투 진열 · 스탠딩 가격표 · 간판(앞/뒤) · 스태프 NPC 성수보미
+   · 실전 표현 7개(팥파 vs 슈파 · 갓 구운 붕어빵 · 포장 주문 ·
+     슬라임 붕어빵 · 떠먹는 케이크 밀크티 · 매운 밀크티 · 36자 탕후루)
+   · 하루 한 번 소소한 골드 + 포만감/에너지 (비용 0원 · 기기 저장)
+   ===================================================================== */
+(function () {
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1617B = window.V1617B || { errors: [], version: '16.17' });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1617_bungeo_v1';
+  const FROM = 20261120, TO = 20261231;          /* 실제 팝업 기간 */
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function num() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  const live = () => num() >= FROM && num() <= TO;
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (실제 팝업 + 2026년 11~12월 중국 트렌드) ---------------- */
+  const MENU = [
+    { id: 'party', ic: '🫘', name: '红豆派还是奶油派？ · 팥파 vs 슈파',
+      hz: '你是红豆派还是奶油派？两个我都想要。',
+      py: 'nǐ shì hóngdòu pài háishì nǎiyóu pài? liǎng gè wǒ dōu xiǎng yào.',
+      ko: '팥파예요, 슈크림파예요? 저는 둘 다 갖고 싶어요.',
+      tip: '红豆馅(팥소)·豆沙도 팥소, 奶油卡仕达·卡仕达酱은 슈크림이에요. 여기서 派는 “~파(쪽)”라는 뜻으로 쓰는 신조어 — 甜派(단맛파)·咸派(짠맛파)처럼 요즘 SNS에서 자주 씁니다.',
+      food: 8, energy: 5 },
+    { id: 'fresh', ic: '🐟', name: '外酥里嫩，刚出炉的鲷鱼烧',
+      hz: '外酥里嫩，刚出炉的鲷鱼烧最好吃。',
+      py: 'wài sū lǐ nèn, gāng chū lú de diāoyúshāo zuì hǎochī.',
+      ko: '겉은 바삭하고 속은 촉촉한, 갓 구운 붕어빵이 제일 맛있어요.',
+      tip: '外酥里嫩 = 겉바속촉. 붕어빵은 중국어로 鲷鱼烧(도미빵) 또는 鱼形烧, 속재료는 馅儿. 刚出炉(갓 나온)는 빵·붕어빵·탕후루 노점에서 꼭 쓰는 말이에요.',
+      food: 10, energy: 4 },
+    { id: 'order', ic: '💴', name: '一条六千，两条一万 · 포장 주문',
+      hz: '老板，我要两条，一条红豆、一条奶油，打包带走。',
+      py: 'lǎobǎn, wǒ yào liǎng tiáo, yì tiáo hóngdòu, yì tiáo nǎiyóu, dǎbāo dàizǒu.',
+      ko: '사장님, 두 개 주세요. 하나는 팥, 하나는 슈크림이요. 포장해 주세요.',
+      tip: '붕어빵은 一条(한 마리)로 셉니다. 1마리 6,000 · 2마리 10,000 · 3마리 14,000원이고, 결제는 플레이인더박스 성수점 안쪽 카운터에서 해요. 打包=포장, 带走=가지고 갈게요.',
+      food: 0, energy: 0 },
+    { id: 'slime', ic: '🫧', name: '捏着玩 · 만지며 힐링하는 슬라임 붕어빵',
+      hz: '不吃也能“捏着玩”的史莱姆鲷鱼烧，一捏就回弹。',
+      py: 'bù chī yě néng “niē zhe wán” de shǐláimǔ diāoyúshāo, yì niē jiù huí tán.',
+      ko: '먹지 않아도 “주물러 가지고 노는” 슬라임 붕어빵이에요. 한 번 누르면 다시 올라와요.',
+      tip: '史莱姆=슬라임, 捏=주무르다·꼬집다, 回弹=눌렀다가 되돌아오다. 이 팝업은 붕어빵 모양 클레이에 팥·슈크림 슬라임을 찍어 한 봉투에 담아 주는 힐링 아이템이에요.',
+      food: 0, energy: 4 },
+    { id: 'spoon', ic: '🥄', name: '挖着吃 · 떠먹는 케이크 밀크티',
+      hz: '今年冬天流行“挖着吃”的蛋糕奶茶，固体杨枝甘露也回来了。',
+      py: 'jīnnián dōngtiān liúxíng “wā zhe chī” de dàngāo nǎichá, gùtǐ yángzhīgānlù yě huílái le.',
+      ko: '올겨울엔 숟가락으로 “떠먹는” 케이크 밀크티가 유행이에요. 고체 양즈간루도 돌아왔고요.',
+      tip: '2026년 가을·겨울 중국 차음료 키워드는 挖着吃(떠먹기). 茶百道 固体杨枝甘露는 18일 만에 720만 잔, 古茗·瑞幸은 桃胶木薯炖奶를 다시 내놨어요. 少糖·去奶盖를 붙이면 훨씬 덜 달아요.',
+      food: 14, energy: 6 },
+    { id: 'spicy', ic: '🌶️', name: '奶茶也能选“少辣·正常辣·加辣”？',
+      hz: '奶茶也能选“少辣、正常辣、加辣”？那我要少辣的。',
+      py: 'nǎichá yě néng xuǎn “shǎo là, zhèngcháng là, jiā là”? nà wǒ yào shǎo là de.',
+      ko: '밀크티도 “덜 맵게·보통 맵게·더 맵게”를 고를 수 있다고요? 그럼 저는 덜 맵게요.',
+      tip: '2026년 11월 중국 차음료 판 “喝辣” 열풍. 茉莉奶白 单丛小黄姜(21위안)은 주문 화면에 少辣·正常辣·加辣 세 단계가 있고, 喜茶 川椒滇红은 홍화자·청화자를 홍차에 넣었어요. 매운맛(辣)이 아니라 향신료의 辛香이라고 말하는 게 포인트.',
+      food: 8, energy: 10 },
+    { id: 'spell', ic: '🍡', name: '36个字的“咒语糖葫芦”',
+      hz: '“杨枝甘露奶酪山楂饼芋泥奶皮子血糯米麻糍开心果冷萃酸奶巧克力黄油薄脆糖葫芦”，一共三十六个字。',
+      py: '“yángzhīgānlù nǎilào shānzhā bǐng yùní nǎipízi xuènuòmǐ máci kāixīnguǒ lěngcuì suānnǎi qiǎokèlì huángyóu báocuì tánghúlu”, yígòng sānshíliù gè zì.',
+      ko: '“양즈간루·치즈·산사과자·타로·밀크스킨·자색찹쌀·모찌·피스타치오·콜드브루 요거트·초콜릿·버터 브리틀 탕후루”, 모두 서른여섯 글자예요.',
+      tip: '이름을 외우듯 주문해야 해서 “咒语糖葫芦(주문 탕후루)”. 한 자루 20~28위안이고 열량은 300~600kcal로 보통 탕후루(약 100kcal)의 3배가 넘어요. 요즘 중국 길거리 간식은 맛보다 “이름·사진”으로 퍼집니다.',
+      food: 10, energy: 4 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if ((it.food || it.energy) && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(it.food || 0, it.energy || 0); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(12, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 포차 ---------------- */
+  const PX = -50.4, PZ = -38.6;    /* 성수역 광장 남쪽 · 연무장길 보도변 (산장 눈밭·소금빵·출구 표지와 겹치지 않는 자리) */
+  const B = { built: false, group: null };
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, basic, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v1617bungeo';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = Math.PI;              /* 입구·간판은 길(-z) 쪽을 본다 */
+        g.add(root);
+        B.group = root;
+
+        const red = 0xc8362f, redDark = 0x8f221d, cream = 0xfff3dc, cream2 = 0xf6e2bd,
+          woodDark = 0x3f2419, wood = 0x6b3a26, iron = 0x2f2c29, gold = 0xdca94a,
+          batter = 0xf0c063, crust = 0xdda24b, bean = 0x5e241d, custard = 0xf7dc9a;
+        const M2 = (c, r) => std(c, { roughness: r === undefined ? 0.86 : r });
+        const glow = (c) => basic(c, { toneMapped: false });
+
+        /* 바닥 매트 · 붉은 테두리 */
+        root.add(cyl(1.35, 1.35, 0.035, M2(0x6b2a24, 0.95), 0, 0.018, 0.22, 26));
+        root.add(cyl(1.26, 1.26, 0.045, M2(0xfff0d2, 0.95), 0, 0.024, 0.22, 26));
+
+        /* ---- 포차 기둥 4개 ---- */
+        [[-0.98, 0.86], [0.98, 0.86], [-0.98, -0.62], [0.98, -0.62]].forEach(function (p) {
+          root.add(cyl(0.045, 0.05, 2.12, M2(woodDark, 0.85), p[0], 1.06, p[1], 8));
+          root.add(cyl(0.06, 0.06, 0.05, M2(gold, 0.45), p[0], 2.1, p[1], 8));
+        });
+
+        /* ---- 빨간 줄무늬 천막 ---- */
+        root.add(box(2.3, 0.05, 1.95, M2(redDark, 0.9), 0, 2.15, 0.12));
+        for (let i = 0; i < 8; i++) {
+          root.add(box(0.29, 0.09, 1.97, M2(i % 2 ? cream : red, 0.8), -1.015 + i * 0.29, 2.2, 0.12));
+        }
+        /* 천막 앞 처마 · 줄무늬 발(幔) */
+        root.add(box(2.3, 0.06, 0.1, M2(redDark, 0.85), 0, 2.17, 1.1));
+        for (let i = 0; i < 8; i++) {
+          root.add(box(0.28, 0.26, 0.045, M2(i % 2 ? cream : red, 0.82), -1.015 + i * 0.29, 2.0, 1.08));
+        }
+        /* 옆 발 */
+        [-1.16, 1.16].forEach(function (x) {
+          root.add(box(0.05, 0.22, 1.93, M2(red, 0.85), x, 2.02, 0.12));
+        });
+        /* 전구 줄 */
+        for (let i = 0; i < 7; i++) {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.042, 6, 5), glow(i % 2 ? 0xffd88a : 0xfff3cf));
+          b.position.set(-0.87 + i * 0.29, 1.86, 1.03);
+          root.add(b);
+        }
+
+        /* ---- 뒤 벽(반높이) ---- */
+        root.add(box(2.0, 1.52, 0.06, M2(cream2, 0.9), 0, 0.76, -0.62));
+        root.add(box(2.06, 0.07, 0.1, M2(redDark, 0.85), 0, 1.53, -0.62));
+        /* 뒤 벽 안쪽 붉은 판 */
+        root.add(box(1.8, 0.9, 0.03, M2(redDark, 0.9), 0, 0.62, -0.58));
+
+        /* ---- 카운터 ---- */
+        root.add(box(2.0, 0.86, 0.55, M2(wood, 0.82), 0, 0.43, 0.15));
+        root.add(box(2.12, 0.08, 0.68, M2(woodDark, 0.72), 0, 0.9, 0.15));
+        for (let i = 0; i < 7; i++) {                       /* 카운터 앞 세로 줄무늬 */
+          root.add(box(0.25, 0.78, 0.035, M2(i % 2 ? cream : red, 0.84), -0.87 + i * 0.29, 0.42, 0.435));
+        }
+        root.add(box(2.04, 0.06, 0.04, M2(gold, 0.5), 0, 0.8, 0.44));
+
+        /* ---- 붕어빵 틀 + 노릇한 붕어빵 3마리 ---- */
+        root.add(box(0.82, 0.05, 0.44, M2(iron, 0.55), -0.56, 0.96, 0.16));
+        root.add(box(0.86, 0.02, 0.48, M2(0x1d1a18, 0.5), -0.56, 0.985, 0.16));
+        root.add(box(0.16, 0.035, 0.035, M2(0x8f8b82, 0.4), -0.12, 0.97, 0.16));   /* 손잡이 */
+        function fish(x, y, z, s, col) {
+          const sc = s || 1;
+          const bd = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 8), M2(col || crust, 0.62));
+          bd.scale.set(1.6 * sc, 0.52 * sc, 0.78 * sc);
+          bd.position.set(x, y, z);
+          root.add(bd);
+          const tl = new THREE.Mesh(new THREE.ConeGeometry(0.05 * sc, 0.1 * sc, 6), M2(col || crust, 0.62));
+          tl.rotation.z = -Math.PI / 2;
+          tl.position.set(x + 0.15 * sc, y, z);
+          root.add(tl);
+          const ey = new THREE.Mesh(new THREE.SphereGeometry(0.012 * sc, 5, 4), M2(0x2a1a12, 0.5));
+          ey.position.set(x - 0.09 * sc, y + 0.015 * sc, z + 0.045 * sc);
+          root.add(ey);
+          /* 그릴 자국 */
+          for (let k = 0; k < 2; k++) {
+            const gr = box(0.012, 0.012, 0.11 * sc, M2(0xb07a32, 0.7), x - 0.03 + k * 0.05, y + 0.03 * sc, z);
+            root.add(gr);
+          }
+        }
+        fish(-0.78, 1.0, 0.16, 1);
+        fish(-0.55, 1.0, 0.16, 1);
+        fish(-0.32, 1.0, 0.16, 1);
+        /* 갓 구운 김 */
+        for (let i = 0; i < 3; i++) {
+          const st = new THREE.Mesh(new THREE.SphereGeometry(0.13 + i * 0.03, 8, 6),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14 - i * 0.03, depthWrite: false }));
+          st.position.set(-0.6 + i * 0.14, 1.16 + i * 0.16, 0.16);
+          root.add(st);
+        }
+
+        /* ---- 팥 · 슈크림 샘플 그릇 ---- */
+        [[0.02, bean], [0.36, custard]].forEach(function (p) {
+          root.add(cyl(0.1, 0.075, 0.09, M2(0xfffaf0, 0.6), p[0], 0.95, 0.06, 12));
+          const paste = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 7), M2(p[1], 0.8));
+          paste.scale.set(1, 0.55, 1);
+          paste.position.set(p[0], 1.0, 0.06);
+          root.add(paste);
+        });
+        /* 맛 라벨 카드 (카운터 앞) */
+        const taste = board(0.86, 0.3, [{ t: '红豆馅 팥 · 奶油卡仕达 슈크림', c: '#fff6e6', s: .26 }],
+          { bg: '#7a2a22', borderColor: 'rgba(255,230,190,.6)' });
+        taste.position.set(-0.08, 0.66, 0.46);
+        taste.material.side = THREE.FrontSide;
+        root.add(taste);
+        root.add(box(0.92, 0.34, 0.03, M2(0x4a1a14, 0.85), -0.08, 0.66, 0.442));
+
+        /* ---- 슬라임 붕어빵 봉투 진열 (뒤 벽 걸이) ---- */
+        root.add(cyl(0.02, 0.02, 1.5, M2(0xb9b2a6, 0.45), 0, 1.28, -0.5, 6));
+        const bagCols = [0xffb3c1, 0xffe08a, 0xa8e6cf, 0xc7b3ff, 0xffd6a5];
+        for (let i = 0; i < 5; i++) {
+          const bx = -0.52 + i * 0.26;
+          const bag = box(0.16, 0.24, 0.055, new THREE.MeshStandardMaterial({
+            color: bagCols[i], roughness: .45, transparent: true, opacity: .82,
+          }), bx, 1.08, -0.48);
+          root.add(bag);
+          root.add(box(0.17, 0.025, 0.06, M2(0xfffaf2, 0.7), bx, 1.2, -0.48));   /* 봉투 접힌 부분 */
+          fish(bx, 1.05, -0.44, 0.55, 0xe8b96a);                                   /* 봉투 속 붕어빵 클레이 */
+        }
+        /* 카운터 위 슬라임 샘플 */
+        const slime = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 7),
+          new THREE.MeshStandardMaterial({ color: 0x8fd6b4, roughness: .25, transparent: true, opacity: .85 }));
+        slime.scale.set(1.2, 0.7, 1);
+        slime.position.set(0.78, 0.98, 0.1);
+        root.add(slime);
+
+        /* ---- 간판 (앞에서 보이는 뒷벽 간판) ---- */
+        const sign = board(2.05, 0.68, [
+          { t: '🐟 史莱姆鲷鱼烧摊', c: '#fff6e6', s: .27 },
+          { t: '슬라임 붕어빵 포차 · 연무장길 27', c: '#ffdcab', s: .16 },
+          { t: '10:30–20:30 · 12.31까지 · 자유 입장', c: '#ffcf94', s: .14 },
+        ], { bg: '#7a2019' });
+        sign.position.set(0, 1.92, -0.55);
+        sign.material.side = THREE.FrontSide;      /* 뒤에서 글자가 거울처럼 비치지 않게 */
+        root.add(sign);
+        root.add(box(2.11, 0.74, 0.07, M2(0x4a140f, 0.86), 0, 1.92, -0.59));
+
+        /* ---- 뒤쪽(광장 쪽) 간판 ---- */
+        const back = board(1.7, 0.52, [
+          { t: '🐟 鲷鱼烧 · 붕어빵 포차', c: '#fff6e6', s: .26 },
+          { t: '一条 6,000 · 两条 10,000 · 三条 14,000', c: '#ffdcab', s: .15 },
+        ], { bg: '#5e1712' });
+        back.position.set(0, 1.9, -0.66);
+        back.rotation.y = Math.PI;                 /* 광장(+z) 쪽을 본다 */
+        back.material.side = THREE.FrontSide;
+        root.add(back);
+        root.add(box(1.76, 0.58, 0.06, M2(0x3d0f0b, 0.88), 0, 1.9, -0.7));
+
+        /* ---- 스탠딩 가격표 (길 쪽) ---- */
+        root.add(cyl(0.035, 0.04, 1.02, M2(woodDark, 0.85), 0.9, 0.51, 0.98, 8));
+        root.add(cyl(0.14, 0.16, 0.05, M2(woodDark, 0.8), 0.9, 0.03, 0.98, 12));
+        const price = board(1.08, 0.8, [
+          { t: '鲷鱼烧 붕어빵', c: '#4a2418', s: .2 },
+          { t: '一条 6,000 · 两条 10,000', c: '#7a2118', s: .2 },
+          { t: '三条 14,000', c: '#7a2118', s: .2 },
+          { t: '1마리 6,000 · 2마리 10,000', c: '#5a3a26', s: .15 },
+          { t: '3마리 14,000 · 红豆·奶油', c: '#5a3a26', s: .15 },
+        ], { bg: '#fff6e2', borderColor: 'rgba(122,42,32,.6)' });
+        price.position.set(0.9, 1.16, 0.98);
+        price.material.side = THREE.FrontSide;
+        root.add(price);
+        root.add(box(1.14, 0.86, 0.05, M2(0x6b3a26, 0.85), 0.9, 1.16, 0.952));
+
+        /* ---- 붉은 등 ---- */
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), glow(0xff7a5a));
+        lamp.scale.set(1, 0.85, 1);
+        lamp.position.set(-1.0, 1.86, 1.02);
+        root.add(lamp);
+        root.add(cyl(0.012, 0.012, 0.16, M2(0x3a2620, 0.6), -1.0, 2.0, 1.02, 5));
+
+        /* ---- 누르면 열리는 판 · 충돌 ---- */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.5, 2.1),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(0, 1.28, 0.15);
+        root.add(hit);
+        V12.hit(hit, 'v1617:bungeo');
+        V14.addSolid(PX - 1.2, PX + 1.2, PZ - 1.0, PZ + 0.95, 'v1617bungeo');
+        /* 스태프 NPC */
+        try {
+          V14.makeCrowd({ x: PX + 0.34, z: PZ - 0.22, name: '성수보미', yaw: Math.PI * 0.98, shirt: 0xfff3dc, pants: 0x8f221d, skin: 0xf2cfae, hair: 0x2b211d, bag: false });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v1617-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v1617-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#fff6e8,#ffe6d0);border:1px solid rgba(140,50,40,.24)}',
+    '.v1617-hero b{display:block;font-size:13px;color:#7a2118}',
+    '.v1617-hero small{display:block;font-size:10.5px;color:#8a5a48;margin-top:3px;line-height:1.5}',
+    '.v1617-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v1617-grid{grid-template-columns:1fr}}',
+    '.v1617-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffdf8;border:1px solid rgba(140,50,40,.26);text-align:left}',
+    '.v1617-b b{font-size:12.5px;color:#3f2418;line-height:1.3}',
+    '.v1617-b small{font-size:10.5px;color:#9a6b58;line-height:1.35}',
+    '.v1617-b.done{background:#fdf1e4;border-color:rgba(140,50,40,.5)}',
+    '.v1617-out{display:none;border-radius:13px;padding:9px 11px;background:#fffaf0;border:1px solid rgba(200,54,47,.45);font-size:12px;line-height:1.55;color:#5c3a2c}',
+    '.v1617-out b{display:block;font-size:14px;color:#2f1a12;margin-bottom:2px}',
+    '.v1617-out small{display:block;color:#8a6a52;font-size:10.5px}',
+    '.v1617-tip{font-size:10.5px;color:#9a8a72;line-height:1.5}',
+    '.v1617-stamp{font-size:11px;color:#7a2118;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1617css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1617css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1617Bungeo', '🐟 성수 슬라임 붕어빵 포차', '슬라라 SLALAA · 연무장길 27 · 2026.11.20–12.31');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1617-wrap">' +
+      '<div class="v1617-hero"><b>' + (live() ? '오늘 열려 있어요 · 营业中' : '팝업 기간이 지났어요 · 已结束') + '</b>' +
+      '<small>서울 성동구 연무장길 27 · 플레이인더박스 성수점 앞 · 매일 10:30–20:30 · 12월 31일까지<br>' +
+      '예약 없이 자유 입장 · 성수역 4번 출구 도보 5분 · 결제는 플레이인더박스 성수점 안쪽 카운터<br>' +
+      '1마리 6,000 · 2마리 10,000 · 3마리 14,000원 · 팥(红豆馅) · 슈크림(奶油卡仕达)</small></div>' +
+      '<div class="v1617-stamp">🐟 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '붕어빵 특전 완료 ✅' : '5개 모으면 특전 +10G') + '</div>' +
+      '<div class="v1617-out" id="v1617Out"></div>' +
+      '<div class="v1617-grid">' + MENU.map((it) =>
+        '<button class="v1617-b' + (s.got[it.id] ? ' done' : '') + '" data-v1617="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1617-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 붕어빵·밀크티 항목은 포만감·에너지로 들어가요.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1617Out');
+    body.querySelectorAll('[data-v1617]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v1617'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#8a6a52">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#8f221d">+' + r.gold + ' G' + (r.bonus ? ' (붕어빵 특전 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">🐟 포만감 ' + r.fed.food + ' · ⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수보미' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🐟 史莱姆鲷鱼烧摊', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1617-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1617]').forEach((bb) => {
+            const id = bb.getAttribute('data-v1617');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1617-stamp');
+        if (stamp) stamp.textContent = '🐟 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '붕어빵 특전 완료 ✅' : '5개 모으면 특전 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1617:bungeo'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 3200);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2500);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, live: live(), date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open;
+  M.menu = MENU;
+  M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1617BUNGEO-END-->
+
 
 
 

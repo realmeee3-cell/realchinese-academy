@@ -1,88 +1,88 @@
 {
-  "updated": "2026-11-30T04:35:00+09:00",
-  "updatedLabel": "2026-11-30 04:35",
-  "source": "中新网 · 网信中国 (2026-11-27 ~ 11-29 확인 기사)",
+  "updated": "2026-12-01T04:58:00+09:00",
+  "updatedLabel": "2026-12-01 04:58",
+  "source": "中新网 (2026-11-30 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 航天",
-      "date": "11-29 23:52",
-      "title": "神舟二十三号载人飞船顺利撤离空间站组合体",
-      "hz": "北京时间11月29日23时42分，神舟二十三号载人飞船与空间站组合体成功分离。航天员张志远、黎家盈、穆罕默德·齐尚·阿里即将返回地球。",
-      "ko": "베이징 시간 11월 29일 23시 42분, 선저우 23호 유인우주선이 우주정거장 결합체에서 성공적으로 분리했습니다. 장즈위안·리자잉·무함마드 지샨 알리 우주비행사가 곧 지구로 귀환합니다. 분리 전 실험 데이터 정리·잔류 물자 이송과 업무 인계가 이뤄졌습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/11-29/10739782.shtml",
-      "py": "běi jīng shí jiān 11 yuè 29 rì 23 shí 42 fēn ， shén zhōu èr shí sān hào zài rén fēi chuán yǔ kōng jiān zhàn zǔ hé tǐ chéng gōng fēn lí 。 háng tiān yuán zhāng zhì yuǎn 、 lí jiā yíng 、 mù hǎn mò dé · qí shàng · ā lǐ jí jiāng fǎn huí dì qiú 。"
+      "tag": "中新网 社会",
+      "date": "11-30 21:37",
+      "title": "韩媒：韩国邮局网站遭黑客攻击 超73万用户信息被泄露",
+      "hz": "韩国邮政事业本部11月30日表示，邮局网站遭黑客攻击，73万余名用户的姓名、住址和电话号码等信息被泄露，不含金融信息。",
+      "ko": "한국 우정사업본부가 11월 30일 우체국 홈페이지가 해킹을 당해 73만여 명의 이름·주소·전화번호가 유출됐다고 밝혔습니다. 금융 정보는 포함되지 않았습니다. 해킹은 11월 17~24일 '수취인 수령 장소 변경 서비스'를 통해 이뤄졌고, 25일 오전에 발견해 경찰에 신고했습니다.",
+      "link": "https://www.chinanews.com.cn/gj/2026/11-30/10740305.shtml",
+      "py": "hán guó yóu zhèng shì yè běn bù 11 yuè 30 rì biǎo shì ， yóu jú wǎng zhàn zāo hēi kè gōng jī ， 73 wàn yú míng yòng hù de xìng míng 、 zhù zhǐ hé diàn huà hào mǎ děng xìn xī bèi xiè lù ， bù hán jīn róng xìn xī 。"
     },
     {
       "id": 2,
-      "tag": "中新网 文化",
-      "date": "11-29 18:47",
-      "title": "非遗大会将首次在中国举办 “中餐”等申报项目接受评审",
-      "hz": "第21届非遗大会将于11月30日至12月5日在福建厦门举办，这是大会首次在中国举办。中国申报的“中餐——中国人关于食物烹饪及享用的知识和实践”将接受评审。",
-      "ko": "제21회 무형문화유산 총회가 11월 30일~12월 5일 푸젠성 샤먼에서 열립니다. 중국에서 처음 열리는 총회로, 중국이 신청한 ‘중식 — 중국인의 음식 조리·향유에 관한 지식과 실천’이 심사를 받습니다. 130여 개국 2000여 명이 등록했고 82개국 64개 프로젝트를 심의합니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/11-29/10739696.shtml",
-      "py": "dì èr shí yī jiè fēi yí dà huì jiāng yú 11 yuè 30 rì zhì 12 yuè 5 rì zài fú jiàn xià mén jǔ bàn ， zhè shì dà huì shǒu cì zài zhōng guó jǔ bàn 。 zhōng guó shēn bào de “ zhōng cān — — zhōng guó rén guān yú shí wù pēng rèn jí xiǎng yòng de zhī shi hé shí jiàn ” jiāng jiē shòu píng shěn 。"
+      "tag": "中新网 消费",
+      "date": "11-30 20:58",
+      "title": "国家市场监管总局：81批次产品不合格 涉学生文具等",
+      "hz": "中国市场监管总局对学生文具等27种产品抽查1314批次，发现81批次不合格，其中16批次为“三无”、无CCC证书等违法违规产品。",
+      "ko": "중국 시장감독관리총국이 학생 문구 등 27종 제품 1,314배치를 조사한 결과 81배치가 불합격이었습니다. 이 가운데 16배치는 생산자·생산지·품질합격증이 없는 '三无' 제품이거나 CCC 인증이 없는 제품이었습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/11-30/10740253.shtml",
+      "py": "zhōng guó shì chǎng jiān guǎn zǒng jú duì xué shēng wén jù děng 27 zhǒng chǎn pǐn chōu chá 1314 pī cì ， fā xiàn 81 pī cì bù hé gé ， qí zhōng 16 pī cì wèi “ sān wú ” 、 wú CCC zhèng shū děng wéi fǎ wéi guī chǎn pǐn 。"
     },
     {
       "id": 3,
-      "tag": "中新网 航天",
-      "date": "11-29 14:25",
-      "title": "一箭四星 长征六号丙遥三运载火箭发射成功",
-      "hz": "北京时间11月29日11时53分，长征六号丙遥三运载火箭在太原卫星发射中心升空，将天基云技术验证01星、02星和中科卫星12星、13星共4颗卫星送入预定轨道。",
-      "ko": "11월 29일 11시 53분, 창정 6호丙 Y3 로켓이 타이위안 위성발사센터에서 발사돼 톈지윈 기술검증 01·02호, 중커위성 12·13호 등 4기를 계획 궤도에 올렸습니다. 이번 임무는 창정 계열 683번째 비행입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/11-29/10739583.shtml",
-      "py": "běi jīng shí jiān 11 yuè 29 rì 11 shí 53 fēn ， cháng zhēng liù hào bǐng yáo sān yùn zài huǒ jiàn zài tài yuán wèi xīng fā shè zhōng xīn shēng kōng ， jiāng tiān jī yún jì shù yàn zhèng 01 xīng 、 02 xīng hé zhōng kē wèi xīng 12 xīng 、 13 xīng gòng 4 kē wèi xīng sòng rù yù dìng guǐ dào 。"
+      "tag": "中新网 科技",
+      "date": "11-30 21:15",
+      "title": "中国对部分腿式机器人相关物项实施出口管制",
+      "hz": "中国商务部、海关总署11月30日联合公告，对部分腿式机器人相关物项实施出口管制，措施自12月29日起实施。",
+      "ko": "중국 상무부와 해관총서가 11월 30일 일부 다리형(레그) 로봇 관련 품목에 대한 수출 통제를 발표했습니다. 12월 29일부터 시행되며, 정찰·폭발물 처리 등 군사 용도로도 쓸 수 있는 민군 겸용 품목입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740293.shtml",
+      "py": "zhōng guó shāng wù bù 、 hǎi guān zǒng shǔ 11 yuè 30 rì lián hé gōng gào ， duì bù fèn tuǐ shì jī qì rén xiāng guān wù xiàng shí shī chū kǒu guǎn zhì ， cuò shī zì 12 yuè 29 rì qǐ shí shī 。"
     },
     {
       "id": 4,
-      "tag": "中新网 科技",
-      "date": "11-29 19:35",
-      "title": "中国核电领域首个自主可控三维工厂设计软件“核枢龙宸”发布",
-      "hz": "由中核集团牵头、中国建研院联合研发的三维工厂设计软件“核枢龙宸”29日在北京发布。这是中国核电领域首个自主可控的三维工厂设计软件，可支撑千万级构件的核电厂全厂模型。",
-      "ko": "중핵그룹이 주도하고 중국건연원이 함께 개발한 3D 공장 설계 소프트웨어 ‘核枢龙宸(허수룽천)’이 29일 베이징에서 공개됐습니다. 중국 원전 분야 최초의 자주 개발 3D 설계 소프트웨어로, 1000만 개 부재 규모의 원전 전체 모델을 지원합니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/11-29/10739672.shtml",
-      "py": "yóu zhōng hé jí tuán qiān tóu 、 zhōng guó jiàn yán yuàn lián hé yán fā de sān wéi gōng chǎng shè jì ruǎn jiàn “ hé shū lóng chén ” 29 rì zài běi jīng fā bù 。 zhè shì zhōng guó hé diàn lǐng yù shǒu gè zì zhǔ kě kòng de sān wéi gōng chǎng shè jì ruǎn jiàn ， kě zhī chēng qiān wàn jí gòu jiàn de hé diàn chǎng quán chǎng mó xíng 。"
+      "tag": "中新网 交通",
+      "date": "11-30 18:12",
+      "title": "12月5日起国内航线燃油附加费调整",
+      "hz": "自12月5日起，国内航线燃油附加费调整：800公里以下航段每位成人80元，800公里以上150元，上涨10元。",
+      "ko": "12월 5일부터 중국 국내선 유류할증료가 조정됩니다. 800km 이하는 성인 1인 80위안으로 그대로이고, 800km 초과는 150위안으로 10위안 오릅니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740180.shtml",
+      "py": "zì 12 yuè 5 rì qǐ ， guó nèi háng xiàn rán yóu fù jiā fèi tiáo zhěng ： 800 gōng lǐ yǐ xià háng duàn měi wèi chéng rén 80 yuán ， 800 gōng lǐ yǐ shàng 150 yuán ， shàng zhǎng 10 yuán 。"
     },
     {
       "id": 5,
-      "tag": "中新网 经贸",
-      "date": "11-29 21:52",
-      "title": "中俄经贸往来升温 专家建议延伸产业链合作",
-      "hz": "据中国海关总署统计，2026年1月至10月，中俄双边贸易额达2424.85亿美元，同比增长32.1%，仅用10个月就超过2025年全年水平。",
-      "ko": "중국 해관총서 통계로 2026년 1~10월 중-러 교역액이 2424억 8500만 달러(전년 대비 +32.1%)를 기록했습니다. 10개월 만에 2025년 연간 실적을 넘어 2024년 기록(2448억 달러)에 근접했고, 올해 2800억 달러 전망이 나옵니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/11-29/10739763.shtml",
-      "py": "jù zhōng guó hǎi guān zǒng shǔ tǒng jì ， 2026 nián 1 yuè zhì 10 yuè ， zhōng é shuāng biān mào yì é dá 2424 . 85 yì měi yuán ， tóng bǐ zēng zhǎng 32 . 1 % ， jǐn yòng 10 gè yuè jiù chāo guò 2025 nián quán nián shuǐ píng 。"
+      "tag": "中新网 经济",
+      "date": "11-30 15:38",
+      "title": "“2026中国企业500强”发布 千亿级企业扩容",
+      "hz": "“2026中国企业500强”11月30日发布，营业收入超千亿元的企业275家，比上年增加8家。",
+      "ko": "'2026 중국기업 500강'이 11월 30일 발표됐습니다. 매출 1,000억 위안을 넘는 기업이 275개로 지난해보다 8개 늘었고, 500강의 연구개발비 총액은 1조 9,500억 위안으로 집계됐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10740110.shtml",
+      "py": "“ 2026 zhōng guó qǐ yè 500 qiáng ” 11 yuè 30 rì fā bù ， yíng yè shōu rù chāo qiān yì yuán de qǐ yè 275 jiā ， bǐ shàng nián zēng jiā 8 jiā 。"
     },
     {
       "id": 6,
-      "tag": "中新网 社会",
-      "date": "11-29 14:22",
-      "title": "广东徐闻地震 官方：原震区近日发生4级以上地震可能性不大",
-      "hz": "11月29日7时53分，广东湛江市徐闻县海域发生3.6级地震，震源深度7公里。广东省地震局研判认为，近几日原震区发生4级以上地震的可能性不大。",
-      "ko": "11월 29일 7시 53분 광둥성 잔장시 쉬원현 해역에서 규모 3.6 지진이 발생했습니다. 진원 깊이 7km로 쉬원에 진동이 강했지만 인명 피해는 없었고, 광둥성 지진국은 “최근 원진 지역에서 규모 4 이상 지진 가능성은 작다”고 밝혔습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/11-29/10739578.shtml",
-      "py": "11 yuè 29 rì 7 shí 53 fēn ， guǎng dōng zhàn jiāng shì xú wén xiàn hǎi yù fā shēng 3 . 6 jí dì zhèn ， zhèn yuán shēn dù 7 gōng lǐ 。 guǎng dōng shěng dì zhèn jú yán pàn rèn wéi ， jìn jǐ rì yuán zhèn qū fā shēng 4 jí yǐ shàng dì zhèn de kě néng xìng bù dà 。"
+      "tag": "中新网 经济",
+      "date": "11-30 12:05",
+      "title": "11月中国制造业PMI升至49.4% 高技术制造业持续领跑",
+      "hz": "中国国家统计局11月30日公布，11月制造业采购经理指数为49.4%，比上月上升0.1个百分点，高技术制造业继续领跑。",
+      "ko": "중국 국가통계국이 11월 제조업 구매관리자지수(PMI)가 49.4%로 전월보다 0.1%포인트 올랐다고 발표했습니다. 생산지수는 50.5%로 확장 국면에 들어섰고, 첨단기술 제조업이 계속 앞서고 있습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/11-30/10739997.shtml",
+      "py": "zhōng guó guó jiā tǒng jì jú 11 yuè 30 rì gōng bù ， 11 yuè zhì zào yè cǎi gòu jīng lǐ zhǐ shù wèi 49.4 % ， bǐ shàng yuè shàng shēng 0.1 gè bǎi fēn diǎn ， gāo jì shù zhì zào yè jì xù lǐng pǎo 。"
     },
     {
       "id": 7,
-      "tag": "中新网 军事",
-      "date": "11-29 17:15",
-      "title": "中国人民解放军南部战区位中国黄岩岛领海领空及周边区域组织战备警巡",
-      "hz": "11月29日，中国人民解放军南部战区组织海空兵力位中国黄岩岛领海领空及周边海空域开展战备警巡。黄岩岛是中国固有领土。",
-      "ko": "11월 29일 중국 인민해방군 남부전구가 황옌다오(스카버러 숄) 영해·영공 및 주변 해공역에서 해공 병력의 전비 순찰을 실시했습니다. 남부전구는 11월 들어 황옌다오 주변 순찰·경계를 계속 강화하고 있다고 밝혔습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/11-29/10739654.shtml",
-      "py": "11 yuè 29 rì ， zhōng guó rén mín jiě fàng jūn nán bù zhàn qū zǔ zhī hǎi kōng bīng lì wèi zhōng guó huáng yán dǎo lǐng hǎi lǐng kōng jí zhōu biān hǎi kōng yù kāi zhǎn zhàn bèi jǐng xún 。 huáng yán dǎo shì zhōng guó gù yǒu lǐng tǔ 。"
+      "tag": "中新网 教育",
+      "date": "11-30 11:50",
+      "title": "教育部发布《素养框架》，培养学生安全、规范应用人工智能",
+      "hz": "中国教育部印发《中小学生人工智能素养框架(2026年版)》，要求培养学生安全、规范应用人工智能，避免把AI输出当作“权威答案”。",
+      "ko": "중국 교육부가 《초·중·고 인공지능 소양 프레임워크(2026년판)》를 발표했습니다. 초등은 체험, 중등은 이해·활용, 고등은 종합 혁신에 초점을 두고, AI 답변을 '권위 있는 정답'으로 받아들이지 않도록 판별력을 기르게 합니다.",
+      "link": "https://www.chinanews.com.cn/edu/2026/11-30/10739984.shtml",
+      "py": "zhōng guó jiào yù bù yìn fā 《 zhōng xiǎo xué shēng rén gōng zhì néng sù yǎng kuāng jià ( 2026 nián bǎn ) 》 ， yào qiú péi yǎng xué shēng ān quán 、 guī fàn yìng yòng rén gōng zhì néng ， bì miǎn bǎ AI shū chū dāng zuò “ quán wēi dá àn ” 。"
     },
     {
       "id": 8,
-      "tag": "网信中国 政策",
-      "date": "11-27 19:00",
-      "title": "国家网信办等十一部门联合公布《分布式数字身份互通互认应用规定》",
-      "hz": "国家网信办等十一部门联合公布《分布式数字身份互通互认应用规定》，自2027年3月1日起施行。规定明确分布式数字身份可用于数字账户管理、登录认证、数据授权等场景。",
-      "ko": "국가인터넷정보판공실 등 11개 부처가 《분산형 디지털 신분 상호인증 응용 규정》을 공포했습니다. 2027년 3월 1일 시행이며, 블록체인 기반 분산형 디지털 신분을 계정 관리·로그인 인증·데이터 권한 부여 등에 쓰도록 규정했습니다. 금융·세무·교통·해관 등 분야의 상호인증도 추진합니다.",
-      "link": "https://www.cac.gov.cn/2026-11/27/c_1797537998599677.htm",
-      "py": "guó jiā wǎng xìn bàn děng shí yī bù mén lián hé gōng bù 《 fēn bù shì shù zì shēn fèn hù tōng hù rèn yìng yòng guī dìng 》 ， zì 2027 nián 3 yuè 1 rì qǐ shī xíng 。 guī dìng míng què fēn bù shì shù zì shēn fèn kě yòng yú shù zì zhàng hù guǎn lǐ 、 dēng lù rèn zhèng 、 shù jù shòu quán děng chǎng jǐng 。"
+      "tag": "中新网 社会",
+      "date": "11-30 13:02",
+      "title": "新车上牌“一件事”网办 5项公安交管新措施明起实施",
+      "hz": "12月1日起，中国公安部5项交管便民措施实施，进口小客车也能通过“交管12123”App网上选号上牌，免去多窗口往返。",
+      "ko": "12월 1일부터 중국 공안부의 교통관리 간소화 조치 5건이 시행됩니다. 수입 소형차도 '交管12123' 앱에서 번호 선택과 등록을 끝낼 수 있어 여러 창구를 오갈 필요가 없어졌습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/11-30/10740008.shtml",
+      "py": "12 yuè 1 rì qǐ ， zhōng guó gōng ān bù 5 xiàng jiāo guǎn biàn mín cuò shī shí shī ， jìn kǒu xiǎo kè chē yě néng tōng guò “ jiāo guǎn 12123 ” App wǎng shàng xuǎn hào shàng pái ， miǎn qù duō chuāng kǒu wǎng fǎn 。"
     }
   ]
 }
