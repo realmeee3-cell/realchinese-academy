@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-11-30-v16.15-safearea" />
+<meta name="app-build" content="2026-11-30-v16.16-coat" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6131,127 +6131,132 @@ function createAvatar(o = {}) {
   skull.scale.set(0.94, 1.09, 0.98);
   skull.castShadow = true;
   head.add(skull);
-  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.198, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.48), hairM);
-  hairCap.position.set(0, 0.032, -0.008);
-  hairCap.rotation.x = -0.12;
-  hairCap.castShadow = true;
-  head.add(hairCap);
+  /* ============================================================
+     v16.16 HAIR — 헤어 스타일 전면 재구성
+     ------------------------------------------------------------
+     · 구형 캡의 하드한 테두리(검은 뚜껑/헬멧)를 없앴다.
+     · 두개골과 교차하는 머리카락 덩어리 + 두상 곡면을 따라 붙는 가는 뱅으로
+       헤어라인·옆선·목덜미가 자연스럽게 만들어진다.
+     · 눈(y≈-0.06~0.06)·볼터치·입(-0.075)은 어떤 스타일에서도 가리지 않는다.
+     ============================================================ */
   const hairStyle = o.hairStyle || (o.longHair ? 'long' : 'short');
-  const hairBack = ['long', 'bun', 'side', 'layer'].indexOf(hairStyle) >= 0;
-  if (hairBack) {
-    const backHair = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 14), hairM);
-    backHair.scale.set(0.97, hairStyle === 'layer' ? 0.94 : 1.06, 0.66);
-    backHair.position.set(0, hairStyle === 'layer' ? -0.02 : -0.05, -0.075);
-    backHair.castShadow = true;
-    head.add(backHair);
+  /* 두상 타원체(0.94, 1.09, 0.98 × 0.185) 위의 앞면 z — 뱅을 곡면에 붙이는 데 쓴다 */
+  const faceZ = (x, y) => 0.1813 * Math.sqrt(Math.max(0.04, 1 - (x / 0.1739) ** 2 - (y / 0.2017) ** 2));
+  const HC = (x, y, z, sx, sy, sz, r) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), hairM);
+    m.position.set(x, y, z);
+    m.scale.set(sx, sy, sz);
+    if (r) {
+      if (r.rx) m.rotation.x = r.rx;
+      if (r.ry) m.rotation.y = r.ry;
+      if (r.rz) m.rotation.z = r.rz;
+    }
+    m.castShadow = true;
+    head.add(m);
+    return m;
+  };
+  /* 앞머리 한 가닥 — 두상 곡면에 밀착하도록 회전 */
+  const HSTRAND = (x, yTop, yBot, w, lean) => {
+    const y = (yTop + yBot) / 2, h = Math.max(0.012, (yTop - yBot) / 2);
+    const z = faceZ(x, y) + 0.007;
+    HC(x, y, z, w, h, 0.015, {
+      ry: Math.atan2(x, z) * 1.0,
+      rx: -Math.atan2(y, z) * 1.0,
+      rz: (lean === undefined ? -x * 1.1 : lean),
+    });
+  };
+  /* 뱅 밑판 — 가닥 사이로 피부가 비치지 않게 이마 위쪽을 얇게 덮는 시트 */
+  const HBASE = (yTop, yBot, w) => {
+    const y = (yTop + yBot) / 2, h = (yTop - yBot) / 2;
+    const z = faceZ(0, y) + 0.002;
+    HC(0, y, z, w, h, 0.012, { rx: -Math.atan2(y, z) * 1.0 });
+  };
+  /* 뱅 가닥 묶음 — [x, 끝높이, 폭] / 위쪽은 겹쳐서 한 장처럼 */
+  const BANGS = (list, yTop) => list.forEach((b) => HSTRAND(b[0], yTop, b[1], b[2], -b[0] * 1.0));
+  /* --- 공통 두상 덩어리 : 정수리 + 뒤통수 --- */
+  {
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1, 22, 16), hairM);
+    crown.position.set(0, 0.068, -0.042);
+    crown.scale.set(0.197, 0.189, 0.191);
+    crown.castShadow = true;
+    head.add(crown);
   }
+  /* 뒤통수 — 목덜미를 감싸고 옆은 두개골 안쪽으로 숨는다 */
+  HC(0, -0.062, -0.072, 0.176, 0.172, 0.160);
+
   if (hairStyle === 'short') {
-    const nape = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 14), hairM);
-    nape.scale.set(0.97, 0.86, 0.74);
-    nape.position.set(0, -0.03, -0.058);
-    nape.castShadow = true;
-    head.add(nape);
-    // 옆으로 살짝 넘긴 앞머리 + 관자놀이 정리
-    const sweep = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 10), hairM);
-    sweep.scale.set(1.55, 0.5, 0.75);
-    sweep.position.set(0.042, 0.095, 0.168);
-    sweep.rotation.set(0.18, 0.18, -0.38);
-    head.add(sweep);
-    const sweep2 = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 9), hairM);
-    sweep2.scale.set(1.2, 0.55, 0.7);
-    sweep2.position.set(-0.088, 0.09, 0.163);
-    sweep2.rotation.set(0.12, -0.2, 0.46);
-    head.add(sweep2);
+    /* ✂️ 단발 — 귀를 덮고 턱선에서 안쪽으로 모이는 보브 */
     [-1, 1].forEach((sx) => {
-      const side = new THREE.Mesh(new THREE.SphereGeometry(0.066, 10, 9), hairM);
-      side.scale.set(0.44, 1.25, 0.98);
-      side.position.set(0.168 * sx, -0.005, -0.005);
-      head.add(side);
+      HC(0.104 * sx, -0.046, -0.004, 0.107, 0.168, 0.151, { rz: 0.05 * sx });
+      HC(0.092 * sx, -0.198, 0.004, 0.063, 0.062, 0.101, { rz: -0.14 * sx });
+      HC(0.072 * sx, -0.245, -0.026, 0.046, 0.042, 0.076, { rz: -0.22 * sx });
     });
-  } else if (hairStyle === 'long') {
-    const bang = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 10), hairM);
-    bang.scale.set(0.95, 0.42, 0.6);
-    bang.position.set(0, 0.125, 0.075);
-    head.add(bang);
-  } else if (hairStyle === 'bun') {
-    const bun = new THREE.Mesh(new THREE.SphereGeometry(0.093, 14, 12), hairM);
-    bun.position.set(0, 0.175, -0.075);
-    bun.castShadow = true;
-    head.add(bun);
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.011, 8, 16),
-      new THREE.MeshStandardMaterial({ color: 0xd8b06a, roughness: .55, metalness: .15 }));
-    band.position.set(0, 0.10, -0.065);
-    band.rotation.x = 1.15;
-    head.add(band);
-  } else if (hairStyle === 'side') {
-    // 🌊 사이드 웨이브 — 깊은 가르마로 한쪽으로 크게 넘긴 웨이브
-    const part = new THREE.Mesh(new THREE.SphereGeometry(0.153, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hairM);
-    part.scale.set(1.02, 0.9, 1.02);
-    part.position.set(0.012, 0.07, 0.012);
-    part.rotation.z = -0.18;
-    part.castShadow = true;
-    head.add(part);
-    const sweep = new THREE.Mesh(new THREE.SphereGeometry(0.104, 16, 10), hairM);
-    sweep.scale.set(1.55, 0.52, 0.82);
-    sweep.position.set(0.058, 0.092, 0.172);
-    sweep.rotation.set(0.2, 0.22, -0.5);
-    head.add(sweep);
-    const sweep2 = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 9), hairM);
-    sweep2.scale.set(1.5, 0.48, 0.8);
-    sweep2.position.set(-0.062, 0.1, 0.166);
-    sweep2.rotation.set(0.14, -0.22, 0.66);
-    head.add(sweep2);
-    // 한쪽으로 흐르는 S자 웨이브 (관자놀이 → 어깨)
-    const wavePath = [
-      [0.1, -0.1, 0.04, 0.072, -0.12],
-      [0.126, -0.25, 0.018, 0.066, 0.2],
-      [0.108, -0.4, -0.002, 0.06, -0.16],
-      [0.132, -0.55, 0.014, 0.052, 0.18],
-      [0.116, -0.69, 0.04, 0.044, -0.1],
-    ];
-    wavePath.forEach(([x, y, z, r, rz]) => {
-      const seg = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), hairM);
-      seg.scale.set(0.66, 1.32, 0.52);
-      seg.position.set(x, y, z);
-      seg.rotation.z = rz;
-      seg.castShadow = true;
-      head.add(seg);
-    });
-    const curl = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.028, 8, 16, Math.PI * 1.35), hairM);
-    curl.position.set(0.112, -0.8, 0.045);
-    curl.rotation.set(Math.PI / 2, 0.25, 1.05);
-    curl.castShadow = true;
-    head.add(curl);
-    // 반대쪽은 짧게 정리
-    const shortSide = new THREE.Mesh(new THREE.SphereGeometry(0.066, 10, 9), hairM);
-    shortSide.scale.set(0.52, 1.1, 0.86);
-    shortSide.position.set(-0.152, -0.01, -0.01);
-    head.add(shortSide);
+    HC(0, -0.198, -0.058, 0.098, 0.072, 0.094);
+    /* 시스루 뱅 — 이마 위쪽만 가볍게, 눈썹은 살린다 */
+    HBASE(0.198, 0.140, 0.146);
+    BANGS([[-0.108, 0.096, 0.030], [-0.076, 0.104, 0.032], [-0.042, 0.092, 0.034],
+           [-0.008, 0.102, 0.034], [0.026, 0.092, 0.034], [0.060, 0.102, 0.032],
+           [0.094, 0.094, 0.030], [0.120, 0.100, 0.022]], 0.170);
   } else if (hairStyle === 'layer') {
-    // ✂️ 레이어드 단발 — 턱선 아래로 층이 지는 단발
-    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.178, 18, 12), hairM);
-    bob.scale.set(1.06, 1.0, 0.98);
-    bob.position.set(0, -0.085, -0.015);
-    bob.castShadow = true;
-    head.add(bob);
-    [-0.09, -0.015, 0.06].forEach((oy, i) => {
-      const layer = new THREE.Mesh(new THREE.SphereGeometry(0.163, 14, 10), hairM);
-      layer.scale.set(1.0 + i * 0.025, 0.4, 0.74);
-      layer.position.set(0.012 * i, oy - 0.05, -0.03);
-      layer.rotation.z = 0.07 * (i - 1);
-      head.add(layer);
-    });
-    const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.151, 16, 10), hairM);
-    fringe.scale.set(1.0, 0.34, 0.56);
-    fringe.position.set(0, 0.1, 0.145);
-    fringe.rotation.x = -0.12;
-    head.add(fringe);
+    /* ✂️ 레이어드 단발 — 옆으로 층이 지는 보브 + 커튼뱅 */
     [-1, 1].forEach((sx) => {
-      const flip = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.026, 6, 16, Math.PI), hairM);
-      flip.position.set(0.142 * sx, -0.255, 0.015);
-      flip.rotation.set(Math.PI / 2, 0.3 * sx, 0.5 * sx);
-      head.add(flip);
+      HC(0.104 * sx, -0.044, -0.002, 0.106, 0.166, 0.150, { rz: 0.06 * sx });
+      HC(0.100 * sx, -0.192, 0.014, 0.062, 0.058, 0.099, { rz: -0.06 * sx });
+      HC(0.078 * sx, -0.242, -0.028, 0.046, 0.040, 0.074, { rz: -0.26 * sx });
     });
+    HC(0, -0.202, -0.060, 0.098, 0.070, 0.094);
+    /* 커튼뱅 — 가운데 이마를 드러내고 양쪽으로 갈라진다 */
+    BANGS([[-0.032, 0.100, 0.034], [-0.066, 0.092, 0.032], [-0.098, 0.086, 0.028],
+           [-0.120, 0.094, 0.022], [0.032, 0.100, 0.034], [0.066, 0.092, 0.032],
+           [0.098, 0.086, 0.028], [0.120, 0.094, 0.022]], 0.172);
+  } else if (hairStyle === 'long') {
+    /* 💇 긴 생머리 — 어깨 아래까지 흐르는 뒷머리 + 옆머리 */
+    HC(0, -0.205, -0.082, 0.180, 0.196, 0.126);
+    HC(0, -0.400, -0.094, 0.158, 0.156, 0.106);
+    HC(0, -0.548, -0.088, 0.124, 0.096, 0.084);
+    [-1, 1].forEach((sx) => {
+      HC(0.106 * sx, -0.050, -0.006, 0.105, 0.166, 0.149, { rz: 0.05 * sx });
+      HC(0.150 * sx, -0.290, -0.026, 0.062, 0.170, 0.108, { rz: 0.03 * sx });
+      HC(0.142 * sx, -0.462, -0.046, 0.052, 0.140, 0.090, { rz: 0.02 * sx });
+      HC(0.118 * sx, -0.578, -0.056, 0.040, 0.086, 0.070, { rz: 0.02 * sx });
+    });
+    /* 가벼운 사이드 뱅 */
+    HBASE(0.198, 0.140, 0.144);
+    BANGS([[-0.106, 0.098, 0.030], [-0.074, 0.106, 0.032], [-0.040, 0.094, 0.034],
+           [-0.006, 0.104, 0.034], [0.028, 0.094, 0.034], [0.062, 0.104, 0.032],
+           [0.096, 0.096, 0.030], [0.120, 0.102, 0.022]], 0.170);
+  } else if (hairStyle === 'bun') {
+    /* 🥚 묶은 머리 — 뒷머리 번 + 잔머리 */
+    const bun = HC(0, 0.130, -0.150, 0.084, 0.080, 0.078);
+    bun.rotation.x = 0.22;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.060, 0.010, 8, 16),
+      new THREE.MeshStandardMaterial({ color: 0xd8b06a, roughness: .55, metalness: .15 }));
+    band.position.set(0, 0.078, -0.130);
+    band.rotation.x = 1.35;
+    head.add(band);
+    BANGS([[-0.032, 0.102, 0.034], [-0.066, 0.094, 0.030], [-0.098, 0.088, 0.026],
+           [-0.120, 0.096, 0.022], [0.032, 0.102, 0.034], [0.066, 0.094, 0.030],
+           [0.098, 0.088, 0.026], [0.120, 0.096, 0.022]], 0.172);
+    /* 목덜미 잔머리 */
+    HC(0, -0.198, -0.050, 0.070, 0.052, 0.066);
+    HC(0.084, -0.182, -0.028, 0.034, 0.048, 0.050, { rz: -0.2 });
+    HC(-0.084, -0.182, -0.028, 0.034, 0.048, 0.050, { rz: 0.2 });
+  } else if (hairStyle === 'side' || hairStyle === 'wave') {
+    /* 🌊 사이드 웨이브 — 깊은 가르마 + 한쪽으로 흐르는 S자 웨이브 */
+    BANGS([[-0.102, 0.092, 0.028], [-0.070, 0.100, 0.032], [-0.036, 0.090, 0.034],
+           [-0.002, 0.100, 0.034], [0.032, 0.090, 0.034], [0.066, 0.100, 0.032],
+           [0.098, 0.092, 0.028], [0.118, 0.100, 0.022]], 0.172);
+    /* 오른쪽으로 흐르는 웨이브 */
+    HC(0.118, -0.060, 0.004, 0.072, 0.086, 0.130, { rz: -0.10 });
+    [[0.150, -0.190, 0.004, 0.052, 0.078],
+     [0.138, -0.330, -0.014, 0.048, 0.084],
+     [0.154, -0.462, -0.004, 0.042, 0.078],
+     [0.140, -0.578, 0.010, 0.034, 0.062]].forEach(([x, y, z, r, ry], i) => {
+      HC(x + (i % 2 ? 0.010 : -0.006), y, z, r, ry, r * 0.92, { rz: (i % 2 ? -0.16 : 0.14) });
+    });
+    /* 반대쪽은 짧게 정리 */
+    HC(-0.108, -0.078, -0.008, 0.098, 0.154, 0.136, { rz: 0.06 });
+    HC(-0.100, -0.220, -0.038, 0.054, 0.052, 0.080, { rz: -0.16 });
   }
   /* V10_CHIBI 눈 — 크고 반짝이는 SD 눈 */
   const whiteM = new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: .38 });
@@ -6309,8 +6314,8 @@ function createAvatar(o = {}) {
   /* V10_CHIBI2 귀 */
   [-1, 1].forEach((sx) => {
     const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), skin);
-    ear.scale.set(0.55, 0.95, 0.85);
-    ear.position.set(0.178 * sx, -0.012, 0.004);
+    ear.scale.set(0.50, 0.92, 0.82);
+    ear.position.set(0.166 * sx, -0.014, 0.004);
     ear.castShadow = true;
     head.add(ear);
   });
@@ -7135,6 +7140,48 @@ function avatarOptsFromAp(ap, name) {
 }
 
 /* 내 아바타에 외형 적용 (위치·착석·배지 유지) */
+/* =====================================================================
+   v16.16 — 기본 모습으로 되돌리기 (헤어 · 피부 · 의상 · 액세서리 · 옷장 · 명품관)
+   ---------------------------------------------------------------------
+   기존 버그: 버튼이 Look.current 만 초기화해서, 옷장(V15)·명품관(V13 Lux)·
+   상점 아이템(Bag)으로 입고 있던 코트·한복·가방·모자가 그대로 남았다.
+   ===================================================================== */
+function resetLookAll() {
+  const out = { look: 0, bag: 0, wear: 0, lux: 0 };
+  try {
+    Look.current = Object.assign({}, LOOK_DEFAULT);
+    Look.save();
+    out.look = 1;
+  } catch (e) {}
+  /* 상점 아이템(Bag) 전부 해제 */
+  try {
+    if (typeof Bag !== 'undefined' && Bag && Bag.equipped) {
+      Object.keys(Bag.equipped).forEach((k) => { delete Bag.equipped[k]; });
+      if (Bag.save) Bag.save();
+      out.bag = 1;
+    }
+  } catch (e) {}
+  /* 옷장(V15) 전부 해제 */
+  try {
+    const W = window.V15 && V15.Wear;
+    if (W && W.equipped) {
+      Object.keys(W.equipped).forEach((k) => { W.equipped[k] = false; });
+      if (W.save) W.save();
+      out.wear = 1;
+    }
+  } catch (e) {}
+  /* 명품관(V13 Lux) 전부 해제 */
+  try {
+    if (window.V13 && V13.Lux && V13.Lux.wear) {
+      V13.Lux.wear = {};
+      if (V13.Lux.save) V13.Lux.save();
+      out.lux = 1;
+    }
+  } catch (e) {}
+  return out;
+}
+if (typeof window !== 'undefined') window.resetLookAll = resetLookAll;
+
 function applyLook(publish) {
   const pos = playerAvatar.root.position.clone();
   const rot = playerAvatar.root.rotation.y;
@@ -11882,13 +11929,20 @@ function wireUI() {
     toast('캐릭터를 저장했어요. 같은 방 친구에게도 이 모습으로 보여요 🎨', 2800);
   };
   document.getElementById('lookReset').onclick = () => {
-    Look.current = Object.assign({}, LOOK_DEFAULT);
-    Look.save();
-    applyLook(false);
-    LookView.refresh();
-    renderLookPalettes();
-    Sound.click();
-    toast('기본 모습으로 되돌렸어요');
+    try {
+      if (typeof resetLookAll === 'function') resetLookAll();
+      else { Look.current = Object.assign({}, LOOK_DEFAULT); Look.save(); }
+    } catch (e) {}
+    try { applyLook(false); } catch (e) {}
+    try { LookView.refresh(); LookView.render(); } catch (e) {}
+    try { renderLookPalettes(); } catch (e) {}
+    /* 옷장 창이 열려 있으면 목록의 착용 표시도 새로 그린다 */
+    try {
+      const wm = document.getElementById('v15WardModal');
+      if (wm && wm.classList.contains('show') && window.V15 && V15.openWardrobe) V15.openWardrobe();
+    } catch (e) {}
+    try { Sound.click(); } catch (e) {}
+    try { toast('기본 모습으로 되돌렸어요 · 입고 있던 옷과 액세서리도 모두 벗었어요', 2600); } catch (e) {}
   };
   $$('#paneTimer .preset').forEach(b => {
     b.onclick = () => {
@@ -28292,9 +28346,17 @@ window.V12 = (function () {
       if (this.wear[it.slot] === it.id) { this.wear[it.slot] = ''; }
       else this.wear[it.slot] = it.id;
       this.save();
-      try { applyLook(true); } catch (e) {}
-      try { if (playerAvatar) attachLux(playerAvatar, wearMap()); } catch (e) {}
       const on = this.wear[it.slot] === it.id;
+      /* v16.16 — 옷장(V15)에도 같은 착용 상태를 반영해 3D 메쉬가 한 번만 그려지게 한다 */
+      try {
+        const W = window.V15 && V15.Wear;
+        if (W && W.equipped) {
+          if (on) { W.owned[it.id] = W.owned[it.id] || 1; W.equipped[it.id] = true; }
+          else { W.equipped[it.id] = false; }
+          W.save();
+        }
+      } catch (e) {}
+      try { if (window.V15 && V15.refreshAvatar) V15.refreshAvatar(); else applyLook(true); } catch (e) {}
       say(on ? '✨ 착용 완료' : '착용 해제', `${it.icon} ${it.name}`, 1800);
       if (on) TTS(it.hz);
       return on;
@@ -28347,7 +28409,10 @@ window.V12 = (function () {
         added.push(mesh);
       };
       const MS = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o || {}));
-      if (m.bag === 'tote') {
+      /* v16.16 중복 방지 — 옷장(V15)이 같은 아이템을 그리고 있으면 명품관은 건너뛴다 */
+      const wq = (window.V15 && V15.Wear && V15.Wear.equipped) || {};
+      const wornV15 = (id) => !!wq[id];
+      if (m.bag === 'tote' && !wornV15('tote')) {
         const bag = new THREE.Group();
         const body = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.19, 0.08), MS(0x9a6b3f, { roughness: .6 }));
         bag.add(body);
@@ -28356,7 +28421,7 @@ window.V12 = (function () {
         const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.012), MS(0xd8b06a, { metalness: .7, roughness: .3 }));
         clasp.position.set(0, 0.03, 0.045); bag.add(clasp);
         add(av.armR, bag, 0, -0.27, 0.03, 0, 0, 0.1);
-      } else if (m.bag === 'cross') {
+      } else if (m.bag === 'cross' && !wornV15('cross')) {
         const bag = new THREE.Group();
         bag.add(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.06), MS(0x1f2126, { roughness: .45, metalness: .2 })));
         const strap = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.42, 0.012), MS(0x2b2018));
@@ -28365,7 +28430,7 @@ window.V12 = (function () {
         logo.position.set(0, 0, 0.033); bag.add(logo);
         add(av.body, bag, 0, 0.62, 0.14, 0, 0, 0);
       }
-      if (m.shoes === 'heels') {
+      if (m.shoes === 'heels' && !wornV15('heels')) {
         [av.legL, av.legR].forEach((leg) => {
           const k = leg && leg.knee; if (!k) return;
           const heel = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.09, 0.03), MS(0x8c1f33, { roughness: .3, metalness: .2 }));
@@ -28373,7 +28438,7 @@ window.V12 = (function () {
           const toe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.035, 0.16), MS(0x8c1f33, { roughness: .28, metalness: .25 }));
           add(k, toe, 0, -0.31, 0.05);
         });
-      } else if (m.shoes === 'sneak') {
+      } else if (m.shoes === 'sneak' && !wornV15('sneak')) {
         [av.legL, av.legR].forEach((leg) => {
           const k = leg && leg.knee; if (!k) return;
           const s = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.075, 0.24), MS(0xf4f2ea, { roughness: .55 }));
@@ -28382,26 +28447,44 @@ window.V12 = (function () {
           add(k, stripe, 0, -0.3, 0.03);
         });
       }
-      if (m.coat === 'coat') {
-        const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.26, 0.52, 16, 1, true),
+      if (m.coat === 'coat' && !wornV15('coat')) {
+        /* v16.16 — 옷장과 같은 실루엣: 목선 아래에서 시작, 어깨 돔, 턱 아래 카라 */
+        const hem = 0.455, top = 0.962, hh = top - hem;
+        const rTop = 0.232, rBot = 0.274;
+        const bb = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, hh, 22, 1, true),
           MS(0xb98d5a, { roughness: .85, side: THREE.DoubleSide }));
-        add(av.body, coat, 0, 0.62, 0);
-        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 6, 20), MS(0xd8c3a1, { roughness: .8 }));
-        add(av.body, collar, 0, 0.955, 0, Math.PI / 2, 0, 0);
+        add(av.body, bb, 0, hem + hh / 2, 0);
+        const yk = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(0xb98d5a, { roughness: .85 }));
+        yk.scale.set(0.230, 0.136, 0.202);
+        add(av.body, yk, 0, 0.932, -0.004);
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.134, 0.092, 20, 1, true),
+          MS(0xd8c3a1, { roughness: .8, side: THREE.DoubleSide }));
+        add(av.body, col, 0, 0.962, 0);
         [-1, 1].forEach((sx) => {
-          const lap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.28, 0.03), MS(0xa87c4c, { roughness: .82 }));
-          add(av.body, lap, 0.075 * sx, 0.82, 0.145, 0, 0, sx * 0.1);
+          add(av.body, new THREE.Mesh(new THREE.BoxGeometry(0.050, 0.24, 0.018), MS(0xa87c4c, { roughness: .82 })), 0.066 * sx, 0.848, 0.206, 0.06, 0, 0.12 * sx);
+          const arm = sx > 0 ? av.armR : av.armL;
+          if (arm) {
+            add(arm, new THREE.Mesh(new THREE.SphereGeometry(0.086, 14, 10), MS(0xb98d5a, { roughness: .85 })), 0, 0.002, 0);
+            add(arm, new THREE.Mesh(new THREE.CapsuleGeometry(0.083, 0.14, 8, 12), MS(0xb98d5a, { roughness: .85 })), 0, -0.132, 0);
+          }
         });
-      } else if (m.dress === 'dress') {
-        const dress = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.5, 18, 1, true),
-          MS(0xcf6f92, { roughness: .38, metalness: .12, side: THREE.DoubleSide }));
-        add(av.body, dress, 0, 0.56, 0);
-        const belt = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.012, 6, 20), MS(0xf0d6a8, { metalness: .5, roughness: .3 }));
-        add(av.body, belt, 0, 0.80, 0, Math.PI / 2, 0, 0);
-        const strapL = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.16, 0.012), MS(0xcf6f92));
-        add(av.body, strapL, -0.07, 0.92, 0.13, 0, 0, 0.16);
-        const strapR = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.16, 0.012), MS(0xcf6f92));
-        add(av.body, strapR, 0.07, 0.92, 0.13, 0, 0, -0.16);
+        add(av.body, new THREE.Mesh(new THREE.TorusGeometry(0.256, 0.015, 8, 26), MS(0xd8c3a1, { roughness: .6 })), 0, hem + hh * 0.52, 0, Math.PI / 2, 0, 0);
+      } else if (m.dress === 'dress' && !wornV15('dress')) {
+        /* v16.16 — 보디스 + 플레어 스커트 + 캡소매 */
+        const top = 0.945, waist = 0.705, hem = 0.335;
+        add(av.body, new THREE.Mesh(new THREE.CylinderGeometry(0.206, 0.180, top - waist, 20, 1, true),
+          MS(0xcf6f92, { roughness: .45, side: THREE.DoubleSide })), 0, waist + (top - waist) / 2, 0);
+        const yk = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(0xcf6f92, { roughness: .45 }));
+        yk.scale.set(0.206, 0.116, 0.190);
+        add(av.body, yk, 0, 0.918, -0.004);
+        add(av.body, new THREE.Mesh(new THREE.CylinderGeometry(0.182, 0.336, waist - hem, 24, 1, true),
+          MS(0xcf6f92, { roughness: .45, side: THREE.DoubleSide })), 0, (waist + hem) / 2, 0);
+        add(av.body, new THREE.Mesh(new THREE.TorusGeometry(0.187, 0.011, 6, 22), MS(0xf0d6a8, { metalness: .5, roughness: .3 })), 0, waist, 0, Math.PI / 2, 0, 0);
+        [-1, 1].forEach((sx) => {
+          const arm = sx > 0 ? av.armR : av.armL;
+          if (!arm) return;
+          add(arm, new THREE.Mesh(new THREE.SphereGeometry(0.086, 14, 10), MS(0xcf6f92, { roughness: .45 })), 0, 0, 0);
+        });
       }
       av.__v13lux = added;
     } catch (e) { (V13.errors = V13.errors || []).push('luxwear:' + e.message); }
@@ -38870,7 +38953,18 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (it.shape === 'cup') { try { V15.useItem(id); } catch (e) {} }
       return true;
     },
-    unequip(id) { this.equipped[id] = false; this.save(); },
+    unequip(id) {
+      this.equipped[id] = false;
+      this.save();
+      /* v16.16 — 명품관(V13 Lux)에도 같은 아이템이 착용돼 있으면 함께 해제 */
+      try {
+        const L = window.V13 && V13.Lux;
+        if (L && L.wear) {
+          Object.keys(L.wear).forEach((sl) => { if (L.wear[sl] === id) L.wear[sl] = ''; });
+          if (L.save) L.save();
+        }
+      } catch (e) {}
+    },
     toggle(id) {
       if (this.equipped[id]) { this.unequip(id); return false; }
       this.equip(id);
@@ -38979,10 +39073,8 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         const it = MAP[id];
         if (!it) return;
         if (BUILT_IN.indexOf(id) >= 0) return;
-        /* v13 attachLux 가 그 슬롯을 이미 그렸으면 중복 방지, 아니면 옷장에서 직접 그린다 */
-        if (LUX_HANDLED.indexOf(id) >= 0) {
-          try { const L = window.V13 && V13.Lux; if (L && L.wear && L.wear[it.slot] === id) return; } catch (e) {}
-        }
+        /* v16.16 — 명품관(attachLux)과 중복으로 그리지 않는다. 옷장 착용이 기준이고,
+           attachLux 는 옷장에 없는 경우에만 그린다. */
         try { build(av, it, add); } catch (e) { err('wear:' + id + ':' + e.message); }
       });
       av.__v15wear = added;
@@ -38996,6 +39088,12 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     const body = av.body, head = av.head;
     const c = it.color === undefined ? 0xffffff : it.color;
     const a = it.accent === undefined ? 0xd8b06a : it.accent;
+    /* v16.16 공통 — 어깨를 둥글게 덮는 소매 (원통 소매의 네모난 어깨선 제거) */
+    const sleeve = (arm, mat, r, len, dy) => {
+      if (!arm) return;
+      add(arm, new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat), 0, 0.002, 0);
+      add(arm, new THREE.Mesh(new THREE.CapsuleGeometry(r * 0.96, len, 8, 12), mat), 0, (dy === undefined ? -0.062 : dy) - len / 2, 0);
+    };
     switch (it.shape) {
       case 'bag': {
         const g = new THREE.Group();
@@ -39033,39 +39131,84 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         break;
       }
       case 'jacket': {
-        const j = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.42, 14, 1, true), MS(c, { roughness: .9, side: THREE.DoubleSide }));
-        add(body, j, 0, 0.86, 0);
-        [-1, 1].forEach((s) => add(body, new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.28, 0.02), MS(a, { roughness: .8 })), 0.075 * s, 0.96, 0.15, 0, 0, 0.12 * s));
+        /* v16.16 크롭 자켓 — 목선 아래(어깨~허리)만 덮고 깃은 가슴 위에서 멈춘다 */
+        const top = 0.978, hem = 0.695, h = top - hem;
+        const jm = MS(c, { roughness: .9, side: THREE.DoubleSide });
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.222, 0.234, h, 20, 1, true), jm), 0, hem + h / 2, 0);
+        /* 어깨 돔 — 원통 윗면을 둥글게 마감 */
+        const yoke = add(body, new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(c, { roughness: .9 })), 0, 0.936, -0.004);
+        yoke.scale.set(0.228, 0.132, 0.198);
+        /* 깃 — 목을 감싸되 턱 아래에서 멈춘다 */
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.124, 0.058, 18, 1, true),
+          MS(a, { roughness: .85, side: THREE.DoubleSide })), 0, 0.962, 0);
+        [-1, 1].forEach((sd) => {
+          add(body, new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.21, 0.018), MS(a, { roughness: .85 })),
+            0.058 * sd, 0.862, 0.214, 0.05, 0, 0.13 * sd);
+          sleeve(sd > 0 ? av.armR : av.armL, MS(c, { roughness: .9 }), 0.081, 0.10);
+        });
+        /* 단추 */
+        for (let i = 0; i < 2; i++) add(body, new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), MS(a, { metalness: .5, roughness: .35 })), 0.012, 0.806 - i * 0.062, 0.240);
         break;
       }
       case 'coat': {
-        const len = it.id === 'lvtrench' ? 0.86 : 0.76;
-        const co = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.30, len, 16, 1, true), MS(c, { roughness: .88, side: THREE.DoubleSide }));
-        add(body, co, 0, 0.60 + len / 2, 0);
-        add(body, new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.024, 6, 18), MS(a, { roughness: .8 })), 0, 1.13, 0, Math.PI / 2, 0, 0);
-        [-1, 1].forEach((s) => add(body, new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.34, 0.025), MS(a)), 0.075 * s, 0.95, 0.165, 0, 0, 0.1 * s));
-        if (it.id === 'lvtrench') add(body, new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.02, 6, 18), MS(0x5a4028)), 0, 0.80, 0, Math.PI / 2, 0, 0);
+        /* v16.16 코트 — 목선(0.965) 아래에서 시작해 허벅지까지.
+           깃(카라)은 목을 감싸고 턱 아래에서 멈춰 얼굴을 절대 가리지 않는다. */
+        const long = it.id === 'lvtrench';
+        const top = 0.962, hem = long ? 0.395 : 0.455, h = top - hem;
+        const rTop = 0.232, rBot = long ? 0.286 : 0.274;
+        const cm = MS(c, { roughness: .88, side: THREE.DoubleSide });
+        const rAt = (y) => rBot + (rTop - rBot) * ((y - hem) / h);
+        const zAt = (y, x) => Math.sqrt(Math.max(0.0001, rAt(y) * rAt(y) - (x || 0) * (x || 0)));
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 22, 1, true), cm), 0, hem + h / 2, 0);
+        /* 어깨 돔 */
+        const yoke = add(body, new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(c, { roughness: .88 })), 0, 0.932, -0.004);
+        yoke.scale.set(0.230, 0.136, 0.202);
+        /* 카라 */
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.134, 0.092, 20, 1, true),
+          MS(a, { roughness: .82, side: THREE.DoubleSide })), 0, 0.962, 0);
+        /* 라펠 */
+        [-1, 1].forEach((sd) => {
+          add(body, new THREE.Mesh(new THREE.BoxGeometry(0.050, 0.24, 0.018), MS(a, { roughness: .84 })),
+            0.066 * sd, 0.848, zAt(0.848, 0.066) - 0.006, 0.06, 0, 0.12 * sd);
+          sleeve(sd > 0 ? av.armR : av.armL, MS(c, { roughness: .9 }), 0.086, 0.14);
+        });
+        /* 허리 벨트 */
+        add(body, new THREE.Mesh(new THREE.TorusGeometry(rAt(hem + h * 0.52) + 0.004, 0.015, 8, 26), MS(a, { roughness: .6 })),
+          0, hem + h * 0.52, 0, Math.PI / 2, 0, 0);
+        /* 단추 */
+        for (let i = 0; i < 3; i++) {
+          const by = 0.862 - i * 0.072;
+          add(body, new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), MS(a, { metalness: .55, roughness: .3 })), 0.048, by, zAt(by, 0.048) - 0.002);
+        }
         break;
       }
       case 'padding': {
-        /* 볼륨감 있는 패딩 : 4단 퀼팅 + 칼라 + 지퍼 + 소매 */
-        for (let i = 0; i < 4; i++) {
-          const r = 0.198 + i * 0.008;
-          const seg = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.02, 0.115, 16, 1, true), MS(c, { roughness: .95, side: THREE.DoubleSide }));
-          add(body, seg, 0, 0.70 + i * 0.115, 0);
+        /* v16.16 패딩 — 4단 퀼팅, 칼라는 목 아래, 얼굴을 덮지 않는다 */
+        const top = 0.968, hem = 0.585, n = 4, seg = (top - hem) / n;
+        const pm = MS(c, { roughness: .95, side: THREE.DoubleSide });
+        for (let i = 0; i < n; i++) {
+          const y = hem + seg * (i + 0.5);
+          const r = 0.246 - i * 0.004;
+          add(body, new THREE.Mesh(new THREE.CylinderGeometry(r, r, seg * 0.99, 20, 1, true), pm), 0, y, 0);
+          if (i < n - 1) add(body, new THREE.Mesh(new THREE.TorusGeometry(r + 0.002, 0.012, 6, 22), MS(a, { roughness: .9 })),
+            0, hem + seg * (i + 1), 0, Math.PI / 2, 0, 0);
         }
+        const yoke = add(body, new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(c, { roughness: .95 })), 0, 0.936, -0.004);
+        yoke.scale.set(0.246, 0.136, 0.214);
         /* 칼라 */
-        add(body, new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.034, 6, 16), MS(a, { roughness: .9 })), 0, 1.16, 0, Math.PI / 2, 0, 0);
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.114, 0.140, 0.086, 20, 1, true),
+          MS(a, { roughness: .9, side: THREE.DoubleSide })), 0, 0.962, 0);
         /* 지퍼 */
-        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.46, 0.014), MS(a)), 0, 0.90, 0.215);
+        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.34, 0.013), MS(a)), 0, 0.766, 0.244);
         /* 소매 */
         [-1, 1].forEach((sd) => {
           const arm = sd > 0 ? av.armR : av.armL;
-          const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.062, 0.40, 10, 1, true), MS(c, { roughness: .95, side: THREE.DoubleSide }));
-          add(arm, sl, 0, -0.10, 0);
+          sleeve(arm, MS(c, { roughness: .95 }), 0.090, 0.14);
+          add(arm, new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.010, 6, 14), MS(a, { roughness: .9 })),
+            0, -0.030, 0, Math.PI / 2, 0, 0);
         });
         /* 주머니 */
-        [-1, 1].forEach((sd) => add(body, new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.055, 0.015), MS(a)), 0.12 * sd, 0.72, 0.21, 0, 0, 0.1 * sd));
+        [-1, 1].forEach((sd) => add(body, new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.05, 0.014), MS(a)), 0.11 * sd, 0.652, 0.226, 0, 0, 0.08 * sd));
         break;
       }
       case 'watch': {
@@ -39088,26 +39231,56 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         break;
       }
       case 'dress': {
-        const dr = new THREE.Mesh(new THREE.ConeGeometry(0.33, 0.78, 18, 1, true), MS(c, { roughness: .45, metalness: .1, side: THREE.DoubleSide }));
-        add(body, dr, 0, 0.66, 0);
-        if (a) add(body, new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.012, 6, 18), MS(a, { metalness: .5 })), 0, 1.02, 0, Math.PI / 2, 0, 0);
+        /* v16.16 원피스 — 보디스 + 플레어 스커트 + 캡소매 (목에 뜨는 링 제거) */
+        const top = 0.952, waist = 0.705, hem = 0.335;
+        const dm = MS(c, { roughness: .45, metalness: .1, side: THREE.DoubleSide });
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.206, 0.180, top - waist, 20, 1, true), dm), 0, waist + (top - waist) / 2, 0);
+        /* 어깨선 — 납작하게 눌러 '공'처럼 튀어나오지 않는 둥근 어깨 마감 */
+        const yoke = add(body, new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(c, { roughness: .45 })), 0, top - 0.004, -0.004);
+        yoke.scale.set(0.204, 0.058, 0.188);
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.182, 0.336, waist - hem, 24, 1, true), dm), 0, (waist + hem) / 2, 0);
+        /* 허리 벨트 */
+        if (a) add(body, new THREE.Mesh(new THREE.TorusGeometry(0.187, 0.011, 6, 22), MS(a, { metalness: .5, roughness: .3 })), 0, waist, 0, Math.PI / 2, 0, 0);
+        /* 목선 마감 */
+        add(body, new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.009, 6, 20), MS(a || c, { metalness: .35, roughness: .4 })), 0, top - 0.004, 0, Math.PI / 2, 0, 0);
+        /* 캡소매 — 어깨를 덮어 셔츠 소매가 비치지 않게 */
+        [-1, 1].forEach((sd) => {
+          const arm = sd > 0 ? av.armR : av.armL;
+          add(arm, new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 10), MS(c, { roughness: .45 })), 0, 0.004, 0);
+          add(arm, new THREE.Mesh(new THREE.CylinderGeometry(0.090, 0.082, 0.11, 14, 1, true), dm), 0, -0.068, 0);
+        });
+        if (it.id === 'qipaoDress') add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.104, 0.114, 0.080, 18, 1, true),
+          MS(a || c, { roughness: .5, metalness: .2, side: THREE.DoubleSide })), 0, 0.982, 0);
         break;
       }
       case 'hanbok': {
-        const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.37, 0.86, 16, 1, true), MS(c, { roughness: .92, side: THREE.DoubleSide }));
-        add(body, sk, 0, 0.48, 0);
-        const jeo = new THREE.Mesh(new THREE.CapsuleGeometry(0.20, 0.16, 4, 12), MS(it.accent || 0xfaf4e8, { roughness: .9 }));
-        add(body, jeo, 0, 0.98, 0);
-        /* 깃 · 고름 */
-        [-1, 1].forEach((sd) => add(body, new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.16, 0.02), MS(it.accent || 0xfaf4e8)), 0.08 * sd, 1.08, 0.185, 0, 0, 0.3 * sd));
-        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.014), MS(0x2f4a8a)), 0.0, 0.92, 0.205);
-        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.02), MS(0x2f4a8a)), 0.0, 1.02, 0.205);
+        /* v16.16 한복 — 치마 위로 짧은 저고리(어깨~허리) + 동정·고름 */
+        const cream = it.accent || 0xfaf4e8;
+        /* 치마 (가슴 아래~발목 위) */
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.190, 0.360, 0.58, 24, 1, true),
+          MS(c, { roughness: .92, side: THREE.DoubleSide })), 0, 0.300 + 0.29, 0);
+        /* 저고리 — 치마 위를 덮는다 */
+        add(body, new THREE.Mesh(new THREE.CylinderGeometry(0.228, 0.242, 0.205, 20, 1, true),
+          MS(cream, { roughness: .9, side: THREE.DoubleSide })), 0, 0.870, 0);
+        const yoke = add(body, new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS(cream, { roughness: .9 })), 0, 0.932, -0.004);
+        yoke.scale.set(0.234, 0.128, 0.196);
+        /* 동정 깃 — V자로 여며진다 */
+        [-1, 1].forEach((sd) => {
+          add(body, new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.20, 0.016), MS(cream, { roughness: .9 })),
+            0.050 * sd, 0.902, 0.222, 0.04, 0, 0.30 * sd);
+          sleeve(sd > 0 ? av.armR : av.armL, MS(cream, { roughness: .9 }), 0.088, 0.09);
+        });
+        /* 고름 */
+        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.19, 0.012), MS(0x2f4a8a)), -0.010, 0.842, 0.232, 0, 0, 0.05);
+        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.11, 0.012), MS(0x2f4a8a)), 0.028, 0.796, 0.232, 0, 0, -0.10);
+        add(body, new THREE.Mesh(new THREE.SphereGeometry(0.019, 8, 8), MS(0x2f4a8a)), 0, 0.920, 0.236);
         break;
       }
       case 'scarf': {
-        const sc = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.036, 6, 16), MS(c, { roughness: .95 }));
-        add(body, sc, 0, 1.14, 0, Math.PI / 2, 0, 0);
-        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.22, 0.02), MS(c)), 0.055, 1.0, 0.17, 0, 0, 0.1);
+        /* 목도리 — 목(0.97~1.09)에 감기고 턱 아래에서 멈춘다 */
+        const sc = new THREE.Mesh(new THREE.TorusGeometry(0.116, 0.030, 8, 18), MS(c, { roughness: .95 }));
+        add(body, sc, 0, 1.018, 0, Math.PI / 2, 0, 0);
+        add(body, new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.19, 0.018), MS(c)), 0.045, 0.900, 0.198, 0, 0, 0.08);
         break;
       }
       case 'mask': {
@@ -50951,13 +51124,25 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
             g.position.set(0, 0.215, 0);
             head.add(g); added.push(g);
           } else if (it.shape === 'v166cape') {
+            /* v16.16 홀리데이 망토 — 어깨 돔 아래로 퍼지는 망토 (목·턱을 덮지 않는다) */
             const g = new THREE.Group();
-            const cape = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.46, 0.95, 16, 1, true), MS2(c, { side: THREE.DoubleSide, roughness: .92 }));
-            cape.position.y = 0.55; g.add(cape);
-            const trim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.045, 6, 18), MS2(a, { roughness: .95 }));
-            trim.rotation.x = Math.PI / 2; trim.position.y = 0.09; g.add(trim);
-            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.035, 6, 16), MS2(a));
-            collar.rotation.x = Math.PI / 2; collar.position.y = 1.05; g.add(collar);
+            const cape = new THREE.Mesh(new THREE.CylinderGeometry(0.196, 0.44, 0.66, 22, 1, true), MS2(c, { side: THREE.DoubleSide, roughness: .92 }));
+            cape.position.y = 0.625; g.add(cape);
+            const yokeC = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS2(c, { roughness: .92 }));
+            yokeC.scale.set(0.230, 0.130, 0.202); yokeC.position.set(0, 0.925, -0.004); g.add(yokeC);
+            /* 밑단 털 장식 */
+            const trim = new THREE.Mesh(new THREE.TorusGeometry(0.436, 0.038, 6, 26), MS2(a, { roughness: .98 }));
+            trim.rotation.x = Math.PI / 2; trim.position.y = 0.300; g.add(trim);
+            /* 목 둘레 카라 */
+            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.142, 0.072, 20, 1, true), MS2(a, { side: THREE.DoubleSide }));
+            collar.position.y = 0.952; g.add(collar);
+            /* 앞여밈 리본 */
+            const tie = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), MS2(a));
+            tie.position.set(0, 0.900, 0.214); g.add(tie);
+            const tg1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.11, 0.014), MS2(a));
+            tg1.position.set(-0.03, 0.840, 0.212); tg1.rotation.z = 0.12; g.add(tg1);
+            const tg2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.11, 0.014), MS2(a));
+            tg2.position.set(0.03, 0.840, 0.212); tg2.rotation.z = -0.12; g.add(tg2);
             body.add(g); added.push(g);
           } else if (it.shape === 'v166catband') {
             const g = new THREE.Group();
@@ -50972,20 +51157,40 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
             g.position.set(0, 0.19, 0);
             head.add(g); added.push(g);
           } else if (it.shape === 'v166trench') {
+            /* v16.16 상하이 트렌치 — 목선 아래에서 시작, 어깨는 둥글게, 라펠은 가슴 위에서 멈춘다 */
             const g = new THREE.Group();
-            const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.86, 16, 1, true, Math.PI * 0.22, Math.PI * 1.56), MS2(c, { roughness: .9, side: THREE.DoubleSide }));
-            coat.position.y = 0.62; g.add(coat);
-            const sash = new THREE.Mesh(new THREE.TorusGeometry(0.212, 0.014, 6, 18), MS2(a, { roughness: .55 }));
-            sash.rotation.x = Math.PI / 2; sash.position.y = 0.76; g.add(sash);
+            const hem = 0.415, top = 0.958, hh = top - hem;
+            const rTop = 0.232, rBot = 0.284;
+            const rAt = function (y) { return rBot + (rTop - rBot) * ((y - hem) / hh); };
+            const tm = MS2(c, { roughness: .9, side: THREE.DoubleSide });
+            /* 몸통 — 앞섶이 살짝 열린 트렌치 */
+            const coat = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, hh, 22, 1, true, Math.PI * 0.10, Math.PI * 1.80), tm);
+            coat.position.y = hem + hh / 2; g.add(coat);
+            /* 어깨 돔 */
+            const yokeT = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MS2(c, { roughness: .9 }));
+            yokeT.scale.set(0.230, 0.134, 0.202); yokeT.position.set(0, 0.928, -0.004); g.add(yokeT);
+            /* 카라 */
+            const colT = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.132, 0.084, 18, 1, true), MS2(a, { roughness: .85, side: THREE.DoubleSide }));
+            colT.position.y = 0.958; g.add(colT);
+            /* 라펠 */
             [-1, 1].forEach(function (s2) {
-              const lap = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.26, 0.018), MS2(a, { roughness: .6 }));
-              lap.position.set(0.07 * s2, 0.98, 0.192); lap.rotation.z = 0.16 * s2; g.add(lap);
+              const lap = new THREE.Mesh(new THREE.BoxGeometry(0.050, 0.22, 0.018), MS2(a, { roughness: .7 }));
+              lap.position.set(0.066 * s2, 0.845, 0.212); lap.rotation.z = 0.12 * s2; lap.rotation.x = 0.05; g.add(lap);
+              /* 단추 */
+              const btn = new THREE.Mesh(new THREE.SphereGeometry(0.013, 8, 8), MS2(a, { metalness: .4, roughness: .4 }));
+              btn.position.set(0.118 * s2, 0.760, 0.222); g.add(btn);
+              /* 소매 */
               const arm = s2 > 0 ? av.armR : av.armL;
               if (arm) {
-                const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.06, 0.3, 10, 1, true), MS2(c, { roughness: .9, side: THREE.DoubleSide }));
-                sl.position.y = -0.12; arm.add(sl); added.push(sl);
+                const sh = new THREE.Mesh(new THREE.SphereGeometry(0.086, 14, 10), MS2(c, { roughness: .9 }));
+                sh.position.set(0, 0.002, 0); arm.add(sh); added.push(sh);
+                const sl = new THREE.Mesh(new THREE.CapsuleGeometry(0.080, 0.14, 8, 12), MS2(c, { roughness: .9 }));
+                sl.position.set(0, -0.132, 0); arm.add(sl); added.push(sl);
               }
             });
+            /* 허리 벨트 */
+            const sash = new THREE.Mesh(new THREE.TorusGeometry(rAt(0.72) + 0.004, 0.015, 8, 24), MS2(a, { roughness: .55 }));
+            sash.rotation.x = Math.PI / 2; sash.position.y = 0.72; g.add(sash);
             body.add(g); added.push(g);
           } else if (it.shape === 'v166scarf') {
             const g = new THREE.Group();
@@ -51002,20 +51207,22 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
             });
             body.add(g); added.push(g);
           } else if (it.shape === 'v166hood') {
+            /* v16.16 벨벳 후드 — 뒤통수를 덮는 후드 + 목 둘레 카울(턱 아래) */
             const g = new THREE.Group();
-            const back = new THREE.Mesh(new THREE.SphereGeometry(0.205, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), MS2(c, { roughness: .95, side: THREE.DoubleSide }));
-            back.scale.set(1.08, 1.02, 1.1); back.position.set(0, 0.0, -0.055); g.add(back);
+            const back = new THREE.Mesh(new THREE.SphereGeometry(0.206, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.92), MS2(c, { roughness: .95, side: THREE.DoubleSide }));
+            back.scale.set(1.16, 1.10, 1.02); back.position.set(0, 0.030, -0.070); g.add(back);
             /* 옆으로 늘어지는 후드 천 */
             [-1, 1].forEach(function (s2) {
-              const flap = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), MS2(c, { roughness: .95 }));
-              flap.scale.set(0.9, 1.25, 0.9); flap.position.set(0.165 * s2, -0.07, 0.0); g.add(flap);
+              const flap = new THREE.Mesh(new THREE.SphereGeometry(0.086, 10, 8), MS2(c, { roughness: .95 }));
+              flap.scale.set(0.95, 1.25, 0.95); flap.position.set(0.168 * s2, -0.100, -0.006); g.add(flap);
             });
-            /* 목 둘레 카울 */
-            const cowl = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.17, 14, 1, true), MS2(c, { roughness: .95, side: THREE.DoubleSide }));
-            cowl.position.set(0, -0.26, -0.01); g.add(cowl);
-            const rim = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.02, 6, 18), MS2(a, { roughness: .9 }));
-            rim.rotation.x = Math.PI / 2; rim.position.set(0, -0.185, -0.01); g.add(rim);
-            g.position.set(0, 0.0, 0);
+            /* 목 둘레 — 둥근 카울 링 + 아래로 이어지는 천 (턱 아래에서 멈춘다) */
+            const cowl = new THREE.Mesh(new THREE.TorusGeometry(0.152, 0.056, 10, 22), MS2(c, { roughness: .95 }));
+            cowl.rotation.x = Math.PI / 2; cowl.position.set(0, -0.252, -0.006); g.add(cowl);
+            const drape = new THREE.Mesh(new THREE.CylinderGeometry(0.176, 0.212, 0.105, 18, 1, true), MS2(c, { roughness: .95, side: THREE.DoubleSide }));
+            drape.position.set(0, -0.320, -0.006); g.add(drape);
+            const rim = new THREE.Mesh(new THREE.TorusGeometry(0.176, 0.014, 6, 20), MS2(a, { roughness: .9 }));
+            rim.rotation.x = Math.PI / 2; rim.position.set(0, -0.196, -0.006); g.add(rim);
             head.add(g); added.push(g);
           }
         } catch (e) { err('attach:' + id + ':' + e.message); }
