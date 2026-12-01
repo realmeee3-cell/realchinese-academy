@@ -58682,6 +58682,8 @@ window.G14 = (function () {
   function wearList() { try { return (V15.Wear && V15.Wear.wearList()) || []; } catch (e) { return []; } }
 
   /* ---------------- 1) 한 번에 다시 붙이기 ---------------- */
+  var lastAv = null, lastSig = '';
+  function sigOf() { try { return wearList().join(','); } catch (e) { return ''; } }
   function refit(av) {
     av = av || avatar();
     if (!av || !av.root) return false;
@@ -58689,6 +58691,8 @@ window.G14 = (function () {
       if (V15.wardrobeAttach) V15.wardrobeAttach(av);   /* v15 + v166 체인 전체 */
       else if (V15.wardrobeAttachRaw) V15.wardrobeAttachRaw(av);
     } catch (e) { E('refit:' + e.message); return false; }
+    /* 같은 캐릭터에 두 번 붙이지 않도록 상태를 여기서 갱신한다 */
+    if (av === avatar()) { lastAv = av; lastSig = sigOf(); }
     return true;
   }
   M.refit = refit;
@@ -58711,8 +58715,6 @@ window.G14 = (function () {
   setInterval(hookApply, 900);
 
   /* ---------------- 3) 붙은 메쉬가 사라졌으면 즉시 복구 ---------------- */
-  var lastAv = null, lastSig = '';
-  function sig() { try { return wearList().join(','); } catch (e) { return ''; } }
   function attached(av) {
     return ((av.__v15wear || []).length) + ((av.__v166wear || []).length);
   }
