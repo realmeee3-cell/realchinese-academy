@@ -5,14 +5,20 @@
   "lang": "ko",
   "dir": "ltr",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./?v=16.18",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "theme_color": "#1f1612",
   "background_color": "#1f1612",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
@@ -38,5 +44,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }

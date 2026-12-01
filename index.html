@@ -5,9 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#1f1612" />
 <meta name="referrer" content="no-referrer" />
+<script id="v1618early">
+/* v16.18 — 설치 신호를 가장 먼저 잡아 둔다
+   (본문이 4MB라 파싱이 오래 걸린다. beforeinstallprompt 를 늦게 등록하면
+    이미 지나가 버려서 [앱 설치]를 눌러도 네이티브 설치창이 안 뜨는 원인이 된다.) */
+(function () {
+  var R = window.RCINSTALL = window.RCINSTALL || { deferred: null, got: false, at: 0, installed: false, ua: navigator.userAgent || '' };
+  try {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      try { e.preventDefault(); } catch (x) {}
+      R.deferred = e; R.got = true; R.at = Date.now();
+      try { document.documentElement.setAttribute('data-bip', '1'); } catch (x) {}
+      try { window.dispatchEvent(new CustomEvent('rc:installready')); } catch (x) {}
+      try { if (window.PWA && PWA.onPromptReady) PWA.onPromptReady(); } catch (x) {}
+    });
+    window.addEventListener('appinstalled', function () {
+      R.installed = true; R.deferred = null;
+      try { document.documentElement.setAttribute('data-installed', '1'); } catch (x) {}
+      try { window.dispatchEvent(new CustomEvent('rc:appinstalled')); } catch (x) {}
+      try { if (window.PWA && PWA.onInstalled) PWA.onInstalled(); } catch (x) {}
+    });
+  } catch (e) {}
+})();
+</script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-01-v16.17-bungeo" />
+<meta name="app-build" content="2026-12-01-v16.18-install" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2513,6 +2536,45 @@ body.modal-open #seatPrompt { display: none !important; }
 }
 
 </style>
+<style id="v1618css">
+/* ===================== v16.18 · 설치 버튼 & 옷장 미리보기 ===================== */
+/* 입장 화면 설치 버튼 */
+.v1618-join-inst{display:flex !important;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(150deg,#33231a,#1f1612) !important;color:#f7edd8 !important;
+  border:1px solid rgba(201,154,63,.55) !important;font-weight:800 !important}
+.v1618-join-inst small{font-size:9.5px;color:#c9ad80;font-weight:600;letter-spacing:.02em}
+.v1618-join-inst:active{transform:scale(.98)}
+
+/* 내 캐릭터 모달의 옷장 버튼 */
+.v1618-lookbtn{background:linear-gradient(150deg,#f7f0e3,#e8dcc4) !important;color:#3f3427 !important;
+  border:1px solid rgba(150,120,80,.4) !important}
+.v1618-lookbtn .cnt{font-size:10px;color:#8a7a63;font-weight:800}
+
+/* 옷장 안의 3D 미리보기 */
+.v1618-prev{display:flex;align-items:center;gap:10px;margin:2px 0 9px;padding:7px 9px;border-radius:16px;
+  background:linear-gradient(150deg,#fffdf6,#f2e7d3);border:1px solid rgba(170,140,95,.32);
+  box-shadow:0 10px 22px -18px rgba(90,60,30,.6)}
+.v1618-canvas{width:86px;height:118px;flex:0 0 auto;border-radius:12px;
+  background:radial-gradient(120% 90% at 50% 30%,#fbf6ea,#e9dcc2);touch-action:manipulation}
+.v1618-ptx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.v1618-ptx b{font-size:12.5px;color:#33281c}
+.v1618-ptx small{font-size:10px;line-height:1.45;color:#8a7a63;word-break:keep-all}
+.v1618-ptx em{font-style:normal;font-size:10px;font-weight:800;color:#4f6a4c;
+  background:rgba(79,174,114,.14);border:1px solid rgba(79,174,114,.32);border-radius:99px;
+  padding:2px 7px;align-self:flex-start;margin-top:2px}
+.v1618-see{flex:0 0 auto;min-height:32px;padding:0 9px;border-radius:10px;font-size:10.5px;font-weight:800;
+  background:#2f2a23;color:#f7edd8;white-space:nowrap}
+.v1618-see:active{transform:scale(.96)}
+@media (max-width:420px){
+  .v1618-canvas{width:74px;height:104px}
+  .v1618-ptx b{font-size:12px}
+  .v1618-see{padding:0 8px;font-size:10px}
+}
+/* 옷장 카드 — 한 번 누르면 입고 벗기 (누를 수 있는 카드임을 보이게) */
+#v15WardModal .wd-card{cursor:pointer;transition:transform .12s ease}
+#v15WardModal .wd-card:active{transform:scale(.985)}
+#v15WardModal .wd-card .tapnote{display:block;font-size:8.5px;color:#9a8d79;letter-spacing:.01em}
+</style>
 </head>
 <body>
 <div id="loader">
@@ -3055,7 +3117,7 @@ body.modal-open #seatPrompt { display: none !important; }
     <ol class="inst-steps" id="instSteps"></ol>
     <button class="btn-primary" id="instNativeGo" type="button">지금 설치하기</button>
     <button class="btn-ghost" id="instClose" type="button">닫기</button>
-    <p class="inst-note">안드로이드 크롬·엣지, 아이폰 사파리·크롬에서 설치할 수 있어요.</p>
+    <p class="inst-note" id="instNote">안드로이드 크롬·삼성 인터넷, 아이폰 사파리에서 설치할 수 있어요.</p>
   </div>
 </div>
 
@@ -54690,80 +54752,113 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 </script>
 <!--V1611-GEMS-END-->
 
-<script>
-/* ===================== v16.11 · 📲 홈 화면 앱 설치 (PWA) =====================
-   · 서비스워커(sw.js) 등록 — 네트워크 우선, 오프라인에서만 캐시
-   · 앱 모드(standalone)로 열렸으면 설치 버튼은 저절로 숨김
-   · 안드로이드·크롬: beforeinstallprompt 로 네이티브 설치창
-   · 아이폰 사파리 등: 공유 → 홈 화면에 추가 2~3단계 안내 */
+<script id="v1618pwa">
+/* ================== v16.18 · 📲 홈 화면 앱 설치 (갤럭시 1탭) ==================
+   · 설치 신호(beforeinstallprompt)는 <head>의 v1618early 스크립트가 이미 잡아 둔다
+     → [앱 설치]를 "한 번" 누르면 잡아 둔 신호로 네이티브 설치창을 곧바로 띄운다
+   · 카톡·인스타·네이버 인앱 브라우저에서는 설치 자체가 불가능하다
+     → [크롬으로 열기] 한 번(intent://)으로 크롬에 띄우고, 거기서 한 번 더 누르면 설치
+   · 삼성 인터넷 · 크롬 · 아이폰은 브라우저에 맞는 안내만 한 줄로 보여 준다
+   · 설치 버튼은 입장 화면 · 더보기 · 상단 배너 세 곳에 두어 찾지 않아도 되게 한다
+   ========================================================================== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var UA = navigator.userAgent || '';
+  var R = (window.RCINSTALL = window.RCINSTALL || { deferred: null, got: false, installed: false, ua: UA });
   var mq = function (q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } };
+  function toast(t, ms) { try { if (typeof window.toast === 'function') window.toast(t, ms || 2400); } catch (e) {} }
 
   var G = {
     share: '<span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3.6v10.8"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M6 11.4H4.6v8.9h14.8v-8.9H18"/></svg></span>',
     plus: '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.2"/><path d="M12 8.6v6.8"/><path d="M8.6 12h6.8"/></svg></span>',
     dots: '<span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.8" r="1.3"/></svg></span>',
-    install: '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="3.4" y="4.6" width="17.2" height="12" rx="2.2"/><path d="M12 7.8v5.6"/><path d="M9.6 11l2.4 2.4 2.4-2.4"/><path d="M8.6 20h6.8"/></svg></span>'
+    install: '<span class="glyph"><svg viewBox="0 0 24 24"><rect x="3.4" y="4.6" width="17.2" height="12" rx="2.2"/><path d="M12 7.8v5.6"/><path d="M9.6 11l2.4 2.4 2.4-2.4"/><path d="M8.6 20h6.8"/></svg></span>',
+    chrome: '<span class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3.4h7.4"/><path d="M4.3 16.6l3.7-6.4"/><path d="M19.7 16.6h-7.4"/></svg></span>'
   };
 
   var PWA = window.PWA = {
-    deferred: null,
+    /* 설치 신호 — head 스크립트와 같은 저장소를 본다 */
+    get deferred() { return R.deferred; },
+    set deferred(v) { R.deferred = v; },
     installed: false,
     ios: /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    android: /Android/i.test(UA),
     mobile: /Android|iPhone|iPad|iPod|Mobile/.test(UA),
+    samsung: /SamsungBrowser/i.test(UA),
+    inApp: /KAKAOTALK|KakaoTalk|Instagram|FBAN|FBAV|FB_IAB|LINE\/|NAVER\(inapp|DaumApps|Twitter|Snapchat|Pinterest|WhatsApp|MicroMessenger|everytime/i.test(UA),
+    _watch: 0,
 
     standalone: function () {
       return mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)') || navigator.standalone === true;
     },
+    installedNow: function () { return this.installed || R.installed; },
 
+    /* ---------------- 초기화 ---------------- */
     init: function () {
+      var self = this;
       var chip = $('chipInstall');
-      if (chip) chip.addEventListener('click', function () { PWA.ask(); });
+      if (chip) chip.addEventListener('click', function () { self.ask(); });
       var more = $('moreInstall');
       if (more) more.addEventListener('click', function () {
         var sheet = $('moreSheet');
         if (sheet) sheet.classList.remove('show');
-        PWA.ask();
+        self.ask();
       });
       var close = $('instClose');
-      if (close) close.addEventListener('click', function () { PWA.close(); });
+      if (close) close.addEventListener('click', function () { self.close(); });
       var modal = $('installModal');
-      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) PWA.close(); });
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) self.close(); });
       var go = $('instNativeGo');
-      if (go) go.addEventListener('click', function () { PWA.nativePrompt(); });
+      if (go) go.addEventListener('click', function () { self.primary(); });
+      var alt = $('instAlt');
+      if (alt) alt.addEventListener('click', function () { self.openExternal(); });
 
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        PWA.deferred = e;
-        PWA.refresh();
-      });
-      window.addEventListener('appinstalled', function () {
-        PWA.installed = true;
-        PWA.deferred = null;
-        PWA.close();
-        PWA.refresh();
-        try { if (window.toast) toast('홈 화면에 앱으로 설치했어요', 2600); } catch (e) {}
-      });
+      /* 입장 화면 · 인게임 배너 버튼 */
+      this.joinButton();
+      var bg = $('instBannerGo');
+      if (bg) bg.addEventListener('click', function () { self.ask(); });
+      var bx = $('instBannerX');
+      if (bx) bx.addEventListener('click', function () { self.hideBanner(true); });
+
+      window.addEventListener('rc:installready', function () { self.onPromptReady(); });
+      window.addEventListener('rc:appinstalled', function () { self.onInstalled(); });
+      window.addEventListener('appinstalled', function () { self.onInstalled(); });
+
       try {
         var dq = window.matchMedia('(display-mode: standalone)');
-        if (dq && dq.addEventListener) dq.addEventListener('change', function () { PWA.refresh(); });
+        if (dq && dq.addEventListener) dq.addEventListener('change', function () { self.refresh(); });
       } catch (e) {}
 
-      PWA.refresh();
-      PWA.registerSW();
-      PWA.hintOnce();
-      try { document.documentElement.classList.toggle('pwa-standalone', PWA.standalone()); } catch (e) {}
+      this.refresh();
+      this.registerSW();
+      setTimeout(function () { self.refresh(); }, 900);
+      setTimeout(function () { self.refresh(); }, 2600);
+      setTimeout(function () { self.showBanner(); }, 6500);
+      this.hintOnce();
+      try { document.documentElement.classList.toggle('pwa-standalone', this.standalone()); } catch (e) {}
     },
 
+    /* 입장(닉네임) 화면에도 설치 버튼 — 앱을 처음 여는 사람이 바로 보게 */
+    joinButton: function () {
+      var solo = $('btnSolo');
+      if (!solo || $('joinInstall')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'joinInstall';
+      b.className = 'btn-ghost v1618-join-inst';
+      b.innerHTML = '<span aria-hidden="true">📲</span> 홈 화면에 앱으로 설치 <small>한 번 누르면 끝 · 무료</small>';
+      b.addEventListener('click', function () { PWA.ask(); });
+      solo.parentNode.insertBefore(b, solo);
+    },
+
+    /* ---------------- 서비스워커 ---------------- */
     registerSW: function () {
       if (!('serviceWorker' in navigator)) return;
       var okHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      if (!okHost) return;                       /* file:// 로 열었을 때는 등록하지 않는다 */
+      if (!okHost) return;
       var reg = function () {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (err) {
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(function (err) {
           try { console.info('[pwa] 서비스워커 등록 실패:', err && err.message); } catch (e) {}
         });
       };
@@ -54771,48 +54866,135 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       else window.addEventListener('load', reg);
     },
 
+    /* ---------------- 버튼 표시 상태 ---------------- */
     refresh: function () {
-      var show = !this.installed && !this.standalone();
+      var hide = this.installedNow() || this.standalone();
       ['chipInstall', 'moreInstall'].forEach(function (id) {
         var el = $(id);
         if (!el) return;
-        el.classList.toggle('hidden', !show);
+        el.classList.toggle('hidden', hide);
       });
+      var jb = $('joinInstall');
+      if (jb) jb.classList.toggle('hidden', hide);
+      var bn = $('instBanner');
+      if (bn && hide) bn.classList.remove('show');
       try { document.documentElement.classList.toggle('pwa-standalone', this.standalone()); } catch (e) {}
     },
 
+    /* ---------------- 묻기: 한 번에 설치 ---------------- */
     ask: function () {
-      if (this.installed || this.standalone()) {
-        try { if (window.toast) toast('이미 앱 모드로 열려 있어요', 2000); } catch (e) {}
-        return;
-      }
-      if (this.deferred) return this.nativePrompt();
+      if (this.standalone()) { toast('이미 앱으로 열려 있어요 · 홈 화면 아이콘으로 열 수 있어요', 2600); return; }
+      if (this.installedNow()) { toast('이미 설치되어 있어요 · 홈 화면의 리얼중국어 아이콘을 눌러 주세요', 3000); return; }
+      var d = R.deferred || this.deferred;
+      if (d) { this.fire(d); return; }          /* ★ 한 번 누르면 바로 설치창 */
       this.openGuide();
+      this.watch(9000);
     },
 
-    nativePrompt: function () {
-      var d = this.deferred;
+    /* 보관해 둔 설치 신호로 네이티브 설치창 띄우기 */
+    fire: function (d) {
+      var self = this;
+      d = d || R.deferred;
       if (!d) return this.openGuide();
-      this.deferred = null;
+      R.deferred = null;
+      var p;
+      try { p = d.prompt(); } catch (e) { this.openGuide(); return; }
+      try { this.close(); } catch (e) {}
       try {
-        d.prompt();
-        d.userChoice.then(function (res) {
-          if (res && res.outcome === 'accepted') {
-            PWA.installed = true;
-            PWA.refresh();
-            try { if (window.toast) toast('앱을 설치하고 있어요', 2400); } catch (e) {}
+        (d.userChoice || Promise.resolve()).then(function (res) {
+          var ok = res && res.outcome === 'accepted';
+          if (ok) {
+            self.installed = true;
+            self.refresh();
+            toast('앱을 설치하고 있어요 · 홈 화면에 리얼중국어가 생깁니다', 3200);
+          } else {
+            self.refresh();
           }
         }).catch(function () {});
-      } catch (e) { this.openGuide(); }
+      } catch (e) {}
+    },
+    nativePrompt: function () { this.fire(R.deferred); },
+
+    /* 설치 신호가 늦게 오면, 열려 있는 안내 창을 곧바로 "지금 설치하기"로 바꾼다 */
+    watch: function (ms) {
+      var self = this;
+      if (this._watch) return;
+      var until = Date.now() + (ms || 8000);
+      this._watch = setInterval(function () {
+        if (R.deferred) {
+          clearInterval(self._watch); self._watch = 0;
+          self.onPromptReady();
+          return;
+        }
+        if (Date.now() > until) { clearInterval(self._watch); self._watch = 0; }
+      }, 400);
     },
 
+    onPromptReady: function () {
+      var go = $('instNativeGo');
+      var m = $('installModal');
+      if (go && m && m.classList.contains('show')) {
+        go.classList.remove('hidden');
+        go.textContent = '지금 설치하기';
+        go.dataset.act = 'prompt';
+      }
+      var box = $('instSteps');
+      if (box && m && m.classList.contains('show')) box.innerHTML = this.stepsHTML();
+      var b = $('instBanner');
+      if (b && b.classList.contains('show')) this.fillBanner();
+      this.refresh();
+    },
+
+    onInstalled: function () {
+      this.installed = true;
+      R.installed = true;
+      R.deferred = null;
+      this.close();
+      this.hideBanner();
+      this.refresh();
+      toast('홈 화면에 앱으로 설치했어요 · 아이콘을 눌러 열 수 있어요', 3200);
+    },
+
+    /* ---------------- 안내 창 ---------------- */
     openGuide: function () {
       var box = $('instSteps');
       if (box) box.innerHTML = this.stepsHTML();
       var go = $('instNativeGo');
-      if (go) go.classList.toggle('hidden', !this.deferred);
+      var alt = $('instAlt');
+      if (R.deferred) {
+        if (go) { go.classList.remove('hidden'); go.textContent = '지금 설치하기'; go.dataset.act = 'prompt'; }
+        if (alt) alt.classList.add('hidden');
+      } else if (this.inApp && this.android) {
+        if (go) { go.classList.remove('hidden'); go.textContent = '크롬으로 열기'; go.dataset.act = 'browser'; }
+        if (alt) alt.classList.add('hidden');
+      } else if (this.inApp) {
+        if (go) go.classList.add('hidden');
+        if (alt) alt.classList.add('hidden');
+      } else {
+        if (go) { go.classList.add('hidden'); go.dataset.act = ''; }
+        if (alt) alt.classList.add('hidden');
+      }
+      var note = $('instNote');
+      if (note) {
+        note.innerHTML = this.inApp
+          ? '카카오톡·인스타그램 같은 앱 안에서는 설치는 되지 않아요.'
+          : '설치비 없음 · 홈 화면 아이콘 하나가 늘어납니다.';
+      }
       var m = $('installModal');
       if (m) m.classList.add('show');
+    },
+
+    primary: function () {
+      var go = $('instNativeGo');
+      var act = go && go.dataset ? go.dataset.act : '';
+      if (act === 'browser') return this.openExternal();
+      if (R.deferred) return this.fire(R.deferred);
+      this.openInAppHelp();
+    },
+
+    openInAppHelp: function () {
+      toast('설치 창이 아직 준비 중이에요 · 잠시 뒤 다시 눌러 주세요', 2600);
+      this.watch(12000);
     },
 
     close: function () {
@@ -54820,34 +55002,82 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       if (m) m.classList.remove('show');
     },
 
+    /* 인앱 브라우저 → 크롬으로 한 번에 넘긴다 */
+    intentUrl: function () {
+      var url = location.href;
+      var path = location.host + location.pathname + (location.search || '');
+      return 'intent://' + path + '#Intent;scheme=https;package=com.android.chrome;' +
+        'S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    },
+    openExternal: function () {
+      var url = location.href;
+      if (!this.android) {
+        toast('사파리에서 주소를 다시 열어 주세요', 2600);
+        return;
+      }
+      var intent = this.intentUrl();
+      try { location.href = intent; } catch (e) { try { window.open(url, '_blank'); } catch (e2) {} }
+      setTimeout(function () { toast('크롬에서 열리면 주소창의 설치 버튼을 눌러 주세요', 3400); }, 1200);
+    },
+
     stepsHTML: function () {
       var list;
-      if (this.deferred) {
-        list = [
-          '아래 <b>지금 설치하기</b>를 누르세요.',
-          '브라우저 확인 창에서 <b>설치</b>를 선택하면 끝납니다.'
-        ];
+      if (R.deferred) {
+        list = ['아래 <b>지금 설치하기</b>를 누르면 설치 창이 바로 뜹니다.',
+                '확인 창에서 <b>설치</b>를 누르면 홈 화면에 아이콘이 생겨요.'];
+      } else if (this.inApp && this.android) {
+        list = ['지금은 카카오톡·인스타그램 같은 <b>앱 안 화면</b>이라 설치가 안 됩니다.',
+                '아래 <b>크롬으로 열기</b>를 누르면 크롬에서 같은 화면이 열려요.',
+                '크롬에서 열리면 첫 화면의 <b>📲 홈 화면에 앱으로 설치</b>를 한 번 누르면 끝!'];
       } else if (this.ios) {
-        list = [
-          '브라우저의 ' + G.share + ' <b>공유</b> 버튼을 누르세요. 사파리는 화면 아래, 크롬은 오른쪽 위에 있어요.',
-          '목록을 내려 ' + G.plus + ' <b>홈 화면에 추가</b>를 선택하세요.',
-          '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'
-        ];
-      } else if (this.mobile) {
-        list = [
-          '브라우저 오른쪽 위 ' + G.dots + ' <b>메뉴</b>를 여세요.',
-          '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.',
-          '확인을 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'
-        ];
+        list = ['브라우저의 ' + G.share + ' <b>공유</b> 버튼을 누르세요.',
+                '목록에서 ' + G.plus + ' <b>홈 화면에 추가</b>를 고르세요.',
+                '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'];
+      } else if (this.samsung) {
+        list = ['주소창 오른쪽의 ' + G.plus + ' <b>＋</b>를 누르거나, 오른쪽 아래 <b>≡</b> 메뉴를 여세요.',
+                '<b>현재 페이지 추가 → 홈 화면</b>을 고르세요.',
+                '<b>추가</b>를 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'];
+      } else if (this.android) {
+        list = ['주소창 오른쪽 ' + G.dots + ' <b>메뉴</b>를 여세요.',
+                '<b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고르세요.',
+                '<b>설치</b>를 누르면 홈 화면에 <b>리얼중국어</b>가 생깁니다.'];
       } else {
-        list = [
-          '주소창 오른쪽의 ' + G.install + ' <b>설치</b> 아이콘을 누르세요. 보이지 않으면 메뉴에서 <b>앱 설치</b>를 고르세요.',
-          '확인 창에서 <b>설치</b>를 선택하면 앱처럼 열립니다.'
-        ];
+        list = ['주소창 오른쪽의 ' + G.install + ' <b>설치</b> 아이콘을 누르세요.',
+                '보이지 않으면 메뉴에서 <b>앱 설치</b>를 고르세요.'];
       }
       return list.map(function (t, i) {
         return '<li class="inst-step"><span class="inst-num">' + (i + 1) + '</span><p>' + t + '</p></li>';
       }).join('');
+    },
+
+    /* ---------------- 인게임 상단 배너 ---------------- */
+    showBanner: function () {
+      var bn = $('instBanner');
+      if (!bn) return;
+      if (this.standalone() || this.installedNow() || !this.mobile) return;
+      try { if (sessionStorage.getItem('rc.inst.banner') === '1') return; } catch (e) {}
+      this.fillBanner();
+      bn.classList.add('show');
+      try { sessionStorage.setItem('rc.inst.banner', '1'); } catch (e) {}
+    },
+    fillBanner: function () {
+      var t = $('instBannerGo');
+      var tx = $('instBannerTx');
+      if (R.deferred) {
+        if (t) t.textContent = '설치';
+        if (tx) tx.innerHTML = '<b>홈 화면에 앱으로 설치</b><small>한 번 누르면 설치 창이 떠요</small>';
+      } else if (this.inApp && this.android) {
+        if (t) t.textContent = '크롬으로 열기';
+        if (tx) tx.innerHTML = '<b>앱으로 설치하려면</b><small>카톡·인스타 안에서는 설치가 안 돼요</small>';
+      } else {
+        if (t) t.textContent = '방법 보기';
+        if (tx) tx.innerHTML = '<b>홈 화면에 앱으로 설치</b><small>다음부터 한 번에 열려요 · 무료</small>';
+      }
+    },
+    hideBanner: function (byUser) {
+      var bn = $('instBanner');
+      if (bn) bn.classList.remove('show');
+      if (byUser) { try { sessionStorage.setItem('rc.inst.banner', '1'); } catch (e) {} }
     },
 
     hintOnce: function () {
@@ -54856,9 +55086,9 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         if (localStorage.getItem('rc.pwa.hint') === '1') return;
         setTimeout(function () {
           try { localStorage.setItem('rc.pwa.hint', '1'); } catch (e) {}
-          if (PWA.installed || PWA.standalone()) return;
-          try { if (window.toast) toast('홈 화면에 앱으로 설치할 수 있어요 · 더보기 → 앱 설치', 3600); } catch (e) {}
-        }, 4200);
+          if (PWA.installedNow() || PWA.standalone()) return;
+          toast('홈 화면에 앱으로 설치할 수 있어요 · 오른쪽 [더보기] → 앱으로 설치', 3600);
+        }, 12000);
       } catch (e) {}
     }
   };
@@ -58120,6 +58350,270 @@ window.G14 = (function () {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 900); });
   else setTimeout(boot, 900);
+})();
+</script>
+<script id="v1618ward">
+/* ===================== v16.18 · 🎒 옷장 = 입은 모습이 바로 보이게 =====================
+   제보: "갤럭시에서 옷들도 안입혀져"
+   ---------------------------------------------------------------
+   원인 후보를 전부 없앤다.
+   1) 옷장은 화면을 꽉 채워서, 착용을 눌러도 3D 캐릭터가 뒤에 가려 보이지 않았다
+      → 옷장 안에 [지금 입은 모습] 3D 미리보기를 넣어 누르는 즉시 바뀐 모습을 보여 준다
+   2) 카드의 [착용] 버튼이 작아 터치가 빗나가기 쉬웠다
+      → 카드 아무 곳이나 한 번 누르면 바로 입고/벗는다
+   3) 옷장 입구가 [더보기]·상점에만 있었다
+      → [내 캐릭터] 모달에 [🎒 내 옷장] 버튼을 추가
+   4) 구매했는데 착용이 안 된 채로 "입었어요" 안내만 뜨는 경우가 있었다
+      → 구매 후 0.7초 뒤에 실제 착용 상태를 확인해 비어 있으면 입힌다
+   5) 아바타가 아직 준비되지 않아 옷 메쉬가 0개로 붙는 경우가 있었다
+      → 붙은 옷이 하나도 없으면 0.12초 뒤 한 번 더 붙인다
+   ================================================================ */
+(function () {
+  'use strict';
+  var doc = document;
+  var canvas = null, prev = null, busy = false, lastPaint = 0;
+
+  function wardEl() { return doc.getElementById('v15WardModal'); }
+  function wardSheet() { var m = wardEl(); return m ? m.querySelector('.v15-sheet') : null; }
+  function wardOpen() { var m = wardEl(); return !!(m && m.classList.contains('show')); }
+  function W() { try { return (window.V15 && V15.Wear) || null; } catch (e) { return null; } }
+  function MAP() { try { return (window.V15 && V15.WARD && V15.WARD.map) || {}; } catch (e) { return {}; } }
+  function avatar() { try { return typeof playerAvatar !== 'undefined' ? playerAvatar : window.playerAvatar; } catch (e) { return window.playerAvatar; } }
+  function wearable(it) {
+    return !!it && it.slot !== 'food' && it.slot !== 'drink' && it.shape !== 'cup' && it.shape !== 'food' && it.shape !== 'base';
+  }
+  function toast(t, ms) { try { if (typeof window.toast === 'function') window.toast(t, ms || 2200); } catch (e) {} }
+
+  /* ---------------- 1) 미리보기 박스 ---------------- */
+  function makeBox() {
+    var box = doc.createElement('div');
+    box.className = 'v1618-prev';
+    if (!canvas) {
+      canvas = doc.createElement('canvas');
+      canvas.id = 'wardCanvas';
+      canvas.className = 'v1618-canvas';
+      canvas.setAttribute('aria-label', '지금 입은 모습');
+      canvas.addEventListener('click', function () {
+        try { if (prev) { prev.rotate(0.55); } } catch (e) {}
+      });
+    }
+    box.appendChild(canvas);
+    var tx = doc.createElement('div');
+    tx.className = 'v1618-ptx';
+    tx.innerHTML = '<b>지금 입은 모습</b><small>카드를 한 번 누르면 바로 입고, 한 번 더 누르면 벗어요</small><em id="v1618Worn">입은 것 0</em>';
+    box.appendChild(tx);
+    var see = doc.createElement('button');
+    see.type = 'button'; see.className = 'v1618-see'; see.id = 'v1618See'; see.textContent = '캐릭터 보기';
+    see.addEventListener('click', function () { seeInWorld(); });
+    box.appendChild(see);
+    return box;
+  }
+
+  function inject() {
+    var sh = wardSheet();
+    if (!sh) return false;
+    var old = sh.querySelector('.v1618-prev');
+    if (old) old.parentNode.removeChild(old);
+    var box = makeBox();
+    var tabs = sh.querySelector('.v15-ward-tabs');
+    if (tabs && tabs.parentNode === sh) sh.insertBefore(box, tabs);
+    else sh.insertBefore(box, sh.firstChild ? sh.firstChild.nextSibling : null);
+    busy = true;
+    setTimeout(function () { busy = false; }, 0);
+    paint(true);
+    return true;
+  }
+
+  function ensurePrev() {
+    if (!window.makeAvatarPreview) return null;
+    try {
+      if (!prev) {
+        prev = window.makeAvatarPreview('wardCanvas', {
+          yaw: 0.24, showLabel: function () { return false; },
+          camY: 1.06, camZ: 3.45, camLookY: 0.88
+        });
+      }
+      if (!prev.renderer) prev.init();
+      return prev.renderer ? prev : null;
+    } catch (e) { return null; }
+  }
+
+  function paint(force) {
+    var now = Date.now();
+    if (!force && now - lastPaint < 60) return;
+    lastPaint = now;
+    var p = ensurePrev();
+    if (!p) return;
+    try {
+      var cv = doc.getElementById('wardCanvas');
+      if (cv && (cv.clientWidth || 0) > 10) p.resize();
+      p.refresh();
+    } catch (e) {}
+    count();
+  }
+
+  function count() {
+    var el = doc.getElementById('v1618Worn');
+    if (!el) return;
+    var n = 0;
+    try { n = (W() && W().wearList() || []).length; } catch (e) {}
+    el.textContent = n ? ('입은 것 ' + n + '개') : '지금은 기본 모습';
+    var c = doc.getElementById('lookWardCnt');
+    if (c) c.textContent = String(n);
+  }
+
+  /* ---------------- 2) 착용 후 한 번 더 붙이기 (아바타 준비 안 됐을 때 대비) ---------------- */
+  function guard() {
+    try {
+      var w = W(), av = avatar();
+      if (!w || !av) return;
+      var list = w.wearList();
+      if (!list.length) return;
+      var n = (av.__v15wear || []).length + (av.__v166wear || []).length + (av.__v13lux || []).length;
+      if (n > 0) return;
+      setTimeout(function () {
+        try { if (window.V15 && V15.wardrobeAttach) V15.wardrobeAttach(avatar()); } catch (e) {}
+      }, 120);
+    } catch (e) {}
+  }
+
+  /* ---------------- 3) 옷장 열리면 미리보기 넣기 ---------------- */
+  setInterval(function () {
+    if (busy || !wardOpen()) return;
+    var sh = wardSheet();
+    if (!sh) return;
+    if (!sh.querySelector('.v1618-prev')) inject();
+    else count();
+  }, 350);
+
+  /* 착용/벗기/탭 전환 직후 미리보기 다시 그리기 */
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (!wardOpen()) return;
+    if (!t.closest('[data-wear],[data-off],[data-use],[data-g]')) return;
+    setTimeout(function () { inject(); guard(); }, 70);
+    setTimeout(function () { inject(); }, 260);
+  }, true);
+
+  /* 카드 아무 곳이나 한 번 누르면 입고/벗기
+     (window 캡처 단계 — 상점의 '👁 미리보기' 가로채기보다 먼저 실행된다) */
+  var tapping = false;
+  window.addEventListener('click', function (ev) {
+    if (tapping || !wardOpen()) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button')) return;              /* 버튼은 원래 동작 그대로 */
+    var card = t.closest('.wd-card');
+    if (!card) return;
+    var wear = card.querySelector('[data-wear]');
+    var off = card.querySelector('[data-off]');
+    if (!wear && !card.querySelector('[data-use]')) return;
+    /* 이미 입고 있으면 → 벗기, 아니면 → 입기 (한 번 누르면 토글) */
+    var b = (card.classList.contains('on') && off) ? off : (wear || card.querySelector('[data-use]'));
+    if (!b) return;
+    try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {}
+    tapping = true;
+    try { b.click(); } catch (e) {}
+    setTimeout(function () { tapping = false; }, 80);
+  }, true);
+
+  /* ---------------- 4) 내 캐릭터 모달에 [내 옷장] 버튼 ---------------- */
+  function addLookButton() {
+    var shop = doc.getElementById('lookShop');
+    if (!shop || doc.getElementById('lookWard')) return;
+    var b = doc.createElement('button');
+    b.type = 'button'; b.id = 'lookWard';
+    b.className = 'btn-shop-open v1618-lookbtn';
+    b.innerHTML = '<span aria-hidden="true">🎒</span> 내 옷장 · 산 옷 입기 <span class="cnt" id="lookWardCnt">0</span>';
+    b.addEventListener('click', function () {
+      try { if (window.V15 && V15.openWardrobe) V15.openWardrobe(); } catch (e) {}
+    });
+    /* 미리보기 바로 아래(스크롤 없이 보이는 자리)에 둔다 */
+    var stage = doc.querySelector('#lookModal .look-stage');
+    if (stage && stage.parentNode) stage.parentNode.insertBefore(b, stage.nextSibling);
+    else shop.parentNode.insertBefore(b, shop);
+    count();
+  }
+
+  /* 무거운 앱이라 body 전체 관찰은 쓰지 않는다 (갤럭시 렉 방지) — 가벼운 주기 점검만 */
+  setInterval(addLookButton, 1200);
+
+  /* ---------------- 5) 구매했는데 안 입혀진 경우 바로 입히기 ---------------- */
+  doc.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('[data-buy],[data-v10-buy],[data-shop-buy],[data-mart-buy]');
+    if (!b) return;
+    var id = b.dataset.buy || b.dataset.v10Buy || b.dataset.shopBuy || b.dataset.martBuy;
+    var map = MAP();
+    if (!id || !map[id]) return;
+    setTimeout(function () {
+      try {
+        var w = W();
+        if (!w || !w.owned[id]) return;
+        if (!wearable(map[id])) return;
+        if (w.equipped[id]) return;
+        w.equip(id);
+        try { if (window.V15 && V15.refreshAvatar) V15.refreshAvatar(); } catch (e) {}
+        guard();
+        count();
+        toast(map[id].icon + ' ' + map[id].name + ' 바로 입었어요', 2400);
+      } catch (e) {}
+    }, 700);
+  }, false);
+
+  /* ---------------- 6) 캐릭터 보기 (옷장·꾸미기 닫고 월드에서 확인) ---------------- */
+  function seeInWorld() {
+    try { var x = doc.querySelector('#v15WardModal [data-close]'); if (x) x.click(); } catch (e) {}
+    setTimeout(function () {
+      try {
+        var lm = doc.getElementById('lookModal');
+        if (lm && lm.classList.contains('show')) {
+          var done = doc.getElementById('lookDone');
+          if (done) done.click();
+        }
+      } catch (e) {}
+      try { if (window.Cam) { Cam.dist = Math.min(2.9, Cam.dist || 3.4); } } catch (e) {}
+      guard();
+      toast('캐릭터에 바로 반영됐어요 · 화면을 끌어 돌려 보세요', 2800);
+    }, 120);
+  }
+
+  /* ---------------- 7) 열 때 미리보기 준비 ---------------- */
+  function hookOpen() {
+    try {
+      if (!window.V15 || !V15.openWardrobe || V15.openWardrobe.__v1618) return;
+      var old = V15.openWardrobe;
+      var f = function () {
+        var r = old.apply(this, arguments);
+        setTimeout(function () { inject(); }, 40);
+        setTimeout(function () { inject(); }, 320);
+        return r;
+      };
+      f.__v1618 = true;
+      V15.openWardrobe = f;
+    } catch (e) {}
+  }
+  hookOpen();
+  setInterval(function () {
+    hookOpen(); addLookButton();
+    if (wardOpen()) { var sh = wardSheet(); if (sh && !sh.querySelector('.v1618-prev')) inject(); }
+  }, 2000);
+
+  /* 미리보기가 있는 동안 LookView 는 잠시 멈춰 모바일 GPU 부담을 줄인다 */
+  var wasRunning = false;
+  setInterval(function () {
+    try {
+      if (!window.LookView) return;
+      if (wardOpen() && LookView.running) { wasRunning = true; LookView.stop(); }
+      else if (!wardOpen() && wasRunning) {
+        wasRunning = false;
+        var lm = doc.getElementById('lookModal');
+        if (lm && lm.classList.contains('show')) { LookView.start(); LookView.refresh(); }
+      }
+    } catch (e) {}
+  }, 800);
 })();
 </script>
 </body>
