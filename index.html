@@ -58453,11 +58453,10 @@ window.G14 = (function () {
   }
 
   function count() {
-    var el = doc.getElementById('v1618Worn');
-    if (!el) return;
     var n = 0;
     try { n = (W() && W().wearList() || []).length; } catch (e) {}
-    el.textContent = n ? ('입은 것 ' + n + '개') : '지금은 기본 모습';
+    var el = doc.getElementById('v1618Worn');
+    if (el) el.textContent = n ? ('입은 것 ' + n + '개') : '지금은 기본 모습';
     var c = doc.getElementById('lookWardCnt');
     if (c) c.textContent = String(n);
   }
@@ -58521,7 +58520,8 @@ window.G14 = (function () {
   /* ---------------- 4) 내 캐릭터 모달에 [내 옷장] 버튼 ---------------- */
   function addLookButton() {
     var shop = doc.getElementById('lookShop');
-    if (!shop || doc.getElementById('lookWard')) return;
+    if (!shop) return;
+    if (doc.getElementById('lookWard')) { count(); return; }
     var b = doc.createElement('button');
     b.type = 'button'; b.id = 'lookWard';
     b.className = 'btn-shop-open v1618-lookbtn';
