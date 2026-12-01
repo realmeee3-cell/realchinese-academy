@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-01-v16.19-wear" />
+<meta name="app-build" content="2026-12-02-v16.20-ugg" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -48912,6 +48912,18 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🚀', hz: '神舟二十三号出舱', py: 'shénzhōu èrshísān hào chūcāng', ko: '선저우 23호 — 11/30 05:21 둥펑 착륙장 착륙, 06:13 우주비행사 3명 무사히 출舱. 첫 중외 합동 비행.' },
     { ic: '🪙', hz: '金饰克价1103', py: 'jīnshì kèjià yīqiān yībǎi líng sān', ko: '금 장신구 1g 1,103위안 — 11/30 1,100위안을 다시 넘었어요(주대복·노봉상 1,103).' },
     { ic: '🗓️', hz: '十二月第一天', py: 'shí’èr yuè dì yī tiān', ko: '12월 첫날 — “今年最后一个月” 인사와 연말 계획을 세우는 날.' },
+    /* v16.20 — 2026-12-02 기준 《咬文嚼字》 2026 10대 유행어 + 中新网 12-01 + 성수 UGG 팝업 */
+    { ic: '🥾', hz: '雪地靴快闪', py: 'xuědìxuē kuàishǎn', ko: 'UGG 성수 홀리데이 팝업 — 연무장7길 16, 11/5~12/30, 매일 11:00–20:30, 입장 무료. 타스만·타즈 등 양털 부츠 쇼룸.' },
+    { ic: '💥', hz: '夯爆了', py: 'hāngbàole', ko: '항바오러 — “미쳤다·최고로 잘 뽑혔다”. 12/1 《咬文嚼字》 2026 10대 유행어. 颜值·设计·舞台를 칭찬할 때.' },
+    { ic: '🧶', hz: '手搓', py: 'shǒucuō', ko: '서우추어 — AI가 찍어내는 시대에 “전부 손으로 직접 만들었다”. 手搓PPT·手搓海报처럼 씀. 2026 10대 유행어.' },
+    { ic: '🎯', hz: '大结果', py: 'dàjiéguǒ', ko: '다지에궈 — 원래 “큰 성과”인데, 지금은 칼퇴·표 구하기·득템 같은 소소한 성취를 크게 축하하는 말로 뒤집힘.' },
+    { ic: '🧑‍💼', hz: '一人公司', py: 'yīrén gōngsī', ko: '이런궁쓰 — “1인 + AI 에이전트 + 디지털 도구”로 회사 일을 끝내는 1인 기업(OPC). 2026 10대 유행어.' },
+    { ic: '🧬', hz: '中式DNA觉醒', py: 'zhōngshì DNA juéxǐng', ko: '중식 DNA 각성 — 보온병에 구기자, 금 장신구, 국풍처럼 예전엔 촌스럽다던 중식 취향에 갑자기 눈뜨는 것.' },
+    { ic: '🧮', hz: '词元', py: 'cíyuán', ko: '츠위안 — 토큰. 2026 10대 유행어 1위로, AI 서비스의 계량·가격·결제 단위를 뜻해요.' },
+    { ic: '🤝', hz: '花钱买陪伴', py: 'huāqián mǎi péibàn', ko: '돈 주고 동행 사기 — 陪拍(촬영)·陪诊(병원)·陪爬山(등산). 12/1 中新网이 “陪伴 경제”로 조명.' },
+    { ic: '👵', hz: '老幼共托', py: 'lǎoyòu gòngtuō', ko: '노유공탁 — 한 건물에서 아이 돌봄과 노인 돌봄을 함께. 선전 사례는 대기 명단이 2027년 4월까지 찼어요.' },
+    { ic: '🌡️', hz: '坏回暖', py: 'huài huínuǎn', ko: '나쁜 온난화 — 12월인데 25℃를 넘는 이상 고온. 12/1 中新网 “全国多地气温超25℃” 기사.' },
+    { ic: '🚄', hz: '高铁票代开发票', py: 'gāotiě piào dài kāi fāpiào', ko: '12/1부터 12306에서 남의 표도购票人이 직접 전자영수증 발급. 180일 이내, 3회 수정 가능.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -48919,6 +48931,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-11-29': ['覆面系', '盐可颂', '不烧心', '门口新开了一朵茉莉', '贺岁档', '空间站钥匙'],
     '2026-11-30': ['围炉煮茶', '可可奶茶', '雪山木屋', '中餐申遗', 'XXXL草莓桶', '神舟二十三号返回', '阿普瑞风'],
     '2026-12-01': ['十二月第一天', '史莱姆鲷鱼烧', '红豆派还是奶油派', '挖着吃', '咒语糖葫芦', '辣度可选奶茶', '神舟二十三号出舱'],
+    '2026-12-02': ['雪地靴快闪', '夯爆了', '手搓', '大结果', '一人公司', '中式DNA觉醒', '词元', '花钱买陪伴', '老幼共托', '坏回暖'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -49179,6 +49192,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '金价又上去了，金饰一克一千一百零三，今天开盘就涨。', py: 'jīnjià yòu shàngqù le, jīnshì yì kè yìqiān yìbǎi líng sān, jīntiān kāipán jiù zhǎng.', ko: '금값이 또 올랐어요. 금 장신구가 1g에 1,103위안이고, 오늘 개장하자마자 상승했어요.' },
         { hz: '神舟二十三号的返回舱早上五点二十一分着陆，直播我看了。', py: 'shénzhōu èrshísān hào de fǎnhuícāng zǎoshang wǔ diǎn èrshíyī fēn zhuólù, zhíbō wǒ kàn le.', ko: '선저우 23호 귀환 캡슐이 아침 5시 21분에 착륙했어요. 생중계로 봤습니다.' },
         { hz: '十一月制造业PMI四十九点四，比上月高零点一个百分点。', py: 'shíyī yuè zhìzàoyè PMI sìshíjiǔ diǎn sì, bǐ shàngyuè gāo líng diǎn yī gè bǎifēndiǎn.', ko: '11월 제조업 PMI는 49.4로 전월보다 0.1%포인트 올랐어요.' },
+      ],
+    },
+    '2026-12-02': {
+      student: [
+        { hz: '今年的十大流行语出来了，“词元”“手搓”“夯爆了”都和AI有关。', py: 'jīnnián de shí dà liúxíngyǔ chūlái le, “cíyuán” “shǒucuō” “hāngbàole” dōu hé AI yǒuguān.', ko: '올해 10대 유행어가 나왔는데 “词元”·“手搓”·“夯爆了”가 다 AI와 관련 있어요.' },
+        { hz: '我以前觉得秋裤土，现在“中式DNA觉醒”，出门带保温杯泡枸杞。', py: 'wǒ yǐqián juéde qiūkù tǔ, xiànzài “zhōngshì DNA juéxǐng”, chūmén dài bǎowēnbēi pào gǒuqǐ.', ko: '예전엔 내복이 촌스럽다고 생각했는데, 이제 “중식 DNA”가 깨어나서 보온병에 구기자를 넣어 다녀요.' },
+        { hz: '我朋友一个人开“一人公司”，用AI做海报、写文案，还接翻译。', py: 'wǒ péngyou yí gè rén kāi “yīrén gōngsī”, yòng AI zuò hǎibào, xiě wénàn, hái jiē fānyì.', ko: '제 친구는 혼자 “1인 기업”을 해요. AI로 포스터 만들고 카피 쓰고 번역까지 받아요.' },
+      ],
+      seongsu: [
+        { hz: 'UGG圣水快闪开到十二月三十号，延武场7街16号，十一点到八点半，免费入场。', py: 'UGG shèngshuǐ kuàishǎn kāi dào shí’èr yuè sānshí hào, yánwǔchǎng qī jiē shíliù hào, shíyī diǎn dào bā diǎn bàn, miǎnfèi rùchǎng.', ko: 'UGG 성수 팝업은 12월 30일까지예요. 연무장7길 16호, 11시부터 8시 반까지, 입장 무료예요.' },
+        { hz: '这双雪地靴夯爆了，里面全是羊毛，穿上去像踩在云上。', py: 'zhè shuāng xuědìxuē hāngbàole, lǐmiàn quán shì yángmáo, chuān shàngqù xiàng cǎi zài yún shàng.', ko: '이 어그부츠 진짜 대박이에요. 안이 전부 양털이라 신으면 구름 위를 걷는 것 같아요.' },
+        { hz: '买鞋送假日鞋饰，一人一个，送完为止，配短靴最好看。', py: 'mǎi xié sòng jiàrì xiéshì, yì rén yí gè, sòng wán wéizhǐ, pèi duǎnxuē zuì hǎokàn.', ko: '신발을 사면 홀리데이 슈참을 1인 1개씩, 소진될 때까지 줘요. 앵클부츠에 맞추면 제일 예뻐요.' },
+      ],
+      gangnam: [
+        { hz: '今年十大流行语，“词元”排第一，五个都跟AI有关。', py: 'jīnnián shí dà liúxíngyǔ, “cíyuán” pái dì yī, wǔ gè dōu gēn AI yǒuguān.', ko: '올해 10대 유행어는 “词元”이 1위고, 다섯 개가 AI와 관련 있어요.' },
+        { hz: '“大结果”现在反着用，准时下班、抢到票都算大结果。', py: '“dàjiéguǒ” xiànzài fǎn zhe yòng, zhǔnshí xiàbān, qiǎng dào piào dōu suàn dàjiéguǒ.', ko: '“大结果”는 요즘 반대로 써서, 칼퇴나 표 구하기도 다 대성과라고 해요.' },
+        { hz: '花几十块找人陪拍，拍完直接发小红书，比自己拍强多了。', py: 'huā jǐ shí kuài zhǎo rén péipāi, pāi wán zhíjiē fā Xiǎohóngshū, bǐ zìjǐ pāi qiáng duō le.', ko: '몇십 위안 주고 陪拍(촬영 동행)을 구해 찍고 바로 샤오홍슈에 올리면 혼자 찍는 것보다 훨씬 나아요.' },
+      ],
+      teacher: [
+        { hz: '今天的课我们从“夯爆了、手搓、大结果”开始，这三个都是昨天发布的十大流行语。', py: 'jīntiān de kè wǒmen cóng “hāngbàole, shǒucuō, dàjiéguǒ” kāishǐ, zhè sān gè dōu shì zuótiān fābù de shí dà liúxíngyǔ.', ko: '오늘 수업은 “夯爆了·手搓·大结果”로 시작해요. 셋 다 어제 발표된 10대 유행어예요.' },
+        { hz: '“一人公司”可以拿来讲“一个人怎么用AI上课、接翻译”。', py: '“yīrén gōngsī” kěyǐ ná lái jiǎng “yí gè rén zěnme yòng AI shàngkè, jiē fānyì”.', ko: '“一人公司”는 “한 사람이 AI로 수업하고 통역을 받는 법”을 설명할 때 쓸 수 있어요.' },
+        { hz: '“中式DNA觉醒”这种长说法，要在DNA前后断开读。', py: '“zhōngshì DNA juéxǐng” zhè zhǒng cháng shuōfǎ, yào zài DNA qiánhòu duàn kāi dú.', ko: '“中式DNA觉醒” 같은 긴 표현은 DNA 앞뒤에서 끊어 읽어요.' },
+      ],
+      cafe: [
+        { hz: '今年流行语第一名是“词元”，我们店的菜单也是AI排的版。', py: 'jīnnián liúxíngyǔ dì yī míng shì “cíyuán”, wǒmen diàn de càidān yě shì AI pái de bǎn.', ko: '올해 유행어 1위가 “词元”이라니, 저희 가게 메뉴판도 AI가 편집했어요.' },
+        { hz: '“不烧心”就是“贵一点但吃了不难受”，今天这支豆子算不算？', py: '“bù shāoxīn” jiù shì “guì yìdiǎn dàn chī le bù nánshòu”, jīntiān zhè zhī dòuzi suàn bú suàn?', ko: '“不烧心”은 “조금 비싸도 먹고 탈 없다”는 뜻인데, 오늘 이 원두는 해당될까요?' },
+        { hz: '十二月还二十五度，“坏回暖”真的来了，冰美式照样卖爆。', py: 'shí’èr yuè hái èrshíwǔ dù, “huài huínuǎn” zhēn de lái le, bīngměishì zhàoyàng mài bào.', ko: '12월인데 25도라니 “坏回暖”이 진짜 왔네요. 아이스 아메리카노는 여전히 잘 나가요.' },
+      ],
+      yeouido: [
+        { hz: '十二月五号起国内航线燃油附加费上调，八百公里以上涨到一百五。', py: 'shí’èr yuè wǔ hào qǐ guónèi hángxiàn rányóu fùjiāfèi shàngtiáo, bābǎi gōnglǐ yǐshàng zhǎng dào yìbǎi wǔ.', ko: '12월 5일부터 국내선 유류할증료가 올라서 800km 이상은 150위안이 돼요.' },
+        { hz: '十二月一号起，给别人买的高铁票也能自己在12306开电子发票了。', py: 'shí’èr yuè yī hào qǐ, gěi biérén mǎi de gāotiě piào yě néng zìjǐ zài 12306 kāi diànzǐ fāpiào le.', ko: '12월 1일부터는 남의 고속철 표도 12306에서 직접 전자영수증을 발급할 수 있어요.' },
+        { hz: '“老幼共托”名额排到2027年，一栋楼里又能带娃又能养老。', py: '“lǎoyòu gòngtuō” míng’é pái dào 2027 nián, yí dòng lóu lǐ yòu néng dài wá yòu néng yǎng lǎo.', ko: '“老幼共托”은 대기 명단이 2027년까지 찼대요. 한 건물에서 아이 돌봄과 노인 돌봄을 같이 해요.' },
       ],
     },
   };
@@ -58196,8 +58241,9 @@ window.G14 = (function () {
         root.add(box(1.76, 0.58, 0.06, M2(0x3d0f0b, 0.88), 0, 1.9, -0.7));
 
         /* ---- 스탠딩 가격표 (길 쪽) ---- */
-        root.add(cyl(0.035, 0.04, 0.96, M2(woodDark, 0.85), 1.28, 0.48, 0.86, 8));
-        root.add(cyl(0.14, 0.16, 0.05, M2(woodDark, 0.8), 1.28, 0.03, 0.86, 12));
+        /* v16.20 — 3/4 각도에서 간판과 겹쳐 보이던 가격표를 오른쪽 바깥으로 0.22m 더 뺐다 */
+        root.add(cyl(0.035, 0.04, 0.96, M2(woodDark, 0.85), 1.5, 0.48, 0.92, 8));
+        root.add(cyl(0.14, 0.16, 0.05, M2(woodDark, 0.8), 1.5, 0.03, 0.92, 12));
         const price = board(0.98, 0.74, [
           { t: '鲷鱼烧 붕어빵', c: '#4a2418', s: .2 },
           { t: '一条 6,000 · 两条 10,000', c: '#7a2118', s: .19 },
@@ -58205,10 +58251,10 @@ window.G14 = (function () {
           { t: '1마리 6,000 · 2마리 10,000', c: '#5a3a26', s: .14 },
           { t: '3마리 14,000 · 红豆·奶油', c: '#5a3a26', s: .14 },
         ], { bg: '#fff6e2', borderColor: 'rgba(122,42,32,.6)' });
-        price.position.set(1.28, 1.11, 0.86);
+        price.position.set(1.5, 1.11, 0.92);
         price.material.side = THREE.FrontSide;
         root.add(price);
-        root.add(box(1.04, 0.80, 0.05, M2(0x6b3a26, 0.85), 1.28, 1.11, 0.832));
+        root.add(box(1.04, 0.80, 0.05, M2(0x6b3a26, 0.85), 1.5, 1.11, 0.892));
 
         /* ---- 붉은 등 ---- */
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), glow(0xff7a5a));
@@ -58218,12 +58264,12 @@ window.G14 = (function () {
         root.add(cyl(0.012, 0.012, 0.16, M2(0x3a2620, 0.6), -1.0, 2.3, 1.02, 5));
 
         /* ---- 누르면 열리는 판 · 충돌 ---- */
-        const hit = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.7, 2.1),
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(3.15, 2.7, 2.2),
           new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
         hit.position.set(0, 1.35, 0.15);
         root.add(hit);
         V12.hit(hit, 'v1617:bungeo');
-        V14.addSolid(PX - 1.2, PX + 1.2, PZ - 1.0, PZ + 0.95, 'v1617bungeo');
+        V14.addSolid(PX - 1.65, PX + 1.65, PZ - 1.05, PZ + 1.0, 'v1617bungeo');
         /* 스태프 NPC */
         try {
           V14.makeCrowd({ x: PX + 0.34, z: PZ - 0.22, name: '성수보미', yaw: Math.PI * 0.98, shirt: 0xfff3dc, pants: 0x8f221d, skin: 0xf2cfae, hair: 0x2b211d, bag: false });
@@ -58648,6 +58694,447 @@ window.G14 = (function () {
   }, 800);
 })();
 </script>
+<!--V1620UGG-START-->
+<script id="v1620ugg">
+/* =====================================================================
+   v16.20 UGG — 🥾 雪地靴快闪 (성수 UGG 홀리데이 윈터 쇼룸 · 2026.11.05 ~ 12.30)
+   ---------------------------------------------------------------------
+   · 실제 UGG 성수 팝업(서울 성동구 연무장7길 16 · 2026.11.05–12.30 ·
+     매일 11:00–20:30 · 입장 무료 · 타스만·타즈 등 겨울 슈즈 라인 ·
+     11/6부터 신발 구매 시 홀리데이 슈참 1인 1개 선착순) 모티브
+   · 3D: 크림/카멜 양털 질감 파빌리온 · 양털 부츠 3켤레 디스플레이 ·
+         털 포토존 아치 + 📸 雪地靴 打卡 사인 · 간판(앞/뒤) · 스태프 성수지안
+   · 표현 7개: 12/1 《咬文嚼字》 2026 10대 유행어 + 겨울 패션 + 花钱买陪伴
+   · 비용 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1620U = window.V1620U || { errors: [], version: '16.20' });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1620_ugg_v1';
+  const FROM = 20261105, TO = 20261230;            /* 실제 팝업 기간 */
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function num() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  const live = () => num() >= FROM && num() <= TO;
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-01 《咬文嚼字》 10대 유행어 + 겨울 패션) ---------------- */
+  const MENU = [
+    { id: 'snowboot', ic: '🥾', name: '雪地靴 · 어그부츠',
+      hz: '这双雪地靴里面全是羊毛，踩上去又软又暖。',
+      py: 'zhè shuāng xuědìxuē lǐmiàn quán shì yángmáo, cǎi shàngqù yòu ruǎn yòu nuǎn.',
+      ko: '이 어그부츠는 안이 전부 양털이라 밟으면 폭신하고 따뜻해요.',
+      tip: '중국에서는 어그부츠를 雪地靴라고 해요. 매장에서 羊毛(양털)·加绒(기모 안감)·防滑(미끄럼 방지)·厚底(두꺼운 밑창)를 같이 쓰면 바로 통합니다. 성수 팝업은 연무장7길 16호, 12월 30일까지 매일 11:00–20:30, 입장 무료예요.',
+      energy: 6 },
+    { id: 'hangbao', ic: '💥', name: '夯爆了 · 최고로 잘 뽑혔다',
+      hz: '这双短靴夯爆了，颜色和版型都超好看。',
+      py: 'zhè shuāng duǎnxuē hāngbàole, yánsè hé bǎnxíng dōu chāo hǎokàn.',
+      ko: '이 앵클부츠 진짜 대박이에요. 색도 실루엣도 너무 예뻐요.',
+      tip: '《咬文嚼字》가 12월 1일 발표한 2026 10대 유행어. 夯은 원래 “땅을 다지다”인데 민난 방언에서 “뜨겁다·대박”으로 번졌어요. 颜值·设计·舞台·美食를 칭찬할 때 씁니다.',
+      energy: 3 },
+    { id: 'shoucuo', ic: '🧶', name: '手搓 · 손으로 직접 만든',
+      hz: '这双鞋的毛边是手搓的，每一双都不太一样。',
+      py: 'zhè shuāng xié de máobiān shì shǒucuō de, měi yì shuāng dōu bú tài yíyàng.',
+      ko: '이 신발 털 가장자리는 손으로 만든 거라 한 켤레씩 조금씩 달라요.',
+      tip: '2026 10대 유행어. AI가 템플릿으로 찍어내는 시대에 “전부 손으로 만들었다”를 내세우는 말이에요(手搓PPT·手搓海报·手搓文案). 공예·커스텀 굿즈 가게에서 자주 들립니다.',
+      energy: 3 },
+    { id: 'dajieguo', ic: '🎯', name: '大结果 · 소소한 성취 축하',
+      hz: '今天准时下班，还买到最后一双，真是拿到大结果了。',
+      py: 'jīntiān zhǔnshí xiàbān, hái mǎi dào zuìhòu yì shuāng, zhēn shì ná dào dàjiéguǒ le.',
+      ko: '오늘 칼퇴하고 마지막 한 켤레까지 득템했으니 진짜 “대성과”네요.',
+      tip: '2026 10대 유행어. 원래는 “큰 성과·큰돈”인데, 지금은 반대로 칼퇴·표 구하기·득템·안전 귀가 같은 소소한 일을 크게 축하할 때 써요.',
+      energy: 2 },
+    { id: 'opc', ic: '🧑‍💼', name: '一人公司 · 1인 기업',
+      hz: '我一个人加上几个AI工具，就把网店和中文课都做起来了，算是“一人公司”。',
+      py: 'wǒ yí gè rén jiā shàng jǐ gè AI gōngjù, jiù bǎ wǎngdiàn hé zhōngwén kè dōu zuò qǐlái le, suàn shì “yīrén gōngsī”.',
+      ko: '저 혼자 AI 도구 몇 개로 온라인 숍과 중국어 수업을 다 운영하니 “1인 기업”이에요.',
+      tip: '2026 10대 유행어(OPC). “1인 + AI 에이전트 + 디지털 도구”로 회사 일을 끝내는 1인 체제를 말해요. 상하이·선전은 AI-OPC 지원책까지 내놨어요.',
+      energy: 2 },
+    { id: 'dna', ic: '🧬', name: '中式DNA觉醒 · 중식 취향에 눈뜨기',
+      hz: '以前不喝热水，现在出门都带保温杯，我的中式DNA觉醒了。',
+      py: 'yǐqián bù hē rèshuǐ, xiànzài chūmén dōu dài bǎowēnbēi, wǒ de zhōngshì DNA juéxǐng le.',
+      ko: '예전엔 뜨거운 물을 안 마셨는데 지금은 보온병을 들고 다녀요. 제 “중식 DNA”가 깨어났어요.',
+      tip: '2026 10대 유행어. 보온병에 구기자, 금 장신구, 국풍·한푸처럼 예전엔 촌스럽다던 중식 취향에 갑자기 눈뜨는 현상이에요.',
+      energy: 2 },
+    { id: 'peiban', ic: '🤝', name: '花钱买陪伴 · 동행을 사는 시대',
+      hz: '现在很多人花钱买陪伴，陪拍、陪诊、陪爬山，一个人也不孤单。',
+      py: 'xiànzài hěn duō rén huāqián mǎi péibàn, péipāi, péizhěn, péipáshān, yí gè rén yě bù gūdān.',
+      ko: '요즘은 돈을 주고 “동행”을 사는 사람이 많아요. 촬영 동행(陪拍), 병원 동행(陪诊), 등산 동행(陪爬山)까지요. 혼자여도 외롭지 않게요.',
+      tip: '12월 1일 中新网 기사 “陪拍、陪爬山、陪打球、陪诊…… 越来越多人开始花钱买陪伴”. 陪拍는 시간당 수십~150위안이고, 陪诊은 첫 국가표준 《社会化陪同就医服务基本要求》까지 나왔어요.',
+      energy: 2 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 쇼룸 ---------------- */
+  /* 성수역 광장 동쪽 잔디밭 · 출구 표지(-46.8,-38.2)·소금빵 부스(-48.6,-31.4)·붕어빵 포차
+     (-50.4,-38.6)와 바운딩박스 기준 1.4m 이상 떨어진 빈 자리 (v16.20 실측) */
+  const PX = -41.85, PZ = -37.0;
+  const B = { built: false, group: null };
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, basic, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v1620ugg';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = -Math.PI / 2;         /* 입구·간판은 광장(-x) 쪽을 본다 */
+        g.add(root);
+        B.group = root;
+
+        const cream = 0xf7ecd9, cream2 = 0xecdcbf, camel = 0xc9a273, camel2 = 0xa87c50,
+          wood = 0xa8865f, woodDark = 0x5d4634, ink = 0x3c2d22,
+          woolWhite = 0xfbf4e8, sole = 0x3b3530;
+        const M2 = (c, r) => std(c, { roughness: r === undefined ? 0.95 : r });
+
+        /* 보송보송한 양털 질감 (점무늬는 옅게) */
+        const fleeceTex = (base, dark) => V14.tex(96, 96, (c, W, H) => {
+          c.fillStyle = base; c.fillRect(0, 0, W, H);
+          let seed = 11;
+          const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+          for (let i = 0; i < 620; i++) {
+            const x = rnd() * W, y = rnd() * H, r = 0.5 + rnd() * 1.2;
+            c.fillStyle = rnd() > 0.35 ? 'rgba(255,253,248,' + (0.10 + rnd() * 0.16) + ')'
+              : 'rgba(' + dark + ',' + (0.03 + rnd() * 0.04) + ')';
+            c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+          }
+        });
+        const woolMat = (base, dark) => new THREE.MeshStandardMaterial({
+          color: 0xffffff, roughness: 1, metalness: 0, map: fleeceTex(base, dark),
+        });
+        const woolCream = woolMat('#f4e7d0', '150,120,88');
+        const woolCamel = woolMat('#d7b183', '120,90,60');
+
+        /* ---- 바닥 : 크림 매트 + 나무 데크 + 눈 먼지 ---- */
+        root.add(cyl(2.55, 2.55, 0.035, M2(0xfdfaf3, 1), 0, 0.018, 0.1, 34));
+        root.add(cyl(2.2, 2.2, 0.03, M2(cream2, 1), 0, 0.032, 0.1, 30));
+        root.add(box(3.2, 0.09, 2.4, M2(wood, 0.9), 0, 0.08, 0));
+        for (let i = 0; i < 6; i++) {
+          root.add(box(0.02, 0.006, 2.36, M2(woodDark, 0.9), -1.3 + i * 0.52, 0.128, 0));
+        }
+        /* 데크 밖 눈더미 */
+        [[-1.75, 1.15, .30], [1.85, 0.9, .26], [-1.6, -0.3, .22], [1.7, -1.0, .24], [0.2, 1.55, .2]]
+          .forEach(function (p) {
+            const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 9, 7), M2(0xfdfaf3, 1));
+            s.scale.set(1.4, 0.42, 1.1);
+            s.position.set(p[0], p[2] * 0.3, p[1]);
+            root.add(s);
+          });
+
+        /* ---- 기둥 4개 ---- */
+        [[-1.45, 1.05], [1.45, 1.05], [-1.45, -1.05], [1.45, -1.05]].forEach(function (p) {
+          root.add(cyl(0.06, 0.07, 2.28, M2(cream, 0.95), p[0], 1.2, p[1], 10));
+          root.add(cyl(0.085, 0.085, 0.06, M2(camel2, 0.8), p[0], 0.15, p[1], 10));
+        });
+
+        /* ---- 양털 벽 : 뒤(카멜) + 양옆 날개(크림, 뒤쪽 절반만) ---- */
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(3.05, 1.95, 0.14), woolCamel);
+        backWall.position.set(0, 1.1, -1.02);
+        root.add(backWall);
+        [-1.42, 1.42].forEach(function (x) {
+          const wing = new THREE.Mesh(new THREE.BoxGeometry(0.13, 1.45, 0.8), woolCream);
+          wing.position.set(x, 0.86, -0.62);
+          root.add(wing);
+        });
+
+        /* ---- 지붕 캐노피 (크림 양털 + 카멜 트림) ---- */
+        root.add(box(3.32, 0.11, 2.58, M2(cream, 1), 0, 2.36, 0));
+        root.add(box(3.38, 0.05, 2.66, M2(cream2, 1), 0, 2.43, 0));
+        root.add(box(3.4, 0.17, 0.07, M2(camel2, 0.85), 0, 2.3, 1.3));      /* 앞 트림 */
+        root.add(box(0.07, 0.17, 2.6, M2(camel2, 0.85), 1.68, 2.3, 0));     /* 옆 트림 */
+        root.add(box(0.07, 0.17, 2.6, M2(camel2, 0.85), -1.68, 2.3, 0));
+        /* 지붕 위 털 뭉치 (처마 느낌) */
+        for (let i = 0; i < 9; i++) {
+          const f = new THREE.Mesh(new THREE.SphereGeometry(0.085, 7, 6), M2(woolWhite, 1));
+          f.scale.set(1, 0.8, 1);
+          f.position.set(-1.5 + i * 0.375, 2.46, 1.24);
+          root.add(f);
+        }
+        root.add(cyl(0.09, 0.09, 0.05, M2(camel2, 0.8), 0, 2.47, 0, 10));
+
+        /* ---- 뒤 벽 브랜드 판 ---- */
+        const brand = board(1.5, 0.52, [
+          { t: '', c: '#fff8ee', s: .2 },
+          { t: 'UGG', c: '#fff8ee', s: .46, w: 900 },
+          { t: 'HOLIDAY · SEONGSU', c: '#ffe2bd', s: .12 },
+        ], { bg: '#4a3428', borderColor: 'rgba(255,236,208,.55)' });
+        brand.position.set(0, 1.26, -0.93);
+        brand.material.side = THREE.FrontSide;
+        root.add(brand);
+        root.add(box(1.56, 0.58, 0.04, M2(ink, 0.9), 0, 1.26, -0.98));
+
+        /* ---- 간판 (앞 트림에 매답 · 첫 줄 비우고 2~4번째 줄) ---- */
+        const sign = board(2.7, 0.82, [
+          { t: '', c: '#fff8ee', s: .2 },
+          { t: '🥾 UGG 雪地靴快闪', c: '#fff8ee', s: .25 },
+          { t: 'UGG 성수 홀리데이 · 11.05–12.30', c: '#ffe2bd', s: .16 },
+          { t: '매일 11:00–20:30 · 연무장7길 16 · 입장 무료', c: '#f7d3a8', s: .14 },
+        ], { bg: '#4a3428', borderColor: 'rgba(255,236,208,.65)' });
+        sign.position.set(0, 1.9, 1.36);
+        sign.material.side = THREE.FrontSide;          /* 뒤에서 글자가 비치지 않게 */
+        root.add(sign);
+        root.add(box(2.76, 0.88, 0.06, M2(ink, 0.9), 0, 1.9, 1.32));
+        /* 뒤쪽에서도 보이는 간판 (다른 방향에서 접근할 때) */
+        const back = board(1.9, 0.6, [
+          { t: '', c: '#fff8ee', s: .2 },
+          { t: '🥾 雪地靴 快闪', c: '#fff8ee', s: .26 },
+          { t: 'UGG HOLIDAY · 11.05–12.30', c: '#ffe2bd', s: .15 },
+        ], { bg: '#4a3428', borderColor: 'rgba(255,236,208,.55)' });
+        back.position.set(0, 1.75, -1.12);
+        back.rotation.y = Math.PI;
+        back.material.side = THREE.FrontSide;
+        root.add(back);
+        root.add(box(1.96, 0.66, 0.05, M2(ink, 0.9), 0, 1.75, -1.16));
+
+        /* ---- 📸 雪地靴 打卡 배너 (앞 트림에 매답) ---- */
+        const camSign = board(0.92, 0.3, [
+          { t: '', c: '#4a3428', s: .2 },
+          { t: '📸 雪地靴 打卡', c: '#4a3428', s: .26 },
+        ], { bg: '#fff6e4', borderColor: 'rgba(122,86,54,.45)' });
+        camSign.position.set(0.92, 1.38, 0.98);
+        camSign.material.side = THREE.FrontSide;
+        root.add(camSign);
+        root.add(box(0.96, 0.34, 0.04, M2(camel2, 0.8), 0.92, 1.38, 0.96));
+        [-0.42, 0.42].forEach(function (dx) {          /* 매단 줄 */
+          root.add(cyl(0.008, 0.008, 0.94, M2(0x8a7358, 0.6), 0.92 + dx, 1.95, 0.98, 4));
+        });
+
+        /* ---- 양털 부츠 3켤레 디스플레이 ---- */
+        root.add(box(2.16, 0.08, 0.6, M2(woodDark, 0.85), 0, 0.56, -0.6));
+        root.add(box(2.2, 0.045, 0.64, M2(camel2, 0.7), 0, 0.62, -0.6));
+        root.add(box(2.2, 0.035, 0.035, basic(0xffdca8), 0, 1.16, -0.88));   /* 워시 조명 */
+        function boot(x, z, yaw, shaft, cuff) {
+          const gb = new THREE.Group();
+          const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.22, 10), M2(shaft, 0.95));
+          sh.position.set(0, 0.185, -0.02); gb.add(sh);
+          gb.add(box(0.12, 0.08, 0.225, M2(shaft, 0.95), 0, 0.05, 0.05));
+          gb.add(box(0.136, 0.028, 0.255, M2(sole, 0.7), 0, 0.014, 0.045));
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            const fl = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 5), M2(cuff, 1));
+            fl.position.set(Math.cos(a) * 0.068, 0.3, -0.02 + Math.sin(a) * 0.068);
+            gb.add(fl);
+          }
+          gb.add(cyl(0.055, 0.055, 0.012, M2(cuff, 1), 0, 0.297, -0.02, 10));
+          gb.position.set(x, 0.645, z);
+          gb.rotation.y = yaw || 0;
+          return gb;
+        }
+        [{ x: -0.66, shaft: 0x7a4a2c, cuff: 0xf6e8d0 },
+         { x: 0.0, shaft: 0x5a3a24, cuff: 0xf3e3c8 },
+         { x: 0.66, shaft: 0xc79868, cuff: 0xfff7ea }].forEach(function (p) {
+          root.add(boot(p.x - 0.075, -0.56, 0.22, p.shaft, p.cuff));
+          root.add(boot(p.x + 0.075, -0.66, 0.06, p.shaft, p.cuff));
+        });
+        /* 3켤레 라벨 */
+        const tag = board(1.0, 0.26, [
+          { t: '', c: '#3a2c22', s: .2 },
+          { t: '羊毛款 3켤레 · 1켤레 사면 슈참 1개', c: '#3a2c22', s: .2 },
+        ], { bg: '#fff8ea', borderColor: 'rgba(122,86,54,.5)' });
+        tag.position.set(0, 0.47, -0.29);
+        tag.material.side = THREE.FrontSide;
+        root.add(tag);
+        root.add(box(1.04, 0.3, 0.03, M2(camel2, 0.85), 0, 0.47, -0.31));
+
+        /* ---- 털 포토존 아치 ---- */
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(0.94, 0.12, 9, 24, Math.PI), M2(woolWhite, 1));
+        arch.position.set(0.92, 0.05, 0.62);
+        root.add(arch);
+        for (let i = 0; i <= 12; i++) {
+          const a = (i / 12) * Math.PI;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.125, 8, 6), M2(i % 2 ? cream : woolWhite, 1));
+          b.position.set(0.92 + Math.cos(a) * 0.94, 0.05 + Math.sin(a) * 0.94, 0.62);
+          root.add(b);
+        }
+
+        /* ---- 털 방석 · 바구니 · 러그 ---- */
+        root.add(box(1.5, 0.03, 0.95, M2(woolWhite, 1), -0.35, 0.135, 0.85));
+        const pouf = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), M2(cream, 1));
+        pouf.scale.set(1, 0.62, 1);
+        pouf.position.set(-1.05, 0.23, 0.72);
+        root.add(pouf);
+        root.add(cyl(0.18, 0.15, 0.21, M2(wood, 0.9), -1.1, 0.19, -0.05, 10));
+        for (let i = 0; i < 3; i++) {
+          const y = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), M2(i % 2 ? camel : cream, 1));
+          y.position.set(-1.1, 0.31 + i * 0.02, -0.05);
+          root.add(y);
+        }
+
+        /* ---- 앞마당 A보드 (열림 안내) ---- */
+        const ab = new THREE.Group();
+        const abBoard = board(0.62, 0.46, [
+          { t: '', c: '#4a3428', s: .2 },
+          { t: 'UGG', c: '#4a3428', s: .3, w: 900 },
+          { t: 'OPEN 11:00–20:30', c: '#7a5636', s: .16 },
+        ], { bg: '#fff6e4', borderColor: 'rgba(122,86,54,.5)' });
+        abBoard.position.set(0, 0.52, 0.03);
+        ab.add(abBoard);
+        ab.add(box(0.66, 0.5, 0.04, M2(camel2, 0.85), 0, 0.52, -0.01));
+        ab.add(box(0.07, 0.7, 0.07, M2(woodDark, 0.9), -0.22, 0.35, 0.02));
+        ab.add(box(0.07, 0.7, 0.07, M2(woodDark, 0.9), 0.22, 0.35, 0.02));
+        ab.position.set(-1.2, 0, 1.75);
+        ab.rotation.y = 0.22;
+        root.add(ab);
+
+        /* ---- 전구 줄 ---- */
+        for (let i = 0; i < 6; i++) {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 5), basic(0xffdfa4, { toneMapped: false }));
+          b.position.set(-1.3 + i * 0.52, 2.24, 1.33);
+          root.add(b);
+        }
+
+        /* ---- 누르면 열리는 판 · 충돌 · 스태프 ---- */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(3.25, 2.7, 2.75),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(0, 1.35, 0.12);
+        root.add(hit);
+        V12.hit(hit, 'v1620:ugg');
+        V14.addSolid(PX - 1.55, PX + 1.55, PZ - 1.5, PZ + 1.5, 'v1620ugg');
+        try {
+          V14.makeCrowd({ x: PX - 0.55, z: PZ - 1.75, name: '성수지안', yaw: Math.PI * 0.35, shirt: 0xd9b98a, pants: 0x6b4a33, skin: 0xf2cfae, hair: 0x2b211d, bag: false });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v1620-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v1620-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#fdf6e9,#f3e2c7);border:1px solid rgba(122,86,54,.24)}',
+    '.v1620-hero b{display:block;font-size:13px;color:#5a3f28}',
+    '.v1620-hero small{display:block;font-size:10.5px;color:#8a6a48;margin-top:3px;line-height:1.5}',
+    '.v1620-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v1620-grid{grid-template-columns:1fr}}',
+    '.v1620-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffdf8;border:1px solid rgba(122,86,54,.26);text-align:left}',
+    '.v1620-b b{font-size:12.5px;color:#3f2c1c;line-height:1.3}',
+    '.v1620-b small{font-size:10.5px;color:#9a7a58;line-height:1.35}',
+    '.v1620-b.done{background:#fbf0dd;border-color:rgba(122,86,54,.5)}',
+    '.v1620-out{display:none;border-radius:13px;padding:9px 11px;background:#fffaef;border:1px solid rgba(167,116,58,.45);font-size:12px;line-height:1.55;color:#5c4028}',
+    '.v1620-out b{display:block;font-size:14px;color:#2f1f12;margin-bottom:2px}',
+    '.v1620-out small{display:block;color:#8a6a48;font-size:10.5px}',
+    '.v1620-tip{font-size:10.5px;color:#9a8a72;line-height:1.5}',
+    '.v1620-stamp{font-size:11px;color:#7a5636;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1620css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1620css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1620Ugg', '🥾 성수 UGG 홀리데이 쇼룸', '雪地靴快闪 · 연무장7길 16 · 2026.11.05–12.30');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1620-wrap">' +
+      '<div class="v1620-hero"><b>' + (live() ? '오늘 열려 있어요 · 营业中' : '팝업 기간이 지났어요 · 已结束') + '</b>' +
+      '<small>서울 성동구 연무장7길 16 · 2026.11.05–12.30 · 매일 11:00–20:30 · 입장 무료<br>' +
+      '타스만·타즈 등 겨울 슈즈 라인 · 11/6부터 신발 구매 시 홀리데이 슈참 1인 1개(선착순·소진 시 종료)<br>' +
+      '표현 7개는 12월 1일 《咬文嚼字》 2026 10대 유행어 + 겨울 패션 + 中新网 花钱买陪伴이에요</small></div>' +
+      '<div class="v1620-stamp">🥾 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '쇼룸 특전 완료 ✅' : '5개 모으면 특전 +10G') + '</div>' +
+      '<div class="v1620-out" id="v1620Out"></div>' +
+      '<div class="v1620-grid">' + MENU.map((it) =>
+        '<button class="v1620-b' + (s.got[it.id] ? ' done' : '') + '" data-v1620="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1620-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 스탬프 5개에 특전 +10G.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1620Out');
+    body.querySelectorAll('[data-v1620]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v1620'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#8a6a48">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#7a5636">+' + r.gold + ' G' + (r.bonus ? ' (쇼룸 특전 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수지안' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🥾 雪地靴快闪', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1620-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1620]').forEach((bb) => {
+            const id = bb.getAttribute('data-v1620');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1620-stamp');
+        if (stamp) stamp.textContent = '🥾 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '쇼룸 특전 완료 ✅' : '5개 모으면 특전 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1620:ugg'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 3400);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2500);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, live: live(), date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open;
+  M.menu = MENU;
+  M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1620UGG-END-->
+
 <script id="v1619wear">
 /* ===================== v16.19 · 👘 착용 전수 보장 =====================
    제보: "아니 망토랑 또 착용이 안되네.. 갤럭시 아이폰 다 고쳐ㅠ"
@@ -58668,7 +59155,7 @@ window.G14 = (function () {
    ================================================================== */
 (function () {
   'use strict';
-  var BUILD = '16.19';
+  var BUILD = '16.20';
   var doc = document;
   var V15 = window.V15;
   if (!V15) return;
