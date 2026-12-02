@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-03-v16.23-baoci" />
+<meta name="app-build" content="2026-12-03-v16.24-hair" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6046,594 +6046,370 @@ Level.load();
    · 눈(y≈±0.06)·눈썹(0.082)·입(-0.075)은 어떤 스타일에서도 가리지 않는다.
    · 결과물은 재질 2개(본체·광택)의 메시 2개뿐이라 모바일에서도 가볍다.
    ========================================================================== */
+/* ==========================================================================
+   v16.24 HAIR — 매끈한 일체형 볼륨 (동물의숲 / 제페토 / 로블록스 스타일)
+   ----------------------------------------------------------------------------
+   · 얇은 갈래(스트랜드)를 전부 버렸다. 두개골을 감싸 흐르는 "하나의 연속 곡면"
+     (cap)과, 그 끝단에서 이어져 어깨로 흘러내리는 "도톰한 한 덩어리"(curtain)
+     만으로 머리를 만든다. 표면은 위상(phi)·높이(th) 두 방향으로 매끄럽게 이어져
+     갈래 사이 틈이나 골이 생기지 않는다.
+   · curtain 은 두께를 가진 닫힌 덩어리라 옆에서 봐도 종이장이 아니라 볼륨으로
+     보이고, 끝은 가늘어져 자연스럽게 마감된다.
+   · 법선은 이웃 점의 접선 외적으로 만들어 이음매·각진 면이 없다.
+   · 얼굴(눈 y≈0 · 눈썹 0.082 · 입 -0.075)은 어떤 스타일에서도 침범하지 않는다.
+   · 색은 옷장 헤어 색(mat.color)을 그대로 쓴다.
+   ========================================================================== */
 const HAIRV16 = (function () {
-  const A = 0.1739, B = 0.2017, C = 0.1813;      /* 두개골 반지름 (x·y·z) */
-  const TAU = Math.PI * 2;
-  const D2R = Math.PI / 180;
+  const A = 0.1739, B = 0.2017, C = 0.1813;   /* 두개골 반지름 */
+  const PI = Math.PI, TAU = PI * 2;
   const clamp01 = (u) => (u < 0 ? 0 : u > 1 ? 1 : u);
-  const smooth = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
-  const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const sm = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const V = (x, y, z) => ({ x, y, z });
 
-  function surfaceZ(x, y, k) {
-    const r = 1 - (x / (A * k)) ** 2 - (y / (B * k)) ** 2;
-    return C * k * Math.sqrt(Math.max(0.0008, r));
+  /* 두개골 곡면 위의 점 + 바깥 법선 방향으로 h 만큼 띄운 점 */
+  function point(phi, th, h) {
+    const st = Math.sin(th);
+    const x = A * st * Math.sin(phi);
+    const y = B * Math.cos(th);
+    const z = C * st * Math.cos(phi);
+    if (!h) return V(x, y, z);
+    let nx = x / (A * A), ny = y / (B * B), nz = z / (C * C);
+    const l = Math.hypot(nx, ny, nz) || 1;
+    return V(x + (nx / l) * h, y + (ny / l) * h, z + (nz / l) * h);
   }
-  /* 이마 위의 점 (k: 두개골 대비 배율, dz: 앞으로 더 띄우기) */
-  function F(x, y, k, dz) { return v3(x, y, surfaceZ(x, y, k || 1.03) + (dz || 0)); }
-  /* 구면 좌표 위의 점 (phi 0=정면 / theta 0=정수리) */
-  function S(phi, th, k) {
-    return v3(A * k * Math.sin(th) * Math.sin(phi),
-              B * k * Math.cos(th),
-              C * k * Math.sin(th) * Math.cos(phi));
+  /* 제어점([[v, 값]...]) 사이를 부드럽게 잇는 프로파일 */
+  function profAt(pts, v) {
+    const n = pts.length;
+    if (n === 1) return pts[0][1];
+    if (v <= pts[0][0]) return pts[0][1];
+    if (v >= pts[n - 1][0]) return pts[n - 1][1];
+    let i = 0;
+    while (i < n - 2 && v > pts[i + 1][0]) i++;
+    const x0 = pts[i][0], x1 = pts[i + 1][0];
+    const y0 = pts[i][1], y1 = pts[i + 1][1];
+    const t = (v - x0) / Math.max(1e-6, x1 - x0);
+    const xm = i > 0 ? pts[i - 1][0] : x0 - (x1 - x0);
+    const ym = i > 0 ? pts[i - 1][1] : y0;
+    const xp = i < n - 2 ? pts[i + 2][0] : x1 + (x1 - x0);
+    const yp = i < n - 2 ? pts[i + 2][1] : y1;
+    const dx = x1 - x0;
+    const m0 = ((y1 - ym) / Math.max(1e-6, x1 - xm)) * dx;
+    const m1 = ((yp - y0) / Math.max(1e-6, xp - x0)) * dx;
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0
+         + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1;
   }
-  function enrm(p) {
-    const n = v3(p.x / (A * A), p.y / (B * B), p.z / (C * C));
-    return n.lengthSq() > 1e-9 ? n.normalize() : v3(0, 1, 0);
-  }
-  /* 아래로 떨어지는 부분에서 두께 방향이 눕지 않게 y 성분을 줄인 법선 */
-  function hnrm(p) {
-    const n = v3(p.x / (A * A), (p.y / (B * B)) * 0.30, p.z / (C * C));
-    return n.lengthSq() > 1e-9 ? n.normalize() : v3(0, 1, 0);
-  }
+  const angDiff = (a, b) => {
+    let d = (a - b) % TAU;
+    if (d > PI) d -= TAU;
+    if (d < -PI) d += TAU;
+    return d;
+  };
 
-  /* ------------------------------------------------------------------ 조형기 */
-  function makeBuilder(mats) {
-    const parts = mats.map(() => ({ pos: [], nor: [], idx: [], n: 0 }));
+  /* ---------------------------------------------------------------- 지오메트리 */
+  function Geo() { this.pos = []; this.nor = []; this.idx = []; }
 
-    function vert(part, p, n) {
-      part.pos.push(p.x, p.y, p.z);
-      part.nor.push(n.x, n.y, n.z);
-      return part.n++;
-    }
-
-    /* 납작한 타원 단면의 갈래 — 뿌리는 뾰족하고 중간이 넓고 끝은 부드럽게 */
-    function strand(raw, o) {
-      o = o || {};
-      const part = parts[o.mat || 0];
-      const pts = raw.map((p) => (p && p.isVector3 ? p.clone() : v3(p[0], p[1], p[2])));
-      if (pts.length < 2) return;
-      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom',
-        o.tension === undefined ? 0.5 : o.tension);
-      const len = Math.max(0.04, curve.getLength());
-      const seg = o.seg || Math.max(6, Math.min(26, Math.round(len / 0.020)));
-      const sides = o.sides || 6;
-      const wM = o.w === undefined ? 0.024 : o.w;
-      const tM = o.th === undefined ? 0.007 : o.th;
-      const wR = o.wRoot === undefined ? 0.14 : o.wRoot;
-      const wT = o.wTip === undefined ? 0.10 : o.wTip;
-      const tR = o.tRoot === undefined ? 0.4 : o.tRoot;
-      const tT = o.tTip === undefined ? 0.14 : o.tTip;
-      const peak = o.peak === undefined ? 0.38 : o.peak;
-      const hold = o.hold === undefined ? 0.42 : o.hold;
-      const nh = o.nh || enrm;
-      const T = new THREE.Vector3(), N = new THREE.Vector3(), W = new THREE.Vector3();
-      let prev = null, firstRing = null, firstP = null, firstT = null;
-      for (let i = 0; i <= seg; i++) {
-        const u = i / seg;
-        const p = curve.getPoint(u);
-        T.copy(curve.getTangent(u));
-        if (!isFinite(T.x) || T.lengthSq() < 1e-9) T.set(0, -1, 0);
-        T.normalize();
-        const hint = (typeof nh === 'function' ? nh(p, u) : nh).clone();
-        N.copy(hint).addScaledVector(T, -hint.dot(T));
-        if (N.lengthSq() < 1e-8) {
-          N.set(0, 1, 0).addScaledVector(T, -T.y);
-          if (N.lengthSq() < 1e-8) N.set(1, 0, 0).addScaledVector(T, -T.x);
-        }
-        N.normalize();
-        W.crossVectors(T, N).normalize();
-        const wIn = smooth(u / peak);
-        const wOut = smooth((u - hold) / (1 - hold));
-        const w = wM * (wR + (1 - wR) * wIn) * (1 - (1 - wT) * wOut);
-        const th = tM * (tR + (1 - tR) * wIn) * (1 - (1 - tT) * wOut);
-        const ring = [];
-        for (let k = 0; k < sides; k++) {
-          const ang = (k / sides) * TAU + (o.roll || 0);
-          const ca = Math.cos(ang), sa = Math.sin(ang);
-          const px = p.x + W.x * ca * w + N.x * sa * th;
-          const py = p.y + W.y * ca * w + N.y * sa * th;
-          const pz = p.z + W.z * ca * w + N.z * sa * th;
-          const nx = W.x * (ca / Math.max(1e-4, w)) + N.x * (sa / Math.max(1e-4, th));
-          const ny = W.y * (ca / Math.max(1e-4, w)) + N.y * (sa / Math.max(1e-4, th));
-          const nz = W.z * (ca / Math.max(1e-4, w)) + N.z * (sa / Math.max(1e-4, th));
-          const nl = Math.hypot(nx, ny, nz) || 1;
-          ring.push(vert(part, v3(px, py, pz), v3(nx / nl, ny / nl, nz / nl)));
-        }
-        if (prev) {
-          for (let k = 0; k < sides; k++) {
-            const k2 = (k + 1) % sides;
-            part.idx.push(prev[k], ring[k], ring[k2]);
-            part.idx.push(prev[k], ring[k2], prev[k2]);
-          }
-        } else { firstRing = ring; firstP = p.clone(); firstT = T.clone(); }
-        prev = ring;
-      }
-      if (firstRing) {
-        const c0 = vert(part, firstP.clone().addScaledVector(firstT, -0.004), firstT.clone().negate());
-        for (let k = 0; k < sides; k++) part.idx.push(firstRing[k], c0, firstRing[(k + 1) % sides]);
-      }
-      const tl = vert(part, curve.getPoint(1).addScaledVector(T, 0.002), T);
-      for (let k = 0; k < sides; k++) part.idx.push(prev[k], prev[(k + 1) % sides], tl);
-    }
-
-    /* 두상 셸 — phi(방위)마다 경계 theta 로 헤어라인을 만든다 */
-    function shell(o) {
-      const part = parts[o.mat || 0];
-      const cols = o.cols || 60, rows = o.rows || 16;
-      const k0 = o.k0 === undefined ? 1.045 : o.k0;
-      const k1 = o.k1 === undefined ? 1.012 : o.k1;
-      const tmax = o.tmax;
-      const grid = [];
-      for (let i = 1; i <= rows; i++) {
-        const v = i / rows;
-        const row = [];
-        for (let j = 0; j <= cols; j++) {
-          const phi = -Math.PI + (j / cols) * TAU;
-          const th = v * tmax(phi);
-          const k = k0 + (k1 - k0) * Math.pow(v, 1.3);
-          const p = S(phi, th, k);
-          row.push(vert(part, p, enrm(p)));
-        }
-        grid.push(row);
-      }
-      for (let i = 1; i < grid.length; i++) {
-        for (let j = 0; j < cols; j++) {
-          part.idx.push(grid[i - 1][j], grid[i][j], grid[i][j + 1]);
-          part.idx.push(grid[i - 1][j], grid[i][j + 1], grid[i - 1][j + 1]);
-        }
-      }
-      const top = vert(part, v3(0, B * k0, 0), v3(0, 1, 0));
-      for (let j = 0; j < cols; j++) part.idx.push(top, grid[0][j], grid[0][j + 1]);
-    }
-
-    /* 자유 곡면 격자 — fn(u,v) 가 점을 돌려준다 (뱅 시트) */
-    function sheet(rows, cols, fn, o) {
-      o = o || {};
-      const part = parts[o.mat || 0];
-      const g = [];
-      for (let i = 0; i <= rows; i++) {
-        const row = [];
-        for (let j = 0; j <= cols; j++) {
-          const p = fn(j / cols, i / rows);
-          row.push(vert(part, p, enrm(p)));
-        }
-        g.push(row);
-      }
-      for (let i = 0; i < rows; i++) {
-        for (let j = 0; j < cols; j++) {
-          part.idx.push(g[i][j], g[i + 1][j], g[i + 1][j + 1]);
-          part.idx.push(g[i][j], g[i + 1][j + 1], g[i][j + 1]);
-        }
-      }
-    }
-
-    function finish(parent) {
-      const out = [];
-      parts.forEach((part, i) => {
-        if (!part.n || !part.idx.length) return;
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(part.pos, 3));
-        geo.setAttribute('normal', new THREE.Float32BufferAttribute(part.nor, 3));
-        geo.setIndex(part.idx);
-        geo.computeBoundingSphere();
-        const m = new THREE.Mesh(geo, mats[i]);
-        m.castShadow = true;
-        m.userData.hairV16 = true;
-        parent.add(m);
-        out.push(m);
-      });
-      return out;
-    }
-
-    return { strand, shell, sheet, finish };
-  }
-
-  /* ------------------------------------------------------------- 공통 조각들 */
-  /* 얇은 두상 셸 — 갈래 아래에서 비치는 피부를 막는 바탕 */
-  function scalp(b, o) {
+  /* (u,v) 격자 곡면. wrap 이면 u 방향이 이어져 이음매가 없다 */
+  Geo.prototype.grid = function (rows, cols, fn, o) {
     o = o || {};
-    const front = o.front === undefined ? 0.94 : o.front;
-    const side = o.side === undefined ? 1.99 : o.side;
-    const back = o.back === undefined ? 2.52 : o.back;
-    b.shell({
-      k0: o.k0 === undefined ? 1.040 : o.k0,
-      k1: o.k1 === undefined ? 1.012 : o.k1,
-      rows: o.rows || 16, cols: 62,
-      tmax: (phi) => {
-        const t = Math.abs(phi) / (Math.PI / 2);
-        const base = t <= 1 ? front + (side - front) * smooth(t)
-                            : side + (back - side) * smooth(t - 1);
-        return base * (1 + 0.018 * Math.sin(phi * 6.0) + 0.010 * Math.sin(phi * 13.0));
-      },
-    });
-  }
-
-  /* 정수리에서 두상을 타고 흘러내리는 결 */
-  function flow(b, phi, o) {
-    o = o || {};
-    const sp = Math.sin(phi), cp = Math.cos(phi);
-    const kTop = o.kTop === undefined ? 1.030 : o.kTop;
-    const kMid = o.kMid === undefined ? 1.048 : o.kMid;
-    const endY = o.endY === undefined ? -0.205 : o.endY;
-    const pts = [
-      v3(0, B * 0.95, 0),
-      S(phi * 0.55, o.top === undefined ? 0.66 : o.top, kTop),
-      S(phi * 0.93, 1.16, kMid),
-      S(phi, 1.42, kMid),
-      S(phi, 1.70, kMid * 0.998),
-      S(phi, 1.93, kMid * 0.99),
-    ];
-    const base = pts[5];
-    const out = o.out === undefined ? 0.008 : o.out;
-    const curl = o.curl === undefined ? 0 : o.curl;
-    const midY = (base.y + endY) * 0.5;
-    pts.push(v3(base.x + sp * out * 0.7, midY, base.z + cp * out * 0.7));
-    pts.push(v3(base.x + sp * (out + curl), endY, base.z + cp * out * 1.3));
-    b.strand(pts, {
-      w: o.w || 0.038, th: o.th || 0.017,
-      wRoot: o.wRoot === undefined ? 0.16 : o.wRoot,
-      wTip: o.wTip === undefined ? 0.42 : o.wTip,
-      peak: o.peak === undefined ? 0.42 : o.peak,
-      nh: hnrm, tension: 0.45,
-    });
-  }
-
-  /* 뒤통수·목덜미 바탕판 — 갈래 사이로 살이 비치지 않게 넓게 깔아준다 */
-  function backCover(b, o) {
-    o = o || {};
-    const n = o.n || 4;
-    const spread = o.spread === undefined ? 0.100 : o.spread;
-    const z = o.z === undefined ? -0.152 : o.z;
-    const endY = o.endY === undefined ? -0.200 : o.endY;
-    for (let i = 0; i < n; i++) {
-      const f = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
-      const x = f * spread;
-      b.strand([
-        v3(x * 0.45, o.rootY === undefined ? 0.060 : o.rootY, z * 0.55),
-        v3(x * 0.85, -0.040, z * 0.94),
-        v3(x, -0.130, z),
-        v3(x * 0.95, endY + 0.030, z * 0.92),
-        v3(x * 0.84, endY, z * 0.66),
-      ], {
-        w: o.w === undefined ? 0.078 : o.w,
-        th: o.th === undefined ? 0.024 : o.th,
-        wRoot: 0.7, wTip: 0.55, hold: 0.55, nh: hnrm,
-      });
+    const wrap = !!o.wrap;
+    const nCols = wrap ? cols : cols + 1;
+    const P = [];
+    for (let i = 0; i <= rows; i++) {
+      const row = [];
+      for (let j = 0; j < nCols; j++) row.push(fn(j / cols, i / rows));
+      P.push(row);
     }
-  }
+    const N = [];
+    for (let i = 0; i <= rows; i++) {
+      const row = [];
+      for (let j = 0; j < nCols; j++) {
+        const jm = wrap ? (j - 1 + nCols) % nCols : Math.max(0, j - 1);
+        const jp = wrap ? (j + 1) % nCols : Math.min(nCols - 1, j + 1);
+        const im = Math.max(0, i - 1), ip = Math.min(rows, i + 1);
+        const a = P[i][jp], b = P[i][jm], c = P[ip][j], d = P[im][j];
+        const ux = a.x - b.x, uy = a.y - b.y, uz = a.z - b.z;
+        const vx = c.x - d.x, vy = c.y - d.y, vz = c.z - d.z;
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const l = Math.hypot(nx, ny, nz);
+        if (l < 1e-12) {
+          nx = P[i][j].x; ny = P[i][j].y; nz = P[i][j].z;
+          const l2 = Math.hypot(nx, ny, nz) || 1;
+          nx /= l2; ny /= l2; nz /= l2;
+        } else { nx /= l; ny /= l; nz /= l; }
+        row.push(V(nx, ny, nz));
+      }
+      N.push(row);
+    }
+    const base = this.pos.length / 3;
+    for (let i = 0; i <= rows; i++) {
+      for (let j = 0; j < nCols; j++) {
+        this.pos.push(P[i][j].x, P[i][j].y, P[i][j].z);
+        this.nor.push(N[i][j].x, N[i][j].y, N[i][j].z);
+      }
+    }
+    /* 삼각형 감기 방향을 법선과 맞춘다 */
+    let flip = false;
+    {
+      const p0 = P[0][0], p1 = P[1] ? P[1][0] : P[0][1], p2 = P[0][1];
+      const ax = p1.x - p0.x, ay = p1.y - p0.y, az = p1.z - p0.z;
+      const bx = p2.x - p0.x, by = p2.y - p0.y, bz = p2.z - p0.z;
+      const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+      const n0 = N[0][0];
+      flip = (cx * n0.x + cy * n0.y + cz * n0.z) < 0;
+    }
+    const nC = wrap ? nCols : nCols - 1;
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < nC; j++) {
+        const j2 = (j + 1) % nCols;
+        const a = base + i * nCols + j;
+        const b = base + i * nCols + j2;
+        const c = base + (i + 1) * nCols + j;
+        const d = base + (i + 1) * nCols + j2;
+        if (flip) { this.idx.push(a, c, b, b, c, d); }
+        else { this.idx.push(a, b, c, b, d, c); }
+      }
+    }
+    return { P, N, base, nCols };
+  };
 
-  /* 뱅 시트 — 이마 곡면을 따라 붙는 얇은 판. 아래 끝선이 뱅의 윤곽 */
-  function fringeSheet(b, o) {
-    o = o || {};
-    const half = o.half === undefined ? 0.120 : o.half;
-    const xa = o.x0 === undefined ? -1 : o.x0;
-    const xb = o.x1 === undefined ? 1 : o.x1;
-    const topY = o.topY === undefined ? 0.178 : o.topY;
-    const botY = o.botY === undefined ? 0.096 : o.botY;
-    const drop = o.drop === undefined ? 0.020 : o.drop;
-    const bulge = o.bulge === undefined ? 0.024 : o.bulge;
-    const wob = o.wob === undefined ? 0.0022 : o.wob;
-    const pt = (u, v) => {
-      const w = xa + (xb - xa) * u;
-      const x = w * half;
-      const edge = Math.abs(w);
-      const yt = topY - (o.topDrop === undefined ? 0.050 : o.topDrop) * Math.pow(edge, 1.5);
-      const yb = botY - drop * Math.pow(edge, 1.7) + wob * Math.sin(w * 9.0);
-      const y = yt - v * (yt - yb);
-      const k = 1.020 + bulge * v + 0.004 * (1 - edge);
-      return F(x, y, k, 0.0015);
+  /* 격자의 첫 줄을 정점 하나로 닫는 뚜껑 */
+  Geo.prototype.fan = function (apex, base, nCols, cw) {
+    const ai = this.pos.length / 3;
+    this.pos.push(apex.x, apex.y, apex.z);
+    this.nor.push(0, 1, 0);
+    for (let j = 0; j < nCols; j++) {
+      const a = base + j, b = base + ((j + 1) % nCols);
+      if (cw) this.idx.push(ai, b, a); else this.idx.push(ai, a, b);
+    }
+  };
+
+  Geo.prototype.mesh = function (mat) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
+    geo.setIndex(this.idx);
+    geo.computeBoundingSphere();
+    return new THREE.Mesh(geo, mat);
+  };
+
+  /* ------------------------------------------------------------- 공통 조형 */
+  /* 헤어라인 — 정면(front)에서 관자놀이·옆(side)·뒤(back)로 자연스럽게 내려간다 */
+  function edgeFn(o) {
+    const fz = o.fz === undefined ? 0.72 : o.fz;
+    const sz = o.sz === undefined ? 1.40 : o.sz;
+    const backL = o.backL === undefined ? o.back : o.backL;
+    const backR = o.backR === undefined ? o.back : o.backR;
+    const sideL = o.sideL === undefined ? o.side : o.sideL;
+    const sideR = o.sideR === undefined ? o.side : o.sideR;
+    return function (phi) {
+      const t = Math.abs(phi);
+      const side = phi < 0 ? sideL : sideR;
+      const back = phi < 0 ? backL : backR;
+      let th;
+      if (t <= fz) th = o.front;
+      else if (t <= sz) th = lerp(o.front, side, sm((t - fz) / (sz - fz)));
+      else th = lerp(side, back, sm((t - sz) / (PI - sz)));
+      if (o.partDip) {
+        const d = angDiff(phi, o.part === undefined ? 0 : o.part);
+        th += o.partDip * Math.exp(-(d / (o.partDipW || 0.16)) * (d / (o.partDipW || 0.16)));
+      }
+      return th;
     };
-    b.sheet(o.rows || 5, o.cols || 26, pt);
   }
 
-  /* 뱅 위에 얹는 잔갈래 — 시스루 결 */
-  function fringeStrands(b, o) {
-    o = o || {};
-    const n = o.n || 9, half = o.half === undefined ? 0.130 : o.half;
-    for (let i = 0; i < n; i++) {
-      const f = (i / (n - 1)) * 2 - 1;
-      const wob = (((i * 7) % 5) - 2) * 0.0022;
-      const x0 = f * half * 0.42;
-      const x1 = f * half * 0.98 + wob;
-      const tipY = (o.tipY === undefined ? 0.090 : o.tipY)
-        - Math.abs(f) ** 2 * (o.drop === undefined ? 0.010 : o.drop) + wob;
-      b.strand([
-        F(x0, 0.176, 1.020, 0.001),
-        F(x0 * 1.5 + f * 0.010, 0.150, 1.028, 0.004),
-        F(x1 * 0.94, 0.122, 1.038, 0.007),
-        F(x1, tipY, 1.046, 0.009),
-      ], { w: o.w || 0.0125, th: 0.0030, wRoot: 0.4, wTip: 0.35, nh: enrm, hold: 0.66 });
-    }
+  /* 두상을 감싸는 일체형 볼륨 (모든 스타일의 기본) */
+  function cap(g, o) {
+    const rows = o.rows || 34, cols = o.cols || 104;
+    const edge = edgeFn(o);
+    const prof = o.prof;
+    const lobe = o.lobe || 0, lobeN = o.lobeN || 4, lobeP = o.lobeP || 0;
+    const part = o.part, partD = o.partDepth || 0, partW = o.partW || 0.10;
+    const fn = (u, v) => {
+      const phi = -PI + u * TAU;
+      const thE = edge(phi);
+      const th = thE * (0.045 + 0.955 * v);
+      let h = profAt(prof, v);
+      if (lobe) h += lobe * Math.pow(Math.sin(PI * v), 1.25) * Math.cos(lobeN * phi + lobeP);
+      if (part !== undefined && partD) {
+        const d = angDiff(phi, part);
+        h -= partD * Math.exp(-(d / partW) * (d / partW)) * sm((v - 0.04) / 0.18);
+      }
+      return point(phi, th, h);
+    };
+    const res = g.grid(rows, cols, fn, { wrap: true });
+    g.fan(V(0, B + profAt(prof, 0), 0), res.base, res.nCols, false);
+    return res;
   }
 
-  /* 커튼 뱅 — 가운데를 갈라 양옆으로 흐르는 결 */
-  function curtainBangs(b, o) {
-    o = o || {};
-    const gap = o.part === undefined ? 0.17 : o.part;
-    fringeSheet(b, { x0: -1, x1: -gap, botY: 0.098, drop: 0.026, half: 0.140, cols: 16, topDrop: 0.040 });
-    fringeSheet(b, { x0: gap, x1: 1, botY: 0.098, drop: 0.026, half: 0.140, cols: 16, topDrop: 0.040 });
-    [-1, 1].forEach((s) => {
-      b.strand([
-        F(0.010 * s, 0.178, 1.020, 0.0),
-        F(0.056 * s, 0.158, 1.026, 0.004),
-        F(0.104 * s, 0.126, 1.034, 0.008),
-        F(0.140 * s, 0.070, 1.042, 0.010),
-      ], { w: 0.026, th: 0.0044, wRoot: 0.20, wTip: 0.22, nh: enrm, hold: 0.6 });
-      b.strand([
-        F(0.030 * s, 0.176, 1.024, 0.004),
-        F(0.076 * s, 0.150, 1.032, 0.008),
-        F(0.118 * s, 0.114, 1.040, 0.011),
-        F(0.142 * s, 0.074, 1.046, 0.010),
-      ], { w: 0.0125, th: 0.0028, wRoot: 0.4, wTip: 0.14, nh: enrm, hold: 0.6 });
-    });
+  /* 어깨·등으로 흘러내리는 도톰한 덩어리.
+     cap 의 끝단(같은 링)에서 시작해 두께가 자라났다가 끝에서 다시 가늘어진다.
+     단면이 닫힌 렌즈 모양이라 옆에서 봐도 종이장이 아니라 볼륨이다. */
+  function curtain(g, o) {
+    const rows = o.rows || 40, cols = o.cols || 104;
+    const pA = o.pA, pB = o.pB;
+    const edge = o.edge;
+    const hEdge = o.hEdge === undefined ? 0.004 : o.hEdge;
+    const path = o.path;                 /* [[v, dy, dr], ...] */
+    const yP = path.map((p) => [p[0], p[1]]);
+    const rP = path.map((p) => [p[0], p[2]]);
+    const thick = o.thick === undefined ? 0.034 : o.thick;
+    const wave = o.wave || 0, waveN = o.waveN || 1, waveP = o.waveP || 0;
+    const lenFn = o.lenFn || (() => 1);
+    const rWide = o.rWide || 0;
+    /* 단면: u 0~0.5 바깥 호, 0.5~1 안쪽 호 */
+    const fn = (u, v) => {
+      const outer = u < 0.5;
+      const t = outer ? u / 0.5 : (1 - u) / 0.5;   /* 0(끝) ~ 1(가운데) */
+      const phi = outer ? lerp(pA, pB, t) : lerp(pB, pA, t);
+      const thE = edge(phi);
+      const e = point(phi, thE, hEdge);
+      const rE = Math.hypot(e.x, e.z) || 1e-4;
+      const dx = e.x / rE, dz = e.z / rE;
+      const lf = lenFn(phi);
+      let dr = profAt(rP, v);
+      if (rWide) dr += rWide * Math.pow(Math.sin(PI * clamp01((phi - PI / 2) / PI)), 2);
+      if (wave) dr += wave * Math.sin(v * PI * waveN + waveP) * sm(v / 0.3);
+      let r = rE + dr;
+      if (o.rMin) r += Math.max(0, o.rMin - rE) * sm(v / 0.10);
+      /* 두께: 시작(0)과 끝(1)에서 0 → cap·끝단과 매끄럽게 이어진다 */
+      const tv = thick * sm(v / 0.10) * (1 - sm((v - 0.955) / 0.045));
+      if (!outer) r -= tv * Math.pow(Math.sin(PI * t), 0.6);
+      const y = e.y + profAt(yP, v) * lf;
+      return V(dx * r, y, dz * r);
+    };
+    return g.grid(rows, cols, fn);
   }
 
-  /* 얼굴 옆 잔머리 */
-  function faceFrame(b, s, o) {
-    o = o || {};
-    const endY = o.endY === undefined ? -0.160 : o.endY;
-    b.strand([
-      v3(0.132 * s, 0.096, 0.058),
-      v3(0.158 * s, 0.028, 0.040),
-      v3(0.168 * s, -0.046, 0.032),
-      v3(0.166 * s, -0.118, 0.032),
-      v3(0.154 * s, endY, 0.044),
-      v3(0.142 * s, endY - 0.020, 0.056),
-    ], { w: o.w || 0.014, th: o.th || 0.0055, wRoot: 0.5, wTip: 0.28, nh: v3(s, 0, 0.18), hold: 0.8 });
+  /* 둥근 덩어리(번·묶음) */
+  function blob(g, o) {
+    const w = o.w || 0.060, hgt = o.h || 0.058, dep = o.d || 0.056;
+    const seg = o.seg || 24, ring = o.ring || 16;
+    const cx = o.x || 0, cy = o.y || 0, cz = o.z || 0;
+    const fn = (u, v) => {
+      const phi = u * TAU;
+      const th = v * PI;
+      return V(cx + w * Math.sin(th) * Math.sin(phi),
+               cy + hgt * Math.cos(th),
+               cz + dep * Math.sin(th) * Math.cos(phi));
+    };
+    return g.grid(ring, seg, fn, { wrap: true });
   }
 
-  /* 관자놀이 잔결 — 뱅과 옆머리 사이를 잇는다 */
-  function templeLock(b, s, o) {
-    o = o || {};
-    b.strand([
-      F(0.100 * s, 0.160, 1.024, 0.002),
-      v3(0.134 * s, 0.112, 0.080),
-      v3(0.152 * s, 0.058, 0.060),
-      v3(0.162 * s, -0.004, 0.046),
-      v3(0.166 * s, -0.074, 0.038),
-      v3(0.158 * s, -0.142, 0.042),
-      v3(0.146 * s, o.endY === undefined ? -0.182 : o.endY, 0.052),
-    ], { w: 0.040, th: 0.016, wRoot: 0.5, wTip: 0.28, nh: enrm, hold: 0.8 });
-  }
-
+  /* ------------------------------------------------------------------ 스타일 */
   const STYLES = {};
 
-  /* ✂️ short — 태슬컷 단발 */
-  STYLES.short = (b, head) => {
+  /* ✂️ short — 턱선까지 매끈하게 감싸는 C컬 보브 + 가지런한 앞머리 */
+  STYLES.short = (g, head) => {
     head.userData.hideEars = true;
-    scalp(b, { front: 0.96, side: 1.99, back: 2.54 });
-    fringeSheet(b, { botY: 0.093, drop: 0.016, half: 0.130, cols: 30 });
-    fringeStrands(b, { n: 7, tipY: 0.090, drop: 0.008, w: 0.0125 });
-    [-1, 1].forEach((s) => templeLock(b, s, { endY: -0.180 }));
-    [58, 71, 84, 97, 111, 127, 145, 165, 180].forEach((deg) => {
-      [1, -1].forEach((s) => {
-        if (deg === 180 && s === -1) return;
-        flow(b, deg * D2R * s, {
-          endY: -0.184,
-          w: 0.040, th: 0.017, wTip: 0.40,
-          out: deg > 130 ? 0.010 : 0.002,
-          curl: deg < 105 ? -0.014 : -0.006,
-        });
-      });
-    });
-    backCover(b, { n: 4, endY: -0.198, z: -0.144, w: 0.086, th: 0.026, spread: 0.100 });
-    backCover(b, { n: 3, endY: -0.196, z: -0.100, w: 0.080, th: 0.016, spread: 0.060, rootY: -0.020 });
-    faceFrame(b, 1, { endY: -0.130, w: 0.013 });
-    faceFrame(b, -1, { endY: -0.130, w: 0.013 });
+    const eo = { front: 0.98, side: 2.42, back: 2.52, fz: 0.74, sz: 1.44 };
+    cap(g, Object.assign({}, eo, {
+      prof: [[0, 0.020], [0.26, 0.024], [0.56, 0.024], [0.80, 0.026], [0.93, 0.026], [0.975, 0.024], [1, 0.011]],
+      lobe: 0.0030, lobeN: 4, lobeP: 0.5,
+    }));
   };
 
-  /* ✂️ layer — 허쉬컷 */
-  STYLES.layer = (b, head) => {
+  /* 🌊 long — 자연스러운 가르마 + 어깨·등 뒤로 풍성하게 흐르는 긴 머리 */
+  STYLES.long = (g, head) => {
     head.userData.hideEars = true;
-    scalp(b, { front: 1.00, side: 2.01, back: 2.58 });
-    curtainBangs(b);
-    [46, 64, 82, 100, 120, 142, 166].forEach((deg) => {
-      [1, -1].forEach((s) => {
-        flow(b, deg * D2R * s, {
-          endY: -0.252,
-          w: 0.040, th: 0.018, wTip: 0.40,
-          out: 0.012, curl: 0,
-        });
-      });
-    });
-    backCover(b, { n: 4, endY: -0.268, z: -0.146, w: 0.090, th: 0.026, spread: 0.104 });
-    backCover(b, { n: 3, endY: -0.230, z: -0.104, w: 0.084, th: 0.018, spread: 0.064, rootY: -0.020 });
-    /* 깃털 층 — 턱선·목덜미에서 밖으로 흩어지는 결 */
-    [-1, 1].forEach((s) => {
-      [0.112, 0.132].forEach((px, i) => {
-        b.strand([
-          v3(px * s, 0.020 - i * 0.030, -0.082 - i * 0.012),
-          v3((px + 0.026) * s, -0.110 - i * 0.030, -0.076 - i * 0.012),
-          v3((px + 0.038) * s, -0.200 - i * 0.020, -0.050),
-          v3((px + 0.044) * s, -0.266 + i * 0.012, -0.022),
-        ], { w: 0.030, th: 0.012, wRoot: 0.5, wTip: 0.18, nh: hnrm });
-      });
-      /* 앞쪽 층 — 광대에서 턱으로 */
-      b.strand([
-        v3(0.150 * s, 0.060, 0.030),
-        v3(0.172 * s, -0.040, 0.008),
-        v3(0.174 * s, -0.130, 0.004),
-        v3(0.162 * s, -0.212, 0.020),
-        v3(0.176 * s, -0.256, 0.040),
-      ], { w: 0.024, th: 0.009, wRoot: 0.5, wTip: 0.10, nh: v3(s, 0, 0.2) });
-      faceFrame(b, s, { endY: -0.150, w: 0.012 });
+    const eo = { front: 0.95, side: 2.40, back: 2.46, fz: 0.80, sz: 1.46, part: 0.10, partDip: 0.10, partDipW: 0.26 };
+    const edge = edgeFn(eo);
+    cap(g, Object.assign({}, eo, {
+      prof: [[0, 0.022], [0.28, 0.025], [0.58, 0.022], [0.82, 0.016], [0.93, 0.011], [1, 0.004]],
+      lobe: 0.0030, lobeN: 5, lobeP: 0.5,
+      part: 0.10, partDepth: 0.0048, partW: 0.050,
+    }));
+    curtain(g, {
+      pA: 1.02, pB: TAU - 1.02, cols: 112, rows: 48, hEdge: 0.004,
+      edge,
+      path: [[0, 0, 0], [0.18, -0.060, 0.004], [0.45, -0.150, 0.022], [0.72, -0.262, 0.040], [0.90, -0.358, 0.048], [1, -0.396, 0.030]],
+      thick: 0.036, wave: 0.006, waveN: 1, waveP: 0.6, rWide: 0.012, rMin: 0.152,
+      lenFn: (phi) => lerp(0.80, 1, sm(Math.min(Math.abs(angDiff(phi, PI)), PI) / 2.0)),
     });
   };
 
-  /* 💇 long — 긴 웨이브 */
-  STYLES.long = (b, head) => {
+  /* 🥚 bun — 뒤로 빗어 넘긴 단아한 로우번 */
+  STYLES.bun = (g, head) => {
     head.userData.hideEars = true;
-    scalp(b, { front: 1.00, side: 2.01, back: 2.55 });
-    curtainBangs(b);
-    [34, 46, 58, 72, 88, 104, 122, 142, 162].forEach((deg) => {
-      [1, -1].forEach((s) => {
-        flow(b, deg * D2R * s, {
-          endY: deg < 70 ? -0.186 - (deg % 3) * 0.008 : -0.470,
-          w: 0.044, th: 0.019, wTip: 0.34,
-          out: deg > 110 ? 0.026 : 0.006,
-          curl: deg > 110 ? 0.004 : -0.010,
-        });
-      });
-    });
-    /* 등 뒤 긴 바탕 — 다섯 장을 겹쳐 결을 만든다 */
-    backCover(b, { n: 5, endY: -0.512, z: -0.146, w: 0.098, th: 0.030, spread: 0.118 });
-    backCover(b, { n: 3, endY: -0.300, z: -0.104, w: 0.090, th: 0.020, spread: 0.070, rootY: -0.020 });
-    faceFrame(b, 1, { endY: -0.180, w: 0.012 });
-    faceFrame(b, -1, { endY: -0.180, w: 0.012 });
+    const eo = { front: 0.94, side: 2.10, back: 2.40, fz: 0.80, sz: 1.44 };
+    cap(g, Object.assign({}, eo, {
+      prof: [[0, 0.018], [0.30, 0.021], [0.62, 0.020], [0.86, 0.015], [0.95, 0.010], [1, 0.004]],
+      lobe: 0.0014, lobeN: 5, lobeP: 0.2,
+      part: 0.0, partDepth: 0.0030, partW: 0.055,
+    }));
+    const by = -0.102, bz = -0.168;
+    blob(g, { x: 0, y: by, z: bz, w: 0.062, h: 0.058, d: 0.050, seg: 32, ring: 24 });
+    blob(g, { x: 0.030, y: by + 0.034, z: bz + 0.010, w: 0.034, h: 0.030, d: 0.028, seg: 24, ring: 16 });
   };
 
-  /* 🥚 bun — 로우번 */
-  STYLES.bun = (b, head, mat, extra) => {
+  /* 🪶 layer — 목·쇄골선까지 층이 지는 매끈한 허쉬컷 */
+  STYLES.layer = (g, head) => {
     head.userData.hideEars = true;
-    scalp(b, { front: 0.98, side: 2.24, back: 2.82, k0: 1.028, k1: 1.010 });
-    /* 당겨 묶은 결 — 정면은 헤어라인에서 멈춘다 */
-    const edgeOf = (phi) => {
-      const t = Math.abs(phi) / (Math.PI / 2);
-      return t <= 1 ? 0.98 + (2.00 - 0.98) * smooth(t)
-                    : 2.00 + (2.34 - 2.00) * smooth(t - 1);
-    };
-    [0, 34, -34, 70, -70, 108, -108, 144, -144, 180].forEach((deg) => {
-      const phi = deg * D2R;
-      const te = edgeOf(phi) * 0.97;
-      b.strand([
-        v3(0, B * 0.95, 0),
-        S(phi * 0.55, te * 0.38, 1.024),
-        S(phi * 0.86, te * 0.72, 1.030),
-        S(phi, te, 1.028),
-      ], { w: 0.030, th: 0.009, wRoot: 0.2, wTip: 0.35, nh: hnrm });
+    const eo = { front: 0.95, side: 2.34, back: 2.40, fz: 0.80, sz: 1.46, part: 0.06, partDip: 0.09, partDipW: 0.26 };
+    const edge = edgeFn(eo);
+    cap(g, Object.assign({}, eo, {
+      prof: [[0, 0.022], [0.28, 0.025], [0.58, 0.022], [0.82, 0.017], [0.93, 0.012], [1, 0.004]],
+      lobe: 0.0032, lobeN: 5, lobeP: 0.9,
+      part: 0.06, partDepth: 0.0048, partW: 0.050,
+    }));
+    curtain(g, {
+      pA: 1.00, pB: TAU - 1.00, cols: 108, rows: 38, hEdge: 0.004,
+      edge,
+      path: [[0, 0, 0], [0.20, -0.040, 0.004], [0.52, -0.108, 0.016], [0.80, -0.176, 0.026], [0.95, -0.222, 0.028], [1, -0.238, 0.016]],
+      thick: 0.034, wave: 0.005, waveN: 1, waveP: 1.1, rWide: 0.010, rMin: 0.148,
+      lenFn: (phi) => lerp(0.82, 1, sm(Math.min(Math.abs(angDiff(phi, PI)), PI) / 2.0)),
     });
-    /* 목덜미 바탕 */
-    backCover(b, { n: 3, endY: -0.196, z: -0.140, w: 0.070, th: 0.018, rootY: 0.010 });
-    /* 목덜미·관자 가장자리 잔머리 — 잘린 듯한 경계를 풀어준다 */
-    [118, 138, 158, 180, 206, 226, 246].forEach((deg, i) => {
-      const phi = deg * D2R;
-      const e = 0.98 + (2.24 - 0.98) * smooth(Math.abs(phi) / (Math.PI / 2));
-      const p0 = S(phi, e * 0.98, 1.016);
-      b.strand([
-        v3(p0.x, p0.y + 0.006, p0.z),
-        v3(p0.x * 0.99, p0.y - 0.030, p0.z * 0.99),
-        v3(p0.x * 0.96, p0.y - 0.062 - (i % 2) * 0.010, p0.z * 0.96),
-      ], { w: 0.014, th: 0.005, wRoot: 0.7, wTip: 0.15, nh: hnrm });
-    });
-    /* 잔머리 */
-    [-1, 1].forEach((s) => {
-      b.strand([
-        v3(0.126 * s, 0.104, 0.056),
-        v3(0.154 * s, 0.040, 0.042),
-        v3(0.164 * s, -0.028, 0.032),
-        v3(0.160 * s, -0.086, 0.034),
-        v3(0.152 * s, -0.126, 0.046),
-      ], { w: 0.020, th: 0.008, wRoot: 0.6, wTip: 0.25, nh: v3(s, 0, 0.2) });
-      b.strand([
-        v3(0.136 * s, 0.092, 0.050),
-        v3(0.150 * s, 0.020, 0.046),
-        v3(0.148 * s, -0.036, 0.050),
-      ], { w: 0.010, th: 0.004, wRoot: 0.6, wTip: 0.1, nh: v3(s, 0, 0.4) });
-      b.strand([
-        v3(0.110 * s, 0.132, 0.086),
-        v3(0.130 * s, 0.110, 0.094),
-        v3(0.141 * s, 0.080, 0.092),
-      ], { w: 0.0080, th: 0.0032, wRoot: 0.5, wTip: 0.1, nh: enrm });
-    });
-    /* 똥머리 — 공 모양 + 감긴 결 + 곱창밴드 */
-    const bunY = 0.020, bunZ = -0.188;
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.074, 20, 16), mat);
-    ball.position.set(0, bunY, bunZ);
-    ball.scale.set(1.02, 1.0, 0.92);
-    ball.castShadow = true;
-    head.add(ball);
-    extra.push(ball);
-    for (let i = 0; i < 5; i++) {
-      const a0 = (i / 5) * TAU + 0.4;
-      const r = 0.070;
-      b.strand([
-        v3(Math.sin(a0) * r * 0.92, bunY + 0.030, bunZ - Math.cos(a0) * r * 0.52 - 0.014),
-        v3(Math.sin(a0 + 1.2) * r, bunY + 0.002, bunZ - Math.cos(a0 + 1.2) * r * 0.52 - 0.026),
-        v3(Math.sin(a0 + 2.4) * r * 0.86, bunY - 0.028, bunZ - Math.cos(a0 + 2.4) * r * 0.52 - 0.020),
-      ], { w: 0.0130, th: 0.005, wRoot: 0.7, wTip: 0.18,
-          nh: (p) => v3(p.x, (p.y - bunY) * 0.8, p.z - bunZ) });
+  };
+
+  /* 🌙 side — 6:4 가르마, 한쪽은 귀 뒤로 / 다른 쪽과 뒤는 큰 S 웨이브 */
+  STYLES.side = (g, head) => {
+    head.userData.hideEars = true;
+    const eo = { front: 0.95, sideL: 2.36, sideR: 2.16, back: 2.40, fz: 0.84, sz: 1.46, part: 0.55, partDip: 0.14, partDipW: 0.24 };
+    const edge = edgeFn(eo);
+    cap(g, Object.assign({}, eo, {
+      prof: [[0, 0.022], [0.28, 0.025], [0.58, 0.022], [0.82, 0.017], [0.93, 0.012], [1, 0.004]],
+      lobe: 0.0030, lobeN: 5, lobeP: 0.2,
+      part: 0.55, partDepth: 0.0055, partW: 0.046,
+    }));
+    /* 가르마(오른쪽)에서 왼쪽 이마로 쓸어 넘기는 도톰한 앞머리 — 곡면 좌표로 */
+    {
+      const rows = 18, cols = 56;
+      const fn = (u, v) => {
+        const w = u * 2 - 1;                       /* -1(오른쪽 가르마) ~ 1(왼쪽) */
+        const phi = lerp(0.62, -0.92, u);
+        const thTop = lerp(0.42, 0.52, u);
+        const thBot = lerp(0.90, 1.10, Math.pow(u, 1.25));
+        const th = lerp(thTop, thBot, v);
+        let h = profAt([[0, 0.004], [0.30, 0.009], [0.62, 0.014], [0.86, 0.013], [1, 0.005]], v);
+        h *= 1 - 0.45 * sm((Math.abs(w) - 0.72) / 0.28);
+        return point(phi, th, h);
+      };
+      g.grid(rows, cols, fn);
     }
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.050, 0.013, 10, 22),
-      new THREE.MeshStandardMaterial({ color: 0xd98a94, roughness: .6 }));
-    band.position.set(0, bunY + 0.050, bunZ + 0.010);
-    band.rotation.x = 1.34;
-    band.castShadow = true;
-    head.add(band);
-    extra.push(band);
-  };
-
-  /* 🌊 side — 사이드 웨이브 */
-  STYLES.side = (b, head) => {
-    head.userData.hideEars = true;
-    scalp(b, { front: 1.06, side: 1.99, back: 2.52 });
-    /* 오른쪽 가르마에서 왼쪽 이마를 덮고 관자놀이로 흐르는 큰 뱅 */
-    b.strand([
-      F(0.080, 0.158, 1.044, 0.001),
-      F(0.024, 0.140, 1.050, 0.004),
-      F(-0.044, 0.126, 1.054, 0.007),
-      F(-0.100, 0.112, 1.058, 0.010),
-      F(-0.136, 0.092, 1.056, 0.012),
-      F(-0.154, 0.062, 1.048, 0.010),
-    ], { w: 0.042, th: 0.0065, wRoot: 0.16, wTip: 0.20, nh: enrm, hold: 0.6 });
-    b.strand([
-      F(0.072, 0.146, 1.048, 0.005),
-      F(0.012, 0.124, 1.054, 0.008),
-      F(-0.054, 0.106, 1.058, 0.011),
-      F(-0.108, 0.092, 1.060, 0.013),
-      F(-0.140, 0.066, 1.056, 0.012),
-    ], { w: 0.026, th: 0.0038, wRoot: 0.3, wTip: 0.16, nh: enrm, hold: 0.6 });
-    b.strand([
-      F(0.050, 0.152, 1.052, 0.006),
-      F(-0.010, 0.130, 1.058, 0.010),
-      F(-0.070, 0.114, 1.060, 0.013),
-      F(-0.118, 0.098, 1.058, 0.014),
-    ], { w: 0.012, th: 0.0030, wRoot: 0.4, wTip: 0.12, nh: enrm, hold: 0.6 });
-    /* 가르마 오른쪽은 짧게 정리한 뱅 */
-    fringeSheet(b, { x0: 0.10, x1: 1.0, botY: 0.104, drop: 0.010, half: 0.132, cols: 14, topDrop: 0.030 });
-    /* 오른쪽 — 가르마 쪽은 귀 뒤로 짧게 */
-    [56, 72, 88, 106].forEach((deg) => {
-      flow(b, deg * D2R, { endY: -0.240, w: 0.038, th: 0.017, wTip: 0.4,
-        out: 0.010, curl: -0.006 });
+    curtain(g, {
+      pA: 1.02, pB: TAU - 0.96, cols: 112, rows: 46, hEdge: 0.004,
+      edge,
+      path: [[0, 0, 0], [0.16, -0.056, 0.004], [0.44, -0.156, 0.018], [0.70, -0.268, 0.030], [0.90, -0.358, 0.034], [1, -0.388, 0.020]],
+      thick: 0.036, wave: 0.010, waveN: 1, waveP: 0.2, rWide: 0.012, rMin: 0.150,
+      lenFn: (phi) => (phi > 0 ? lerp(0.62, 0.88, sm(phi / PI)) : 1),
     });
-    /* 왼쪽 — 어깨로 쏟아지는 S자 웨이브 */
-    [38, 55, 72, 90, 110, 132, 156].forEach((deg, i) => {
-      const phi = -deg * D2R;
-      flow(b, phi, { endY: -0.330 - (i % 3) * 0.016, w: 0.038, th: 0.017, wTip: 0.36, out: 0.016 });
-      const sp = Math.sin(phi), cp = Math.cos(phi);
-      const pts = [];
-      for (let k = 0; k <= 7; k++) {
-        const t = k / 7;
-        const th = 0.70 + t * 1.24;
-        const kk = 1.050 + 0.012 * Math.sin(t * 3.4 + i * 0.5);
-        const p = S(phi, Math.min(1.94, th), kk);
-        const sag = t > 0.60 ? (t - 0.60) / 0.40 : 0;
-        pts.push(v3(
-          p.x + sp * (0.004 + 0.014 * Math.sin(t * 3.6 + i * 0.8) * t),
-          p.y - sag * 0.36 + 0.006 * Math.sin(t * 5 + i),
-          p.z + cp * (0.006 + 0.010 * t) + 0.010 * Math.sin(t * 3.2 + i)
-        ));
-      }
-      b.strand(pts, { w: 0.019, th: 0.008, wRoot: 0.3, wTip: 0.15, nh: hnrm });
-    });
-    backCover(b, { n: 4, endY: -0.336, z: -0.150, w: 0.080, th: 0.024 });
-    faceFrame(b, 1, { endY: -0.150, w: 0.010 });
-    faceFrame(b, -1, { endY: -0.192, w: 0.011 });
   };
 
   /* ------------------------------------------------------------------ 공개 */
   function build(head, mat, style) {
     const st = STYLES[style] || STYLES.short;
     mat.side = THREE.DoubleSide;
-    mat.roughness = 0.82;
+    mat.roughness = 0.52;
     mat.metalness = 0.0;
-    const shineMat = new THREE.MeshStandardMaterial({
-      color: mat.color.clone(), roughness: 0.30, metalness: 0.05, side: THREE.DoubleSide,
-    });
-    const b = makeBuilder([mat, shineMat]);
-    const extra = [];
-    st(b, head, mat, extra);
-    b.finish(head);
-    return extra;
+    const g = new Geo();
+    st(g, head);
+    const m = g.mesh(mat);
+    m.castShadow = true;
+    m.receiveShadow = false;
+    m.userData.hairV16 = true;
+    head.add(m);
+    return [];
   }
 
   return { build, STYLES };
@@ -6798,7 +6574,7 @@ function createAvatar(o = {}) {
   head.add(skull);
   const hairStyle = o.hairStyle || (o.longHair ? 'long' : 'short');
   /* ============================================================
-     v16.21 HAIR — 곡선 스트랜드 + 두상 셸 (HAIRV16)
+     v16.24 HAIR — 매끈한 일체형 볼륨 (HAIRV16)
      ============================================================ */
   try {
     HAIRV16.build(head, hairM, hairStyle);
@@ -6857,7 +6633,7 @@ function createAvatar(o = {}) {
   const blushR = blushL.clone(); blushR.position.x = 0.103; blushR.rotation.y = 0.52;
   head.add(blushL, blushR);
 
-  /* V10_CHIBI2 귀 — 헤어가 귀를 덮는 스타일에서는 그리지 않는다 (v16.21) */
+  /* V10_CHIBI2 귀 — 헤어가 귀를 덮는 스타일에서는 그리지 않는다 (v16.24) */
   if (!head.userData.hideEars) [-1, 1].forEach((sx) => {
     const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), skin);
     ear.scale.set(0.50, 0.92, 0.82);
