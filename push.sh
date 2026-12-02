@@ -9,6 +9,8 @@ OWNER="realmeee3-cell"
 MSG="${2:-v13.1: 클럽·지하상가·판다·거래소·비즈니스100·버스·지하철}"
 URL="https://github.com/$OWNER/$REPO.git"
 GIT="git -c user.name=$OWNER -c user.email=$OWNER@users.noreply.github.com"
+# PWA (v16.11) — 홈 화면 앱 설치에 필요한 파일들도 함께 올린다
+FILES="index.html news.json reels.json manifest.webmanifest sw.js icon-192.png icon-512.png icon-192-maskable.png icon-512-maskable.png apple-touch-icon.png favicon.png"
 
 if ! git rev-parse --git-dir >/dev/null 2>&1; then
   rm -rf .git 2>/dev/null || true
@@ -20,7 +22,7 @@ git remote set-url origin "$URL" 2>/dev/null || git remote add origin "$URL" 2>/
 # 교재 PDF는 서버에 올리지 않는다 (다운로드 방지) — 추적 중이면 삭제로 반영
 git rm -r --cached pdfs >/dev/null 2>&1 || true
 rm -rf pdfs 2>/dev/null || true
-git add index.html news.json reels.json 2>/dev/null || git add index.html
+git add $FILES 2>/dev/null || git add index.html
 $GIT commit -q -m "$MSG" 2>/dev/null || true
 
 # 원격 이력이 있으면 그 위로 rebase 해서 fast-forward 로 올린다
@@ -29,7 +31,7 @@ if git rev-parse --verify -q origin/main >/dev/null; then
   if ! git merge-base --is-ancestor origin/main HEAD 2>/dev/null; then
     git reset --soft origin/main
     git rm -r --cached pdfs >/dev/null 2>&1 || true
-    git add index.html news.json reels.json 2>/dev/null || git add index.html
+    git add $FILES 2>/dev/null || git add index.html
     $GIT commit -q -m "$MSG" 2>/dev/null || true
   fi
 fi

@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-02T04:20:00+09:00",
-  "updatedLabel": "2026-12-02 04:20",
-  "source": "中新网 (2026-12-01 확인 기사 8건)",
+  "updated": "2026-12-03T04:40:00+09:00",
+  "updatedLabel": "2026-12-03 04:40",
+  "source": "中新网 (2026-12-02 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 社会",
-      "date": "12-01 18:43",
-      "title": "12月1日起 一批国家标准将实施",
-      "hz": "12月1日起，373项国家标准开始实施，涉及汽车软件质量、产品碳足迹、智能制造评测和儿童玩具铅含量检测等。",
-      "ko": "12월 1일부터 373개 국가표준이 시행에 들어갔습니다. 자동차 소프트웨어 품질·결함 관리, 제품 탄소발자국 산정, 시멘트 산업 절감 기술 평가, 스마트 제조 효율 측정, 장난감·아동용품의 납 함량 측정, 아동 친화 공공시설 지침 등이 포함됩니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-01/10740811.shtml",
-      "py": "12 yuè 1 rì qǐ ， 373 xiàng guó jiā biāo zhǔn kāi shǐ shí shī ， shè jí qì chē ruǎn jiàn zhì liàng 、 chǎn pǐn tàn zú jì 、 zhì néng zhì zào píng cè hé ér tóng wán jù qiān hán liàng jiǎn cè děng 。"
+      "tag": "中新网 航天",
+      "date": "12-02 20:31",
+      "title": "中国成功发射迪迩六号、迪迩十一号空间试验器组合体",
+      "hz": "北京时间12月2日19时56分，我国在酒泉卫星发射中心用快舟十一号遥十运载火箭，成功将迪迩六号、迪迩十一号空间试验器组合体送入预定轨道。",
+      "py": "Běijīng shíjiān 12 yuè 2 rì 19 shí 56 fēn ， wǒguó zài Jiǔquán wèixīng fāshè zhōngxīn yòng Kuàizhōu shíyī hào yáo shí yùnzài huǒjiàn ， chénggōng jiāng Dí’ěr liù hào 、 Dí’ěr shíyī hào kōngjiān shìyàn qì zǔhétǐ sòng rù yùdìng guǐdào 。",
+      "ko": "12월 2일 19시 56분(베이징), 주취안 위성발사센터에서 커저우(快舟) 11호 야오스이(遥十) 로켓으로 디얼(迪迩) 6호·11호 우주시험기 조합체를 쏘아 올려 예정 궤도에 진입시켰습니다. 발사 임무는 성공적으로 끝났습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741629.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 科技",
-      "date": "12-01 18:10",
-      "title": "中国空间站第十一批科学实验样品返回 中巴合作蓝藻等交付科学家",
-      "hz": "中国空间站第十一批科学实验样品共约50.72公斤，11月30日随神舟二十三号飞船返回地面，涉及26项实验项目。",
-      "ko": "중국 우주정거장 제11차 과학실험 샘플 약 50.72kg이 11월 30일 선저우 23호와 함께 지구로 돌아왔습니다. 생명과학 6종·재료 20종 등 26개 실험 과제의 샘플이고, 일부는 중-브라질 협력 과제(남조류 등)로 과학자들에게 인계됐습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-01/10740792.shtml",
-      "py": "zhōng guó kōng jiān zhàn dì shí yī pī kē xué shí yàn yàng pǐn gòng yuē 50.72 gōng jīn ， 11 yuè 30 rì suí shén zhōu èr shí sān hào fēi chuán fǎn huí dì miàn ， shè jí 26 xiàng shí yàn xiàng mù 。"
+      "tag": "中新网 政策",
+      "date": "12-02 17:19",
+      "title": "我国将实施“人工智能+城市治理”行动",
+      "hz": "住房城乡建设部等9部门印发意见，到2030年建成一批“人工智能+城市治理”标志性创新工程，打造一批自主可控的“城市治理智能体”。",
+      "py": "zhùfáng chéngxiāng jiànshè bù děng 9 bùmén yìnfā yìjiàn ， dào 2030 nián jiànchéng yì pī “réngōng zhìnéng + chéngshì zhìlǐ” biāozhìxìng chuàngxīn gōngchéng ， dǎzào yì pī zìzhǔ kěkòng de “chéngshì zhìlǐ zhìnéng tǐ” 。",
+      "ko": "주택도시농촌건설부 등 9개 부처가 “인공지능+도시 거버넌스” 행동 의견을 냈습니다. 2030년까지 표지성 혁신 사업과 자체 통제 가능한 “도시 거버넌스 지능체”를 만드는 것이 목표입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741436.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 民生",
-      "date": "12-01 13:14",
-      "title": "名额排到2027年！“老幼共托”火了，一园兼顾一老一小",
-      "hz": "深圳一栋楼里同时开托育园和长者服务站，老幼共托园一开园就满员，候补名额已经排到2027年4月。",
-      "ko": "선전 난산구 선윈춘은 한 건물에 어린이집·노인서비스센터·보건소·공동식당을 함께 넣은 '노유공탁' 모델입니다. 어르신은 1층 어린이집에 아이를 맡기고 위층에서 서예·합창·댄스·물리치료를 즐기며, 식사도 공동식당에서 해결합니다. 개원 때부터 정원이 찼고 대기 명단이 2027년 4월까지 밀렸습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-01/10740543.shtml",
-      "py": "shēn zhèn yí dòng lóu lǐ tóng shí kāi tuō yù yuán hé zhǎng zhě fú wù zhàn ， lǎo yòu gòng tuō yuán yì kāi yuán jiù mǎn yuán ， hòu bǔ míng é yǐ jīng pái dào 2027 nián 4 yuè 。"
+      "tag": "中新网 社会",
+      "date": "12-02 16:28",
+      "title": "揭秘新职业AI陪伴游戏制作人：不写剧本的“导演”",
+      "hz": "上海一款AI陪伴游戏《代号如意》出圈，制作人“木鱼”成了新职业“AI陪伴游戏制作人”，她说做游戏一半是产品，一半是服务。",
+      "py": "Shànghǎi yì kuǎn AI péibàn yóuxì 《 Dàihào Rúyì 》 chūquān ， zhìzuòrén “ Mùyú ” chéng le xīn zhíyè “ AI péibàn yóuxì zhìzuòrén ” ， tā shuō zuò yóuxì yí bàn shì chǎnpǐn ， yí bàn shì fúwù 。",
+      "ko": "상하이의 AI陪伴 게임 《代号如意》가 화제가 되면서 “AI 동반 게임 제작자”가 새 직업으로 떠올랐습니다. 시나리오를 쓰는 대신 AI가 할 수 있는 것과 없는 것의 경계를 설계하는 “감독”형 일이고, 게임은 절반이 제품, 절반이 서비스라고 합니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-02/10741420.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 交通",
-      "date": "12-01 11:22",
-      "title": "国内航线燃油附加费12月5日起上调 800公里以上航段涨至150元",
-      "hz": "12月5日起，国内航线燃油附加费上调：800公里以上航段每位成人150元，涨了10元，800公里及以下仍为80元。",
-      "ko": "12월 5일 0시(발권일 기준)부터 국내선 유류할증료가 조정됩니다. 800km 초과 구간은 성인 1인당 150위안으로 10위안 올랐고, 800km 이하는 80위안으로 그대로입니다. 800km 초과 구간은 3개월 연속 인상이라 왕복이면 20위안을 더 내야 합니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-01/10740509.shtml",
-      "py": "12 yuè 5 rì qǐ ， guó nèi háng xiàn rán yóu fù jiā fèi shàng tiáo ： 800 gōng lǐ yǐ shàng háng duàn měi wèi chéng rén 150 yuán ， zhǎng le 10 yuán ， 800 gōng lǐ jí yǐ xià réng wèi 80 yuán 。"
+      "tag": "中新网 文旅",
+      "date": "12-02 15:39",
+      "title": "上海历史首次年度入境游客破千万人次",
+      "hz": "12月2日，随着CA936航班抵达浦东国际机场，上海迎来今年第1000万名入境游客，这是上海历史上第一次年度入境游客超一千万人次。",
+      "py": "12 yuè 2 rì ， suízhe CA936 hángbān dǐdá Pǔdōng guójì jīchǎng ， Shànghǎi yínglái jīnnián dì yīqiān wàn míng rùjìng yóukè ， zhè shì Shànghǎi lìshǐ shàng dì yī cì niándù rùjìng yóukè chāo yìqiān wàn réncì 。",
+      "ko": "12월 2일 CA936편이 푸둥국제공항에 도착하면서 상하이의 올해 입국 관광객이 1,000만 명을 넘었습니다. 사상 첫 연간 1,000만 돌파이고, 한국이 1위 관광객 국가입니다. 외국인 입국자 가운데 무비자 비중은 66.8%입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-02/10741376.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 国际",
-      "date": "12-01 10:55",
-      "title": "韩国发生森林火灾致478名居民紧急疏散，李在明发声",
-      "hz": "12月1日凌晨，韩国江原道江陵市发生森林火灾，478名居民紧急疏散，过火面积约22.64公顷。",
-      "ko": "12월 1일 새벽 3시 9분쯤 강원도 강릉시 성산면에서 산불이 났습니다. 강풍으로 불이 빠르게 번져 478명이 대피했고, 불탄 면적은 약 22.64헥타르(축구장 32개 규모)입니다. 소방·산림 당국이 인력과 장비를 총동원해 진화에 나섰고, 이재명 대통령도 관련 입장을 밝혔습니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-01/10740464.shtml",
-      "py": "12 yuè 1 rì líng chén ， hán guó jiāng yuán dào jiāng líng shì fā shēng sēn lín huǒ zāi ， 478 míng jū mín jǐn jí shū sàn ， guò huǒ miàn jī yuē 22.64 gōng qǐng 。"
+      "tag": "中新网 文化",
+      "date": "12-02 14:43",
+      "title": "东西问丨“中餐”申遗成功，外媒关注折射中华饮食文化跨国界魅力",
+      "hz": "12月1日，“中餐——中国人关于食物烹饪及享用的知识和实践”成功列入联合国教科文组织人类非物质文化遗产代表作名录，中国共有46个项目入选，居世界第一。",
+      "py": "12 yuè 1 rì ， “ zhōngcān —— Zhōngguó rén guānyú shíwù pēngrèn jí xiǎngyòng de zhīshí hé shíjiàn ” chénggōng lièrù Liánhéguó Jiàokēwén Zǔzhī rénlèi fēi wùzhì wénhuà yíchǎn dàibiǎozuò mínglù ， Zhōngguó gòng yǒu 46 gè xiàngmù rùxuǎn ， jū shìjiè dì yī 。",
+      "ko": "12월 1일 “중식—중국인의 음식 조리와 향유에 관한 지식과 실천”이 유네스코 인류무형문화유산 대표목록에 올랐습니다. 중국은 모두 46개로 세계 1위입니다. 2022년 차 제조 기예, 2024년 춘제에 이은 세 번째 생활 문화 유산입니다.",
+      "link": "https://www.chinanews.com.cn/dxw/2026/12-02/10741330.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 天气",
-      "date": "12-01 09:19",
-      "title": "全国多地气温超25℃，为什么大家叫它“坏回暖”？",
-      "hz": "进入12月全国多地气温超过25℃，南方多地将挑战12月最暖纪录，网友把这次升温叫“坏回暖”。",
-      "ko": "12월인데도 허베이 스자좡은 11월 30일 24℃를 넘어 11월 하순 최고기록을 갈아치웠고, 우한은 12월 5일 29℃, 푸저우는 12월 6일 30℃까지 오를 전망입니다. 전문가들은 올겨울이 '前冬冷·后冬暖' 흐름이라 지금의 급격한 온난화가 체감을 흔든다고 설명합니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-01/10740395.shtml",
-      "py": "jìn rù 12 yuè quán guó duō dì qì wēn chāo guò 25 ℃ ， nán fāng duō dì jiāng tiǎo zhàn 12 yuè zuì nuǎn jì lù ， wǎng yǒu bǎ zhè cì shēng wēn jiào “ huài huí nuǎn ” 。"
+      "tag": "中新网 社会",
+      "date": "12-02 12:51",
+      "title": "第一批重要水利遗产名单公布 都江堰等36项水利遗产入选",
+      "hz": "水利部12月1日公布第一批重要水利遗产名单，都江堰、芍陂、吐鲁番坎儿井等36项入选，建成年代从春秋时期跨越至民国初期。",
+      "py": "shuǐlì bù 12 yuè 1 rì gōngbù dì yī pī zhòngyào shuǐlì yíchǎn míngdān ， Dūjiāngyàn 、 Quèbēi 、 Tǔlǔfān Kǎn’erjǐng děng 36 xiàng rùxuǎn ， jiànchéng niándài cóng Chūnqiū shíqī kuàyuè zhì Mínguó chūqī 。",
+      "ko": "수리부가 12월 1일 제1차 중요 수리유산 명단을 발표했습니다. 도강언(都江堰)·작피(芍陂)·투루판 칸얼징(坎儿井) 등 36개가 뽑혔고, 축조 시기는 춘추시대부터 민국 초까지 2,500년에 걸칩니다. 관개·방수·수력발전·운하 등 여러 유형이 포함됐습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741255.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 社会",
-      "date": "12-01 08:42",
-      "title": "陪拍、陪爬山、陪打球、陪诊…… 越来越多人开始花钱买陪伴",
-      "hz": "陪拍、陪爬山、陪打球、陪诊……越来越多人开始花钱买陪伴，陪诊行业首个国家标准也已落地。",
-      "ko": "혼자 여행하며 사진을 남기고 싶거나 혼자 병원에 가기 어려운 사람들을 위한 유료 동행 서비스가 늘고 있습니다. 陪拍는 시간당 수십~150위안으로 촬영·보정·동선 안내까지 맡고, 陪诊은 첫 국가표준 《社会化陪同就医服务基本要求》이 시행됐습니다. 최근엔 노약자를 모시고 해외로 가는 '국제 陪飞'까지 등장했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-01/10740381.shtml",
-      "py": "péi pāi 、 péi pá shān 、 péi dǎ qiú 、 péi zhěn …… yuè lái yuè duō rén kāi shǐ huā qián mǎi péi bàn ， péi zhěn háng yè shǒu gè guó jiā biāo zhǔn yě yǐ luò dì 。"
+      "tag": "中新网 财经",
+      "date": "12-02 11:20",
+      "title": "免签红利集中释放 民航业迎来“双向回暖”",
+      "hz": "我国已对50个国家实施单方面免签，同29个国家全面互免签证，240小时过境免签适用国家增至57个，民航国内国际航线同步回暖。",
+      "py": "wǒguó yǐ duì 50 gè guójiā shíshī dānfāngmiàn miǎnqiān ， tóng 29 gè guójiā quánmiàn hùmiǎn qiānzhèng ， 240 xiǎoshí guòjìng miǎnqiān shìyòng guójiā zēng zhì 57 gè ， mínháng guónèi guójì hángxiàn tóngbù huínuǎn 。",
+      "ko": "중국은 50개국에 단방면 무비자를, 29개국과는 상호 무비자를 시행하고 있고 240시간 경유 무비자 적용국은 57개로 늘었습니다. 베이징 입경 외국인 761만 명 가운데 70.6%가 무비자로 들어왔고, C919는 톈진·지난 노선까지 취항했습니다.",
+      "link": "https://www.chinanews.com/cj/2026/12-02/10741208.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 交通",
-      "date": "12-01 07:28",
-      "title": "帮别人买高铁票 线上也能代开发票了！新规今起施行",
-      "hz": "12月1日起，在铁路12306帮别人买的高铁票，购票人可以直接在自己的App里开电子发票，不用再找乘车人。",
-      "ko": "12월 1일부터 12306에서 대신 사 준 기차표도购票人이 자기 앱의 전자영수증 코너에서 바로 발급할 수 있습니다. 예전에는 승차인 본인만 앱이나 역에서 발급할 수 있었습니다. 여정 종료·환불·변경일로부터 180일 이내에 발급하고, 1회 여정당 1장, 정보 오류 시 3회까지 다시 발급할 수 있습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-01/10740362.shtml",
-      "py": "12 yuè 1 rì qǐ ， zài tiě lù 12306 bāng bié rén mǎi de gāo tiě piào ， gòu piào rén kě yǐ zhí jiē zài zì jǐ de App lǐ kāi diàn zǐ fā piào ， bù yòng zài zhǎo chéng chē rén 。"
+      "tag": "中新网 财经",
+      "date": "12-02 09:24",
+      "title": "《食品委托生产监督管理办法》施行 杜绝食品“贴牌代工”出事就“甩锅”",
+      "hz": "12月1日起，《食品委托生产监督管理办法》施行，这是我国首次以专门规章明确食品委托生产的定义及委托方与受托方的责任边界。",
+      "py": "12 yuè 1 rì qǐ ， 《 Shípǐn Wěituō Shēngchǎn Jiāndū Guǎnlǐ Bànfǎ 》 shīxíng ， zhè shì wǒguó shǒucì yǐ zhuānmén guīzhāng míngquè shípǐn wěituō shēngchǎn de dìngyì jí wěituō fāng yǔ shòutuō fāng de zérèn biānjiè 。",
+      "ko": "12월 1일부터 《식품 위탁생산 감독관리방법》이 시행됐습니다. OEM(주문자 상표)·ODM(설계까지 위탁) 방식에서 브랜드와 공장이 사고가 나면 책임을 떠넘기지 못하도록 책임 경계를 처음으로 전용 규정에 담았습니다. 포장지에는 委托方·受托方을 나란히 표기해야 합니다.",
+      "link": "https://www.chinanews.com/cj/2026/12-02/10741098.shtml"
     }
   ]
 }

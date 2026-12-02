@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-02-v16.22-cinema-winter" />
+<meta name="app-build" content="2026-12-03-v16.23-baoci" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6379,7 +6379,7 @@ const HAIRV16 = (function () {
       v3(0.166 * s, -0.118, 0.032),
       v3(0.154 * s, endY, 0.044),
       v3(0.142 * s, endY - 0.020, 0.056),
-    ], { w: o.w || 0.018, th: o.th || 0.0065, wRoot: 0.5, wTip: 0.30, nh: v3(s, 0, 0.18), hold: 0.8 });
+    ], { w: o.w || 0.014, th: o.th || 0.0055, wRoot: 0.5, wTip: 0.28, nh: v3(s, 0, 0.18), hold: 0.8 });
   }
 
   /* 관자놀이 잔결 — 뱅과 옆머리 사이를 잇는다 */
@@ -6418,8 +6418,8 @@ const HAIRV16 = (function () {
     });
     backCover(b, { n: 4, endY: -0.198, z: -0.144, w: 0.086, th: 0.026, spread: 0.100 });
     backCover(b, { n: 3, endY: -0.196, z: -0.100, w: 0.080, th: 0.016, spread: 0.060, rootY: -0.020 });
-    faceFrame(b, 1, { endY: -0.130, w: 0.019 });
-    faceFrame(b, -1, { endY: -0.130, w: 0.019 });
+    faceFrame(b, 1, { endY: -0.130, w: 0.013 });
+    faceFrame(b, -1, { endY: -0.130, w: 0.013 });
   };
 
   /* ✂️ layer — 허쉬컷 */
@@ -6456,7 +6456,7 @@ const HAIRV16 = (function () {
         v3(0.162 * s, -0.212, 0.020),
         v3(0.176 * s, -0.256, 0.040),
       ], { w: 0.024, th: 0.009, wRoot: 0.5, wTip: 0.10, nh: v3(s, 0, 0.2) });
-      faceFrame(b, s, { endY: -0.150, w: 0.016 });
+      faceFrame(b, s, { endY: -0.150, w: 0.012 });
     });
   };
 
@@ -6478,8 +6478,8 @@ const HAIRV16 = (function () {
     /* 등 뒤 긴 바탕 — 다섯 장을 겹쳐 결을 만든다 */
     backCover(b, { n: 5, endY: -0.512, z: -0.146, w: 0.098, th: 0.030, spread: 0.118 });
     backCover(b, { n: 3, endY: -0.300, z: -0.104, w: 0.090, th: 0.020, spread: 0.070, rootY: -0.020 });
-    faceFrame(b, 1, { endY: -0.180, w: 0.016 });
-    faceFrame(b, -1, { endY: -0.180, w: 0.016 });
+    faceFrame(b, 1, { endY: -0.180, w: 0.012 });
+    faceFrame(b, -1, { endY: -0.180, w: 0.012 });
   };
 
   /* 🥚 bun — 로우번 */
@@ -6616,8 +6616,8 @@ const HAIRV16 = (function () {
       b.strand(pts, { w: 0.019, th: 0.008, wRoot: 0.3, wTip: 0.15, nh: hnrm });
     });
     backCover(b, { n: 4, endY: -0.336, z: -0.150, w: 0.080, th: 0.024 });
-    faceFrame(b, 1, { endY: -0.150, w: 0.012 });
-    faceFrame(b, -1, { endY: -0.192, w: 0.015 });
+    faceFrame(b, 1, { endY: -0.150, w: 0.010 });
+    faceFrame(b, -1, { endY: -0.192, w: 0.011 });
   };
 
   /* ------------------------------------------------------------------ 공개 */
@@ -49395,6 +49395,17 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '👵', hz: '老幼共托', py: 'lǎoyòu gòngtuō', ko: '노유공탁 — 한 건물에서 아이 돌봄과 노인 돌봄을 함께. 선전 사례는 대기 명단이 2027년 4월까지 찼어요.' },
     { ic: '🌡️', hz: '坏回暖', py: 'huài huínuǎn', ko: '나쁜 온난화 — 12월인데 25℃를 넘는 이상 고온. 12/1 中新网 “全国多地气温超25℃” 기사.' },
     { ic: '🚄', hz: '高铁票代开发票', py: 'gāotiě piào dài kāi fāpiào', ko: '12/1부터 12306에서 남의 표도购票人이 직접 전자영수증 발급. 180일 이내, 3회 수정 가능.' },
+    /* v16.23 — 2026-12-03 기준 성수 화이트 보물트리 + 중국 겨울 트렌드 + 中新网 12-02 */
+    { ic: '🎄', hz: '白瓷宝藏树', py: 'bái cí bǎozàng shù', ko: '백자 보물나무 — T팩토리 성수 야외마당(11/21~2027/1/24 · 11:00–20:00 · 입장마감 19:30). 국립박물관 유물 5점을 크리스마스 오너먼트로 건 전시.' },
+    { ic: '🏺', hz: '文物挂饰', py: 'wénwù guàshì', ko: '유물 오너먼트 — 트리 앞 인증샷을 SNS에 올리고 1층에서 확인하면 오간자 오너먼트 랜덤 1종(하루 1회·최대 5회·선착순).' },
+    { ic: '🍓', hz: '固体草莓奶冻', py: 'gùtǐ cǎoméi nǎidòng', ko: '떠먹는 딸기 디저트 — 茶百道 12/4 출시 예고, 小红书 조회 200만+. 딸기+西米·芋圆+酸奶·椰浆, 일체형 포크스푼.' },
+    { ic: '🔥', hz: '一边吃冰一边涮火锅', py: 'yìbiān chī bīng yìbiān shuàn huǒguō', ko: '얼음 먹으며 훠궈 — 12/1 “坏回暖” 검색어 1위. 盒马 12/2 食用冰 +96%·冰杯 +52%·堂食火锅 4.3배. “冰与火之歌”.' },
+    { ic: '🍰', hz: '草莓盒子蛋糕', py: 'cǎoméi hézi dàngāo', ko: '딸기 박스 케이크 — 盒马가 만든 이름이 겨울 딸기 케이크 통칭이 됐어요. 올해 6알·200g 소형이 一人食으로 인기.' },
+    { ic: '🧳', hz: '中国购物开箱', py: 'Zhōngguó gòuwù kāixiāng', ko: 'China Haul — 빈 캐리어로 와서 가득 채워 가는 쇼핑 여행. TikTok 1.1억 재생, 240시간 무비자·즉시 환급이 밀어 올렸어요.' },
+    { ic: '🕯️', hz: '冬日仪式感', py: 'dōngrì yíshìgǎn', ko: '겨울 의식감 — “今年第一个草莓盒子蛋糕”처럼 계절의 첫 음식으로 겨울을 여는 감각.' },
+    { ic: '🍽️', hz: '中餐申遗成功', py: 'zhōngcān shēnyí chénggōng', ko: '중식 무형유산 등재 성공 — 12/1 유네스코 인류무형문화유산 대표목록. 중국은 46개로 세계 1위.' },
+    { ic: '🌏', hz: '上海入境游客破千万', py: 'Shànghǎi rùjìng yóukè pò qiānwàn', ko: '상하이 연간 입국객 첫 1,000만 — 12/2 독일인 관광객이 1000만 번째. 한국이 1위 客源国, 무비자 비중 66.8%.' },
+    { ic: '🛰️', hz: '迪迩六号', py: 'Dí’ěr liù hào', ko: '디얼 6·11호 우주시험기 — 12/2 19:56 주취안에서 커저우 11호 야오스이로 발사 성공.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49403,6 +49414,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-11-30': ['围炉煮茶', '可可奶茶', '雪山木屋', '中餐申遗', 'XXXL草莓桶', '神舟二十三号返回', '阿普瑞风'],
     '2026-12-01': ['十二月第一天', '史莱姆鲷鱼烧', '红豆派还是奶油派', '挖着吃', '咒语糖葫芦', '辣度可选奶茶', '神舟二十三号出舱'],
     '2026-12-02': ['雪地靴快闪', '夯爆了', '手搓', '大结果', '一人公司', '中式DNA觉醒', '词元', '花钱买陪伴', '老幼共托', '坏回暖'],
+    '2026-12-03': ['白瓷宝藏树', '文物挂饰', '固体草莓奶冻', '中国购物开箱', '一边吃冰一边涮火锅', '草莓盒子蛋糕', '冬日仪式感', '中餐申遗成功', '上海入境游客破千万'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -49695,6 +49707,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '十二月五号起国内航线燃油附加费上调，八百公里以上涨到一百五。', py: 'shí’èr yuè wǔ hào qǐ guónèi hángxiàn rányóu fùjiāfèi shàngtiáo, bābǎi gōnglǐ yǐshàng zhǎng dào yìbǎi wǔ.', ko: '12월 5일부터 국내선 유류할증료가 올라서 800km 이상은 150위안이 돼요.' },
         { hz: '十二月一号起，给别人买的高铁票也能自己在12306开电子发票了。', py: 'shí’èr yuè yī hào qǐ, gěi biérén mǎi de gāotiě piào yě néng zìjǐ zài 12306 kāi diànzǐ fāpiào le.', ko: '12월 1일부터는 남의 고속철 표도 12306에서 직접 전자영수증을 발급할 수 있어요.' },
         { hz: '“老幼共托”名额排到2027年，一栋楼里又能带娃又能养老。', py: '“lǎoyòu gòngtuō” míng’é pái dào 2027 nián, yí dòng lóu lǐ yòu néng dài wá yòu néng yǎng lǎo.', ko: '“老幼共托”은 대기 명단이 2027년까지 찼대요. 한 건물에서 아이 돌봄과 노인 돌봄을 같이 해요.' },
+      ],
+    },
+    '2026-12-03': {
+      student: [
+        { hz: '上海今年入境游客第一次超过一千万，我朋友在机场还看到欢迎仪式。', py: 'Shànghǎi jīnnián rùjìng yóukè dì yī cì chāoguò yìqiān wàn, wǒ péngyou zài jīchǎng hái kàndào huānyíng yíshì.', ko: '상하이 올해 입국 관광객이 처음으로 1,000만을 넘었대요. 제 친구는 공항에서 환영식까지 봤어요.' },
+        { hz: '中餐真的申遗成功了，以后可以跟外国朋友说“民以食为天”。', py: 'zhōngcān zhēn de shēnyí chénggōng le, yǐhòu kěyǐ gēn wàiguó péngyou shuō “mín yǐ shí wéi tiān”.', ko: '중식이 진짜 유네스코 무형유산에 등재됐어요. 이제 외국 친구에게 “백성이 먹을 것을 하늘로 여긴다”고 말해 줄 수 있어요.' },
+        { hz: '今天一边吃冰一边涮火锅，暖气房里穿短袖，这就是我的“冰与火之歌”。', py: 'jīntiān yìbiān chī bīng yìbiān shuàn huǒguō, nuǎnqì fáng lǐ chuān duǎnxiù, zhè jiùshì wǒ de “bīng yǔ huǒ zhī gē”.', ko: '오늘 얼음 먹으면서 훠궈를 끓였어요. 난방 켠 방에서 반팔 입고요. 이게 제 “얼음과 불의 노래”예요.' },
+      ],
+      seongsu: [
+        { hz: '圣水的白色宝物树开了，开到明年一月二十四号，每天十一点到八点，免费。', py: 'Shèngshuǐ de báisè bǎowù shù kāi le, kāi dào míngnián yī yuè èrshísì hào, měitiān shíyī diǎn dào bā diǎn, miǎnfèi.', ko: '성수 하얀 보물나무가 문을 열었어요. 내년 1월 24일까지, 매일 11시부터 8시까지, 무료예요.' },
+        { hz: '树上挂着香炉、银杯和铜钟，都是国立博物馆的宝贝。', py: 'shù shàng guà zhe xiānglú, yín bēi hé tóng zhōng, dōu shì guólì bówùguǎn de bǎobèi.', ko: '나무에 향로·은잔·종이 걸려 있는데 다 국립박물관 보물이에요.' },
+        { hz: '拍照发到SNS，到一楼确认就能拿到文物挂饰，一人一次，送完为止。', py: 'pāizhào fā dào SNS, dào yī lóu quèrèn jiù néng ná dào wénwù guàshì, yì rén yí cì, sòng wán wéizhǐ.', ko: '사진을 찍어 SNS에 올리고 1층에서 확인하면 유물 오너먼트를 받아요. 1인 1회, 소진되면 끝이에요.' },
+      ],
+      gangnam: [
+        { hz: '“AI陪伴游戏制作人”成了新职业，做游戏一半是产品，一半是服务。', py: '“AI péibàn yóuxì zhìzuòrén” chéng le xīn zhíyè, zuò yóuxì yí bàn shì chǎnpǐn, yí bàn shì fúwù.', ko: '“AI陪伴 게임 제작자”가 새 직업이 됐어요. 게임은 절반이 제품, 절반이 서비스래요.' },
+        { hz: '上海入境游客破千万，韩国还是第一大客源国。', py: 'Shànghǎi rùjìng yóukè pò qiānwàn, Hánguó háishì dì yī dà kèyuánguó.', ko: '상하이 입국 관광객이 1,000만을 넘었는데 한국이 여전히 1위 관광객 국가예요.' },
+        { hz: '草莓盒子蛋糕今年出了六颗装，一个人吃刚刚好。', py: 'cǎoméi hézi dàngāo jīnnián chū le liù kē zhuāng, yí gè rén chī gānggāng hǎo.', ko: '딸기 박스 케이크가 올해 여섯 알 소형으로 나와서 혼자 먹기 딱이에요.' },
+      ],
+      teacher: [
+        { hz: '今天我们拿“中餐申遗成功”练饮食文化词汇：申遗、非遗、代表作名录。', py: 'jīntiān wǒmen ná “zhōngcān shēnyí chénggōng” liàn yǐnshí wénhuà cíhuì: shēnyí, fēiyí, dàibiǎozuò mínglù.', ko: '오늘은 “중식 등재 성공”으로 음식 문화 어휘를 익혀요. 申遗·非遗·代表作名录.' },
+        { hz: '“白瓷宝藏树”里的白瓷、青瓷、金铜，是陶瓷和金属工艺的基本词。', py: '“bái cí bǎozàng shù” lǐ de bái cí, qīng cí, jīn tóng, shì táocí hé jīnshǔ gōngyì de jīběn cí.', ko: '“백자 보물나무”의 백자·청자·금동은 도자기와 금속 공예의 기본 단어예요.' },
+        { hz: '“一边吃冰一边涮火锅”正好练“一边……一边……”句型。', py: '“yìbiān chī bīng yìbiān shuàn huǒguō” zhèng hǎo liàn “yìbiān…… yìbiān……” jùxíng.', ko: '“얼음 먹으면서 훠궈 끓이기”는 “一边……一边……” 문형 연습에 딱이에요.' },
+      ],
+      cafe: [
+        { hz: '今天上了固体草莓奶冻，配一把小叉勺，挖着吃。', py: 'jīntiān shàng le gùtǐ cǎoméi nǎidòng, pèi yì bǎ xiǎo chāsháo, wā zhe chī.', ko: '오늘 떠먹는 딸기 디저트를 들였어요. 작은 포크스푼과 함께, 파먹는 거예요.' },
+        { hz: '草莓盒子蛋糕六颗装刚到，一个人也能吃完。', py: 'cǎoméi hézi dàngāo liù kē zhuāng gāng dào, yí gè rén yě néng chī wán.', ko: '딸기 박스 케이크 여섯 알 소형이 방금 왔어요. 혼자서도 다 먹어요.' },
+        { hz: '外面十一度，暖气开着，冰美式和火锅底料都卖得动。', py: 'wàimiàn shíyī dù, nuǎnqì kāi zhe, bīngměishì hé huǒguō dǐliào dōu mài de dòng.', ko: '밖이 11도인데 난방은 켜져 있어서 아이스 아메리카노도 훠궈 육수도 다 팔려요.' },
+      ],
+      yeouido: [
+        { hz: '上海口岸入境的外国人里，免签入境的占了六成六。', py: 'Shànghǎi kǒu’àn rùjìng de wàiguórén lǐ, miǎnqiān rùjìng de zhàn le liù chéng liù.', ko: '상하이 입국 외국인 가운데 무비자 입국이 66%를 차지했어요.' },
+        { hz: '民航“双向回暖”，C919已经飞到天津和济南了。', py: 'mínháng “shuāngxiàng huínuǎn”, C919 yǐjīng fēi dào Tiānjīn hé Jǐnán le.', ko: '민항이 “양방향 회복”이라는데 C919가 이미 톈진·지난까지 날아요.' },
+        { hz: '食品委托生产的新规施行，贴牌代工的品牌方和代工厂都要担责。', py: 'shípǐn wěituō shēngchǎn de xīnguī shīxíng, tiēpái dàigōng de pǐnpái fāng hé dàigōng chǎng dōu yào dānzé.', ko: '식품 위탁생산 새 규정이 시행돼서 주문자 상표(OEM) 브랜드와 공장이 모두 책임을 져요.' },
       ],
     },
   };
@@ -60022,6 +60066,457 @@ window.G14 = (function () {
 </script>
 <!--V1620UGG-END-->
 
+<!--V1623BAOCI-START-->
+<script id="v1623baoci">
+/* =====================================================================
+   v16.23 白瓷宝藏树 — 🎄 성수 화이트 보물트리 크리스마스 포토존
+   ---------------------------------------------------------------------
+   · 실제 전시: 한국방문의해위원회 × SK텔레콤 × 국립중앙박물관 ×
+     국립박물관문화재단 'K-보물길 — 화이트 보물트리'
+     T 팩토리 성수 야외마당 · 2026.11.21 ~ 2027.1.24
+     매일 11:00–20:00 (입장마감 19:30) · 무료 · 예약 없음
+     지역 국립박물관 대표 유물 5점(부여 백제금동대향로 · 공주 받침 있는 은잔 ·
+     익산 금동사리외호 · 경주 성덕대왕신종 · 광주 사자모양 연적)을
+     크리스마스 오너먼트로 재해석. SNS 인증 시 오간자 오너먼트 1종 증정(선착순).
+   · 3D: 백자 트리(백자 원뿔 + 가지 띠 5단) + 유물 오너먼트 5점 + 눈 매트 +
+         포토 아치 · 기둥 간판 · 일정 안내판 · 선물 테이블 · 스태프 '성수보람'
+   · 표현 7개: 2026-12-02 중국 겨울 트렌드(冰与火之歌·固体草莓奶冻·
+     草莓盒子蛋糕·China Haul·冬日仪式感) + 전시 이름
+   · 비용 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1623T = window.V1623T || { errors: [], version: '16.23' });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1623_baoci_v1';
+  const FROM = 20261121, TO = 20270124;            /* 실제 전시 기간 */
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function num() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  const live = () => num() >= FROM && num() <= TO;
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-02 중국 겨울 트렌드) ---------------- */
+  const MENU = [
+    { id: 'baoci', ic: '🎄', name: '白瓷宝藏树 · 백자 보물나무',
+      hz: '圣水那棵白色的宝物树开了，树上挂的是博物馆的宝贝。',
+      py: 'Shèngshuǐ nà kē báisè de bǎowù shù kāi le, shù shàng guà de shì bówùguǎn de bǎobèi.',
+      ko: '성수의 하얀 보물나무가 문을 열었어요. 나무에 걸린 건 박물관 보물이에요.',
+      tip: 'T팩토리 성수 야외마당 · 2026.11.21–2027.1.24 · 매일 11:00–20:00(입장마감 19:30) · 무료·예약 없음. 중국어로는 白瓷(백자)·宝物(보물)·圣诞树(크리스마스트리)를 그대로 붙여 부르면 통합니다.',
+      energy: 6 },
+    { id: 'guashi', ic: '🏺', name: '文物挂饰 · 유물 오너먼트',
+      hz: '在树前面拍张照发到SNS，到一楼认证就能拿到文物挂饰。',
+      py: 'zài shù qiánmiàn pāi zhāng zhào fā dào SNS, dào yī lóu rènzhèng jiù néng ná dào wénwù guàshì.',
+      ko: '나무 앞에서 사진을 찍어 SNS에 올리고 1층에서 인증하면 유물 오너먼트를 받아요.',
+      tip: '오간자 오너먼트 랜덤 1종과 K-보물길 지도를 선착순 증정. 하루 1회, 전시 기간 중 최대 5회. 오너먼트 모티브는 백제금동대향로·받침 있는 은잔·금동사리외호·성덕대왕신종·사자모양 연적 5점이에요.',
+      energy: 3 },
+    { id: 'naidong', ic: '🍓', name: '固体草莓奶冻 · 떠먹는 딸기',
+      hz: '这杯固体草莓奶冻要用勺子挖着吃，不是喝的。',
+      py: 'zhè bēi gùtǐ cǎoméi nǎidòng yào yòng sháozi wā zhe chī, bú shì hē de.',
+      ko: '이 고체 딸기 밀크티는 마시는 게 아니라 숟가락으로 떠먹는 거예요.',
+      tip: '2026년 겨울 차 음료는 “固体○○”가 유행. 茶百道가 12월 4일 내놓는 固体草莓奶冻은 딸기+西米·芋圆·草莓冻을 酸奶·椰浆에 담고 일체형 포크스푼을 준다고 알려졌어요(小红书 조회 200만+).',
+      energy: 3 },
+    { id: 'binghuo', ic: '🔥', name: '一边吃冰一边涮火锅 · 얼음과 불의 노래',
+      hz: '这几天怪暖和，大家一边吃冰一边涮火锅。',
+      py: 'zhè jǐ tiān guài nuǎnhuo, dàjiā yìbiān chī bīng yìbiān shuàn huǒguō.',
+      ko: '요즘 날이 이상하게 따뜻해서 다들 얼음 먹으면서 훠궈를 끓여요.',
+      tip: '12월 1일 “坏回暖”이 검색어 1위. 盒马鲜生 12월 2일 발표로는 包装食用冰 판매가 전년 대비 96%, 冰杯 52% 늘고 堂食火锅 주문은 4.3배 뛰었어요. 小红书에서는 “屋里穿短袖，嘴里含冰块，锅里滚红油”가 유행 문구.',
+      energy: 2 },
+    { id: 'hezi', ic: '🍰', name: '草莓盒子蛋糕 · 딸기 박스 케이크',
+      hz: '今年草莓盒子出了六颗装，一个人也吃得完。',
+      py: 'jīnnián cǎoméi hézi chū le liù kē zhuāng, yí gè rén yě chī de wán.',
+      ko: '올해 딸기 박스 케이크는 여섯 알 소형이 나와서 혼자서도 다 먹어요.',
+      tip: '“草莓盒子”는 盒马가 처음 만든 이름이 이제 겨울 딸기 케이크의 통칭이 됐어요. 올해는 6알·200g 소형(六六小顺红颜草莓盒子蛋糕)이 一人食으로 인기. 小红书 #草莓蛋糕 조회 11.4억 회.',
+      energy: 2 },
+    { id: 'haul', ic: '🧳', name: '中国购物开箱 · China Haul',
+      hz: '外国朋友回国前都在拍中国购物开箱，空着箱子来，装满箱子走。',
+      py: 'wàiguó péngyou huí guó qián dōu zài pāi Zhōngguó gòuwù kāixiāng, kōng zhe xiāngzi lái, zhuāng mǎn xiāngzi zǒu.',
+      ko: '외국인 친구들이 귀국 전에 중국 쇼핑 언박싱을 찍어요. 빈 캐리어로 와서 가득 채워 가요.',
+      tip: 'TikTok에서 China Haul 영상 조회가 1.1억 회를 넘었어요. 240시간 무비자와 “즉시 환급”이 밀어 올렸고, 12월 2일에는 상하이 연간 입국 관광객이 사상 처음 1,000만 명을 넘었습니다(한국이 1위 客源国).',
+      energy: 2 },
+    { id: 'yishi', ic: '🕯️', name: '冬日仪式感 · 겨울 의식감',
+      hz: '吃上今年第一个草莓盒子蛋糕，就是我的冬日仪式感。',
+      py: 'chī shàng jīnnián dì yī gè cǎoméi hézi dàngāo, jiù shì wǒ de dōngrì yíshìgǎn.',
+      ko: '올해 첫 딸기 박스 케이크를 먹는 게 제 겨울 의식이에요.',
+      tip: '“겨울 첫 ○○”처럼 계절의 첫 음식·첫 장면으로 겨울을 여는 감각을 冬日仪式感이라고 해요. 트리 앞에서 “今年第一张圣诞照”를 찍는 것도 같은 문법입니다.',
+      energy: 2 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 포토존 ---------------- */
+  /* 성수역 광장 동쪽 · UGG 쇼룸(-41.85,-37.0) 북동쪽 빈 자리 (v16.23 실측:
+     UGG 2.0m, 소금빵 9.6m, 붕어빵 12.9m, 산장 16.1m 떨어짐 · 모두 0.6m 이상.
+     광장에서 동쪽을 볼 때 UGG 지붕에 가리지 않는 위치) */
+  const PX = -35.5, PZ = -32.0;
+  const B = { built: false, group: null };
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, basic, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v1623baoci';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = -Math.PI / 2;         /* 앞면(간판·아치)은 광장(-x) 쪽을 본다 */
+        g.add(root);
+        B.group = root;
+
+        const porc = 0xfdfbf5, porc2 = 0xf1ebe0, porc3 = 0xe2d9c9,
+          celadon = 0x9dbfb2, gold = 0xd9b56b, silver = 0xd6d9de, bronze = 0xb08a5a,
+          snow = 0xffffff, ink = 0x2f4a41, wood = 0x9a7f5e, woodD = 0x6b543c;
+        const M2 = (c, r, m) => std(c, { roughness: r === undefined ? 0.6 : r, metalness: m || 0 });
+
+        /* ---- 눈 매트 · 눈더미 ---- */
+        root.add(cyl(1.88, 1.88, 0.03, M2(0xfdfcfa, 0.95), 0, 0.015, 0, 40));
+        root.add(cyl(1.58, 1.58, 0.026, M2(0xf3f7f5, 0.9), 0, 0.03, 0, 36));
+        [[-1.3, 1.0, .24], [1.36, 0.86, .22], [-1.18, -0.7, .2], [1.2, -0.95, .18], [0.16, 1.36, .17]]
+          .forEach(function (p) {
+            const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 10, 7), M2(snow, 1));
+            s.scale.set(1.35, 0.40, 1.05);
+            s.position.set(p[0], p[2] * 0.28, p[1]);
+            root.add(s);
+          });
+
+        /* ---- 백자 트리 (백자 원뿔 + 가지 띠 5단) ---- */
+        const H = 1.92, R0 = 0.70;
+        const whiteMat = V14.std(0xffffff, { roughness: 0.48, metalness: 0.0, emissive: 0x6a6a64, emissiveIntensity: 0.30 });
+        const body = new THREE.Mesh(new THREE.ConeGeometry(R0, H, 30, 1), whiteMat);
+        body.position.set(0, H / 2, 0);
+        root.add(body);
+        /* 가지 띠 — 원뿔보다 살짝 넓게 두어 층이 보이게 */
+        [0.30, 0.62, 0.94, 1.26, 1.55].forEach(function (yy, i) {
+          const rr = R0 * (1 - yy / H) + 0.05;
+          root.add(cyl(rr * 0.92, rr, 0.06, M2(i % 2 ? celadon : porc3, 0.35, 0.05), 0, yy, 0, 28));
+        });
+        /* 가지 끝 — 솔잎처럼 바깥으로 뻗은 작은 원뿔 40개 */
+        [0.34, 0.64, 0.94, 1.24, 1.50].forEach(function (yy, li) {
+          const rb = R0 * (1 - yy / H);
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2 + li * 0.4;
+            const sp = new THREE.Group();
+            sp.rotation.y = a;
+            const spike = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.17, 5), whiteMat);
+            spike.rotation.x = Math.PI / 2 - 0.3;
+            spike.position.set(0, 0, rb + 0.03);
+            sp.add(spike);
+            sp.position.set(0, yy, 0);
+            root.add(sp);
+          }
+        });
+        /* 백자 굽 */
+        root.add(cyl(0.26, 0.30, 0.09, M2(porc3, 0.4, 0.05), 0, 0.045, 0, 20));
+        /* 꼭대기 장식 */
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.115, 0), V14.std(0xf0c878, { roughness: 0.35, metalness: 0.25, emissive: 0x6a4d16, emissiveIntensity: 0.45 }));
+        star.position.set(0, 2.02, 0);
+        star.rotation.y = Math.PI / 4;
+        root.add(star);
+        root.add(cyl(0.013, 0.013, 0.10, M2(gold, 0.3, 0.7), 0, 1.94, 0, 8));
+
+        /* ---- 유물 오너먼트 5점 ---- */
+        function hang(x, y, z, build) {
+          const gg = new THREE.Group();
+          gg.add(cyl(0.005, 0.005, 0.09, M2(0xd9cdb8, 0.8), 0, 0.05, 0, 5));
+          const it = new THREE.Group();
+          build(it);
+          it.position.set(0, -0.02, 0);
+          gg.add(it);
+          gg.position.set(x, y, z);
+          return gg;
+        }
+        /* 원뿔 표면을 조금 벗어난 위치에 매단다 (y 가 높을수록 반지름이 작다) */
+        const spots = [[0.44, 0.72, 0.08], [-0.36, 0.94, 0.10], [0.28, 1.14, -0.12], [-0.20, 1.34, 0.08], [0.09, 1.54, 0.03]];
+        const relic = [
+          /* 백제금동대향로 — 향로(뚜껑·손잡이·세 발) */
+          function (it) {
+            const b = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 9), V14.std(0xf5d79a, { roughness: 0.3, metalness: 0.25, emissive: 0x7a5a1e, emissiveIntensity: 0.45 }));
+            b.scale.set(1, 0.85, 1); it.add(b);
+            const lid = new THREE.Mesh(new THREE.ConeGeometry(0.066, 0.085, 12), V14.std(0xf5d79a, { roughness: 0.3, metalness: 0.25, emissive: 0x7a5a1e, emissiveIntensity: 0.45 }));
+            lid.position.set(0, 0.088, 0); it.add(lid);
+            it.add(cyl(0.008, 0.008, 0.03, M2(gold, 0.3, 0.7), 0, 0.138, 0, 6));
+            for (let i = 0; i < 3; i++) {
+              const a = (i / 3) * Math.PI * 2;
+              it.add(cyl(0.007, 0.009, 0.048, M2(bronze, 0.6), Math.cos(a) * 0.042, -0.068, Math.sin(a) * 0.042, 6));
+            }
+          },
+          /* 받침 있는 은잔 */
+          function (it) {
+            it.add(cyl(0.06, 0.032, 0.08, V14.std(0xeef0f3, { roughness: 0.25, metalness: 0.35, emissive: 0x4a4d52, emissiveIntensity: 0.3 }), 0, 0.012, 0, 14));
+            it.add(cyl(0.032, 0.058, 0.026, V14.std(0xeef0f3, { roughness: 0.25, metalness: 0.35, emissive: 0x4a4d52, emissiveIntensity: 0.3 }), 0, -0.041, 0, 14));
+          },
+          /* 금동사리외호 — 뚜껑 있는 항아리 */
+          function (it) {
+            const b = new THREE.Mesh(new THREE.SphereGeometry(0.063, 12, 9), V14.std(0xe8c98c, { roughness: 0.38, metalness: 0.2, emissive: 0x6a4f1c, emissiveIntensity: 0.35 }));
+            b.scale.set(1, 1.1, 1); it.add(b);
+            it.add(cyl(0.025, 0.029, 0.024, M2(0xc8a86a, 0.4, 0.5), 0, 0.058, 0, 12));
+            it.add(cyl(0.006, 0.006, 0.02, M2(gold, 0.3, 0.7), 0, 0.08, 0, 6));
+          },
+          /* 성덕대왕신종 — 종 */
+          function (it) {
+            it.add(cyl(0.038, 0.064, 0.086, V14.std(0xd6ac74, { roughness: 0.4, metalness: 0.2, emissive: 0x5a4020, emissiveIntensity: 0.3 }), 0, 0, 0, 14));
+            const lp = new THREE.Mesh(new THREE.TorusGeometry(0.017, 0.006, 6, 12), M2(bronze, 0.45, 0.55));
+            lp.position.set(0, 0.045, 0); it.add(lp);
+            it.add(cyl(0.055, 0.055, 0.008, M2(0x8d6b3f, 0.6, 0.4), 0, -0.039, 0, 14));
+          },
+          /* 사자모양 연적 — 사자 연적 */
+          function (it) {
+            const b = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 9), M2(0xb4d2c6, 0.35, 0.1));
+            b.scale.set(1.25, 0.85, 0.95); it.add(b);
+            const h2 = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), M2(0xb4d2c6, 0.35, 0.1));
+            h2.position.set(0.05, 0.03, 0); it.add(h2);
+            it.add(cyl(0.005, 0.005, 0.018, M2(0x9dbfb2, 0.4), -0.048, -0.028, 0, 6));
+          },
+        ];
+        spots.forEach(function (s, i) { root.add(hang(s[0], s[1], s[2], relic[i])); });
+
+        /* ---- 눈송이 (정지) ---- */
+        let seed = 7;
+        const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+        for (let i = 0; i < 14; i++) {
+          const d = new THREE.Mesh(new THREE.SphereGeometry(0.015 + rnd() * 0.011, 6, 5), basic(0xffffff, { transparent: true, opacity: 0.9 }));
+          const a = rnd() * Math.PI * 2, rr = 0.55 + rnd() * 1.15;
+          d.position.set(Math.cos(a) * rr, 0.35 + rnd() * 1.7, Math.sin(a) * rr);
+          root.add(d);
+        }
+
+        /* ---- 포토 아치 (트리를 감싸는 프레임) ---- */
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.055, 8, 30, Math.PI), M2(porc, 0.5, 0.05));
+        arch.position.set(0, 0.04, -0.5);
+        root.add(arch);
+        for (let i = 0; i <= 14; i++) {
+          const a = (i / 14) * Math.PI;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.042, 7, 6), M2(i % 3 === 0 ? gold : porc3, 0.45, i % 3 === 0 ? 0.5 : 0.02));
+          b.position.set(Math.cos(a) * 1.5, 0.04 + Math.sin(a) * 1.5, -0.5);
+          root.add(b);
+        }
+        for (let i = 0; i < 8; i++) {
+          const a = (0.1 + (i / 7) * 0.8) * Math.PI;
+          const l = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 5), basic(0xfff0c8, { toneMapped: false }));
+          l.position.set(Math.cos(a) * 1.45, 0.04 + Math.sin(a) * 1.45, -0.45);
+          root.add(l);
+        }
+
+        /* ---- 기둥 간판 (오른쪽 · 트리를 가리지 않게) ---- */
+        root.add(cyl(0.032, 0.038, 1.30, M2(0x8a6f50, 0.9), 1.52, 0.65, 0.42, 10));
+        const sign = board(1.18, 0.66, [
+          { t: '', c: '#f7fffb', s: .2 },
+          { t: '🎄 白瓷宝藏树', c: '#f7fffb', s: .3 },
+          { t: '화이트 보물트리', c: '#d9ece2', s: .2 },
+          { t: 'K-보물길 · T팩토리 성수', c: '#c2ded0', s: .135 },
+        ], { bg: '#2f4a41', borderColor: 'rgba(240,255,248,.6)' });
+        sign.position.set(1.52, 1.14, 0.46);
+        sign.rotation.y = -0.42;
+        sign.material.side = THREE.FrontSide;
+        root.add(sign);
+        const signBack = box(1.22, 0.70, 0.05, M2(ink, 0.8), 1.52, 1.14, 0.41);
+        signBack.rotation.y = -0.42;
+        root.add(signBack);
+
+        /* ---- 일정 안내판 (앞 낮은 받침 · 눈높이 아래) ---- */
+        root.add(box(0.86, 0.32, 0.04, M2(porc3, 0.85), -0.72, 0.60, 1.06));
+        const plaque = board(0.82, 0.28, [
+          { t: '', c: '#2f4a41', s: .2 },
+          { t: '11.21–1.24 · 11:00–20:00', c: '#2f4a41', s: .2 },
+          { t: '입장마감 19:30 · 무료', c: '#4d6b5f', s: .17 },
+        ], { bg: '#fffdf7', borderColor: 'rgba(47,74,65,.4)' });
+        plaque.position.set(-0.72, 0.60, 1.08);
+        plaque.material.side = THREE.FrontSide;
+        root.add(plaque);
+        root.add(box(0.042, 0.42, 0.042, M2(0x8a6f50, 0.9), -1.02, 0.21, 1.06));
+        root.add(box(0.042, 0.42, 0.042, M2(0x8a6f50, 0.9), -0.42, 0.21, 1.06));
+
+        /* ---- 📸 打卡 (아치 왼쪽) ---- */
+        const cam = board(0.66, 0.28, [
+          { t: '', c: '#2f4a41', s: .2 },
+          { t: '📸 打卡 · 文物挂饰', c: '#2f4a41', s: .2 },
+        ], { bg: '#f7fffb', borderColor: 'rgba(47,74,65,.4)' });
+        cam.position.set(-1.24, 0.86, 0.5);
+        cam.rotation.y = 0.3;
+        cam.material.side = THREE.FrontSide;
+        root.add(cam);
+        const camB = box(0.70, 0.32, 0.04, M2(porc3, 0.85), -1.24, 0.86, 0.47);
+        camB.rotation.y = 0.3;
+        root.add(camB);
+        root.add(cyl(0.022, 0.022, 0.80, M2(0x8a6f50, 0.9), -1.24, 0.40, 0.5, 8));
+
+        /* ---- 선물 테이블 ---- */
+        root.add(box(0.72, 0.055, 0.42, M2(wood, 0.9), 1.5, 0.6, -0.55));
+        [[-0.27, 0.15], [0.27, 0.15], [-0.27, -0.15], [0.27, -0.15]].forEach(function (p) {
+          root.add(cyl(0.022, 0.022, 0.58, M2(woodD, 0.9), 1.5 + p[0], 0.3, -0.55 + p[1], 8));
+        });
+        [[0xe9dfcb, -0.18], [0xd9b56b, 0.02], [0xe7cfd4, 0.2]].forEach(function (p, i) {
+          root.add(box(0.12, 0.10, 0.12, M2(p[0], 0.7), 1.5 + p[1], 0.68, -0.55 + (i % 2 ? 0.05 : -0.04)));
+          root.add(box(0.125, 0.018, 0.028, M2(0xf7fffb, 0.6), 1.5 + p[1], 0.7, -0.55 + (i % 2 ? 0.05 : -0.04)));
+        });
+
+        /* ---- A보드 (인증 순서 · 왼쪽 앞) ---- */
+        const ab = new THREE.Group();
+        const abB = board(0.62, 0.46, [
+          { t: '', c: '#2f4a41', s: .2 },
+          { t: 'SNS 认证', c: '#2f4a41', s: .26 },
+          { t: '1F 确认 · 先到先得', c: '#4d6b5f', s: .16 },
+        ], { bg: '#fffdf7', borderColor: 'rgba(47,74,65,.4)' });
+        abB.position.set(0, 0.52, 0.03);
+        abB.material.side = THREE.FrontSide;
+        ab.add(abB);
+        ab.add(box(0.66, 0.5, 0.04, M2(porc3, 0.85), 0, 0.52, -0.01));
+        ab.add(box(0.06, 0.68, 0.06, M2(0x8a6f50, 0.9), -0.22, 0.34, 0.02));
+        ab.add(box(0.06, 0.68, 0.06, M2(0x8a6f50, 0.9), 0.22, 0.34, 0.02));
+        ab.position.set(-1.28, 0, 1.34);
+        ab.rotation.y = 0.3;
+        root.add(ab);
+
+        /* ---- 누르면 열리는 판 · 충돌 · 스태프 ---- */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(2.85, 2.4, 2.7),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(0, 1.2, 0.08);
+        root.add(hit);
+        V12.hit(hit, 'v1623:tree');
+        V14.addSolid(PX - 1.45, PX + 1.45, PZ - 1.3, PZ + 1.4, 'v1623tree');
+        try {
+          V14.makeCrowd({ x: PX + 2.35, z: PZ + 0.2, name: '성수보람', yaw: Math.PI * 0.62, shirt: 0xe7dfcd, pants: 0x4f6157, skin: 0xf3d2b4, hair: 0x241c18, bag: false });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v1623-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v1623-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#f5fbf7,#e3efe8);border:1px solid rgba(47,74,65,.2)}',
+    '.v1623-hero b{display:block;font-size:13px;color:#2b423a}',
+    '.v1623-hero small{display:block;font-size:10.5px;color:#5f7a6e;margin-top:3px;line-height:1.5}',
+    '.v1623-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v1623-grid{grid-template-columns:1fr}}',
+    '.v1623-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffefb;border:1px solid rgba(47,74,65,.22);text-align:left}',
+    '.v1623-b b{font-size:12.5px;color:#2b423a;line-height:1.3}',
+    '.v1623-b small{font-size:10.5px;color:#6f8a7d;line-height:1.35}',
+    '.v1623-b.done{background:#eef6f1;border-color:rgba(47,74,65,.5)}',
+    '.v1623-out{display:none;border-radius:13px;padding:9px 11px;background:#f8fdfa;border:1px solid rgba(47,74,65,.4);font-size:12px;line-height:1.55;color:#31504a}',
+    '.v1623-out b{display:block;font-size:14px;color:#1f332e;margin-bottom:2px}',
+    '.v1623-out small{display:block;color:#5f7a6e;font-size:10.5px}',
+    '.v1623-tip{font-size:10.5px;color:#8a9a92;line-height:1.5}',
+    '.v1623-stamp{font-size:11px;color:#3f6459;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1623css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1623css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1623Tree', '🎄 성수 화이트 보물트리', '白瓷宝藏树 · T팩토리 성수 · 2026.11.21–2027.1.24');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1623-wrap">' +
+      '<div class="v1623-hero"><b>' + (live() ? '오늘 볼 수 있어요 · 展出中' : '전시 기간이 아니에요 · 已结束') + '</b>' +
+      '<small>T팩토리 성수 야외마당 · 2026.11.21–2027.1.24 · 매일 11:00–20:00(입장마감 19:30) · 무료·예약 없음<br>' +
+      '국립박물관 대표 유물 5점(백제금동대향로·받침 있는 은잔·금동사리외호·성덕대왕신종·사자모양 연적)을 오너먼트로 건 트리<br>' +
+      '표현 7개는 12월 2일 중국 겨울 트렌드(固体草莓奶冻·一边吃冰一边涮火锅·草莓盒子蛋糕·China Haul)예요</small></div>' +
+      '<div class="v1623-stamp">🎄 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '보물 지도 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1623-out" id="v1623Out"></div>' +
+      '<div class="v1623-grid">' + MENU.map((it) =>
+        '<button class="v1623-b' + (s.got[it.id] ? ' done' : '') + '" data-v1623="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1623-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 스탬프 5개에 +10G.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1623Out');
+    body.querySelectorAll('[data-v1623]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v1623'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#5f7a6e">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#3f6459">+' + r.gold + ' G' + (r.bonus ? ' (보물 지도 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수보람' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🎄 白瓷宝藏树', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1623-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1623]').forEach((bb) => {
+            const id = bb.getAttribute('data-v1623');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1623-stamp');
+        if (stamp) stamp.textContent = '🎄 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '보물 지도 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1623:tree'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 3500);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2500);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, live: live(), date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open;
+  M.menu = MENU;
+  M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1623BAOCI-END-->
+
+
 <script id="v1619wear">
 /* ===================== v16.19 · 👘 착용 전수 보장 =====================
    제보: "아니 망토랑 또 착용이 안되네.. 갤럭시 아이폰 다 고쳐ㅠ"
@@ -60042,7 +60537,7 @@ window.G14 = (function () {
    ================================================================== */
 (function () {
   'use strict';
-  var BUILD = '16.22';
+  var BUILD = '16.23';
   var doc = document;
   var V15 = window.V15;
   if (!V15) return;
