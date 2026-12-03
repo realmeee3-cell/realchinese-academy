@@ -33545,6 +33545,7 @@ if (typeof window !== 'undefined') window.busRoundPath = busRoundPath;
     ensure();
     if (T.riding) return false;
     T.riding = true;
+    T.camSnap = true;                 /* 탑승 순간 카메라가 버스 몸통을 뚫고 지나가지 않게 바로 뒤로 */
     document.body.classList.add('riding', 'v14tour');
     if (playerAvatar) playerAvatar.root.visible = false;
     try { V14.setCrowd(false); } catch (e) {}
@@ -33557,6 +33558,7 @@ if (typeof window !== 'undefined') window.busRoundPath = busRoundPath;
   function off(silent) {
     if (!T.riding) return false;
     T.riding = false;
+    try { if (Cam && Cam.lock && Cam.lock.__v14tour) Cam.lock = null; } catch (e) {}
     document.body.classList.remove('riding', 'v14tour');
     if (playerAvatar) playerAvatar.root.visible = true;
     try { V14.setCrowd(true); } catch (e) {}
@@ -33627,6 +33629,18 @@ if (typeof window !== 'undefined') window.busRoundPath = busRoundPath;
     }
     T.bus.position.set(T.x, 0, T.z);
     T.bus.rotation.y += (T.yaw - T.bus.rotation.y) * Math.min(1, dt * 6);
+    /* v16.27 — 탑승 중에는 카메라를 버스 뒤로 고정한다 (Cam.lock 을 쓰면 어느 프레임에서도 이긴다) */
+    try {
+      if (typeof Cam !== 'undefined' && Cam) {
+        const fx = Math.sin(T.bus.rotation.y), fz = Math.cos(T.bus.rotation.y);
+        if (!Cam.lock || !Cam.lock.__v14tour) {
+          Cam.lock = { pos: new THREE.Vector3(0, 4.8, 0), look: new THREE.Vector3(0, 1.9, 0) };
+          Cam.lock.__v14tour = true;
+        }
+        Cam.lock.pos.set(T.x - fx * 11.5, 4.9, T.z - fz * 11.5);
+        Cam.lock.look.set(T.x + fx * 12, 1.9, T.z + fz * 12);
+      }
+    } catch (e) {}
     try { Player.pos.set(T.x, 0, T.z); } catch (e) {}
     /* 안내 문구는 0.5초에 한 번만 */
     const now = performance.now();
@@ -33646,6 +33660,15 @@ if (typeof window !== 'undefined') window.busRoundPath = busRoundPath;
       const f = function (dt) {
         try {
           if (T.riding) {
+            if (T.camSnap) {
+              T.camSnap = false;
+              try {
+                const yaw0 = T.yaw, fx0 = Math.sin(yaw0), fz0 = Math.cos(yaw0);
+                camera.position.set(T.x - fx0 * 11.5, 4.6, T.z - fz0 * 11.5);
+                Cam.look.set(T.x + fx0 * 12, 1.9, T.z + fz0 * 12);
+                camera.lookAt(Cam.look);
+              } catch (e) {}
+            }
             const yaw = T.yaw;
             const fx = Math.sin(yaw), fz = Math.cos(yaw);
             const px = T.x - fx * 11.5, pz = T.z - fz * 11.5;
@@ -41592,6 +41615,19 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 
   /* ---------------- 3) 노선 교체 ---------------- */
   const TOUR_PTS = LOOP.map(([x, z]) => [x, z]);
+  /* v16.27 — v12 순환버스 두 대는 같은 노선을 서로 반대 차선으로 달린다.
+     (같은 중심선을 쓰면 두 버스가 겹쳐 차체를 뚫고 보인다) */
+  function laneOffset(pts, off) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length];
+      let dx = b[0] - a[0], dz = b[1] - a[1];
+      const l = Math.hypot(dx, dz) || 1;
+      dx /= l; dz /= l;
+      out.push([pts[i][0] - dz * off, pts[i][1] + dx * off]);
+    }
+    return out;
+  }
   function installRoute() {
     try {
       buildRoads();
@@ -41603,7 +41639,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         if (r.__v15tour) return;
         r.__v15tour = true;
         r.id = i === 0 ? 'TOUR-A' : 'TOUR-B';
-        r.pts = i === 0 ? TOUR_PTS.slice() : TOUR_PTS.slice().reverse();
+        r.pts = i === 0 ? laneOffset(TOUR_PTS, 1.7) : laneOffset(TOUR_PTS.slice().reverse(), 1.7);
         r.speed = 9.2 + i * 1.6;
         r.seg = i === 0 ? 0 : Math.floor(TOUR_PTS.length / 2);
         r.t = 0;
