@@ -10681,7 +10681,11 @@ function renderLookPalettes() {
     wrap.appendChild(r);
   };
 
-  // v16.27 표정
+  // v16.27 표정 — 다시 그릴 때 예전 줄이 남지 않게 먼저 치운다
+  document.querySelectorAll('#lookModal .pal-row').forEach((r) => {
+    const l = r.querySelector('.lbl');
+    if (l && l.textContent && l.textContent.indexOf('표정') === 0) r.remove();
+  });
   const frow = document.createElement('div');
   frow.className = 'pal-row';
   frow.innerHTML = '<div class="lbl">표정 · FACE 表情</div>';
