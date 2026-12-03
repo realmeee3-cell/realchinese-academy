@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-03-v16.26-bob" />
+<meta name="app-build" content="2026-12-03-v16.27-xmas" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1311,7 +1311,8 @@ body.driving #cafeBar,body.driving #bookBar,body.driving #ktvBar,body.driving #t
   .chip .lvbadge{font-size:8.5px;padding:1px 4px}
 }
 @media (max-width:365px){
-  #btnShot, #btnSound { display:none }
+  #btnShot { display:none }
+  #btnSound { display:grid }
 }
 /* ===================== v10 👣 누적 방문자 ===================== */
 .visit-in{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding-left:6px;
@@ -6039,6 +6040,156 @@ Level.load();
 
 
 /* ---------------- 아바타 ---------------- */
+/* =====================================================================
+   v16.27 표정 — 눈·눈썹·입·볼을 6가지로 그린다
+   기본 미소 · 활짝 웃음 · 윙크 · 시크 · 반짝 하트눈 · 놀람
+   ===================================================================== */
+const FACE_STYLES = [['smile', '미소'], ['happy', '활짝'], ['wink', '윙크'], ['cool', '시크'], ['love', '하트눈'], ['surprise', '놀람']];
+const FACE_KEYS = FACE_STYLES.map((x) => x[0]);
+
+function faceHeart(size, mat) {
+  const g = new THREE.Group();
+  const a = new THREE.Mesh(new THREE.SphereGeometry(size * 0.34, 10, 8), mat);
+  a.position.set(-size * 0.23, size * 0.15, 0);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(size * 0.34, 10, 8), mat);
+  b.position.set(size * 0.23, size * 0.15, 0);
+  const c = new THREE.Mesh(new THREE.ConeGeometry(size * 0.52, size * 0.80, 4), mat);
+  c.position.set(0, -size * 0.24, 0);
+  c.rotation.set(0, Math.PI / 4, Math.PI);
+  g.add(a, b, c);
+  return g;
+}
+
+function buildAvatarFace(head, face, skinM) {
+  const f = FACE_KEYS.indexOf(face) >= 0 ? face : 'smile';
+  const whiteM = new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: .38 });
+  const irisM = new THREE.MeshStandardMaterial({ color: 0x2b211c, roughness: .34 });
+  const pupilM = new THREE.MeshStandardMaterial({ color: 0x141010, roughness: .4 });
+  const shineM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const lashM = new THREE.MeshStandardMaterial({ color: 0x241c18, roughness: .6 });
+  const mouthM = new THREE.MeshStandardMaterial({ color: 0xb35a52, roughness: .65 });
+  const tongueM = new THREE.MeshStandardMaterial({ color: 0xe0858d, roughness: .7 });
+  const heartM = new THREE.MeshStandardMaterial({ color: 0xe4637f, roughness: .45, emissive: 0x6b1b2c, emissiveIntensity: .3 });
+
+  const wide = f === 'surprise';
+  const R = wide ? 1.1 : 1;
+
+  [-1, 1].forEach((sx) => {
+    const closedArc = f === 'happy' || (f === 'wink' && sx === 1);
+    const cool = f === 'cool';
+    if (f === 'love') {
+      /* 반짝 하트눈 */
+      const h = faceHeart(0.062, heartM);
+      h.position.set(0.073 * sx, 0.002, 0.176);
+      h.scale.set(1, 1, 0.55);
+      head.add(h);
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 6), shineM);
+      sp.position.set(0.073 * sx + 0.017, 0.022, 0.196);
+      head.add(sp);
+    } else if (closedArc) {
+      /* 웃어서 접힌 눈 — 위로 볼록한 곡선 */
+      const lid = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.0082, 6, 16, Math.PI), lashM);
+      lid.position.set(0.073 * sx, 0.012, 0.169);
+      lid.rotation.set(0.08, 0, 0);
+      head.add(lid);
+    } else {
+      const wht = new THREE.Mesh(new THREE.SphereGeometry(0.058 * R, 14, 12), whiteM);
+      wht.scale.set(1.0, (cool ? 0.62 : 1.02) * R, 0.6);
+      wht.position.set(0.073 * sx, 0.0, 0.146);
+      head.add(wht);
+      const iris = new THREE.Mesh(new THREE.SphereGeometry((wide ? 0.034 : 0.042), 14, 12), irisM);
+      iris.scale.set(0.92, (cool ? 0.72 : 1.04), 0.5);
+      iris.position.set(0.073 * sx, wide ? 0.006 : -0.004, 0.171);
+      head.add(iris);
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(wide ? 0.018 : 0.023, 10, 10), pupilM);
+      pupil.scale.set(0.9, (cool ? 0.8 : 1.1), 0.5);
+      pupil.position.set(0.073 * sx, -0.006, 0.186);
+      head.add(pupil);
+      const shine = new THREE.Mesh(new THREE.SphereGeometry(wide ? 0.019 : 0.016, 8, 8), shineM);
+      shine.scale.set(1, 1, 0.5);
+      shine.position.set(0.073 * sx + 0.013, 0.019, 0.196);
+      head.add(shine);
+      const shine2 = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 6, 6), shineM);
+      shine2.position.set(0.073 * sx - 0.015, -0.018, 0.196);
+      head.add(shine2);
+      if (cool) {
+        /* 시크 — 눈꺼풀을 덮는 곧은 라인 */
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.013, 0.02), lashM);
+        lid.position.set(0.073 * sx, 0.022, 0.178);
+        lid.rotation.z = -0.12 * sx;
+        head.add(lid);
+      } else {
+        const lash = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.0075, 6, 14, Math.PI * 0.92), lashM);
+        lash.position.set(0.073 * sx, 0.008, 0.152);
+        lash.rotation.set(0.16, 0, -0.12 * sx);
+        head.add(lash);
+      }
+    }
+    /* 눈썹 */
+    const browY = wide ? 0.098 : (f === 'love' ? 0.089 : 0.082);
+    const browR = wide ? 0.02 : (cool ? 0.12 : 0.1);
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.0062, 0.042, 4, 8), lashM);
+    if (cool) brow.rotation.z = Math.PI / 2 - 0.34 * sx;
+    else brow.rotation.z = Math.PI / 2 + browR * sx;
+    brow.position.set(0.073 * sx, browY, 0.16);
+    head.add(brow);
+  });
+
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), skinM);
+  nose.scale.set(1, 0.8, 0.7);
+  nose.position.set(0, -0.038, 0.183);
+  head.add(nose);
+
+  /* 입 */
+  if (f === 'happy') {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.033, 0.0088, 8, 16, Math.PI * 1.0), mouthM);
+    m.position.set(0, -0.070, 0.174);
+    m.rotation.set(0.12, 0, Math.PI);
+    head.add(m);
+    const inner = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), mouthM);
+    inner.scale.set(1, 0.72, 0.4);
+    inner.position.set(0, -0.079, 0.170);
+    head.add(inner);
+  } else if (f === 'surprise') {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.021, 0.008, 8, 14), mouthM);
+    m.position.set(0, -0.078, 0.174);
+    head.add(m);
+    const hole = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), new THREE.MeshStandardMaterial({ color: 0x6b2a2a, roughness: .8 }));
+    hole.scale.set(1, 1, 0.35);
+    hole.position.set(0, -0.078, 0.171);
+    head.add(hole);
+  } else if (f === 'cool') {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.0085, 0.016), mouthM);
+    m.position.set(0, -0.076, 0.176);
+    m.rotation.z = -0.07;
+    head.add(m);
+  } else if (f === 'wink') {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 8, 14, Math.PI * 0.92), mouthM);
+    m.position.set(0, -0.072, 0.173);
+    m.rotation.set(0.12, 0, Math.PI + 0.2);
+    head.add(m);
+    const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.019, 10, 8), tongueM);
+    tongue.scale.set(1.15, 0.62, 0.6);
+    tongue.position.set(0.006, -0.090, 0.176);
+    head.add(tongue);
+  } else {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(f === 'love' ? 0.024 : 0.026, 0.0075, 8, 14, Math.PI * 0.9), mouthM);
+    m.position.set(0, f === 'love' ? -0.072 : -0.075, 0.172);
+    m.rotation.set(0.12, 0, Math.PI + 0.32);
+    head.add(m);
+  }
+
+  /* 발그레 볼터치 — 하트눈·활짝은 조금 더 진하게 */
+  const blushMat = new THREE.MeshBasicMaterial({
+    color: f === 'love' ? 0xf2808f : 0xf59a95,
+    transparent: true, opacity: f === 'love' ? .68 : (f === 'happy' ? .6 : .5),
+  });
+  const blushL = new THREE.Mesh(new THREE.CircleGeometry(f === 'surprise' ? 0.034 : 0.040, 16), blushMat);
+  blushL.position.set(-0.103, -0.058, 0.150); blushL.rotation.y = -0.52;
+  const blushR = blushL.clone(); blushR.position.x = 0.103; blushR.rotation.y = 0.52;
+  head.add(blushL, blushR);
+}
+
 function createAvatar(o = {}) {
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -6312,58 +6463,8 @@ function createAvatar(o = {}) {
     });
   }
 
-  /* V10_CHIBI 눈 — 크고 반짝이는 SD 눈 */
-  const whiteM = new THREE.MeshStandardMaterial({ color: 0xfffdf8, roughness: .38 });
-  const irisM = new THREE.MeshStandardMaterial({ color: 0x2b211c, roughness: .34 });
-  const pupilM = new THREE.MeshStandardMaterial({ color: 0x141010, roughness: .4 });
-  const shineM = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const lashM = new THREE.MeshStandardMaterial({ color: 0x241c18, roughness: .6 });
-  [-1, 1].forEach((sx) => {
-    const wht = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 12), whiteM);
-    wht.scale.set(1.0, 1.02, 0.6);
-    wht.position.set(0.073 * sx, 0.0, 0.146);
-    head.add(wht);
-    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), irisM);
-    iris.scale.set(0.92, 1.04, 0.5);
-    iris.position.set(0.073 * sx, -0.004, 0.171);
-    head.add(iris);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.023, 10, 10), pupilM);
-    pupil.scale.set(0.9, 1.1, 0.5);
-    pupil.position.set(0.073 * sx, -0.006, 0.186);
-    head.add(pupil);
-    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), shineM);
-    shine.scale.set(1, 1, 0.5);
-    shine.position.set(0.073 * sx + 0.013, 0.019, 0.196);
-    head.add(shine);
-    const shine2 = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 6, 6), shineM);
-    shine2.position.set(0.073 * sx - 0.015, -0.018, 0.196);
-    head.add(shine2);
-    // 속눈썹 라인 (위쪽 눈꺼풀)
-    const lash = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.0075, 6, 14, Math.PI * 0.92), lashM);
-    lash.position.set(0.073 * sx, 0.008, 0.152);
-    lash.rotation.set(0.16, 0, -0.12 * sx);
-    head.add(lash);
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.0062, 0.042, 4, 8), lashM);
-    brow.rotation.z = Math.PI / 2 + 0.1 * sx;
-    brow.position.set(0.073 * sx, 0.082, 0.16);
-    head.add(brow);
-  });
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), skin);
-  nose.scale.set(1, 0.8, 0.7);
-  nose.position.set(0, -0.038, 0.183);
-  head.add(nose);
-  // 웃는 입 (살짝 올라간 미소)
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0075, 8, 14, Math.PI * 0.9),
-    new THREE.MeshStandardMaterial({ color: 0xb35a52, roughness: .65 }));
-  mouth.position.set(0, -0.075, 0.172);
-  mouth.rotation.set(0.12, 0, Math.PI + 0.32);
-  head.add(mouth);
-  // 발그레 볼터치
-  const blushMat = new THREE.MeshBasicMaterial({ color: 0xf59a95, transparent: true, opacity: .5 });
-  const blushL = new THREE.Mesh(new THREE.CircleGeometry(0.040, 16), blushMat);
-  blushL.position.set(-0.103, -0.058, 0.150); blushL.rotation.y = -0.52;
-  const blushR = blushL.clone(); blushR.position.x = 0.103; blushR.rotation.y = 0.52;
-  head.add(blushL, blushR);
+  /* v16.27 — 표정(눈·눈썹·입·볼)은 buildAvatarFace 가 그린다 */
+  buildAvatarFace(head, o.face, skin);
 
   /* V10_CHIBI2 귀 (v16.25: 11/28 헤어 복원) */
   if (!head.userData.hideEars) [-1, 1].forEach((sx) => {
@@ -7117,7 +7218,7 @@ const LOOK_OUTFITS = [['basic', '기본'], ['qipao', '치파오 旗袍']];
 const LOOK_DEFAULT = Object.freeze({
   skin: 0xf2cfae, hair: 0x2b211d, hairStyle: 'short',
   shirt: 0x8ba98a, pants: 0x464c58, outfit: 'basic',
-  glasses: false, hat: false, showName: true,
+  glasses: false, hat: false, showName: true, face: 'smile',
 });
 
 const Look = {
@@ -7142,6 +7243,7 @@ const Look = {
     c.glasses = !!o.glasses;
     c.hat = !!o.hat;
     c.showName = o.showName !== false;
+    c.face = FACE_KEYS.indexOf(o.face) >= 0 ? o.face : 'smile';
     return c;
   },
   save() {
@@ -7153,7 +7255,7 @@ const Look = {
       name: Level.name(name || State.nick || '나'),
       skin: c.skin, hair: c.hair, hairStyle: c.hairStyle,
       shirt: c.shirt, pants: c.pants, trim: c.pants, outfit: c.outfit,
-      glasses: c.glasses, hat: c.hat,
+      glasses: c.glasses, hat: c.hat, face: c.face,
       items: Bag.ids(),
       drink: Drink.active() ? Drink.id : '',
       labelBg: 'rgba(177,95,61,.92)',
@@ -7165,6 +7267,7 @@ const Look = {
       sk: c.skin, h: c.hair, hs: c.hairStyle, sh: c.shirt, p: c.pants,
       of: c.outfit === 'qipao' ? 'q' : 'b',
       g: c.glasses ? 1 : 0, t: c.hat ? 1 : 0, n: c.showName ? 1 : 0,
+      fa: c.face,
       eq: Bag.ids(),
       dr: Drink.active() ? Drink.id : '',
       gg: Math.max(0, Math.floor(Gold.gold || 0)),
@@ -7187,6 +7290,7 @@ function avatarOptsFromAp(ap, name) {
     trim: typeof a.p === 'number' ? a.p : undefined,
     outfit: a.of === 'q' ? 'qipao' : 'basic',
     glasses: !!a.g, hat: !!a.t,
+    face: FACE_KEYS.indexOf(a.fa) >= 0 ? a.fa : 'smile',
     items: Array.isArray(a.eq) ? a.eq.filter((id) => !!SHOP_ITEM_MAP[id]) : [],
     drink: (a.dr && SHOP_ITEM_MAP[a.dr] && SHOP_ITEM_MAP[a.dr].kind === 'drink') ? a.dr : '',
     labelBg: 'rgba(62,76,98,.9)',
@@ -7996,6 +8100,7 @@ function animate() {
   try { V10.update(dt, elapsed); } catch (e) {}
   try { Weather.update(dt); } catch (e) {}
   try { Cats.update(dt); } catch (e) {}
+  try { if (window.Xmas27 && Xmas27.update) Xmas27.update(dt, elapsed); } catch (e) {}
   try { Talk.updatePrompt(); } catch (e) {}
   playerAvatar.update(dt, Player.moving);
   try { Gym.update(dt); } catch (e) {}
@@ -8082,7 +8187,7 @@ const Sound = {
     rain.buffer = buf; rain.loop = true;
     const bp = this.ctx.createBiquadFilter();
     bp.type = 'bandpass'; bp.frequency.value = 1750; bp.Q.value = 0.65;
-    this.rainGain = this.ctx.createGain(); this.rainGain.gain.value = 0.16;
+    this.rainGain = this.ctx.createGain(); this.rainGain.gain.value = 0.34;
     rain.connect(bp); bp.connect(this.rainGain); this.rainGain.connect(this.master);
     rain.start();
 
@@ -8091,7 +8196,7 @@ const Sound = {
     hum.buffer = buf; hum.loop = true;
     const lp = this.ctx.createBiquadFilter();
     lp.type = 'lowpass'; lp.frequency.value = 260;
-    this.humGain = this.ctx.createGain(); this.humGain.gain.value = 0.3;
+    this.humGain = this.ctx.createGain(); this.humGain.gain.value = 0.44;
     hum.connect(lp); lp.connect(this.humGain); this.humGain.connect(this.master);
     hum.start();
 
@@ -8104,13 +8209,28 @@ const Sound = {
     this.started = true;
     return true;
   },
+  /* v16.27 — iOS는 전화·시리·앱 전환 뒤 AudioContext 가 'interrupted' 가 된다.
+     'suspended' 만 확인하면 영영 소리가 나지 않으므로, running 이 아니면 무조건 resume. */
+  ensureRunning() {
+    if (!this.ctx) return false;
+    try {
+      if (this.ctx.state !== 'running' && this.ctx.resume) {
+        const p = this.ctx.resume();
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch (e) {}
+    return this.ctx.state === 'running';
+  },
   toggle() {
     if (!this.init()) { toast('이 브라우저에서는 사운드를 쓸 수 없어요'); return false; }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.ensureRunning();
     this.on = !this.on;
     const t = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(t);
-    this.master.gain.linearRampToValueAtTime(this.on ? 0.42 : 0, t + 0.8);
+    try { this.master.gain.cancelScheduledValues(t); } catch (e) {}
+    this.master.gain.setValueAtTime(this.master.gain.value || 0, t);
+    this.master.gain.linearRampToValueAtTime(this.on ? 0.55 : 0, t + 0.7);
+    /* 소스가 한 번이라도 끊겼으면 다시 붙인다 */
+    if (this.on && !this.started) { try { this.init(); } catch (e) {} }
     return this.on;
   },
   tone(freq, dur = 0.16, type = 'sine', vol = 0.18, delay = 0) {
@@ -10560,6 +10680,28 @@ function renderLookPalettes() {
     });
     wrap.appendChild(r);
   };
+
+  // v16.27 표정
+  const frow = document.createElement('div');
+  frow.className = 'pal-row';
+  frow.innerHTML = '<div class="lbl">표정 · FACE 表情</div>';
+  const fw = document.createElement('div');
+  fw.className = 'sw-wrap';
+  FACE_STYLES.forEach(([val, label]) => {
+    const b = document.createElement('button');
+    b.className = 'sw txt' + (c.face === val ? ' on' : '');
+    b.textContent = label;
+    b.setAttribute('aria-pressed', c.face === val ? 'true' : 'false');
+    b.onclick = () => setLook('face', val);
+    fw.appendChild(b);
+  });
+  frow.appendChild(fw);
+  wrap.appendChild(frow);
+  /* v16.27 — 표정은 미리보기 바로 아래(성별 블록 위)에 오게 한다 */
+  try {
+    const gbox = document.getElementById('v13GenderBox');
+    if (gbox && gbox.parentNode) gbox.parentNode.insertBefore(frow, gbox);
+  } catch (e) {}
 
   // 의상 스타일
   const orow = document.createElement('div');
@@ -33261,6 +33403,34 @@ const BIZ_PLAN = [
   V14.roomsInfo = () => rooms.map((r) => ({ id: r.id, name: r.name, cur: !!r.inside }));
 })();
 
+/* v16.27 — 버스가 모서리에서 인도를 파고들지 않게, 꼭짓점을 원호로 깎은 주행선을 만든다 */
+function busRoundPath(corners, radius) {
+  const R0 = radius || 9;
+  const n = corners.length;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = corners[(i - 1 + n) % n], b = corners[i], c = corners[(i + 1) % n];
+    const v1x = b[0] - a[0], v1z = b[1] - a[1], l1 = Math.hypot(v1x, v1z) || 1;
+    const v2x = c[0] - b[0], v2z = c[1] - b[1], l2 = Math.hypot(v2x, v2z) || 1;
+    const cross = (v1x * v2z - v1z * v2x) / (l1 * l2);
+    if (Math.abs(cross) < 0.02) { pts.push([b[0], b[1]]); continue; }
+    const r = Math.min(R0, l1 * 0.42, l2 * 0.42);
+    const t1 = [b[0] - (v1x / l1) * r, b[1] - (v1z / l1) * r];
+    const t2 = [b[0] + (v2x / l2) * r, b[1] + (v2z / l2) * r];
+    pts.push(t1);
+    for (let k = 1; k <= 7; k++) {
+      const t = k / 8;
+      pts.push([
+        (1 - t) * (1 - t) * t1[0] + 2 * (1 - t) * t * b[0] + t * t * t2[0],
+        (1 - t) * (1 - t) * t1[1] + 2 * (1 - t) * t * b[1] + t * t * t2[1],
+      ]);
+    }
+    pts.push(t2);
+  }
+  return pts;
+}
+if (typeof window !== 'undefined') window.busRoundPath = busRoundPath;
+
 /* =====================================================================
    v14 TOUR — 🚌 시티투어 (학원 → 강남 → 여의도 한강 → 학원)
    · 탑승 중에는 무거운 검사/DOM 갱신을 끄고, 부드러운 추적 카메라만 돈다
@@ -33271,20 +33441,27 @@ const BIZ_PLAN = [
   const { std, basic, box, cyl } = V14;
   const err = (m) => V14.err && V14.err('tour:' + m);
 
-  const STOP = { x: 11.2, z: 30.5 };
-  const PATH = [
-    [11.2, 30.5], [12.0, 40], [18, 46], [26, 50], [38, 52], [46, 56], [60, 58], [72, 58],
-    [76, 56], [74, 44], [70, 36], [70, 20], [70, 4], [70, -10], [70, -22], [70, -30],
-    [66, -33], [52, -33], [44, -30], [41, -20], [40, -8], [38, 6], [37, 26], [36, 44],
-    [30, 50], [22, 50], [14, 46], [11, 34],
+  /* v16.27 — 예전에는 잔디·광장·백화점을 가로질러 달렸다.
+     이제는 학원 앞 연결로 → 북측 순환로 → 동측 순환로 → 남측 순환로 → 서측 순환로를
+     실제 아스팔트 위에서만 돈다 (모서리는 반경 9m 원호). */
+  const STOP = { x: 20, z: 96 };
+  const CORNERS = [
+    [21.6, 98], [60, 98], [92, 98], [92, 60], [92, 20], [92, -20], [92, -62],
+    [92, -68], [60, -68], [0, -68], [-60, -68], [-92, -68],
+    [-92, -20], [-92, 30], [-92, 70], [-92, 98],
+    [-60, 98], [-20, 98],
   ];
+  const PATH = (window.busRoundPath ? window.busRoundPath(CORNERS, 9) : CORNERS);
   const LM = [
-    { x: 0, z: 8, n: '리얼 학원' }, { x: 0, z: 20, n: '야외 정원 · 后花园' },
-    { x: 28, z: 10, n: '리얼 백화점' }, { x: 28, z: 22, n: '리얼 중식당' },
-    { x: 41, z: 66, n: '리얼 상가거리' }, { x: 20, z: 70, n: '뉴스 광장' },
-    { x: 68, z: 58, n: '강남역 빌딩숲 · 江南' }, { x: 80, z: 46, n: '강남 명품거리' },
-    { x: 70, z: -2, n: '여의도 증권가 · 汝矣岛' }, { x: 70, z: -34, n: '여의도 한강공원' },
-    { x: 70, z: -30, n: '한강 유람선 선착장' }, { x: 37, z: 20, n: '리얼 스트리트' },
+    { x: 21.6, z: 98, n: '리얼학원 광장 · 真实广场' },
+    { x: 60, z: 98, n: '북측 순환로' },
+    { x: 66, z: 98, n: '강남역 빌딩숲 · 江南' },
+    { x: 92, z: 40, n: '강남 명품거리 · 江南名品街' },
+    { x: 92, z: -20, n: '여의도 증권가 · 汝矣岛' },
+    { x: 92, z: -68, n: '여의도 한강공원 · 汉江公园' },
+    { x: 0, z: -68, n: '한강대교 남단' },
+    { x: -92, z: 0, n: '성수동 공방거리 · 圣水洞' },
+    { x: -92, z: 70, n: '북촌 입구 · 北村' },
   ];
 
   const T = { built: false, bus: null, riding: false, seg: 0, t: 0, x: STOP.x, z: STOP.z, yaw: 0,
@@ -33333,7 +33510,7 @@ const BIZ_PLAN = [
     const b = V14.board(2.6, 0.9, [{ t: '🚌 시티투어', c: '#fff3d2', s: .42 }, { t: 'CITY TOUR 观光巴士', c: '#9fe0c0', s: .24 }], { bg: '#1d3a4a' });
     b.position.set(0, 2.4, 0.08);
     g.add(b);
-    g.position.set(STOP.x - 2.2, 0, STOP.z + 0.6);
+    g.position.set(STOP.x - 3.55, 0, STOP.z - 5.2);
     scene.add(g);
   }
 
@@ -41225,15 +41402,29 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   const err = V15.err;
   const { mat, basic, box, cyl, plane, tex } = V15;
 
-  /* ---------------- 1) 관광 도로 ---------------- */
-  /* 학원을 한 바퀴 도는 링 + 강남·여의도·한강·북촌으로 이어지는 길 */
-  const LOOP = [
-    [21.6, 100], [70, 100], [96, 98], [106, 88], [106, 66],
-    [150, 66], [206, 66], [214, 58], [214, 46], [200, 40], [160, 40],
-    [118, 40], [112, 28], [112, -40], [112, -90], [112, -140], [116, -168],
-    [116, -178], [122, -183], [140, -183], [158, -182], [172, -178], [182, -166],
-    [184, -120], [184, -60], [184, 0], [184, 40], [186, 90], [150, 100], [96, 100], [60, 102],
+  /* ---------------- 1) 관광 도로 ----------------
+     v16.27 — 노선을 실제 도로 축에 다시 앉혔다.
+     · 학원 북측 순환로(z=98) → 강남 북측 대로(z=118) → 강남 남측 대로(z=40)
+       → 여의도 금융가 대로(z=-160) → 시내 남측 순환로(z=-68) → 서측 → 북측
+     · 강남 명품관(GUCCI·CHANEL·LV)·여의도 타워는 노선에서 비켜 세웠고,
+       길가 상가도 도로에서 15m 이상 떨어뜨려 다시 도로를 덮지 않는다 */
+  const CORNERS = [
+    [21.6, 98],       /* 리얼학원 광장 정류장 — 북측 순환로 */
+    [92, 98],         /* 시내 순환로 동쪽 모서리 */
+    [110, 98],
+    [110, 118],       /* 강남 북측 대로 */
+    [230, 118],
+    [230, 40],
+    [163.5, 40],      /* 강남 남측 대로 → 여의도로 내려가는 길 */
+    [163.5, -160],    /* 여의도 금융가 대로 */
+    [100, -160],      /* 여의도 한강공원 정류장 */
+    [100, -68],
+    [92, -68],        /* 시내 남측 순환로 */
+    [-92, -68],
+    [-92, 98],
   ];
+  const LOOP = (window.busRoundPath ? window.busRoundPath(CORNERS, 11) : CORNERS);
+  V15.BUS_CORNERS = CORNERS;
   V15.BUS_LOOP = LOOP;
 
   const world = { built: false, roads: null };
@@ -41278,11 +41469,21 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       const mRoad = mat(0x3f434b, { roughness: .96 });
       const mLine = basic(0xf3edda, { transparent: true, opacity: .85 });
       const mCurb = mat(0xcdc5b2, { roughness: .95 });
-      for (let i = 0; i < LOOP.length; i++) {
-        const a = LOOP[i], b = LOOP[(i + 1) % LOOP.length];
+      const onCity = (x, z) => (V12.roads || []).some((r) => x > r.x0 - 0.1 && x < r.x1 + 0.1 && z > r.z0 - 0.1 && z < r.z1 + 0.1);
+      for (let i = 0; i < CORNERS.length; i++) {
+        const a = CORNERS[i], b = CORNERS[(i + 1) % CORNERS.length];
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 2) continue;
+        if (onCity(a[0], a[1]) && onCity(b[0], b[1])) continue;   /* 이미 시내 아스팔트가 있다 */
         g.add(seg(a, b, 8.4, mRoad, mLine, mCurb));
       }
+      /* 모서리 원판 — 꺾이는 자리에도 아스팔트가 이어지게 */
+      CORNERS.forEach((c) => {
+        if (onCity(c[0], c[1])) return;
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(4.25, 26), basic(0x3f434b));
+        disc.rotation.x = -Math.PI / 2;
+        disc.position.set(c[0], 0.028, c[1]);
+        g.add(disc);
+      });
       /* 가로등 · 가로수 (도로변) */
       for (let i = 0; i < LOOP.length; i++) {
         const a = LOOP[i], b = LOOP[(i + 1) % LOOP.length];
@@ -41311,14 +41512,28 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         const px = -nz, pz = nx;                    /* 도로 진행방향의 수직 */
         for (let d = 10; d < len - 8; d += 16) {
           [-1, 1].forEach((side) => {
-            const bx = a[0] + nx * d + px * 11 * side;
-            const bz = a[1] + nz * d + pz * 11 * side;
+            const bx = a[0] + nx * d + px * 15.5 * side;
+            const bz = a[1] + nz * d + pz * 15.5 * side;
             try {
               if (V14.solidAt(bx, bz) || V14.insideInterior(bx, bz)) return;
               if (V15.blockedForProps(bx, bz, 3.2)) return;
             } catch (e) {}
             const w = 7 + Math.random() * 5, dep = 6 + Math.random() * 4;
             const h = 5 + Math.random() * 9;
+            /* 주행선(반폭 4.2m)을 건물이 덮으면 세우지 않는다 */
+            try {
+              let near = 1e9;
+              for (let k = 0; k < LOOP.length; k++) {
+                const p0 = LOOP[k], p1 = LOOP[(k + 1) % LOOP.length];
+                const ex = p1[0] - p0[0], ez = p1[1] - p0[1];
+                const ll = Math.hypot(ex, ez) || 1;
+                let tt = ((bx - p0[0]) * ex + (bz - p0[1]) * ez) / (ll * ll);
+                tt = Math.max(0, Math.min(1, tt));
+                const ddx = bx - (p0[0] + ex * tt), ddz = bz - (p0[1] + ez * tt);
+                near = Math.min(near, Math.hypot(ddx, ddz));
+              }
+              if (near < (Math.max(w, dep) / 2) + 5.4) return;
+            } catch (e) {}
             const bd = new THREE.Group();
             const bodyM = mat(shopCols[(i + Math.floor(d)) % shopCols.length], { roughness: .9 });
             bd.add(box(w, h, dep, bodyM, 0, h / 2, 0));
@@ -41346,7 +41561,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         ], { bg: '#12352a', borderColor: '#7fd4ff' });
         b.position.set(0, 2.5, 0.08);
         p.add(b);
-        p.position.set(s.x + 4.6, 0, s.z + 3.4);
+        p.position.set(s.x + (s.sx === undefined ? 4.6 : s.sx), 0, s.z + (s.sz === undefined ? 3.4 : s.sz));
         g.add(p);
         V15.reserve(s.x - 3, s.x + 5.6, s.z - 3, s.z + 4.4, 'busstop');
       });
@@ -41356,16 +41571,18 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
 
   /* ---------------- 2) 정류장 (탑승 지점) ---------------- */
   const STOPS = [
-    { id: 'tour_academy', icon: '🏫', name: '리얼학원 광장', sub: '시티투어 출발 · 循环观光', x: 21.6, z: 100 },
-    { id: 'tour_gangnam', icon: '🏙️', name: '강남역', sub: '江南站 · 빌딩숲', x: 206, z: 66 },
-    { id: 'tour_hangang', icon: '🌊', name: '여의도 한강공원', sub: '汝矣岛汉江公园 · 한강대교', x: 126, z: -183 },
+    { id: 'tour_academy', icon: '🏫', name: '리얼학원 광장', sub: '시티투어 출발 · 循环观光', x: 21.6, z: 98, sx: 4.6, sz: -8 },
+    { id: 'tour_gangnam', icon: '🏙️', name: '강남역', sub: '江南站 · 빌딩숲', x: 206, z: 40 },
+    { id: 'tour_hangang', icon: '🌊', name: '여의도 한강공원', sub: '汝矣岛汉江公园 · 한강대교', x: 126, z: -160 },
   ];
   V15.BUS_STOPS = STOPS;
 
   function installStops() {
     if (!Array.isArray(V12.stops)) V12.stops = [];
     STOPS.forEach((s) => {
-      if (!V12.stops.some((x) => x.id === s.id)) V12.stops.push(s);
+      const old = V12.stops.filter((x) => x.id === s.id)[0];
+      if (old) { old.x = s.x; old.z = s.z; old.name = s.name; old.sub = s.sub; old.icon = s.icon; }
+      else V12.stops.push(s);
     });
   }
 
@@ -41432,7 +41649,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         installRoute();
         const r = prev.apply(this, arguments);
         try {
-          if (V12.say) V12.say('🚌 시티투어 버스를 탔어요', '학원 → 강남 → 여의도 한강 → 한강대교 → 북촌', 3200);
+          if (V12.say) V12.say('🚌 시티투어 버스를 탔어요', '학원 → 강남 → 여의도 한강 → 시내 순환로', 3200);
           const info = document.getElementById('rideInfo');
           if (info) info.classList.add('show');
         } catch (e) {}
@@ -60233,6 +60450,661 @@ window.G14 = (function () {
   setTimeout(function () { refit(); guard(); }, 3200);
   setTimeout(function () { refit(); guard(); }, 9000);
 })();
+</script>
+<script id="v1627xmas">
+/* =====================================================================
+   v16.27 🎄 크리스마스 마을 · 🎅 산타 찾기 (보상 3,000원) · 표정
+   ---------------------------------------------------------------------
+   · 마을 전체(광장·학원 앞·가로수길)에 트리·리스·전구·눈사람·선물을 놓는다
+   · 산타가 광장을 걸어 다니고, 탭하거나 가까이 가면 3,000원을 준다 (하루 1회)
+   · 입장하면 「산타를 찾으세요! (보상 3,000원)」 안내가 뜬다
+   ===================================================================== */
+(function () {
+  if (window.Xmas27) return;
+  const X = (window.Xmas27 = { ver: '16.27', errors: [], built: false, santa: null });
+  const err = (m) => { try { if (X.errors.length < 40) X.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  try {
+    /* 바깥(메인 스크립트)의 THREE · scene 을 그대로 쓴다 — 여기서 이름을 다시 선언하면 TDZ 로 가려진다 */
+    if (!THREE || !scene) return;
+  } catch (e) { return; }
+
+  const KEY = 'rtb_xmas27_claim_v1';
+  const REWARD = 3000;
+  const std = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .74 }, o || {}));
+  const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i === undefined ? 1.15 : i, roughness: .45 });
+  const BOX = new THREE.BoxGeometry(1, 1, 1);
+  const SPH = new THREE.SphereGeometry(1, 12, 10);
+
+  function box(w, h, d, m, x, y, z) {
+    const mesh = new THREE.Mesh(BOX, m);
+    mesh.scale.set(w, h, d); mesh.position.set(x, y, z);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    return mesh;
+  }
+  function sph(r, m, x, y, z, sy) {
+    const mesh = new THREE.Mesh(SPH, m);
+    mesh.scale.set(r, (sy || 1) * r, r); mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    return mesh;
+  }
+  function cyl(r1, r2, h, m, x, y, z, seg) {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 12), m);
+    mesh.position.set(x, y, z); mesh.castShadow = true;
+    return mesh;
+  }
+
+  /* 작은 전구 텍스처 (가산 합성) */
+  function bulbTex() {
+    try {
+      return makeTex(32, 32, (c, w, h) => {
+        const g = c.createRadialGradient(w / 2, h / 2, 0.5, w / 2, h / 2, w / 2);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.35, 'rgba(255,243,200,.95)');
+        g.addColorStop(1, 'rgba(255,220,140,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+      });
+    } catch (e) { return null; }
+  }
+  const TEX = bulbTex();
+
+  /* 전구 줄 — 두 점 사이로 축 처지게 */
+  function lightString(a, b, sag, n, color, size) {
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      pos[i * 3] = a[0] + (b[0] - a[0]) * t;
+      pos[i * 3 + 1] = a[1] + (b[1] - a[1]) * t - Math.sin(t * Math.PI) * sag;
+      pos[i * 3 + 2] = a[2] + (b[2] - a[2]) * t;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const m = new THREE.PointsMaterial({
+      map: TEX, color: color || 0xffd98a, size: size || 0.30, sizeAttenuation: true,
+      transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending, fog: true,
+    });
+    return new THREE.Points(g, m);
+  }
+
+  /* ---------------- 크리스마스 트리 ---------------- */
+  const ORN = [0xd94b4b, 0xe8c15a, 0x4f7fd4, 0xe8e2d2, 0xc0517f];
+  function xmasTree(x, z, H) {
+    const g = new THREE.Group();
+    const h = H || 4.4;
+    const trunk = cyl(0.10 * h / 4.4, 0.13 * h / 4.4, h * 0.24, std(0x6b4a32), 0, h * 0.12, 0, 8);
+    g.add(trunk);
+    const green = [0x1f6b45, 0x24784e, 0x2a8557, 0x2f9160];
+    const tiers = 4;
+    for (let i = 0; i < tiers; i++) {
+      const t = i / tiers;
+      const r = (0.86 - t * 0.55) * h * 0.30;
+      const y = h * (0.30 + t * 0.52);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(r, h * 0.42, 14), std(green[i % green.length], { roughness: .85 }));
+      cone.position.set(0, y, 0); cone.castShadow = true;
+      g.add(cone);
+    }
+    /* 별 */
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.16 * h / 4.4, 0), glow(0xffd772, 1.4));
+    star.position.y = h * 0.99; star.scale.set(1, 1.35, 1);
+    g.add(star);
+    /* 오너먼트 */
+    for (let i = 0; i < 22; i++) {
+      const t = (i % 7) / 7;
+      const ang = i * 2.4;
+      const r = (0.86 - t * 0.58) * h * 0.30 + 0.02;
+      const y = h * (0.32 + t * 0.50);
+      const o = sph(0.075 * h / 4.4, std(ORN[i % ORN.length], { roughness: .25, metalness: .45 }), Math.cos(ang) * r, y, Math.sin(ang) * r);
+      g.add(o);
+    }
+    /* 트리 전구 (나선) */
+    const n = 46;
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const t = i / n;
+      const ang = t * Math.PI * 7;
+      const r = (0.88 - t * 0.60) * h * 0.30;
+      pos[i * 3] = Math.cos(ang) * r;
+      pos[i * 3 + 1] = h * (0.30 + t * 0.60);
+      pos[i * 3 + 2] = Math.sin(ang) * r;
+    }
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.add(new THREE.Points(lg, new THREE.PointsMaterial({
+      map: TEX, color: 0xffe6a8, size: 0.26 * h / 4.4, sizeAttenuation: true, transparent: true,
+      opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending,
+    })));
+    /* 눈 더미 */
+    const base = new THREE.Mesh(new THREE.CircleGeometry(h * 0.42, 20), std(0xf3f7f5, { roughness: .95 }));
+    base.rotation.x = -Math.PI / 2; base.position.y = 0.012;
+    g.add(base);
+    g.position.set(x, 0, z);
+    scene.add(g);
+    return g;
+  }
+
+  /* ---------------- 리스 ---------------- */
+  function wreath(x, y, z, ry, R) {
+    const g = new THREE.Group();
+    const r = R || 0.55;
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.30, 8, 18), std(0x2a6a44, { roughness: .9 })));
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      g.add(sph(r * 0.115, std(0xc2382f, { roughness: .45 }), Math.cos(a) * r, Math.sin(a) * r, r * 0.12));
+    }
+    const bow = box(r * 0.55, r * 0.34, r * 0.20, std(0xb8322a, { roughness: .5 }), 0, -r * 1.05, r * 0.10);
+    g.add(bow);
+    g.position.set(x, y, z);
+    g.rotation.y = ry || 0;
+    scene.add(g);
+    return g;
+  }
+
+  /* ---------------- 눈사람 ---------------- */
+  function snowman(x, z, ry) {
+    const g = new THREE.Group();
+    const white = std(0xfbfdff, { roughness: .92, emissive: 0x2a3340, emissiveIntensity: .10 });
+    g.add(sph(0.34, white, 0, 0.34, 0, 0.92));
+    g.add(sph(0.25, white, 0, 0.77, 0));
+    g.add(sph(0.19, white, 0, 1.10, 0));
+    const coal = std(0x22242a, { roughness: .8 });
+    g.add(sph(0.026, coal, -0.065, 1.14, 0.17));
+    g.add(sph(0.026, coal, 0.065, 1.14, 0.17));
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.17, 8), std(0xe07a2c, { roughness: .6 }));
+    nose.position.set(0, 1.09, 0.24); nose.rotation.x = Math.PI / 2;
+    g.add(nose);
+    [-0.09, 0, 0.09].forEach((bx) => g.add(sph(0.022, coal, bx, 0.86, 0.22)));
+    /* 목도리 */
+    const sc = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.05, 8, 16), std(0xc0443c, { roughness: .8 }));
+    sc.rotation.x = Math.PI / 2; sc.position.y = 0.94;
+    g.add(sc);
+    /* 팔 */
+    [-1, 1].forEach((sx) => {
+      const arm = cyl(0.02, 0.02, 0.42, std(0x6b4a32), 0.34 * sx, 0.86, 0, 5);
+      arm.rotation.z = Math.PI / 2 * sx * 0.82;
+      g.add(arm);
+    });
+    /* 모자 */
+    g.add(cyl(0.20, 0.20, 0.04, coal, 0, 1.25, 0, 12));
+    g.add(cyl(0.13, 0.13, 0.22, coal, 0, 1.37, 0, 12));
+    g.position.set(x, 0, z);
+    g.rotation.y = ry || 0;
+    scene.add(g);
+    return g;
+  }
+
+  /* ---------------- 선물 상자 ---------------- */
+  function gift(x, z, w, h, d, color, ry) {
+    const g = new THREE.Group();
+    const m = std(color, { roughness: .55 });
+    const rib = std(0xf0d79a, { roughness: .35, metalness: .55 });
+    g.add(box(w, h, d, m, 0, h / 2, 0));
+    g.add(box(w * 0.16, h * 1.02, d * 1.02, rib, 0, h / 2, 0));
+    g.add(box(w * 1.02, h * 1.02, d * 0.16, rib, 0, h / 2, 0));
+    g.add(box(w * 0.34, w * 0.20, d * 0.34, rib, 0, h + w * 0.08, 0));
+    g.position.set(x, 0, z);
+    g.rotation.y = ry || 0;
+    scene.add(g);
+    return g;
+  }
+
+  /* ---------------- 🎅 산타 ---------------- */
+  const SANTA_PATH = [
+    [9.8, 68.5], [12.5, 74.5], [18.6, 77.5], [25.5, 76.5], [30.8, 72.5],
+    [31.2, 68.5], [26.0, 67.2], [19.6, 68.0], [13.4, 67.4],
+  ];
+  function buildSanta() {
+    const g = new THREE.Group();
+    const red = std(0xc0392f, { roughness: .68 });
+    const redD = std(0x9c2b25, { roughness: .7 });
+    const white = std(0xfdfaf4, { roughness: .85 });
+    const skinM = std(0xf0c7a6, { roughness: .8 });
+    const black = std(0x28242a, { roughness: .7 });
+    const gold = std(0xd9b56b, { roughness: .3, metalness: .6 });
+
+    const body = new THREE.Group();
+    body.add(sph(0.30, red, 0, 0.66, 0, 0.92));
+    body.add(sph(0.19, red, 0, 0.90, 0));
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.275, 0.045, 8, 18), black);
+    belt.rotation.x = Math.PI / 2; belt.position.y = 0.60;
+    body.add(belt);
+    body.add(box(0.10, 0.10, 0.05, gold, 0, 0.60, 0.275));
+    /* 다리 · 장화 */
+    [-1, 1].forEach((sx) => {
+      body.add(cyl(0.085, 0.08, 0.26, redD, 0.11 * sx, 0.31, 0, 8));
+      body.add(box(0.17, 0.12, 0.24, black, 0.11 * sx, 0.06, 0.03));
+    });
+    /* 팔 */
+    const arms = [];
+    [-1, 1].forEach((sx) => {
+      const pivot = new THREE.Group();
+      pivot.position.set(0.27 * sx, 0.84, 0);
+      const arm = cyl(0.075, 0.065, 0.34, red, 0, -0.16, 0, 8);
+      pivot.add(arm);
+      pivot.add(sph(0.075, white, 0, -0.34, 0));
+      body.add(pivot);
+      arms.push(pivot);
+    });
+    /* 머리 */
+    const head = new THREE.Group();
+    head.position.y = 1.06;
+    head.add(sph(0.165, skinM, 0, 0, 0));
+    /* 눈 */
+    const eyeM = std(0x24201e, { roughness: .5 });
+    head.add(sph(0.020, eyeM, -0.062, 0.028, 0.146));
+    head.add(sph(0.020, eyeM, 0.062, 0.028, 0.146));
+    head.add(sph(0.010, new THREE.MeshBasicMaterial({ color: 0xffffff }), -0.056, 0.040, 0.158));
+    head.add(sph(0.010, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.068, 0.040, 0.158));
+    /* 코 · 볼 */
+    head.add(sph(0.030, std(0xe89a86, { roughness: .7 }), 0, -0.004, 0.158));
+    const cheekM = new THREE.MeshBasicMaterial({ color: 0xf19a9a, transparent: true, opacity: .55 });
+    [-1, 1].forEach((sx) => {
+      const c = new THREE.Mesh(new THREE.CircleGeometry(0.045, 12), cheekM);
+      c.position.set(0.105 * sx, -0.045, 0.128); c.rotation.y = 0.5 * sx;
+      head.add(c);
+    });
+    /* 수염 — 턱을 감싸는 둥근 덩어리 */
+    head.add(sph(0.145, white, 0, -0.10, 0.045, 0.92));
+    head.add(sph(0.085, white, -0.10, -0.055, 0.09));
+    head.add(sph(0.085, white, 0.10, -0.055, 0.09));
+    head.add(sph(0.05, white, 0, -0.185, 0.085));
+    /* 콧수염 */
+    head.add(sph(0.045, white, -0.045, -0.045, 0.145, 0.62));
+    head.add(sph(0.045, white, 0.045, -0.045, 0.145, 0.62));
+    /* 산타 모자 */
+    const hat = new THREE.Group();
+    hat.add(new THREE.Mesh(new THREE.TorusGeometry(0.165, 0.045, 8, 16), white));
+    hat.children[0].rotation.x = Math.PI / 2; hat.children[0].position.y = 0.10;
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.165, 0.30, 12), red);
+    cap.position.y = 0.26; cap.rotation.z = 0.10;
+    hat.add(cap);
+    hat.add(sph(0.055, white, 0.055, 0.41, 0));
+    head.add(hat);
+    body.add(head);
+
+    /* 선물 보따리 */
+    const sack = new THREE.Group();
+    sack.add(sph(0.20, std(0x8d5f3a, { roughness: .9 }), 0, 0, 0, 1.05));
+    sack.add(sph(0.085, std(0x6f4728, { roughness: .9 }), 0, 0.20, -0.02));
+    sack.position.set(-0.30, 0.86, -0.13);
+    body.add(sack);
+
+    g.add(body);
+
+    /* 바닥 반짝 링 — 멀리서도 눈에 띄게 */
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.38, 0.62, 26),
+      new THREE.MeshBasicMaterial({ color: 0xffd69a, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03;
+    g.add(ring);
+
+    scene.add(g);
+    return { root: g, body, arms, head, rig: { ring } };
+  }
+
+  /* ---------------- 설치 ---------------- */
+  function build() {
+    if (X.built) return;
+    X.built = true;
+    try {
+      /* 광장 — 큰 트리 · 눈사람 · 선물 */
+      const tree = xmasTree(12.4, 70.5, 4.6);
+      xmasTree(30.4, 86.5, 3.4);
+      xmasTree(46.5, 89.6, 2.6);
+      xmasTree(-30.5, 89.6, 2.6);
+      snowman(17.6, 74.6, 0.5);
+      snowman(27.2, 80.5, -0.6);
+      gift(15.2, 67.6, 0.62, 0.5, 0.55, 0xb5443f, 0.3);
+      gift(16.4, 68.6, 0.44, 0.36, 0.42, 0x3f7a55, 0.9);
+      gift(14.4, 68.9, 0.36, 0.30, 0.34, 0xd8b25a, -0.4);
+      gift(26.2, 82.4, 0.5, 0.42, 0.46, 0x3c6ba8, 0.2);
+      gift(27.4, 83.0, 0.38, 0.32, 0.36, 0xb5443f, -0.7);
+      gift(31.4, 88.2, 0.56, 0.46, 0.5, 0x8a4b8f, 0.5);
+
+      /* 전구 줄 — 광장 입구 아치 */
+      [[14.7, 84.2], [22.5, 84.2]].forEach(([px, pz]) => {
+        scene.add(cyl(0.05, 0.06, 4.3, std(0x4d4338), px, 2.15, pz, 6));
+        scene.add(sph(0.09, glow(0xffe1a0, 1.2), px, 4.32, pz));
+      });
+      scene.add(lightString([14.7, 4.28, 84.2], [22.5, 4.28, 84.2], 0.55, 22, 0xffdf9c, 0.30));
+      wreath(18.6, 3.25, 84.2, 0, 0.52);
+
+      /* 학원 앞 · 상가 앞 리스 */
+      wreath(4.0, 2.4, 12.1, 0, 0.62);
+      wreath(33.0, 2.4, 76.6, 0, 0.5);
+
+      /* 가로수길 (북측 순환로 남쪽) 전구 줄 */
+      scene.add(lightString([21.6, 3.4, 91.2], [46.5, 3.4, 91.2], 0.7, 26, 0xffe2a6, 0.30));
+      scene.add(lightString([-13.6, 3.4, 91.2], [-30.5, 3.4, 91.2], 0.55, 18, 0xffe2a6, 0.30));
+      wreath(18.6, 2.3, 91.4, 0, 0.42);
+
+      /* 상가거리(동쪽 빨간 벽돌 상가) 처마 전구 */
+      scene.add(lightString([34.2, 3.6, 54.6], [34.2, 3.6, 78.0], 0.5, 20, 0xffdca0, 0.30));
+      /* 아치 간판 */
+      try {
+        if (window.V14 && V14.board) {
+          const bd = V14.board(4.6, 0.8, [{ t: '🎄 圣诞快乐 · 메리 크리스마스', c: '#fff2cf', s: .34 }], { bg: '#7e1c20' });
+          bd.position.set(18.6, 4.62, 84.2);
+          scene.add(bd);
+        }
+      } catch (e) {}
+
+      /* 산타 */
+      X.santa = buildSanta();
+      X.santa.root.position.set(SANTA_PATH[0][0], 0, SANTA_PATH[0][1]);
+      X.santaIdx = 0;
+      X.santaT = 0;
+
+      /* 탭 히트박스 */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.0, 1.5),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.0, 0);
+      X.santa.root.add(hit);
+      if (window.V12 && V12.hit) V12.hit(hit, 'xmas27:santa');
+      if (window.V12 && V12.tapHandlers) V12.tapHandlers['xmas27:santa'] = () => { try { X.tryClaim('tap'); } catch (e) {} };
+    } catch (e) { err('build:' + e.message); }
+  }
+
+  /* ---------------- 산타 걷기 ---------------- */
+  function santaTick(dt, t) {
+    const S = X.santa;
+    if (!S) return;
+    const path = SANTA_PATH;
+    const a = path[X.santaIdx], b = path[(X.santaIdx + 1) % path.length];
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const len = Math.hypot(dx, dz) || 1;
+    X.santaT += (1.15 * dt) / len;
+    if (X.santaT >= 1) { X.santaT = 0; X.santaIdx = (X.santaIdx + 1) % path.length; }
+    const x = a[0] + dx * X.santaT, z = a[1] + dz * X.santaT;
+    S.root.position.set(x, Math.abs(Math.sin(t * 4.4)) * 0.035, z);
+    const yaw = Math.atan2(dx, dz);
+    let dy = yaw - S.root.rotation.y;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    S.root.rotation.y += dy * Math.min(1, dt * 5);
+    const swing = Math.sin(t * 4.4) * 0.5;
+    if (S.arms && S.arms[0]) { S.arms[0].rotation.x = swing; S.arms[1].rotation.x = -swing; }
+    if (S.rig && S.rig.ring) S.rig.ring.material.opacity = 0.35 + Math.sin(t * 2.4) * 0.18;
+    if (S.head) S.head.rotation.y = Math.sin(t * 0.9) * 0.16;
+
+    /* 가까이 가면 자동으로 찾은 것으로 */
+    try {
+      if (typeof Player !== 'undefined' && !claimedToday()) {
+        const d = Math.hypot(Player.pos.x - x, Player.pos.z - z);
+        if (d < 2.0) X.tryClaim('near');
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- 보상 ---------------- */
+  function today() {
+    const d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function claimedToday() {
+    try { return localStorage.getItem(KEY) === today(); } catch (e) { return false; }
+  }
+  function markClaimed() {
+    try { localStorage.setItem(KEY, today()); } catch (e) {}
+  }
+
+  X.tryClaim = function (how) {
+    if (claimedToday()) {
+      try { if (typeof toast === 'function') toast('오늘 산타 선물은 이미 받았어요 · 내일 다시 만나요', 2600); } catch (e) {}
+      return false;
+    }
+    markClaimed();
+    try { if (typeof Gold !== 'undefined' && Gold.add) Gold.add(REWARD); } catch (e) { err('gold:' + e.message); }
+    try { if (typeof Gold !== 'undefined' && typeof renderGoldHUD === 'function') renderGoldHUD({ gain: REWARD }); } catch (e) {}
+    try { if (typeof floatGoldText === 'function') floatGoldText('+' + REWARD.toLocaleString() + ' 🪙'); } catch (e) {}
+    try { if (typeof toast === 'function') toast('🎅 산타를 찾았어요! 3,000원 지급!', 4200); } catch (e) {}
+    try { if (typeof Sound !== 'undefined' && Sound.chime) Sound.chime(); } catch (e) {}
+    try { celebrate(); } catch (e) {}
+    try { missionBanner('found'); } catch (e) {}
+    return true;
+  };
+  X.claimedToday = claimedToday;
+
+  /* 축하 연출 — 광장 위로 반짝이는 조각 */
+  function celebrate() {
+    const S = X.santa;
+    const cx = S ? S.root.position.x : 21, cz = S ? S.root.position.z : 68;
+    const N = 60;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const pal = [[1, .84, .45], [.95, .35, .32], [.45, .78, .95], [.6, .9, .6], [.95, .6, .85]];
+    for (let i = 0; i < N; i++) {
+      pos[i * 3] = cx; pos[i * 3 + 1] = 1.4; pos[i * 3 + 2] = cz;
+      const c = pal[i % pal.length];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({ map: TEX, vertexColors: true, size: 0.5, sizeAttenuation: true, transparent: true, opacity: 1, depthWrite: false, blending: THREE.AdditiveBlending });
+    const pts = new THREE.Points(geo, mat);
+    scene.add(pts);
+    const vel = [];
+    for (let i = 0; i < N; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 2.6;
+      vel.push([Math.cos(a) * sp, 3.2 + Math.random() * 3.4, Math.sin(a) * sp]);
+    }
+    let life = 0;
+    const step = (dt) => {
+      life += dt;
+      const p = geo.attributes.position.array;
+      for (let i = 0; i < N; i++) {
+        vel[i][1] -= 6.4 * dt;
+        p[i * 3] += vel[i][0] * dt;
+        p[i * 3 + 1] += vel[i][1] * dt;
+        p[i * 3 + 2] += vel[i][2] * dt;
+      }
+      geo.attributes.position.needsUpdate = true;
+      mat.opacity = Math.max(0, 1 - life / 1.8);
+      if (life < 1.8) requestAnimationFrame(() => step(1 / 60));
+      else { try { scene.remove(pts); geo.dispose(); mat.dispose(); } catch (e) {} }
+    };
+    requestAnimationFrame(() => step(1 / 60));
+  }
+
+  /* ---------------- 입장 안내 배너 ---------------- */
+  function ensureCss() {
+    if (document.getElementById('xmas27css')) return;
+    const st = document.createElement('style');
+    st.id = 'xmas27css';
+    st.textContent = [
+      '#xmas27ban{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%) translateY(-12px);',
+      'z-index:9800;display:flex;align-items:center;gap:10px;max-width:min(92vw,430px);padding:10px 12px 10px 14px;border-radius:16px;',
+      'background:linear-gradient(135deg,rgba(126,28,32,.97),rgba(46,84,58,.97));color:#fff6e6;box-shadow:0 14px 34px -16px rgba(0,0,0,.75);',
+      'border:1px solid rgba(255,222,160,.5);opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;font-size:12.5px;line-height:1.35}',
+      '#xmas27ban.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}',
+      '#xmas27ban .x27t{font-weight:800;font-size:13.5px;letter-spacing:-.01em}',
+      '#xmas27ban .x27s{display:block;font-size:10.5px;opacity:.85;margin-top:2px;font-weight:600}',
+      '#xmas27ban .x27g{font-size:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}',
+      '#xmas27ban button{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:0;background:rgba(255,255,255,.16);color:#fff2dd;font-size:13px;cursor:pointer}',
+      '#xmas27ban.hit{background:linear-gradient(135deg,rgba(30,110,70,.98),rgba(126,28,32,.98))}',
+      '@media (max-width:430px){#xmas27ban{top:calc(env(safe-area-inset-top,0px) + 52px);font-size:11.5px;padding:9px 10px 9px 12px}}',
+    ].join('');
+    document.head.appendChild(st);
+  }
+  function missionBanner(mode) {
+    ensureCss();
+    let el = document.getElementById('xmas27ban');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'xmas27ban';
+      document.body.appendChild(el);
+    }
+    if (mode === 'found') {
+      el.classList.add('hit');
+      el.innerHTML = '<span class="x27g">🎅</span><span><span class="x27t">산타를 찾았어요! +3,000원</span>' +
+        '<span class="x27s">상단 🪙 골드가 3,000 늘었어요 · 내일 다시 만나요</span></span><button type="button" aria-label="닫기">✕</button>';
+      el.classList.add('show');
+      el.querySelector('button').onclick = () => el.classList.remove('show');
+      setTimeout(() => { try { el.classList.remove('show'); } catch (e) {} }, 7000);
+      return;
+    }
+    if (claimedToday()) {
+      el.innerHTML = '<span class="x27g">🎄</span><span><span class="x27t">오늘의 산타 선물은 받았어요</span>' +
+        '<span class="x27s">내일 다시 산타를 찾아보세요 · 보상 3,000원</span></span><button type="button" aria-label="닫기">✕</button>';
+    } else {
+      el.innerHTML = '<span class="x27g">🎅</span><span><span class="x27t">산타를 찾으세요! (보상 3,000원)</span>' +
+        '<span class="x27s">마을을 걷는 산타를 탭하거나 가까이 가 보세요</span></span><button type="button" aria-label="닫기">✕</button>';
+    }
+    el.classList.remove('hit');
+    el.classList.add('show');
+    el.querySelector('button').onclick = () => el.classList.remove('show');
+    setTimeout(() => { try { el.classList.remove('show'); } catch (e) {} }, 12000);
+  }
+  X.missionBanner = missionBanner;
+
+  /* ---------------- 더보기 메뉴에 사운드 항목 ---------------- */
+  function addSoundMenu() {
+    try {
+      const sheet = document.getElementById('moreSheet');
+      if (!sheet) return;
+      try { if (typeof Sound === 'undefined' || !Sound) return; } catch (e) { return; }
+      let b = document.getElementById('moreSound27');
+      if (!b) {
+        b = document.createElement('button');
+        b.id = 'moreSound27';
+        b.type = 'button';
+        b.onclick = () => {
+          try {
+            const on = Sound.toggle();
+            syncSoundMenu();
+            if (typeof toast === 'function') toast(on ? '빗소리와 도서관 소리를 켰어요' : '사운드를 껐어요', 1800);
+          } catch (e) {}
+        };
+        sheet.appendChild(b);
+      }
+      syncSoundMenu();
+    } catch (e) {}
+  }
+  function syncSoundMenu() {
+    try {
+      const b = document.getElementById('moreSound27');
+      if (!b) return;
+      let on = false;
+      try { on = !!(typeof Sound !== 'undefined' && Sound && Sound.on); } catch (e) {}
+      b.innerHTML = '<span aria-hidden="true">' + (on ? '🌧️' : '🔇') + '</span> 빗소리 · 도서관 소리' +
+        '<b style="margin-left:auto;font-size:11px;opacity:.75">' + (on ? '켜짐' : '꺼짐') + '</b>';
+    } catch (e) {}
+  }
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    addSoundMenu();
+    /* 입장 버튼을 누르면(어떤 경로든) 확실히 한 번 띄운다 */
+    try {
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target.closest('#btnSolo, #btnJoin, #btnEnter, #joinGo') : null;
+        if (!t) return;
+        setTimeout(() => {
+          try {
+            const el = document.getElementById('xmas27ban');
+            if (!el || !el.classList.contains('show')) missionBanner('hello');
+          } catch (er) {}
+        }, 1800);
+      }, true);
+    } catch (e) {}
+    try { build(); } catch (e) { err('boot:' + e.message); }
+    /* 입장하면 안내 */
+    let n = 0;
+    const iv = setInterval(() => {
+      n++;
+      let joined = false;
+      try { joined = !!(typeof State !== 'undefined' && State && State.joined); } catch (e) {}
+      if (joined) {
+        clearInterval(iv);
+        setTimeout(() => { try { missionBanner('hello'); } catch (e) {} }, 1100);
+      }
+      if (n > 400) clearInterval(iv);
+    }, 500);
+    setInterval(() => { try { addSoundMenu(); } catch (e) {} }, 4000);
+  }
+
+  /* ---------------- 은은한 크리스마스 눈 ---------------- */
+  const SNOW = { pts: null, n: 0, pos: null, vy: null, ph: null, built: false };
+  function buildSnow() {
+    if (SNOW.built) return;
+    SNOW.built = true;
+    try {
+      const mobile = (window.innerWidth || 1400) <= 760;
+      const n = mobile ? 260 : 420;
+      SNOW.n = n;
+      const pos = new Float32Array(n * 3);
+      SNOW.vy = new Float32Array(n);
+      SNOW.ph = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 46;
+        pos[i * 3 + 1] = Math.random() * 14;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 46;
+        SNOW.vy[i] = 0.5 + Math.random() * 0.8;
+        SNOW.ph[i] = Math.random() * Math.PI * 2;
+      }
+      SNOW.pos = pos;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const m = new THREE.PointsMaterial({
+        map: TEX, color: 0xffffff, size: 0.16, sizeAttenuation: true,
+        transparent: true, opacity: .8, depthWrite: false, fog: true,
+      });
+      SNOW.pts = new THREE.Points(g, m);
+      SNOW.pts.frustumCulled = false;
+      scene.add(SNOW.pts);
+    } catch (e) { err('snow:' + e.message); }
+  }
+  function snowTick(dt, t) {
+    if (!SNOW.pts) return;
+    let hide = false;
+    try {
+      if (typeof Weather !== 'undefined' && Weather.snow && Weather.snow.visible) hide = true;
+    } catch (e) {}
+    try { if (typeof document !== 'undefined' && document.hidden) hide = true; } catch (e) {}
+    SNOW.pts.visible = !hide;
+    if (hide) return;
+    const p = SNOW.pos;
+    const cx = (typeof Player !== 'undefined') ? Player.pos.x : 0;
+    const cz = (typeof Player !== 'undefined') ? Player.pos.z : 0;
+    for (let i = 0; i < SNOW.n; i++) {
+      const k = i * 3;
+      p[k + 1] -= SNOW.vy[i] * dt;
+      p[k] += Math.sin(t * 0.7 + SNOW.ph[i]) * dt * 0.22;
+      if (p[k + 1] < 0) {
+        p[k + 1] = 13 + Math.random() * 2;
+        p[k] = cx + (Math.random() - 0.5) * 46;
+        p[k + 2] = cz + (Math.random() - 0.5) * 46;
+      }
+    }
+    SNOW.pts.geometry.attributes.position.needsUpdate = true;
+  }
+
+  let banCheck = 0;
+  X.update = function (dt, t) {
+    if (!X.built) return;
+    banCheck += dt;
+    if (banCheck > 0.6) {
+      banCheck = 0;
+      try {
+        const el = document.getElementById('xmas27ban');
+        if (el && el.classList.contains('show')) {
+          const open = document.querySelector('.modal.show');
+          if (open && !open.classList.contains('show')) el.classList.remove('show');
+          if (open && open.id !== 'joinModal') el.classList.remove('show');
+        }
+      } catch (e) {}
+    }
+    try { santaTick(dt, t); } catch (e) { err('tick:' + e.message); }
+    try { if (!SNOW.built && t > 1.5) buildSnow(); snowTick(dt, t); } catch (e) { err('snowtick:' + e.message); }
+  };
+  X.info = () => ({
+    ver: X.ver, built: X.built, claimed: claimedToday(),
+    santa: X.santa ? { x: +X.santa.root.position.x.toFixed(1), z: +X.santa.root.position.z.toFixed(1) } : null,
+    errors: X.errors.slice(0, 6),
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 60);
+})();
+
 </script>
 </body>
 </html>
