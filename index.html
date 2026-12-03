@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-03-v16.27-xmas" />
+<meta name="app-build" content="2026-12-04-v16.28-weilu" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49171,6 +49171,15 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🍽️', hz: '中餐申遗成功', py: 'zhōngcān shēnyí chénggōng', ko: '중식 무형유산 등재 성공 — 12/1 유네스코 인류무형문화유산 대표목록. 중국은 46개로 세계 1위.' },
     { ic: '🌏', hz: '上海入境游客破千万', py: 'Shànghǎi rùjìng yóukè pò qiānwàn', ko: '상하이 연간 입국객 첫 1,000만 — 12/2 독일인 관광객이 1000만 번째. 한국이 1위 客源国, 무비자 비중 66.8%.' },
     { ic: '🛰️', hz: '迪迩六号', py: 'Dí’ěr liù hào', ko: '디얼 6·11호 우주시험기 — 12/2 19:56 주취안에서 커저우 11호 야오스이로 발사 성공.' },
+    /* v16.28 — 2026-12-04 기준 中新网 12-03 + 围炉煮茶 겨울 트렌드 */
+    { ic: '🧋', hz: '奶茶大战', py: 'nǎichá dàzhàn', ko: '밀크티 대전 — 12/3 러러차 전 품목 30% 인하, 구밍·차바이다오 12월 1+1. 또 한 번의 가격 경쟁.' },
+    { ic: '🚄', hz: '不要静音车厢', py: 'búyào jìngyīn chēxiāng', ko: '무음 객차 제외 — 12/1 12306에 “请不要为我分配静音车厢” 옵션 신설. 통화·아이 동반 승객용.' },
+    { ic: '🧵', hz: '造国潮', py: 'zào guócháo', ko: '국조 창작 — 국조를 “보는” 데서 “만드는” 쪽으로. 12/3 조사에서 응답자 84.5%가 그렇게 답했어요.' },
+    { ic: '🎬', hz: '预约放映', py: 'yùyuē fàngyìng', ko: '예약 상영 — 중잉의 역방향 예매. 최소 인원만 모이면 극장이 상영. 상반기에 1.78만 회 성사.' },
+    { ic: '🍊', hz: '烤橘子', py: 'kǎo júzi', ko: '구운 귤 — 화로 위에 귤·밤·고구마를 굽는 겨울 별미. 12/3 베이징 모스커우 찻집 세트 보도.' },
+    { ic: '🍃', hz: '松弛感', py: 'sōngchígǎn', ko: '여유로움 — 힘 빼고 자연스러운 분위기. “围炉煮茶喝的是松弛感”처럼 씁니다.' },
+    { ic: '🐭', hz: '太空小鼠', py: 'tàikōng xiǎoshǔ', ko: '우주 생쥐 — 12/2 디얼 6·11호 조합체에 4마리 탑승. 600kg·76개 실험 탑재.' },
+    { ic: '💳', hz: '医保钱包', py: 'yībǎo qiánbāo', ko: '의료보험 지갑 2.0 — 12/3 보도. 개인계좌로 타지 노부모의 주민의료보험료 대납 가능(누적 201.69만 건).' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49180,6 +49189,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-01': ['十二月第一天', '史莱姆鲷鱼烧', '红豆派还是奶油派', '挖着吃', '咒语糖葫芦', '辣度可选奶茶', '神舟二十三号出舱'],
     '2026-12-02': ['雪地靴快闪', '夯爆了', '手搓', '大结果', '一人公司', '中式DNA觉醒', '词元', '花钱买陪伴', '老幼共托', '坏回暖'],
     '2026-12-03': ['白瓷宝藏树', '文物挂饰', '固体草莓奶冻', '中国购物开箱', '一边吃冰一边涮火锅', '草莓盒子蛋糕', '冬日仪式感', '中餐申遗成功', '上海入境游客破千万'],
+    '2026-12-04': ['围炉煮茶', '烤橘子', '松弛感', '奶茶大战', '不要静音车厢', '造国潮', '预约放映', '太空小鼠'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -49504,6 +49514,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '上海口岸入境的外国人里，免签入境的占了六成六。', py: 'Shànghǎi kǒu’àn rùjìng de wàiguórén lǐ, miǎnqiān rùjìng de zhàn le liù chéng liù.', ko: '상하이 입국 외국인 가운데 무비자 입국이 66%를 차지했어요.' },
         { hz: '民航“双向回暖”，C919已经飞到天津和济南了。', py: 'mínháng “shuāngxiàng huínuǎn”, C919 yǐjīng fēi dào Tiānjīn hé Jǐnán le.', ko: '민항이 “양방향 회복”이라는데 C919가 이미 톈진·지난까지 날아요.' },
         { hz: '食品委托生产的新规施行，贴牌代工的品牌方和代工厂都要担责。', py: 'shípǐn wěituō shēngchǎn de xīnguī shīxíng, tiēpái dàigōng de pǐnpái fāng hé dàigōng chǎng dōu yào dānzé.', ko: '식품 위탁생산 새 규정이 시행돼서 주문자 상표(OEM) 브랜드와 공장이 모두 책임을 져요.' },
+      ],
+    },
+    '2026-12-04': {
+      student: [
+        { hz: '奶茶又打价格战了，乐乐茶降到十三块，古茗还买一送一。', py: 'nǎichá yòu dǎ jiàgézhàn le, Lèleté jiàng dào shísān kuài, Gǔmíng hái mǎi yī sòng yī.', ko: '밀크티가 또 가격 경쟁이에요. 러러차는 13위안으로 내렸고 구밍은 1+1까지 해요.' },
+        { hz: '这周末去围炉煮茶吧，烤橘子、烤栗子、烤红薯都安排上。', py: 'zhè zhōumò qù wéilú zhǔchá ba, kǎo júzi、kǎo lìzi、kǎo hóngshǔ dōu ānpái shàng.', ko: '이번 주말에 화롯가에서 차 끓이러 가요. 구운 귤·밤·고구마까지 다 준비해요.' },
+        { hz: '12306能选“不要静音车厢”了，带孩子出门终于不尴尬。', py: '12306 néng xuǎn “búyào jìngyīn chēxiāng” le, dài háizi chūmén zhōngyú bù gāngà.', ko: '12306에서 “무음 객차 제외”를 고를 수 있게 돼서, 아이와 나들이할 때 드디어 안 어색해요.' },
+      ],
+      seongsu: [
+        { hz: '圣水这周新开了一家围炉煮茶摊，烤橘子配热茶，拍照特别好看。', py: 'Shèngshuǐ zhè zhōu xīn kāi le yì jiā wéilú zhǔchá tān, kǎo júzi pèi rè chá, pāizhào tèbié hǎokàn.', ko: '성수에 이번 주 화로 찻집이 새로 생겼어요. 구운 귤에 따뜻한 차, 사진이 정말 잘 나와요.' },
+        { hz: '今年奶茶便宜了，乐乐茶一杯十三块，和蜜雪差不多。', py: 'jīnnián nǎichá piányi le, Lèleté yì bēi shísān kuài, hé Mìxuě chàbuduō.', ko: '올해 밀크티가 싸졌어요. 러러차 한 잔이 13위안이라 미쉐이랑 비슷해요.' },
+        { hz: '晚上风大，围着炭炉坐一会儿，整个人都松下来了。', py: 'wǎnshàng fēng dà, wéi zhe tànlú zuò yíhuìr, zhěng gè rén dōu sōng xiàlái le.', ko: '밤에 바람이 세서 숯불 곁에 잠깐 앉았더니 온몸이 다 풀려요.' },
+      ],
+      gangnam: [
+        { hz: '贺岁档五十多部片子，想看的可以预约放映，两个人就成团。', py: 'hèsuìdàng wǔshí duō bù piānzi, xiǎng kàn de kěyǐ yùyuē fàngyìng, liǎng gè rén jiù chéngtuán.', ko: '연말 영화 시즌에 50편 넘게 걸렸어요. 보고 싶은 건 예약 상영으로 두 명만 모이면 상영돼요.' },
+        { hz: '四只小鼠又上天了，坐的是民营飞船，要在太空待一段时间。', py: 'sì zhī xiǎoshǔ yòu shàngtiān le, zuò de shì mínyíng fēichuán, yào zài tàikōng dāi yí duàn shíjiān.', ko: '생쥐 네 마리가 또 우주로 갔어요. 민간 우주선을 타고 한동안 우주에 머문대요.' },
+        { hz: '现在年轻人不只买国潮，还自己“造”国潮，做非遗手工、拍AI短剧。', py: 'xiànzài niánqīngrén bù zhǐ mǎi guócháo, hái zìjǐ “zào” guócháo, zuò fēiyí shǒugōng、pāi AI duǎnjù.', ko: '요즘 젊은이들은 국조를 사기만 하지 않고 직접 만들어요. 무형문화 수공예도 하고 AI 단편도 찍어요.' },
+      ],
+      teacher: [
+        { hz: '今天我们学“围炉煮茶”：围、炉、煮、茶，四个字各有画面。', py: 'jīntiān wǒmen xué “wéilú zhǔchá”: wéi、lú、zhǔ、chá, sì gè zì gè yǒu huàmiàn.', ko: '오늘은 “围炉煮茶”를 배워요. 围·炉·煮·茶, 네 글자마다 그림이 있어요.' },
+        { hz: '“不要静音车厢”这句可以练“不要 + 动词”的请求说法。', py: '“búyào jìngyīn chēxiāng” zhè jù kěyǐ liàn “búyào + dòngcí” de qǐngqiú shuōfǎ.', ko: '“不要静音车厢”는 “不要 + 동사” 요청 표현을 연습하기 좋아요.' },
+        { hz: '“奶茶大战”里的“大战”不是打仗，是说品牌竞争得很厉害。', py: '“nǎichá dàzhàn” lǐ de “dàzhàn” bú shì dǎzhàng, shì shuō pǐnpái jìngzhēng de hěn lìhai.', ko: '“奶茶大战”의 “大战”은 전쟁이 아니라 브랜드 경쟁이 치열하다는 뜻이에요.' },
+      ],
+      cafe: [
+        { hz: '今年奶茶价格降下来了，一杯十三块，生意更难做了。', py: 'jīnnián nǎichá jiàgé jiàng xiàlái le, yì bēi shísān kuài, shēngyi gèng nán zuò le.', ko: '올해 밀크티 가격이 내려가서 한 잔 13위안이에요. 장사가 더 어려워졌어요.' },
+        { hz: '天冷了，围炉煮茶的位子要提前订，周末基本满。', py: 'tiān lěng le, wéilú zhǔchá de wèizi yào tíqián dìng, zhōumò jīběn mǎn.', ko: '추워져서 화로 차 자리는 미리 예약해야 해요. 주말엔 거의 만석이에요.' },
+        { hz: '烤橘子配老白茶，客人一坐就是三个小时。', py: 'kǎo júzi pèi lǎo báichá, kèrén yí zuò jiù shì sān gè xiǎoshí.', ko: '구운 귤에 숙성 백차를 곁들이면 손님들이 세 시간씩 앉아 있어요.' },
+      ],
+      yeouido: [
+        { hz: '医保钱包升级了，个人账户可以给外地的爸妈交居民医保。', py: 'yībǎo qiánbāo shēngjí le, gèrén zhànghù kěyǐ gěi wàidì de bàmā jiāo jūmín yībǎo.', ko: '의료보험 지갑이 업그레이드돼서 개인 계좌로 타지의 부모님 주민의료보험료를 낼 수 있어요.' },
+        { hz: '成都的物业开始做上门养老，探访一次还顺手带走垃圾。', py: 'Chéngdū de wùyè kāishǐ zuò shàngmén yǎnglǎo, tànfǎng yí cì hái shùnshǒu dàizǒu lājī.', ko: '청두의 아파트 관리사무소가 방문 요양을 시작했어요. 방문할 때 쓰레기까지 가져가요.' },
+        { hz: 'AI数字人“卖惨”带货被点名了，专挑中老年女性下手。', py: 'AI shùzìrén “màicǎn” dàihuò bèi diǎnmíng le, zhuān tiāo zhōnglǎonián nǚxìng xiàshǒu.', ko: 'AI 디지털 휴먼의 “불쌍한 척” 라이브 판매가 지적됐어요. 중장년 여성만 노려요.' },
       ],
     },
   };
@@ -60313,7 +60355,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.27';
+    return '16.28';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -61180,5 +61222,462 @@ window.G14 = (function () {
 })();
 
 </script>
+
+<script id="v1628weilu">
+/* =====================================================================
+   v16.28 🍵 围炉煮茶 · 겨울 화로 찻집 — 성수 겨울 포토 테이블
+   ---------------------------------------------------------------------
+   · 2026-12-04 중국 겨울 최고 인기 문화 「围炉煮茶」 반영
+     (2026-12-03 中国咖啡网: 抖音 #围炉煮茶 17.9억 재생 · 小红书 6만+ 노트 ·
+      관련 상품 5,400+ / 베이징 模式口老街 12-03 찻집 세트 보도)
+   · 성수 잔디밭 — UGG(-41.85,-37.0)·보물트리(-35.5,-32.0)와 겹치지 않는
+     북동쪽 빈 자리(-30.0,-26.4). 실측 바운딩박스로 최소 1.3m 이격 확인.
+   · 나무 원형 테이블 + 붉은 숯불 화로(emissive) + 흑유 찻주전자·찻잔 2 +
+     구운 귤 2·밤 3·고구마·곶감 + 작은 등불 + 스탠딩 간판 + 스태프/손님
+   · 표현 7개: 围炉煮茶 · 烤橘子 · 松弛感 · 奶茶大战 ·
+                不要静音车厢 · 造国潮 · 预约放映
+   · 보상: 첫 클릭 +3G · 5개 달성 +10G(1회) · 첫 항목 에너지 +6
+     저장 키 rtb_v1628_weilu_v1 · 비용 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1628W) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1628W = window.V1628W || { errors: [], version: '16.28', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1628_weilu_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-03~04 중국 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'weilu', ic: '🍵', name: '围炉煮茶 · 화로 차 끓이기',
+      hz: '周末约朋友去围炉煮茶，烤橘子烤栗子，一坐就是一下午。',
+      py: 'zhōumò yuē péngyou qù wéilú zhǔchá, kǎo júzi kǎo lìzi, yí zuò jiù shì yí xiàwǔ.',
+      ko: '주말에 친구와 화롯가에서 차를 끓여요. 귤이랑 밤을 구우면서 한나절 앉아 있어요.',
+      tip: '2026-12-03 中国咖啡网: 抖音 #围炉煮茶 17.9억 회 재생, 小红书 노트 6만+ 편, 관련 상품 5,400여 개. 청두에서만 이 서비스를 하는 찻집이 1,000곳 안팎이에요. 숯불은 반드시 환기되는 곳에서!',
+      energy: 6 },
+    { id: 'kaojuzi', ic: '🍊', name: '烤橘子 · 구운 귤',
+      hz: '橘子烤到皮有点焦，热气一冒，甜味就出来了。',
+      py: 'júzi kǎo dào pí yǒudiǎn jiāo, rèqì yí mào, tiánwèi jiù chūlái le.',
+      ko: '귤을 껍질이 살짝 탈 정도로 구우면 김이 올라오고 단맛이 살아나요.',
+      tip: '베이징 模式口老街 12/3 보도: 찻집들이 围炉煮茶 세트를 내놓고 숯불 위에 橘子·红枣·红薯를 굽고 花生을 곁들여요. 귤은 오래 구우면 쓴맛이 나니 겉만 살짝 굽는 게 포인트.',
+      energy: 3 },
+    { id: 'songchi', ic: '🍃', name: '松弛感 · 여유로움',
+      hz: '围炉煮茶喝的不是茶，是那份松弛感。',
+      py: 'wéilú zhǔchá hē de bú shì chá, shì nà fèn sōngchígǎn.',
+      ko: '화로 차는 차를 마시는 게 아니라 그 여유로움을 마시는 거예요.',
+      tip: '12/3 중국 커피 매체가 “充满松弛感的冬日好时光”이라고 표현했어요. 힘 빼고 자연스러운 분위기를 뜻하는 2026년 대표 키워드예요.',
+      energy: 2 },
+    { id: 'naicha', ic: '🧋', name: '奶茶大战 · 밀크티 대전',
+      hz: '乐乐茶全线降价三成，古茗和茶百道马上买一送一，奶茶大战又来了。',
+      py: 'Lèleté quánxiàn jiàngjià sān chéng, Gǔmíng hé Chábǎidào mǎshàng mǎi yī sòng yī, nǎichá dàzhàn yòu lái le.',
+      ko: '러러차가 전 품목 30% 인하하자 구밍·차바이다오가 곧바로 1+1에 들어갔어요. 밀크티 대전이 또 시작이에요.',
+      tip: '12/3 19:45 中新网: 러러차 대표 메뉴 12.99~13.99위안, 진즈차 23→12.9위안, 레몬수 17→5.9위안(약 65% 인하). 11/30 구밍·차바이다오가 12월 1+1을 발표했어요.',
+      energy: 2 },
+    { id: 'jingyin', ic: '🚄', name: '不要静音车厢 · 무음 객차 제외',
+      hz: '带孩子出门，我在12306勾了“不要静音车厢”。',
+      py: 'dài háizi chūmén, wǒ zài yāo èr sān líng liù gōu le “búyào jìngyīn chēxiāng”.',
+      ko: '아이와 함께라서 12306에서 “무음 객차를 배정하지 마세요”를 선택했어요.',
+      tip: '12/1 12306 신규 옵션. “优先分配静音车厢”과 “不要静音车厢” 두 가지가 함께 뜨고, 일반석이 매진이면 자동 배정될 수 있다고 안내돼요.',
+      energy: 2 },
+    { id: 'guochao', ic: '🧵', name: '造国潮 · 국조를 직접 만들다',
+      hz: '现在年轻人不只是看国潮，开始自己造国潮了。',
+      py: 'xiànzài niánqīngrén bù zhǐshì kàn guócháo, kāishǐ zìjǐ zào guócháo le.',
+      ko: '요즘 젊은이들은 국조를 보기만 하지 않고 직접 만들어요.',
+      tip: '12/3 《2026青年国潮品牌年度观察报告》: 응답자 84.5%가 “보는 국조 → 만드는 국조”로 변하고 있다고 답했어요. 국조 구매 1·2위는 의류·신발(48.3%), 홈데코(46.3%).',
+      energy: 2 },
+    { id: 'yuyue', ic: '🎬', name: '预约放映 · 예약 상영',
+      hz: '想看的文艺片可以预约放映，两个人成团就能包场。',
+      py: 'xiǎng kàn de wényìpiàn kěyǐ yùyuē fàngyìng, liǎng gè rén chéngtuán jiù néng bāochǎng.',
+      ko: '보고 싶은 예술영화는 예약 상영으로, 두 명만 모이면 상영돼요.',
+      tip: '12/3 09:54: 2026 贺岁档은 35일간 50편 이상, 예매 1.6억 위안 돌파. 중잉 “预约放映”은 극장이 최소 성사 인원을 정해 1~2명도 가능하고, 상반기에만 1.78만 회 성사됐어요.',
+      energy: 2 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 화로 찻집 ---------------- */
+  /* 성수 잔디밭 · 보물트리(-35.5,-32.0) 북동쪽 빈 자리.
+     v16.23 트리 매트(x -37.38~-33.62, z -33.88~-29.91)와
+     v16.20 UGG(-44.5~-39.4, -39.54~-34.46)에서 1.3m 이상 떨어진 곳. */
+  const PX = -30.0, PZ = -26.4;
+  const B = { built: false, group: null, coals: [], steam: [] };
+
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, basic, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v1628weilu';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = -Math.PI / 2;      /* 간판·앞면은 광장(-x) 쪽 */
+        g.add(root);
+        B.group = root;
+
+        const wood = 0x8a5f3c, woodD = 0x4f3626, ink = 0x2a201b,
+          iron = 0x2f2b28, clay = 0x35302c, cream = 0xf3e9d4,
+          straw = 0xd9c79f, orange = 0xe07a1e, chestnut = 0x6b3f2a,
+          warm = 0xffb86a, glowRed = 0xff5a22;
+        const M2 = (c, r, m) => std(c, { roughness: r === undefined ? 0.78 : r, metalness: m || 0 });
+
+        /* ---- 바닥 매트 · 눈더미 ---- */
+        root.add(cyl(2.15, 2.15, 0.03, M2(straw, 0.97), 0, 0.015, 0, 36));
+        root.add(cyl(1.92, 1.92, 0.028, M2(0xe6d7b6, 0.96), 0, 0.032, 0, 36));
+        [[-1.55, 1.05, 0.22], [1.62, 0.9, 0.2], [-1.4, -1.1, 0.19], [1.45, -1.15, 0.17]]
+          .forEach(function (p) {
+            const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 10, 7),
+              V14.std(0xffffff, { roughness: 1, emissive: 0x5c5c58, emissiveIntensity: 0.2 }));
+            s.scale.set(1.3, 0.38, 1.05);
+            s.position.set(p[0], p[2] * 0.26, p[1]);
+            root.add(s);
+          });
+
+        /* ---- 나무 테이블 ---- */
+        root.add(cyl(0.94, 0.94, 0.085, M2(wood, 0.82), 0, 0.4, 0, 28));
+        root.add(cyl(0.84, 0.88, 0.1, M2(woodD, 0.86), 0, 0.33, 0, 24));
+        [0.34, 0.62, 0.88].forEach(function (rr) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.004, 4, 40), M2(0x7a5232, 0.9));
+          ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.443, 0);
+          root.add(ring);
+        });
+        [0, 2.094, 4.189].forEach(function (a) {
+          root.add(cyl(0.045, 0.055, 0.32, M2(woodD, 0.9), Math.cos(a) * 0.58, 0.16, Math.sin(a) * 0.58, 8));
+        });
+        /* 의자(낮은 원목 스툴) 2개 */
+        [[-0.15, 1.28], [0.95, 0.85]].forEach(function (p) {
+          root.add(cyl(0.22, 0.24, 0.07, M2(wood, 0.84), p[0], 0.24, p[1], 16));
+          [0, 2.094, 4.189].forEach(function (a) {
+            root.add(cyl(0.026, 0.03, 0.22, M2(woodD, 0.9), p[0] + Math.cos(a) * 0.14, 0.11, p[1] + Math.sin(a) * 0.14, 6));
+          });
+        });
+
+        /* ---- 화로 (테이블 가운데) ---- */
+        const bx = -0.12, bz = -0.02;
+        root.add(cyl(0.30, 0.235, 0.19, M2(iron, 0.55, 0.25), bx, 0.495, bz, 20));
+        root.add(cyl(0.325, 0.325, 0.03, M2(0x3a3532, 0.6, 0.2), bx, 0.595, bz, 20));
+        /* 숯 — 붉게 달군 조각 (emissive, 포인트라이트 없음) */
+        const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.265, 0.012, 18),
+          new THREE.MeshStandardMaterial({ color: 0x2a0d06, roughness: 0.95, emissive: 0xff3a0a, emissiveIntensity: 0.45 }));
+        bed.position.set(bx, 0.601, bz); root.add(bed);
+        const coalMat = new THREE.MeshStandardMaterial({
+          color: 0x3a1a0c, roughness: 0.92, emissive: glowRed, emissiveIntensity: 0.8,
+        });
+        for (let i = 0; i < 13; i++) {
+          const a = (i / 13) * Math.PI * 2 + (i % 3) * 0.2;
+          const rr = i === 0 ? 0 : 0.09 + (i % 4) * 0.045;
+          const c = new THREE.Mesh(new THREE.SphereGeometry(0.03 + (i % 3) * 0.008, 7, 5), coalMat);
+          c.scale.set(1.2, 0.55, 1);
+          c.position.set(bx + Math.cos(a) * rr, 0.615 + (i % 2) * 0.008, bz + Math.sin(a) * rr);
+          root.add(c);
+          B.coals.push(c);
+        }
+        /* 석쇠 */
+        const grate = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.011, 5, 22), M2(0x1f1c1a, 0.5, 0.5));
+        grate.rotation.x = Math.PI / 2; grate.position.set(bx, 0.658, bz);
+        root.add(grate);
+        [-0.17, 0, 0.17].forEach(function (o) {
+          root.add(box(0.56, 0.008, 0.008, M2(0x1f1c1a, 0.5, 0.5), bx, 0.661, bz + o));
+        });
+
+        /* ---- 굽는 것: 귤 2 · 밤 3 · 고구마 · 곶감 ---- */
+        function orangeAt(x, z) {
+          const o = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 9),
+            new THREE.MeshStandardMaterial({ color: orange, roughness: 0.62, emissive: 0x54200a, emissiveIntensity: 0.28 }));
+          o.scale.set(1, 0.84, 1);
+          o.position.set(bx + x, 0.735, bz + z);
+          root.add(o);
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.012, 6, 5), M2(0x2f6a3a, 0.8));
+          leaf.position.set(bx + x, 0.797, bz + z);
+          root.add(leaf);
+        }
+        orangeAt(-0.18, 0.06); orangeAt(0.15, -0.12);
+        [[0.02, 0.19], [0.22, 0.11], [-0.05, -0.22]].forEach(function (p) {
+          const c = new THREE.Mesh(new THREE.SphereGeometry(0.043, 8, 6), M2(chestnut, 0.66));
+          c.scale.set(1, 0.78, 1.1);
+          c.position.set(bx + p[0], 0.718, bz + p[1]);
+          root.add(c);
+          const tip = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.026, 5), M2(0xd8c8a4, 0.7));
+          tip.position.set(bx + p[0], 0.752, bz + p[1]);
+          root.add(tip);
+        });
+        /* 고구마 (석쇠 가장자리) */
+        const sweet = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 8), M2(0x8a5432, 0.9));
+        sweet.scale.set(1.65, 0.5, 0.72);
+        sweet.position.set(bx - 0.02, 0.715, bz + 0.29);
+        root.add(sweet);
+        /* 곶감 */
+        const pers = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), M2(0xc9501f, 0.7));
+        pers.scale.set(1, 0.8, 1);
+        pers.position.set(bx + 0.3, 0.712, bz + 0.02);
+        root.add(pers);
+        const calyx = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.025, 5), M2(0x4a6a2a, 0.85));
+        calyx.position.set(bx + 0.3, 0.762, bz + 0.02);
+        root.add(calyx);
+
+        /* ---- 흑유 찻주전자 · 찻잔 2 ---- */
+        const pot = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.128, 16, 12),
+          new THREE.MeshStandardMaterial({ color: clay, roughness: 0.32, metalness: 0.08 }));
+        body.scale.set(1, 0.9, 1);
+        pot.add(body);
+        pot.add(cyl(0.058, 0.068, 0.026, M2(0x2a2522, 0.35), 0, 0.118, 0, 14));
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), M2(0x2a2522, 0.35));
+        knob.position.set(0, 0.14, 0); pot.add(knob);
+        const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.024, 0.14, 8), M2(clay, 0.35));
+        spout.rotation.z = Math.PI / 2 - 0.34;
+        spout.position.set(-0.152, 0.025, 0); pot.add(spout);
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.011, 6, 14, Math.PI), M2(clay, 0.4));
+        handle.rotation.z = -Math.PI / 2;
+        handle.position.set(0.132, 0.025, 0); pot.add(handle);
+        pot.position.set(0.46, 0.46, 0.3);
+        root.add(pot);
+
+        [[-0.56, 0.42], [-0.2, 0.62]].forEach(function (p) {
+          root.add(cyl(0.056, 0.043, 0.06, M2(cream, 0.5), p[0], 0.47, p[1], 14));
+          root.add(cyl(0.041, 0.041, 0.008, M2(0x7a4a24, 0.4), p[0], 0.498, p[1], 14));
+        });
+
+        /* ---- 작은 등불 ---- */
+        root.add(cyl(0.026, 0.032, 1.06, M2(woodD, 0.9), 1.42, 0.53, 0.26, 8));
+        root.add(cyl(0.11, 0.11, 0.2, new THREE.MeshStandardMaterial({
+          color: 0xffe2b8, roughness: 0.6, emissive: warm, emissiveIntensity: 0.95,
+        }), 1.42, 1.1, 0.26, 12));
+        root.add(cyl(0.125, 0.125, 0.03, M2(woodD, 0.8), 1.42, 1.215, 0.26, 12));
+        root.add(cyl(0.125, 0.125, 0.03, M2(woodD, 0.8), 1.42, 0.985, 0.26, 12));
+
+        /* ---- 스탠딩 간판 ---- */
+        root.add(cyl(0.04, 0.05, 1.34, M2(woodD, 0.9), 1.62, 0.67, 0.62, 8));
+        const sign = board(1.12, 0.78, [
+          { t: '', c: '#fff3d8', s: 0.2 },
+          { t: '🍵 围炉煮茶', c: '#fff3d8', s: 0.32 },
+          { t: '화로 찻집 · 겨울 한 잔', c: '#ffd9a8', s: 0.19 },
+          { t: 'wéilú zhǔchá · SEONGSU', c: '#e8b98a', s: 0.125 },
+        ], { bg: '#3a241b', borderColor: 'rgba(255,214,160,.65)' });
+        sign.position.set(1.62, 1.16, 0.66);
+        sign.rotation.y = -0.22;
+        sign.material.side = THREE.FrontSide;
+        root.add(sign);
+        const signBack = box(1.16, 0.82, 0.05, M2(ink, 0.85), 1.62, 1.16, 0.615);
+        signBack.rotation.y = -0.22;
+        root.add(signBack);
+        /* 작은 안내판 (앞) */
+        root.add(box(0.72, 0.3, 0.035, M2(0x3a241b, 0.85), -1.05, 0.62, 1.22));
+        const plaque = board(0.68, 0.27, [
+          { t: '', c: '#fff3d8', s: 0.2 },
+          { t: '🔥 오늘의 숯불 · 12:00–22:00', c: '#ffd9a8', s: 0.15 },
+        ], { bg: '#3a241b', borderColor: 'rgba(255,214,160,.5)' });
+        plaque.position.set(-1.05, 0.62, 1.24);
+        plaque.material.side = THREE.FrontSide;
+        root.add(plaque);
+        root.add(cyl(0.022, 0.022, 0.46, M2(woodD, 0.9), -1.32, 0.23, 1.22, 6));
+        root.add(cyl(0.022, 0.022, 0.46, M2(woodD, 0.9), -0.78, 0.23, 1.22, 6));
+
+        /* ---- 김이 오르는 연기 (정지 반투명) ---- */
+        for (let i = 0; i < 2; i++) {
+          const s = new THREE.Mesh(new THREE.SphereGeometry(0.034 + i * 0.012, 7, 6),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07 - i * 0.03, depthWrite: false }));
+          s.position.set(0.48 + i * 0.02, 0.7 + i * 0.16, 0.3);
+          root.add(s);
+          B.steam.push(s);
+        }
+
+        /* ---- 장작 더미 ---- */
+        [[-1.62, 0.42, 0.06, 0.5], [-1.68, 0.5, -0.06, 0.42], [-1.5, 0.58, 0.02, 0.46]].forEach(function (p) {
+          const log = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.62, 8), M2(0x6a452c, 0.95));
+          log.rotation.z = Math.PI / 2;
+          log.rotation.y = p[3];
+          log.position.set(p[0], p[1], p[2]);
+          root.add(log);
+          const cut = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 8), M2(0xc8a878, 0.9));
+          cut.rotation.z = Math.PI / 2; cut.rotation.y = p[3];
+          cut.position.set(p[0] + Math.cos(p[3]) * 0.31, p[1], p[2] - Math.sin(p[3]) * 0.31);
+          root.add(cut);
+        });
+
+        /* ---- 작은 전구 줄 (포토존) ---- */
+        [-1.55, 1.55].forEach(function (x) {
+          root.add(cyl(0.028, 0.034, 1.5, M2(woodD, 0.9), x, 0.75, -1.42, 8));
+        });
+        for (let i = 0; i < 11; i++) {
+          const t = i / 10;
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5),
+            new THREE.MeshStandardMaterial({ color: 0xffe0b0, roughness: 0.5, emissive: warm, emissiveIntensity: 1.1 }));
+          bulb.position.set(-1.55 + 3.1 * t, 1.44 - Math.sin(t * Math.PI) * 0.18, -1.42);
+          root.add(bulb);
+        }
+
+        /* ---- 누르면 열리는 판 · 충돌 · 스태프와 손님 ---- */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.2, 3.1),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(0, 1.1, 0.05);
+        root.add(hit);
+        V12.hit(hit, 'v1628:weilu');
+        V14.addSolid(PX - 2.0, PX + 2.0, PZ - 2.0, PZ + 2.0, 'v1628weilu');
+        try {
+          V14.makeCrowd({ x: PX + 2.5, z: PZ + 0.5, name: '성수다연', yaw: Math.PI * 0.55, shirt: 0x8a5a3a, pants: 0x3f3630, skin: 0xf3d2b4, hair: 0x241c18, bag: false });
+          V14.makeCrowd({ x: PX - 1.4, z: PZ + 3.1, name: '성수한결', yaw: -Math.PI * 0.35, shirt: 0xd8c8a8, pants: 0x2f3a4a, skin: 0xf2cfae, hair: 0x3a2a20, bag: true });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v1628-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v1628-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#fff6e8,#f0dfc4);border:1px solid rgba(90,54,32,.22)}',
+    '.v1628-hero b{display:block;font-size:13px;color:#4a2c18}',
+    '.v1628-hero small{display:block;font-size:10.5px;color:#7a5a3e;margin-top:3px;line-height:1.5}',
+    '.v1628-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v1628-grid{grid-template-columns:1fr}}',
+    '.v1628-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffdf7;border:1px solid rgba(90,54,32,.24);text-align:left}',
+    '.v1628-b b{font-size:12.5px;color:#4a2c18;line-height:1.3}',
+    '.v1628-b small{font-size:10.5px;color:#8a6a4e;line-height:1.35}',
+    '.v1628-b.done{background:#f7efe0;border-color:rgba(90,54,32,.55)}',
+    '.v1628-out{display:none;border-radius:13px;padding:9px 11px;background:#fffaf0;border:1px solid rgba(90,54,32,.45);font-size:12px;line-height:1.55;color:#5a3a24}',
+    '.v1628-out b{display:block;font-size:14px;color:#3a2414;margin-bottom:2px}',
+    '.v1628-out small{display:block;color:#8a6a4e;font-size:10.5px}',
+    '.v1628-tip{font-size:10.5px;color:#a08a76;line-height:1.5}',
+    '.v1628-stamp{font-size:11px;color:#8a5a2a;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1628css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1628css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1628Weilu', '🍵 围炉煮茶 · 겨울 화로 찻집', '성수 겨울 포토 테이블 · 2026.12.04');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1628-wrap">' +
+      '<div class="v1628-hero"><b>올겨울 중국 최고 인기 문화 · 围炉煮茶</b>' +
+      '<small>나무 테이블 가운데 붉은 숯불 화로를 두고, 흑유 찻주전자에 차를 끓이며 귤·밤·고구마를 구워요<br>' +
+      '2026-12-03 中国咖啡网: 抖音 #围炉煮茶 17.9억 회 재생 · 小红书 노트 6만+ 편 · 관련 상품 5,400+<br>' +
+      '숯불은 꼭 환기되는 곳에서, 자리를 비울 땐 불을 끄세요</small></div>' +
+      '<div class="v1628-stamp">🍵 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '화로 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1628-out" id="v1628Out"></div>' +
+      '<div class="v1628-grid">' + MENU.map((it) =>
+        '<button class="v1628-b' + (s.got[it.id] ? ' done' : '') + '" data-v1628="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1628-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 스탬프 5개에 +10G.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1628Out');
+    body.querySelectorAll('[data-v1628]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v1628'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#8a6a4e">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#8a5a2a">+' + r.gold + ' G' + (r.bonus ? ' (화로 완성 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수다연' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🍵 围炉煮茶', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1628-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1628]').forEach((bb) => {
+            const id = bb.getAttribute('data-v1628');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1628-stamp');
+        if (stamp) stamp.textContent = '🍵 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '화로 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1628:weilu'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 3600);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2500);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  /* 숯불 깜빡임 — Xmas27.update 에 얹어 프레임 루프를 건드리지 않는다 */
+  try {
+    if (window.Xmas27 && Xmas27.update) {
+      const prevU = Xmas27.update;
+      Xmas27.update = function (dt, t) {
+        try { prevU(dt, t); } catch (e) {}
+        try {
+          if (!B.built || document.hidden) return;
+          const k = 0.86 + Math.sin(t * 3.1) * 0.12 + Math.sin(t * 7.7) * 0.05;
+          for (let i = 0; i < B.coals.length; i++) {
+            const m = B.coals[i].material;
+            if (m) m.emissiveIntensity = k;
+          }
+          for (let i = 0; i < B.steam.length; i++) {
+            const s = B.steam[i];
+            s.position.y = 0.62 + i * 0.14 + Math.sin(t * 0.9 + i) * 0.02;
+          }
+        } catch (e) {}
+      };
+    }
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1628WEILU-END-->
+
 </body>
 </html>

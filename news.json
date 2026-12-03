@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-03T04:40:00+09:00",
-  "updatedLabel": "2026-12-03 04:40",
-  "source": "中新网 (2026-12-02 확인 기사 8건)",
+  "updated": "2026-12-04T04:20:00+09:00",
+  "updatedLabel": "2026-12-04 04:20",
+  "source": "中新网 (2026-12-03 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 航天",
-      "date": "12-02 20:31",
-      "title": "中国成功发射迪迩六号、迪迩十一号空间试验器组合体",
-      "hz": "北京时间12月2日19时56分，我国在酒泉卫星发射中心用快舟十一号遥十运载火箭，成功将迪迩六号、迪迩十一号空间试验器组合体送入预定轨道。",
-      "py": "Běijīng shíjiān 12 yuè 2 rì 19 shí 56 fēn ， wǒguó zài Jiǔquán wèixīng fāshè zhōngxīn yòng Kuàizhōu shíyī hào yáo shí yùnzài huǒjiàn ， chénggōng jiāng Dí’ěr liù hào 、 Dí’ěr shíyī hào kōngjiān shìyàn qì zǔhétǐ sòng rù yùdìng guǐdào 。",
-      "ko": "12월 2일 19시 56분(베이징), 주취안 위성발사센터에서 커저우(快舟) 11호 야오스이(遥十) 로켓으로 디얼(迪迩) 6호·11호 우주시험기 조합체를 쏘아 올려 예정 궤도에 진입시켰습니다. 발사 임무는 성공적으로 끝났습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741629.shtml"
+      "tag": "中新网 消费",
+      "date": "12-03 19:45",
+      "title": "奶茶大战，又要来了？",
+      "hz": "乐乐茶全面调价30%，招牌产品降到12.99至13.99元。古茗、茶百道随即宣布12月买一送一，新一轮奶茶价格战来了。",
+      "py": "Lèleté quánmiàn tiáojià sānshí fēnzhī, zhāopái chǎnpǐn jiàng dào shí’èr diǎn jiǔjiǔ zhì shísān diǎn jiǔjiǔ yuán. Gǔmíng、Chábǎidào suíjí xuānbù shí’èr yuè mǎi yī sòng yī, xīn yì lún nǎichá jiàgézhàn lái le.",
+      "ko": "러러차가 전 품목을 30% 인하해 대표 제품이 12.99~13.99위안이 됐습니다. 구밍과 차바이다오는 곧바로 12월 1+1을 선언하며 새 밀크티 가격 경쟁이 시작됐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-03/10742212.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 政策",
-      "date": "12-02 17:19",
-      "title": "我国将实施“人工智能+城市治理”行动",
-      "hz": "住房城乡建设部等9部门印发意见，到2030年建成一批“人工智能+城市治理”标志性创新工程，打造一批自主可控的“城市治理智能体”。",
-      "py": "zhùfáng chéngxiāng jiànshè bù děng 9 bùmén yìnfā yìjiàn ， dào 2030 nián jiànchéng yì pī “réngōng zhìnéng + chéngshì zhìlǐ” biāozhìxìng chuàngxīn gōngchéng ， dǎzào yì pī zìzhǔ kěkòng de “chéngshì zhìlǐ zhìnéng tǐ” 。",
-      "ko": "주택도시농촌건설부 등 9개 부처가 “인공지능+도시 거버넌스” 행동 의견을 냈습니다. 2030년까지 표지성 혁신 사업과 자체 통제 가능한 “도시 거버넌스 지능체”를 만드는 것이 목표입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741436.shtml"
+      "tag": "中新网 民生",
+      "date": "12-03 16:37",
+      "title": "新版医保钱包扩容升级 个人账户可为异地家人参保缴费",
+      "hz": "医保钱包2.0已在全国上线，职工个人账户可以为异地父母、子女等近亲属缴纳居民医保。截至11月29日已代缴201.69万人次。",
+      "py": "Yībǎo qiánbāo èr diǎn líng yǐ zài quánguó shàngxiàn, zhígōng gèrén zhànghù kěyǐ wèi yìdì fùmǔ、zǐnǚ děng jìnqīnshǔ jiǎonà jūmín yībǎo. Jiézhì shíyī yuè èrshíjiǔ rì yǐ dàijiǎo èr bǎi líng yī diǎn liùjiǔ wàn réncì.",
+      "ko": "의료보험 지갑 2.0이 전국에 시행돼 직장인 개인계좌로 타지의 부모·자녀 등 근친의 주민의료보험료를 낼 수 있게 됐습니다. 11월 29일까지 201만 6,900건을 대납했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10742066.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 社会",
-      "date": "12-02 16:28",
-      "title": "揭秘新职业AI陪伴游戏制作人：不写剧本的“导演”",
-      "hz": "上海一款AI陪伴游戏《代号如意》出圈，制作人“木鱼”成了新职业“AI陪伴游戏制作人”，她说做游戏一半是产品，一半是服务。",
-      "py": "Shànghǎi yì kuǎn AI péibàn yóuxì 《 Dàihào Rúyì 》 chūquān ， zhìzuòrén “ Mùyú ” chéng le xīn zhíyè “ AI péibàn yóuxì zhìzuòrén ” ， tā shuō zuò yóuxì yí bàn shì chǎnpǐn ， yí bàn shì fúwù 。",
-      "ko": "상하이의 AI陪伴 게임 《代号如意》가 화제가 되면서 “AI 동반 게임 제작자”가 새 직업으로 떠올랐습니다. 시나리오를 쓰는 대신 AI가 할 수 있는 것과 없는 것의 경계를 설계하는 “감독”형 일이고, 게임은 절반이 제품, 절반이 서비스라고 합니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-02/10741420.shtml"
+      "tag": "中新网 航天",
+      "date": "12-03 13:00",
+      "title": "小鼠再赴太空 中国民营飞船组合体成功发射",
+      "hz": "迪迩六号、十一号空间试验器组合体12月2日晚成功发射，搭载约600千克、76项载荷，还有4只太空小鼠。",
+      "py": "Dí’ěr liù hào、shíyī hào kōngjiān shìyàn qì zǔhétǐ shí’èr yuè èr rì wǎn chénggōng fāshè, dāzài yuē liùbǎi qiānkè、qīshíliù xiàng zàihé, hái yǒu sì zhī tàikōng xiǎoshǔ.",
+      "ko": "디얼 6호·11호 우주시험기 조합체가 12월 2일 밤 발사에 성공했습니다. 약 600kg, 76개 실험 장비와 우주 생쥐 4마리를 실었습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-03/10741901.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 文旅",
-      "date": "12-02 15:39",
-      "title": "上海历史首次年度入境游客破千万人次",
-      "hz": "12月2日，随着CA936航班抵达浦东国际机场，上海迎来今年第1000万名入境游客，这是上海历史上第一次年度入境游客超一千万人次。",
-      "py": "12 yuè 2 rì ， suízhe CA936 hángbān dǐdá Pǔdōng guójì jīchǎng ， Shànghǎi yínglái jīnnián dì yīqiān wàn míng rùjìng yóukè ， zhè shì Shànghǎi lìshǐ shàng dì yī cì niándù rùjìng yóukè chāo yìqiān wàn réncì 。",
-      "ko": "12월 2일 CA936편이 푸둥국제공항에 도착하면서 상하이의 올해 입국 관광객이 1,000만 명을 넘었습니다. 사상 첫 연간 1,000만 돌파이고, 한국이 1위 관광객 국가입니다. 외국인 입국자 가운데 무비자 비중은 66.8%입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-02/10741376.shtml"
+      "tag": "中新网 社会",
+      "date": "12-03 10:45",
+      "title": "四川成都：守在楼下的物业，跨界做起“上门养老”",
+      "hz": "成都一小区物业新增上门养老服务：量血压、查隐患、带走垃圾，付费项目还能抵扣物业费。",
+      "py": "Chéngdū yí gè xiǎoqū wùyè xīnzēng shàngmén yǎnglǎo fúwù: liáng xuèyā、chá yǐnhuàn、dàizǒu lājī, fùfèi xiàngmù hái néng dǐkòu wùyèfèi.",
+      "ko": "청두의 한 아파트 관리사무소가 방문 요양 서비스를 더했습니다. 혈압 측정, 안전 점검, 쓰레기 수거를 하고, 유료 서비스는 관리비에서 차감됩니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741842.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 文化",
-      "date": "12-02 14:43",
-      "title": "东西问丨“中餐”申遗成功，外媒关注折射中华饮食文化跨国界魅力",
-      "hz": "12月1日，“中餐——中国人关于食物烹饪及享用的知识和实践”成功列入联合国教科文组织人类非物质文化遗产代表作名录，中国共有46个项目入选，居世界第一。",
-      "py": "12 yuè 1 rì ， “ zhōngcān —— Zhōngguó rén guānyú shíwù pēngrèn jí xiǎngyòng de zhīshí hé shíjiàn ” chénggōng lièrù Liánhéguó Jiàokēwén Zǔzhī rénlèi fēi wùzhì wénhuà yíchǎn dàibiǎozuò mínglù ， Zhōngguó gòng yǒu 46 gè xiàngmù rùxuǎn ， jū shìjiè dì yī 。",
-      "ko": "12월 1일 “중식—중국인의 음식 조리와 향유에 관한 지식과 실천”이 유네스코 인류무형문화유산 대표목록에 올랐습니다. 중국은 모두 46개로 세계 1위입니다. 2022년 차 제조 기예, 2024년 춘제에 이은 세 번째 생활 문화 유산입니다.",
-      "link": "https://www.chinanews.com.cn/dxw/2026/12-02/10741330.shtml"
+      "tag": "中新网 电影",
+      "date": "12-03 09:54",
+      "title": "50+影片集结贺岁档！“预约放映”解锁个性观影新体验",
+      "hz": "2026贺岁档35天将有50多部影片上映，票房已超1.6亿元。“预约放映”让观众达到最低人数就能成团观影。",
+      "py": "Èr líng èr liù hèsuìdàng sānshíwǔ tiān jiāng yǒu wǔshí duō bù yǐngpiàn shàngyìng, piàofáng yǐ chāo yī diǎn liù yì yuán. “Yùyuē fàngyìng” ràng guānzhòng dádào zuìdī rénshù jiù néng chéngtuán guānyǐng.",
+      "ko": "2026 연말 영화 시즌은 35일 동안 50편 넘는 영화가 걸리고 예매액이 1.6억 위안을 넘었습니다. “예약 상영”은 최소 인원만 모이면 상영이 성사됩니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-03/10741802.shtml"
     },
     {
       "id": 6,
       "tag": "中新网 社会",
-      "date": "12-02 12:51",
-      "title": "第一批重要水利遗产名单公布 都江堰等36项水利遗产入选",
-      "hz": "水利部12月1日公布第一批重要水利遗产名单，都江堰、芍陂、吐鲁番坎儿井等36项入选，建成年代从春秋时期跨越至民国初期。",
-      "py": "shuǐlì bù 12 yuè 1 rì gōngbù dì yī pī zhòngyào shuǐlì yíchǎn míngdān ， Dūjiāngyàn 、 Quèbēi 、 Tǔlǔfān Kǎn’erjǐng děng 36 xiàng rùxuǎn ， jiànchéng niándài cóng Chūnqiū shíqī kuàyuè zhì Mínguó chūqī 。",
-      "ko": "수리부가 12월 1일 제1차 중요 수리유산 명단을 발표했습니다. 도강언(都江堰)·작피(芍陂)·투루판 칸얼징(坎儿井) 등 36개가 뽑혔고, 축조 시기는 춘추시대부터 민국 초까지 2,500년에 걸칩니다. 관개·방수·수력발전·운하 등 여러 유형이 포함됐습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-02/10741255.shtml"
+      "date": "12-03 09:29",
+      "title": "AI数字人“卖惨”带货，精准“收割”中老年女性",
+      "hz": "一些博主用AI生成“苦命男孩”等悲惨剧情，博取中老年女性同情后带货，律师称涉嫌虚假宣传和消费欺诈。",
+      "py": "Yìxiē bózhǔ yòng AI shēngchéng “kǔmìng nánhái” děng bēicǎn jùqíng, bóqǔ zhōnglǎonián nǚxìng tóngqíng hòu dàihuò, lǜshī chēng shèxián xūjiǎ xuānchuán hé xiāofèi qīzhà.",
+      "ko": "일부 크리에이터가 AI로 “불쌍한 소년” 같은 비참한 이야기를 만들어 중장년 여성의 동정을 산 뒤 상품을 팔고 있습니다. 변호사는 허위 광고·소비자 기만에 해당한다고 지적했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741778.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 财经",
-      "date": "12-02 11:20",
-      "title": "免签红利集中释放 民航业迎来“双向回暖”",
-      "hz": "我国已对50个国家实施单方面免签，同29个国家全面互免签证，240小时过境免签适用国家增至57个，民航国内国际航线同步回暖。",
-      "py": "wǒguó yǐ duì 50 gè guójiā shíshī dānfāngmiàn miǎnqiān ， tóng 29 gè guójiā quánmiàn hùmiǎn qiānzhèng ， 240 xiǎoshí guòjìng miǎnqiān shìyòng guójiā zēng zhì 57 gè ， mínháng guónèi guójì hángxiàn tóngbù huínuǎn 。",
-      "ko": "중국은 50개국에 단방면 무비자를, 29개국과는 상호 무비자를 시행하고 있고 240시간 경유 무비자 적용국은 57개로 늘었습니다. 베이징 입경 외국인 761만 명 가운데 70.6%가 무비자로 들어왔고, C919는 톈진·지난 노선까지 취항했습니다.",
-      "link": "https://www.chinanews.com/cj/2026/12-02/10741208.shtml"
+      "tag": "中新网 文化",
+      "date": "12-03 07:18",
+      "title": "84.5%受访者：年轻人正从“看”国潮走向“造”国潮",
+      "hz": "《2026青年国潮品牌年度观察报告》显示，84.5%的受访青年感到，越来越多人正从“看”国潮走向“造”国潮。",
+      "py": "《Èr líng èr liù qīngnián guócháo pǐnpái niándù guānchá bàogào》 xiǎnshì, bāshísì diǎn wǔ fēnzhī de shòufǎng qīngnián gǎndào, yuèláiyuè duō rén zhèng cóng “kàn” guócháo zǒuxiàng “zào” guócháo.",
+      "ko": "《2026 청년 국조 브랜드 연간 관찰 보고서》에 따르면 응답 청년 84.5%가 “보는 국조”에서 “만드는 국조”로 옮겨가는 사람이 늘고 있다고 느꼈습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741743.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 财经",
-      "date": "12-02 09:24",
-      "title": "《食品委托生产监督管理办法》施行 杜绝食品“贴牌代工”出事就“甩锅”",
-      "hz": "12月1日起，《食品委托生产监督管理办法》施行，这是我国首次以专门规章明确食品委托生产的定义及委托方与受托方的责任边界。",
-      "py": "12 yuè 1 rì qǐ ， 《 Shípǐn Wěituō Shēngchǎn Jiāndū Guǎnlǐ Bànfǎ 》 shīxíng ， zhè shì wǒguó shǒucì yǐ zhuānmén guīzhāng míngquè shípǐn wěituō shēngchǎn de dìngyì jí wěituō fāng yǔ shòutuō fāng de zérèn biānjiè 。",
-      "ko": "12월 1일부터 《식품 위탁생산 감독관리방법》이 시행됐습니다. OEM(주문자 상표)·ODM(설계까지 위탁) 방식에서 브랜드와 공장이 사고가 나면 책임을 떠넘기지 못하도록 책임 경계를 처음으로 전용 규정에 담았습니다. 포장지에는 委托方·受托方을 나란히 표기해야 합니다.",
-      "link": "https://www.chinanews.com/cj/2026/12-02/10741098.shtml"
+      "tag": "中新网 铁路",
+      "date": "12-02 23:13",
+      "title": "12306上线新功能，网友：“不要静音车厢”终于可以选了！",
+      "hz": "12月1日起，12306购票页面新增“请不要为我分配静音车厢席位”选项，方便需要通话或带孩子的旅客。",
+      "py": "Shí’èr yuè yī rì qǐ, yāo èr sān líng liù gòupiào yèmiàn xīnzēng “qǐng búyào wèi wǒ fēnpèi jìngyīn chēxiāng xíwèi” xuǎnxiàng, fāngbiàn xūyào tōnghuà huò dài háizi de lǚkè.",
+      "ko": "12월 1일부터 12306 예매 화면에 “무음 객차 좌석을 배정하지 마세요” 옵션이 생겼습니다. 통화가 필요하거나 아이를 데리고 가는 승객을 위한 것입니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-02/10741730.shtml"
     }
   ]
 }
