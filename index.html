@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-03-v16.25-hair1128" />
+<meta name="app-build" content="2026-12-03-v16.26-bob" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -6201,7 +6201,8 @@ function createAvatar(o = {}) {
   hairCap.castShadow = true;
   head.add(hairCap);
   const hairStyle = o.hairStyle || (o.longHair ? 'long' : 'short');
-  const hairBack = ['long', 'bun', 'side', 'layer'].indexOf(hairStyle) >= 0;
+  // v16.26: 단발(layer)은 위 블록의 보브 덩어리를 쓴다
+  const hairBack = ['long', 'bun', 'side'].indexOf(hairStyle) >= 0;
   if (hairBack) {
     const backHair = new THREE.Mesh(new THREE.SphereGeometry(0.185, 18, 14), hairM);
     backHair.scale.set(0.97, hairStyle === 'layer' ? 0.94 : 1.06, 0.66);
@@ -6292,29 +6293,22 @@ function createAvatar(o = {}) {
     shortSide.position.set(-0.152, -0.01, -0.01);
     head.add(shortSide);
   } else if (hairStyle === 'layer') {
-    // ✂️ 레이어드 단발 — 턱선 아래로 층이 지는 단발
-    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.178, 18, 12), hairM);
-    bob.scale.set(1.06, 1.0, 0.98);
-    bob.position.set(0, -0.085, -0.015);
-    bob.castShadow = true;
-    head.add(bob);
-    [-0.09, -0.015, 0.06].forEach((oy, i) => {
-      const layer = new THREE.Mesh(new THREE.SphereGeometry(0.163, 14, 10), hairM);
-      layer.scale.set(1.0 + i * 0.025, 0.4, 0.74);
-      layer.position.set(0.012 * i, oy - 0.05, -0.03);
-      layer.rotation.z = 0.07 * (i - 1);
-      head.add(layer);
-    });
-    const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.151, 16, 10), hairM);
-    fringe.scale.set(1.0, 0.34, 0.56);
-    fringe.position.set(0, 0.1, 0.145);
-    fringe.rotation.x = -0.12;
-    head.add(fringe);
+    /* ✂️ v16.26 레이어드 단발 — 턱선에서 살짝 안쪽으로 감기는 매끈한 보브
+       볼·입·턱 앞을 덮던 판(수염처럼 보이던 부분)과 어깨에 뜨던 잔해 메쉬를 모두 걷어냈다. */
+    // 1) 뒷머리 — 정수리 캡 테두리를 감싸 턱선 높이에서 끝나는 둥근 보브 덩어리
+    const bobBack = new THREE.Mesh(new THREE.SphereGeometry(0.208, 22, 16), hairM);
+    bobBack.scale.set(1.00, 0.88, 0.81);
+    bobBack.position.set(0, -0.016, -0.048);
+    bobBack.castShadow = true;
+    head.add(bobBack);
+    // 2) 옆머리 — 귀 바깥에서 턱선까지 한 덩어리로 떨어지고, 끝은 안쪽으로 감긴다
     [-1, 1].forEach((sx) => {
-      const flip = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.026, 6, 16, Math.PI), hairM);
-      flip.position.set(0.142 * sx, -0.255, 0.015);
-      flip.rotation.set(Math.PI / 2, 0.3 * sx, 0.5 * sx);
-      head.add(flip);
+      const sideLock = new THREE.Mesh(new THREE.SphereGeometry(0.068, 18, 16), hairM);
+      sideLock.scale.set(0.52, 1.88, 1.10);
+      sideLock.position.set(0.168 * sx, -0.046, -0.010);
+      sideLock.rotation.z = -0.14 * sx;
+      sideLock.castShadow = true;
+      head.add(sideLock);
     });
   }
 
