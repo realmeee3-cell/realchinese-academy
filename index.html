@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-04-v16.32-seongsu-moor" />
+<meta name="app-build" content="2026-12-05-v16.33-padding" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49484,6 +49484,16 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🍃', hz: '松弛感', py: 'sōngchígǎn', ko: '여유로움 — 힘 빼고 자연스러운 분위기. “围炉煮茶喝的是松弛感”처럼 씁니다.' },
     { ic: '🐭', hz: '太空小鼠', py: 'tàikōng xiǎoshǔ', ko: '우주 생쥐 — 12/2 디얼 6·11호 조합체에 4마리 탑승. 600kg·76개 실험 탑재.' },
     { ic: '💳', hz: '医保钱包', py: 'yībǎo qiánbāo', ko: '의료보험 지갑 2.0 — 12/3 보도. 개인계좌로 타지 노부모의 주민의료보험료 대납 가능(누적 201.69만 건).' },
+    /* v16.33 — 2026-12-05 기준 中新网 12-04 + 抖音 2026 烟火榜 */
+    { ic: '🧥', hz: '平价羽绒服', py: 'píngjià yǔróngfú', ko: '가성비 패딩 — 12/4 工人日报. 北大 399위안 문창 패딩·山姆 399.9위안·胖东来 200위안대 완판. 二手엔 웃돈 대행까지.' },
+    { ic: '⚖️', hz: '质价比', py: 'zhìjiàbǐ', ko: '질가비 — “싼 값”이 아니라 “품질이 보장된 값”. 12/4 工人日报가 올겨울 소비 키워드로 꼽았어요.' },
+    { ic: '🏷️', hz: '卖断货', py: 'mài duànhuò', ko: '완판 — 인기 색상이 며칠 만에 동나고 二手(중고) 웃돈 거래로 이어지는 현상.' },
+    { ic: '🍜', hz: '烟火小店', py: 'yānhuǒ xiǎodiàn', ko: '골목 노포 — 2026 抖音 烟火榜에 46개 도시 3,700곳. 체인 없이 10년 넘게 자리 지킨 동네 가게.' },
+    { ic: '📉', hz: '金价银价大跌', py: 'jīnjià yínjià dàdiē', ko: '금·은값 급락 — 12/4 런던 현물 금 3,650달러 붕괴(일중 -2.43%), 은 -6.31%. 아침 급등 뒤 하루 만에 반락.' },
+    { ic: '🪙', hz: '发Token', py: 'fā Token', ko: 'Token 지급 — 上海财经 1인 주 1억, 武大 월 3,000만, 清华 연 1,000만 위안어치. 대학이 AI 토큰을 공공재로 나눠요.' },
+    { ic: '🦾', hz: '具身机器人', py: 'jùshēn jīqìrén', ko: '구현 로봇 훈련장 — 茂名 6,400㎡에 149대. 하루 8시간 중 실제 데이터는 4~4.5시간뿐, 90%가 아직 “手搓” 조립.' },
+    { ic: '🧾', hz: '购物小票', py: 'gòuwù xiǎopiào', ko: '영수증 열감지 종이 — 双酚A 논란. 12/4 전문가 “일상 접촉은 위험 낮아, 손 씻고 뜨거운 음식에 붙이지 않기”.' },
+    { ic: '🔐', hz: '密室逃脱不香了', py: 'mìshì táotuō bù xiāng le', ko: '방탈출 인기 하락 — 2026 시장 175.9억 위안, 등록 3,100개 중 영업 1,300개. 재방문율 15% 미만.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49494,6 +49504,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-02': ['雪地靴快闪', '夯爆了', '手搓', '大结果', '一人公司', '中式DNA觉醒', '词元', '花钱买陪伴', '老幼共托', '坏回暖'],
     '2026-12-03': ['白瓷宝藏树', '文物挂饰', '固体草莓奶冻', '中国购物开箱', '一边吃冰一边涮火锅', '草莓盒子蛋糕', '冬日仪式感', '中餐申遗成功', '上海入境游客破千万'],
     '2026-12-04': ['围炉煮茶', '烤橘子', '松弛感', '奶茶大战', '不要静音车厢', '造国潮', '预约放映', '太空小鼠'],
+    '2026-12-05': ['平价羽绒服', '质价比', '卖断货', '烟火小店', '金价银价大跌', '发Token', '具身机器人', '购物小票', '密室逃脱不香了'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -49850,6 +49861,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '医保钱包升级了，个人账户可以给外地的爸妈交居民医保。', py: 'yībǎo qiánbāo shēngjí le, gèrén zhànghù kěyǐ gěi wàidì de bàmā jiāo jūmín yībǎo.', ko: '의료보험 지갑이 업그레이드돼서 개인 계좌로 타지의 부모님 주민의료보험료를 낼 수 있어요.' },
         { hz: '成都的物业开始做上门养老，探访一次还顺手带走垃圾。', py: 'Chéngdū de wùyè kāishǐ zuò shàngmén yǎnglǎo, tànfǎng yí cì hái shùnshǒu dàizǒu lājī.', ko: '청두의 아파트 관리사무소가 방문 요양을 시작했어요. 방문할 때 쓰레기까지 가져가요.' },
         { hz: 'AI数字人“卖惨”带货被点名了，专挑中老年女性下手。', py: 'AI shùzìrén “màicǎn” dàihuò bèi diǎnmíng le, zhuān tiāo zhōnglǎonián nǚxìng xiàshǒu.', ko: 'AI 디지털 휴먼의 “불쌍한 척” 라이브 판매가 지적됐어요. 중장년 여성만 노려요.' },
+      ],
+    },
+    '2026-12-05': {
+      student: [
+        { hz: '三百九十九块的羽绒服都能卖断货，质价比真的太香了。', py: 'sānbǎi jiǔshíjiǔ kuài de yǔróngfú dōu néng mài duànhuò, zhìjiàbǐ zhēn de tài xiāng le.', ko: '399위안짜리 패딩이 완판될 정도예요. 질가비 진짜 좋네요.' },
+        { hz: '学校给每人每周发一亿个Token，我论文都交给AI改。', py: 'xuéxiào gěi měi rén měi zhōu fā yí yì gè Token, wǒ lùnwén dōu jiāo gěi AI gǎi.', ko: '학교가 1인당 주 1억 Token을 줘서 논문도 AI한테 고쳐 달라고 해요.' },
+        { hz: '现在机器人还得人手把手教，我朋友去做数据采集员了。', py: 'xiànzài jīqìrén hái děi rén shǒubǎshǒu jiāo, wǒ péngyou qù zuò shùjù cǎijíyuán le.', ko: '요즘 로봇은 아직 사람이 손잡고 가르쳐야 해서 친구가 데이터 수집원으로 갔어요.' },
+      ],
+      seongsu: [
+        { hz: '圣水新开的平价羽绒服快闪，三四百块就能买长款。', py: 'Shèngshuǐ xīn kāi de píngjià yǔróngfú kuàishǎn, sān sì bǎi kuài jiù néng mǎi chángkuǎn.', ko: '성수에 새로 연 가성비 패딩 팝업은 300~400위안이면 롱패딩을 살 수 있어요.' },
+        { hz: '烟火榜上的小店都藏在巷子里，我们照着榜单吃吧。', py: 'yānhuǒ bǎng shàng de xiǎodiàn dōu cáng zài xiàngzi lǐ, wǒmen zhào zhe bǎngdān chī ba.', ko: '옌훠榜(골목 맛집 리스트) 가게들은 다 골목에 숨어 있어요. 리스트 보고 먹으러 가요.' },
+        { hz: '今年快闪都爱挂“质价比”三个字，比“限量”还管用。', py: 'jīnnián kuàishǎn dōu ài guà “zhìjiàbǐ” sān gè zì, bǐ “xiànliàng” hái guǎnyòng.', ko: '올해 팝업은 다 “질가비”를 붙여요. “한정”보다 효과가 좋대요.' },
+      ],
+      gangnam: [
+        { hz: '金价一克一夜涨三十，白天又跌了，太刺激。', py: 'jīnjià yì kè yí yè zhǎng sānshí, báitiān yòu diē le, tài cìjī.', ko: '금 1g이 밤새 30위안 올랐다가 낮에 또 빠졌어요. 너무 자극적이에요.' },
+        { hz: '大额存单门槛减半，十万就能买，比基金稳。', py: 'dà’é cúndān ménkǎn jiǎnbàn, shí wàn jiù néng mǎi, bǐ jījīn wěn.', ko: '고액 정기예금 가입 문턱이 절반으로 줄어 10만 위안부터 살 수 있어요. 펀드보다 안정적이에요.' },
+        { hz: '密室逃脱倒了一大半，现在都改玩小体量剧本了。', py: 'mìshì táotuō dǎo le yí dà bàn, xiànzài dōu gǎi wán xiǎo tǐliàng jùběn le.', ko: '방탈출이 절반 넘게 문을 닫아서 요즘은 소규모 스토리형으로 바뀌었어요.' },
+      ],
+      teacher: [
+        { hz: '“质价比”里的“质”是品质，“价”是价格，一比就明白。', py: '“zhìjiàbǐ” lǐ de “zhì” shì pǐnzhì, “jià” shì jiàgé, yì bǐ jiù míngbai.', ko: '질가비의 “질”은 품질, “가”는 가격이에요. 비교하면 바로 이해돼요.' },
+        { hz: '今天记三个词：卖断货、加价代购、一分钱一分货。', py: 'jīntiān jì sān gè cí: mài duànhuò, jiājià dàigòu, yì fēn qián yì fēn huò.', ko: '오늘 세 단어만 외워요: 완판, 웃돈 대행, 싼 게 비지떡.' },
+        { hz: 'AI能发Token，但“会提问”还是要自己练。', py: 'AI néng fā Token, dàn “huì tíwèn” háishì yào zìjǐ liàn.', ko: 'AI가 Token을 나눠 줘도 “질문을 잘하는 힘”은 스스로 길러야 해요.' },
+      ],
+      cafe: [
+        { hz: '客人都在聊羽绒服，说三四百的比上千的还耐穿。', py: 'kèrén dōu zài liáo yǔróngfú, shuō sān sì bǎi de bǐ shàng qiān de hái nàichuān.', ko: '손님들이 다 패딩 얘기예요. 300~400위안짜리가 1000위안짜리보다 오래 입는다고요.' },
+        { hz: '外卖小票别贴着热食放，看完就扔。', py: 'wàimài xiǎopiào bié tiē zhe rè shí fàng, kàn wán jiù rēng.', ko: '배달 영수증은 뜨거운 음식에 붙여 두지 말고 보고 바로 버리세요.' },
+        { hz: '今天热饮第二杯半价，围巾记得戴上。', py: 'jīntiān rè yǐn dì èr bēi bànjià, wéijīn jìde dài shàng.', ko: '오늘 따뜻한 음료 두 번째 잔 반값이에요. 목도리 꼭 챙기세요.' },
+      ],
+      yeouido: [
+        { hz: '金价一天跌了一百多美元，办公室全在讨论。', py: 'jīnjià yì tiān diē le yìbǎi duō měiyuán, bàngōngshì quán zài tǎolùn.', ko: '금값이 하루에 100달러 넘게 빠져서 사무실이 다 그 얘기예요.' },
+        { hz: '烟火榜里没有连锁店，全是开了十几年的老馆子。', py: 'yānhuǒ bǎng lǐ méiyǒu liánsuǒ diàn, quán shì kāi le shí jǐ nián de lǎoguǎnzi.', ko: '옌훠榜엔 체인점이 없고 다 10년 넘은 노포예요.' },
+        { hz: '今年前10个月，烟火小店交易额涨了四成多。', py: 'jīnnián qián shí gè yuè, yānhuǒ xiǎodiàn jiāoyì’é zhǎng le sì chéng duō.', ko: '올해 1~10월 골목 가게 거래액이 40% 넘게 늘었대요.' },
       ],
     },
   };
@@ -60673,7 +60716,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.32';
+    return '16.33';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -62354,6 +62397,429 @@ window.G14 = (function () {
 
 </script>
 <!--V1629LUX-END-->
+
+<script id="v1633padding">
+/* =====================================================================
+   v16.33 🧥 质价比 가성비 패딩 팝업 — 「平价羽绒服快闪」
+   ---------------------------------------------------------------------
+   · 2026-12-04 工人日报 「多款三四百元的羽绒服卖断货 平价羽绒服热销，
+     质价比靠啥托底？」(06:37 · 中新网 전재) + 抖音生活服务 2026 烟火榜
+     (46개 도시 3,700곳, 光明网 12-04 13:27 논평) 반영
+   · 성수 팝업 마당 — 세계관 로컬좌표 (-40.75,-25.75).
+     실측: 가장 가까운 기존 오브젝트까지 5.09m (2.5×2.0 오브젝트),
+     보물트리(v16.23) 6.15m · 화로 찻집(v16.28) 10.75m · UGG(v16.20) 11.3m.
+     부스 발자국 4.6×3.4m 를 놓아도 최소 이격 1.6m 이상.
+   · 구성: 크림 파빌리온 + 진열 벽 + 행거 롱패딩 4벌(블랙·크림·카키·레드,
+     퀼팅 선 4줄) + 접힌 패딩 3단 + 계산대 + 쇼핑백 + 质价比 배너 +
+     가격판(¥399 / 绒子含量 90%) + 스탠딩 간판(FrontSide+뒷판) + 전구 줄
+     + 스태프 NPC 성수린 · 손님 성수규
+   · 표현 7개: 平价羽绒服 · 质价比 · 卖断货 · 绒子含量 · 加价代购 ·
+                一分钱一分货 · 双十二
+   · 보상: 첫 클릭 +3G · 5개 달성 +10G(1회) · 첫 항목 에너지 +6
+     저장 키 rtb_v1633_padding_v1 · 비용 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1633P) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1633P = window.V1633P || { errors: [], version: '16.33', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1633_padding_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-04 실제 중국 화제) ---------------- */
+  const MENU = [
+    { id: 'pingjia', ic: '🧥', name: '平价羽绒服 · 가성비 패딩',
+      hz: '三四百块的平价羽绒服，热门颜色都快卖断货了。',
+      py: 'sān sì bǎi kuài de píngjià yǔróngfú, rèmén yánsè dōu kuài mài duànhuò le.',
+      ko: '300~400위안짜리 가성비 패딩, 인기 색상은 거의 완판됐어요.',
+      tip: '12/4 工人日报: 北大 문창 패딩 399위안, 山姆 399.9위안 롱 다운, 胖东来 200위안대 기본형이 여러 매장에서 완판. 二手플랫폼엔 웃돈 대행까지 붙었어요. 艾媒 조사에서 소비자 수용 구간은 200~1,000위안, 그중 401~600위안이 35.7%.',
+      energy: 6 },
+    { id: 'zhijiab', ic: '⚖️', name: '质价比 · 품질 대비 가격',
+      hz: '现在大家不只看性价比，更看重质价比。',
+      py: 'xiànzài dàjiā bù zhǐ kàn xìngjiàbǐ, gèng kànzhòng zhìjiàbǐ.',
+      ko: '요즘은 가성비만 보지 않고 ‘질가비(품질 대비 가격)’를 더 따져요.',
+      tip: '12/4 工人日报: 赵卫华 교수 — “质价比不只是传统的性价比，而是更看重品质本身有保障”. 싸구려가 아니라 품질이 보장된 가성비라는 뜻이에요. 올겨울 소비 키워드 1순위.',
+      energy: 3 },
+    { id: 'duanhuo', ic: '🏷️', name: '卖断货 · 완판',
+      hz: '热门颜色上市三天就卖断货，二手平台还加价。',
+      py: 'rèmén yánsè shàngshì sān tiān jiù mài duànhuò, èrshǒu píngtái hái jiājià.',
+      ko: '인기 색상은 출시 사흘 만에 완판, 중고 플랫폼에선 웃돈까지 붙었어요.',
+      tip: '断货 = 재고가 끊김, 卖断货 = 다 팔려서 재고 없음. 완판 뒤에 二手(중고) 웃돈 거래가 이어지면 “真香(결국 좋다)” 반응이 따라와요.',
+      energy: 2 },
+    { id: 'rongzi', ic: '🪶', name: '绒子含量 · 솜털 함량',
+      hz: '买羽绒服先看绒子含量，不能低于百分之五十。',
+      py: 'mǎi yǔróngfú xiān kàn róngzi hánliàng, bùnéng dīyú bǎifēnzhī wǔshí.',
+      ko: '패딩 살 땐 솜털(绒子) 함량부터 봐요. 50% 아래면 안 돼요.',
+      tip: '국표 GB/T 14272—2021: 합격품의 绒子含量 표시값은 50% 이상. 水洗标에서 绒子含量과 充绒克重 두 가지를 확인하세요. 粉碎毛·飞丝 충전은 피해야 해요.',
+      energy: 2 },
+    { id: 'daigou', ic: '💸', name: '加价代购 · 웃돈 대행',
+      hz: '断货以后，二手平台上都开始加价代购了。',
+      py: 'duànhuò yǐhòu, èrshǒu píngtái shàng dōu kāishǐ jiājià dàigòu le.',
+      ko: '완판된 뒤엔 중고 플랫폼에서 웃돈 받고 대신 사 주는 거래까지 생겼어요.',
+      tip: '代购 = 대신 사 주기, 加价 = 웃돈. 12/4 보도에서 山姆 399.9위안 패딩이 이렇게 거래됐어요. 한국어 “리셀”에 가까운 현상.',
+      energy: 2 },
+    { id: 'yifenqian', ic: '🪙', name: '一分钱一分货 · 싼 게 비지떡',
+      hz: '老话讲一分钱一分货，所以我还是会看水洗标。',
+      py: 'lǎohuà jiǎng yì fēn qián yì fēn huò, suǒyǐ wǒ háishì huì kàn shuǐxǐbiāo.',
+      ko: '싼 게 비지떡이라잖아요. 그래서 저는 그래도 세탁 라벨을 봐요.',
+      tip: '一分钱一分货 = 값을 치른 만큼 물건도 그만큼. 가성비 패딩 논쟁에서 가장 많이 나온 말이고, 반대로 “平价不等于劣质(가성비가 곧 저질은 아니다)”도 함께 쓰여요.',
+      energy: 2 },
+    { id: 'shuangshier', ic: '🛍️', name: '双十二 · 12.12 쇼핑절',
+      hz: '双十二快到了，羽绒服估计还要再降一点。',
+      py: 'Shuāng shí’èr kuài dào le, yǔróngfú gūjì hái yào zài jiàng yìdiǎn.',
+      ko: '12.12 쇼핑절이 다가와서 패딩 값이 조금 더 내려갈 것 같아요.',
+      tip: '双十二 = 12월 12일 연말 쇼핑 행사. 双十一보다 규모는 작지만 겨울 외투·생활용품 할인이 몰려요. “囤货(사재기)”와 같이 쓰입니다.',
+      energy: 2 },
+  ];
+
+  /* ---------------- 보상 ---------------- */
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 부스 ---------------- */
+  /* 성수 팝업 마당 · 로컬좌표 (-40.75,-25.75).
+     보물트리(-35.5,-32) 6.15m · 화로 찻집(-30.0,-26.4) 10.75m ·
+     UGG(-41.85,-37.0) 11.3m · 가장 가까운 소품 5.09m. */
+  const PX = -40.75, PZ = -25.75;
+  const B = { built: false, group: null };
+
+  function build() {
+    if (B.built) return;
+    const g = V14.G3 && V14.G3.seongsu;
+    if (!g) return;
+    B.built = true;
+    try {
+      const { std, basic, box, cyl, board } = V14;
+      V15.inSpace('seongsu', function () {
+        const root = new THREE.Group();
+        root.name = 'v1633padding';
+        root.position.set(PX, 0, PZ);
+        root.rotation.y = Math.PI / 2;      /* 앞면은 광장(+x) 쪽 */
+        g.add(root);
+        B.group = root;
+
+        const cream = 0xf3ece0, cream2 = 0xe6dac6, woodD = 0x4c3a2c,
+          ink = 0x2a2724, steel = 0x8d949c, warm = 0xffb86a,
+          blk = 0x26262a, sand = 0xe4d8c0, khaki = 0x8a7a5c, red = 0xb0433a,
+          green = 0x3f6b4a;
+        const M2 = (c, r, m) => std(c, { roughness: r === undefined ? 0.82 : r, metalness: m || 0 });
+
+        /* ---- 바닥 매트 · 데크 ---- */
+        root.add(box(4.9, 0.02, 3.7, M2(0xcfc6b2, 0.97), 0, 0.012, 0.05));
+        root.add(box(4.5, 0.05, 3.3, M2(0x9a7c56, 0.9), 0, 0.04, 0.05));
+        for (let i = -2; i <= 2; i++) {
+          root.add(box(4.5, 0.012, 0.02, M2(0x7d6142, 0.92), 0, 0.07, i * 0.6 + 0.05));
+        }
+        /* 눈더미 (겨울 팝업) */
+        [[-2.3, 1.6, 0.18], [2.32, 1.55, 0.16], [-2.25, -1.5, 0.15], [2.28, -1.45, 0.14]].forEach(function (p) {
+          const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 10, 7),
+            V14.std(0xffffff, { roughness: 1, emissive: 0x5c5c58, emissiveIntensity: 0.18 }));
+          s.scale.set(1.25, 0.36, 1.05);
+          s.position.set(p[0], p[2] * 0.24, p[1]);
+          root.add(s);
+        });
+
+        /* ---- 뒷판 · 옆판 (크림 파빌리온) ---- */
+        root.add(box(4.42, 2.62, 0.1, M2(cream, 0.86), 0, 1.35, -1.5));
+        root.add(box(4.6, 0.12, 0.28, M2(woodD, 0.88), 0, 2.7, -1.5));
+        [-2.16, 2.16].forEach(function (x) {
+          root.add(box(0.1, 2.66, 0.1, M2(woodD, 0.88), x, 1.36, -1.46));
+          root.add(box(0.12, 2.42, 1.9, M2(cream2, 0.88), x, 1.24, -0.52));
+          root.add(box(0.14, 0.1, 1.96, M2(woodD, 0.88), x, 2.46, -0.52));
+        });
+        /* 지붕 (가벼운 캐노피) */
+        root.add(box(4.7, 0.1, 2.9, M2(0xf7f1e6, 0.9), 0, 2.78, -0.42));
+        root.add(box(4.5, 0.07, 0.24, M2(0xb9a68c, 0.9), 0, 2.72, 1.02));
+
+        /* ---- 앞면 상단 간판 (파사드) ---- */
+        const fascia = board(3.5, 0.56, [
+          { t: '', c: '#fff3d8', s: .2 },
+          { t: '🧥 平价羽绒服快闪 · 质价比 패딩', c: '#fff3d8', s: .26 },
+          { t: 'píngjià yǔróngfú kuàishǎn · SEONGSU', c: '#ffd9a8', s: .13 },
+        ], { bg: '#33413a', borderColor: 'rgba(190,225,200,.6)' });
+        fascia.position.set(0, 2.45, 0.98);
+        fascia.material.side = THREE.FrontSide;
+        root.add(fascia);
+        root.add(box(3.56, 0.6, 0.05, M2(ink, 0.85), 0, 2.45, 0.95));
+
+        /* ---- 행거 + 롱패딩 4벌 ---- */
+        root.add(cyl(0.035, 0.035, 2.4, M2(steel, 0.45, 0.55), -1.55, 1.25, -0.95, 8));
+        root.add(cyl(0.035, 0.035, 2.4, M2(steel, 0.45, 0.55), 1.55, 1.25, -0.95, 8));
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 3.1, 8), M2(steel, 0.4, 0.6));
+        bar.rotation.z = Math.PI / 2;
+        bar.position.set(0, 1.92, -0.95);
+        root.add(bar);
+
+        function jacket(x, color, len) {
+          const j = new THREE.Group();
+          const L = len || 1.0;
+          /* 몸통 */
+          const body = box(0.56, L, 0.26, M2(color, 0.72), 0, -L / 2, 0);
+          j.add(body);
+          /* 퀼팅 선 4줄 */
+          for (let i = 1; i <= 4; i++) {
+            j.add(box(0.58, 0.018, 0.28, M2(0x000000, 0.9), 0, -L * (i / 5), 0));
+          }
+          /* 후드 */
+          const hood = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 9), M2(color, 0.75));
+          hood.scale.set(1.15, 0.9, 0.9);
+          hood.position.set(0, 0.03, -0.02);
+          j.add(hood);
+          /* 어깨 · 소매 */
+          j.add(box(0.62, 0.1, 0.28, M2(color, 0.75), 0, -0.1, 0));
+          [-0.36, 0.36].forEach(function (sx) {
+            const arm = box(0.13, L * 0.78, 0.2, M2(color, 0.75), sx, -L * 0.5, 0.0);
+            j.add(arm);
+          });
+          /* 지퍼 */
+          j.add(box(0.035, L * 0.92, 0.02, M2(0x2a2a2a, 0.5, 0.3), 0, -L / 2, 0.14));
+          /* 옷걸이 */
+          const hook = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.008, 5, 10, Math.PI), M2(steel, 0.4, 0.6));
+          hook.position.set(0, 0.1, 0);
+          j.add(hook);
+          j.position.set(x, 1.92, -0.95);
+          root.add(j);
+        }
+        jacket(-1.1, blk, 1.02);
+        jacket(-0.38, sand, 0.94);
+        jacket(0.34, khaki, 0.98);
+        jacket(1.06, red, 0.9);
+
+        /* ---- 접힌 패딩 3단 진열 (카운터 옆) ---- */
+        [[-1.72, 0.62], [-1.72, 0.86], [-1.72, 0.62, 1.1]].forEach(function (p, i) {
+          const stack = new THREE.Group();
+          stack.add(box(0.52, 0.16, 0.42, M2(i === 1 ? sand : blk, 0.8), 0, 0, 0));
+          stack.add(box(0.52, 0.02, 0.42, M2(0x2a2a2a, 0.9), 0, 0.09, 0));
+          stack.position.set(p[0], p[1], -0.35 + (i === 2 ? 0.55 : 0));
+          root.add(stack);
+        });
+
+        /* ---- 전신 거울 (왼쪽) ---- */
+        const mir = new THREE.Group();
+        mir.add(box(1.06, 2.12, 0.08, M2(woodD, 0.85), 0, 1.06, 0));
+        const glassM = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.94),
+          new THREE.MeshStandardMaterial({ color: 0xdfeef6, roughness: 0.16, metalness: 0.75 }));
+        glassM.position.set(0, 1.06, 0.05);
+        mir.add(glassM);
+        mir.add(box(0.94, 0.05, 0.06, M2(0xc9a45c, 0.4, 0.6), 0, 2.08, 0.04));
+        mir.position.set(-1.98, 0, -0.15);
+        mir.rotation.y = 0.16;
+        root.add(mir);
+
+        /* ---- 옷에 매단 가격표 ---- */
+        [[-1.1, 0xa33b2a], [1.06, 0xa33b2a]].forEach(function (p) {
+          const tag = board(0.2, 0.14, [
+            { t: '¥399', c: '#7a2a1e', s: .3 },
+          ], { bg: '#fffdf6', borderColor: 'rgba(160,70,40,.5)' });
+          tag.position.set(p[0] + 0.2, 1.18, -0.8);
+          tag.rotation.y = -0.2;
+          tag.material.side = THREE.FrontSide;
+          root.add(tag);
+        });
+
+        /* ---- 계산대 ---- */
+        root.add(box(1.5, 0.86, 0.62, M2(0xd8c9b0, 0.86), 1.45, 0.43, 0.62));
+        root.add(box(1.56, 0.07, 0.68, M2(woodD, 0.88), 1.45, 0.9, 0.62));
+        root.add(box(0.4, 0.2, 0.28, M2(0xe9e2d2, 0.7), 1.15, 1.03, 0.62));   /* 포장 상자 */
+        root.add(box(0.18, 0.24, 0.1, M2(0x3f6b4a, 0.6), 1.72, 0.99, 0.6));  /* 쇼핑백 */
+        /* ---- 스탠딩 가격판 (앞 오른쪽) ---- */
+        root.add(cyl(0.045, 0.055, 1.5, M2(woodD, 0.9), 2.3, 0.75, 1.2, 8));
+        const sign = board(1.24, 0.84, [
+          { t: '', c: '#fff3d8', s: 0.2 },
+          { t: '💳 ¥399 起', c: '#fff3d8', s: 0.34 },
+          { t: '绒子含量 90%', c: '#ffd9a8', s: 0.19 },
+          { t: '试穿免费 · 11:00–21:00', c: '#e8b98a', s: 0.12 },
+        ], { bg: '#33413a', borderColor: 'rgba(190,225,200,.6)' });
+        sign.position.set(2.3, 1.44, 1.24);
+        sign.rotation.y = -0.34;
+        sign.material.side = THREE.FrontSide;
+        root.add(sign);
+        const signBack = box(1.28, 0.88, 0.05, M2(ink, 0.85), 2.3, 1.44, 1.2);
+        signBack.rotation.y = -0.34;
+        root.add(signBack);
+
+        /* ---- 빨간 세로 배너 (卖断货) ---- */
+        const vb = board(0.32, 1.02, [
+          { t: '卖', c: '#fff2dc', s: .32 },
+          { t: '断', c: '#fff2dc', s: .32 },
+          { t: '货', c: '#fff2dc', s: .32 },
+        ], { bg: '#a33b2a', borderColor: 'rgba(255,230,190,.5)' });
+        vb.position.set(-1.86, 1.52, 1.0);
+        vb.material.side = THREE.FrontSide;
+        root.add(vb);
+        const vbBack = box(0.36, 1.06, 0.03, M2(0x7d2c1f, 0.9), -1.86, 1.52, 0.96);
+        root.add(vbBack);
+        root.add(box(0.42, 0.04, 0.04, M2(woodD, 0.9), -1.86, 2.05, 0.96));
+
+        /* ---- 영업 안내판 (앞 왼쪽) ---- */
+        root.add(box(0.78, 0.32, 0.035, M2(0x33413a, 0.85), -1.72, 0.66, 1.02));
+        const plaque = board(0.74, 0.29, [
+          { t: '', c: '#fff3d8', s: 0.2 },
+          { t: '🕒 11:00 – 21:00', c: '#ffd9a8', s: 0.19 },
+        ], { bg: '#33413a', borderColor: 'rgba(190,225,200,.5)' });
+        plaque.position.set(-1.72, 0.66, 1.04);
+        plaque.material.side = THREE.FrontSide;
+        root.add(plaque);
+        root.add(cyl(0.022, 0.022, 0.5, M2(woodD, 0.9), -1.98, 0.25, 1.02, 6));
+        root.add(cyl(0.022, 0.022, 0.5, M2(woodD, 0.9), -1.46, 0.25, 1.02, 6));
+
+        /* ---- 전구 줄 ---- */
+        for (let i = 0; i < 13; i++) {
+          const t = i / 12;
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 5),
+            new THREE.MeshStandardMaterial({ color: 0xffe0b0, roughness: 0.5, emissive: warm, emissiveIntensity: 1.05 }));
+          bulb.position.set(-2.1 + 4.2 * t, 2.54 - Math.sin(t * Math.PI) * 0.16, 1.0);
+          root.add(bulb);
+        }
+
+        /* ---- 옷 걸이 소품 · 빈 행거 ---- */
+        root.add(cyl(0.03, 0.03, 1.32, M2(woodD, 0.9), 2.25, 0.66, 0.15, 6));
+
+        /* ---- 누르면 열리는 판 · 충돌 · 스태프와 손님 ---- */
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.6, 3.6),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+        hit.position.set(0, 1.3, 0.05);
+        root.add(hit);
+        V12.hit(hit, 'v1633:padding');
+        V14.addSolid(PX - 2.45, PX + 2.45, PZ - 1.95, PZ + 1.95, 'v1633padding');
+        try {
+          V14.makeCrowd({ x: PX + 1.2, z: PZ + 2.45, name: '성수린', yaw: Math.PI * 0.8, shirt: 0x3f6b4a, pants: 0x2f2b28, skin: 0xf3d2b4, hair: 0x241c18, bag: false });
+          V14.makeCrowd({ x: PX - 3.05, z: PZ + 2.15, name: '성수규', yaw: -0.5, shirt: 0xbfae90, pants: 0x33404f, skin: 0xf2cfae, hair: 0x3a2a20, bag: true });
+        } catch (e) {}
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '.v1633-wrap{display:flex;flex-direction:column;gap:8px}',
+    '.v1633-hero{border-radius:14px;padding:10px 12px;background:linear-gradient(150deg,#f6f1e4,#e3dac6);border:1px solid rgba(60,80,66,.24)}',
+    '.v1633-hero b{display:block;font-size:13px;color:#2f4a3a}',
+    '.v1633-hero small{display:block;font-size:10.5px;color:#5f6f60;margin-top:3px;line-height:1.5}',
+    '.v1633-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}',
+    '@media (max-width:410px){.v1633-grid{grid-template-columns:1fr}}',
+    '.v1633-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:9px 11px;border-radius:13px;background:#fffdf7;border:1px solid rgba(60,80,66,.26);text-align:left}',
+    '.v1633-b b{font-size:12.5px;color:#2f4a3a;line-height:1.3}',
+    '.v1633-b small{font-size:10.5px;color:#6f7a68;line-height:1.35}',
+    '.v1633-b.done{background:#eef1e6;border-color:rgba(60,80,66,.55)}',
+    '.v1633-out{display:none;border-radius:13px;padding:9px 11px;background:#fbfdf4;border:1px solid rgba(60,80,66,.45);font-size:12px;line-height:1.55;color:#3a4a3c}',
+    '.v1633-out b{display:block;font-size:14px;color:#2a3a2c;margin-bottom:2px}',
+    '.v1633-out small{display:block;color:#6f7a68;font-size:10.5px}',
+    '.v1633-tip{font-size:10.5px;color:#98a08f;line-height:1.5}',
+    '.v1633-stamp{font-size:11px;color:#4a6a52;font-weight:700}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1633css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1633css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1633Padding', '🧥 平价羽绒服快闪 · 가성비 패딩 팝업', '성수 겨울 팝업 · 2026.12.05');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1633-wrap">' +
+      '<div class="v1633-hero"><b>올겨울 중국 소비 키워드 · 质价比</b>' +
+      '<small>三四百元(300~400위안) 패딩이 완판될 만큼, 요즘은 “싼 값”보다 “품질이 보장된 값”을 따져요<br>' +
+      '2026-12-04 工人日报: 北大 문창 패딩 399위안 · 山姆 399.9위안 롱 다운 · 胖东来 200위안대 기본형 완판<br>' +
+      '국표 GB/T 14272—2021 · 绒子含量 50% 이상이 합격선</small></div>' +
+      '<div class="v1633-stamp">🧥 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '质价比 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1633-out" id="v1633Out"></div>' +
+      '<div class="v1633-grid">' + MENU.map((it) =>
+        '<button class="v1633-b' + (s.got[it.id] ? ' done' : '') + '" data-v1633="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1633-tip">누르면 중국어로 읽어 줘요 · 하루 한 번 골드 보상 · 스탬프 5개에 +10G.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1633Out');
+    body.querySelectorAll('[data-v1633]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter((x) => x.id === b.getAttribute('data-v1633'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#6f7a68">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#3f6b4a">+' + r.gold + ' G' + (r.bonus ? ' (质价比 완성 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#3f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수린' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🧥 平价羽绒服快闪', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1633-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1633]').forEach((bb) => {
+            const id = bb.getAttribute('data-v1633');
+            if (st2.got[id]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1633-stamp');
+        if (stamp) stamp.textContent = '🧥 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '质价比 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1633:padding'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() { try { build(); } catch (e) { E('boot:' + e.message); } }
+  setTimeout(boot, 3800);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2600);
+  try {
+    const prev = V14.onSeongsu;
+    V14.onSeongsu = function () { try { if (prev) prev(); } catch (e) {} try { build(); } catch (e) {} };
+  } catch (e) {}
+
+  M.info = function () {
+    const s = load();
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, pos: [PX, PZ], errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<!--V1633PADDING-END-->
 
 </body>
 </html>

@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-04T04:20:00+09:00",
-  "updatedLabel": "2026-12-04 04:20",
-  "source": "中新网 (2026-12-03 확인 기사 8건)",
+  "updated": "2026-12-05T04:40:00+09:00",
+  "updatedLabel": "2026-12-05 04:40",
+  "source": "中新网 (2026-12-04 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 消费",
-      "date": "12-03 19:45",
-      "title": "奶茶大战，又要来了？",
-      "hz": "乐乐茶全面调价30%，招牌产品降到12.99至13.99元。古茗、茶百道随即宣布12月买一送一，新一轮奶茶价格战来了。",
-      "py": "Lèleté quánmiàn tiáojià sānshí fēnzhī, zhāopái chǎnpǐn jiàng dào shí’èr diǎn jiǔjiǔ zhì shísān diǎn jiǔjiǔ yuán. Gǔmíng、Chábǎidào suíjí xuānbù shí’èr yuè mǎi yī sòng yī, xīn yì lún nǎichá jiàgézhàn lái le.",
-      "ko": "러러차가 전 품목을 30% 인하해 대표 제품이 12.99~13.99위안이 됐습니다. 구밍과 차바이다오는 곧바로 12월 1+1을 선언하며 새 밀크티 가격 경쟁이 시작됐습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-03/10742212.shtml"
+      "tag": "中新网 科技",
+      "date": "12-04 15:52",
+      "title": "教会机器人干活有多难？走进具身机器人训练场",
+      "hz": "广东茂名数创超级工厂6400平方米，149台人形机器人排排练功。170多名数采员戴VR手柄手把手教机器人端水、装菜、拿汉堡，一天8小时真正产出数据只有4~4.5小时。",
+      "py": "Guǎngdōng Màomíng shùchuàng chāojí gōngchǎng liùqiān sìbǎi píngfāngmǐ, yìbǎi sìshíjiǔ tái rénxíng jīqìrén páipái liàn gōng. Yìbǎi qīshí duō míng shùcǎiyuán dài VR shǒubǐng shǒubǎshǒu jiāo jīqìrén duān shuǐ、zhuāng cài、ná hànbǎo, yì tiān bā xiǎoshí zhēnzhèng chǎnchū shùjù zhǐyǒu sì dào sì diǎn wǔ xiǎoshí.",
+      "ko": "광둥 마오밍 수창 슈퍼팩토리 6,400㎡에 휴먼로봇 149대가 줄지어 훈련 중입니다. 170여 명의 데이터 수집원이 VR로 물 따르기·반찬 담기·햄버거 집기를 손잡고 가르치며, 하루 8시간 중 실제 데이터 생산은 4~4.5시간뿐입니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742713.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 民生",
-      "date": "12-03 16:37",
-      "title": "新版医保钱包扩容升级 个人账户可为异地家人参保缴费",
-      "hz": "医保钱包2.0已在全国上线，职工个人账户可以为异地父母、子女等近亲属缴纳居民医保。截至11月29日已代缴201.69万人次。",
-      "py": "Yībǎo qiánbāo èr diǎn líng yǐ zài quánguó shàngxiàn, zhígōng gèrén zhànghù kěyǐ wèi yìdì fùmǔ、zǐnǚ děng jìnqīnshǔ jiǎonà jūmín yībǎo. Jiézhì shíyī yuè èrshíjiǔ rì yǐ dàijiǎo èr bǎi líng yī diǎn liùjiǔ wàn réncì.",
-      "ko": "의료보험 지갑 2.0이 전국에 시행돼 직장인 개인계좌로 타지의 부모·자녀 등 근친의 주민의료보험료를 낼 수 있게 됐습니다. 11월 29일까지 201만 6,900건을 대납했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10742066.shtml"
+      "tag": "中新网 社会",
+      "date": "12-04 15:27",
+      "title": "内容同质化、消费热情退潮 密室逃脱为何不“香”了",
+      "hz": "2026年密室逃脱市场规模预计175.9亿元，全国累计注册3100余家，在业只剩1300余家。二次到店率不足15%，平均生存不足两年。",
+      "py": "Èr líng èr liù nián mìshì táotuō shìchǎng guīmó yùjì yìbǎi qīshíwǔ diǎn jiǔ yì yuán, quánguó lěijì zhùcè sānqiān yìbǎi yú jiā, zàiyè zhǐ shèng yìqiān sānbǎi yú jiā. Èr cì dào diàn lǜ bùzú bǎifēnzhī shíwǔ, píngjūn shēngcún bùzú liǎng nián.",
+      "ko": "2026년 방탈출 시장 규모는 175.9억 위안으로 전망됩니다. 전국 누적 등록 3,100여 곳 중 영업 중은 1,300여 곳뿐이고, 재방문율 15% 미만·평균 수명 2년 미만입니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742680.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 航天",
-      "date": "12-03 13:00",
-      "title": "小鼠再赴太空 中国民营飞船组合体成功发射",
-      "hz": "迪迩六号、十一号空间试验器组合体12月2日晚成功发射，搭载约600千克、76项载荷，还有4只太空小鼠。",
-      "py": "Dí’ěr liù hào、shíyī hào kōngjiān shìyàn qì zǔhétǐ shí’èr yuè èr rì wǎn chénggōng fāshè, dāzài yuē liùbǎi qiānkè、qīshíliù xiàng zàihé, hái yǒu sì zhī tàikōng xiǎoshǔ.",
-      "ko": "디얼 6호·11호 우주시험기 조합체가 12월 2일 밤 발사에 성공했습니다. 약 600kg, 76개 실험 장비와 우주 생쥐 4마리를 실었습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-03/10741901.shtml"
+      "tag": "中新网 财经",
+      "date": "12-04 15:07",
+      "title": "金价银价大跌",
+      "hz": "12月4日国际金银直线下跌：现货黄金最低3641.79美元/盎司，日内最大跌幅2.43%；现货白银最低43.21美元，跌幅6.31%。",
+      "py": "Shí'èr yuè sì rì guójì jīn yín zhíxiàn xiàdiē: xiànhuò huángjīn zuìdī sānqiān liùbǎi sìshíyī diǎn qījiǔ měiyuán měi àngsī, rìnèi zuìdà diēfú bǎifēnzhī èr diǎn sìsān; xiànhuò báiyín zuìdī sìshísān diǎn èryī měiyuán, diēfú bǎifēnzhī liù diǎn sānyī.",
+      "ko": "12월 4일 국제 금·은값이 급락해 현물 금은 장중 최저 온스당 3,641.79달러(일중 최대 -2.43%), 현물 은은 43.21달러(-6.31%)까지 밀렸습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742712.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 社会",
-      "date": "12-03 10:45",
-      "title": "四川成都：守在楼下的物业，跨界做起“上门养老”",
-      "hz": "成都一小区物业新增上门养老服务：量血压、查隐患、带走垃圾，付费项目还能抵扣物业费。",
-      "py": "Chéngdū yí gè xiǎoqū wùyè xīnzēng shàngmén yǎnglǎo fúwù: liáng xuèyā、chá yǐnhuàn、dàizǒu lājī, fùfèi xiàngmù hái néng dǐkòu wùyèfèi.",
-      "ko": "청두의 한 아파트 관리사무소가 방문 요양 서비스를 더했습니다. 혈압 측정, 안전 점검, 쓰레기 수거를 하고, 유료 서비스는 관리비에서 차감됩니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741842.shtml"
+      "tag": "中新网 财经",
+      "date": "12-04 11:27",
+      "title": "10万元起买 大额存单门槛减半 多家银行四季度集中上新",
+      "hz": "央行《大额存单管理办法》：个人认购起点从20万元降到10万元，机构从1000万元降到500万元，转让渠道也拓宽，明年3月起施行。四季度已有十余家银行集中上新，三年期最受关注。",
+      "py": "Yāngháng《Dà'é cúndān guǎnlǐ bànfǎ》: gèrén rèngòu qǐdiǎn cóng èrshí wàn yuán jiàng dào shí wàn yuán, jīgòu cóng yìqiān wàn yuán jiàng dào wǔbǎi wàn yuán, zhuǎnràng qúdào yě tuòkuān, míngnián sān yuè qǐ shīxíng. Sì jìdù yǐ yǒu shí yú jiā yínháng jízhōng shàngxīn, sān nián qī zuì shòu guānzhù.",
+      "ko": "인민은행 《대액정기예금 관리방법》: 개인 가입 문턱이 20만 위안→10만 위안, 기관은 1,000만→500만 위안으로 낮아지고 양도 채널도 넓어져 내년 3월 시행됩니다. 4분기에만 10여 개 은행이 몰아서 출시했고 3년물이 인기입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742606.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 电影",
-      "date": "12-03 09:54",
-      "title": "50+影片集结贺岁档！“预约放映”解锁个性观影新体验",
-      "hz": "2026贺岁档35天将有50多部影片上映，票房已超1.6亿元。“预约放映”让观众达到最低人数就能成团观影。",
-      "py": "Èr líng èr liù hèsuìdàng sānshíwǔ tiān jiāng yǒu wǔshí duō bù yǐngpiàn shàngyìng, piàofáng yǐ chāo yī diǎn liù yì yuán. “Yùyuē fàngyìng” ràng guānzhòng dádào zuìdī rénshù jiù néng chéngtuán guānyǐng.",
-      "ko": "2026 연말 영화 시즌은 35일 동안 50편 넘는 영화가 걸리고 예매액이 1.6억 위안을 넘었습니다. “예약 상영”은 최소 인원만 모이면 상영이 성사됩니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-03/10741802.shtml"
+      "tag": "中新网 健康",
+      "date": "12-04 10:02",
+      "title": "购物小票、外卖单据……几乎人人都摸过的它 真的会致癌吗？",
+      "hz": "热敏纸小票里的双酚A引发担忧。专家表示日常接触远达不到有害剂量，收银员戴薄膜手套、勤洗手就能规避；新版国标要求双酚A含量小于200mg/kg。",
+      "py": "Rèmǐnzhǐ xiǎopiào lǐ de shuāngfēn A yǐnfā dānyōu. Zhuānjiā biǎoshì rìcháng jiēchù yuǎn dádào bù yǒuhài jìliàng, shōuyínyuán dài báomó shǒutào、qín xǐshǒu jiù néng guībì; xīn bǎn guóbiāo yāoqiú shuāngfēn A hánliàng xiǎoyú èrbǎi háokè měi qiānkè.",
+      "ko": "열감지 영수증의 비스페놀A 논란. 전문가는 일상 접촉은 유해 용량에 훨씬 못 미친다며 얇은 장갑과 손 씻기로 충분하다고 했습니다. 새 국표는 비스페놀A 200mg/kg 미만을 요구합니다.",
+      "link": "https://www.chinanews.com.cn/jk/2026/12-04/10742520.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 社会",
-      "date": "12-03 09:29",
-      "title": "AI数字人“卖惨”带货，精准“收割”中老年女性",
-      "hz": "一些博主用AI生成“苦命男孩”等悲惨剧情，博取中老年女性同情后带货，律师称涉嫌虚假宣传和消费欺诈。",
-      "py": "Yìxiē bózhǔ yòng AI shēngchéng “kǔmìng nánhái” děng bēicǎn jùqíng, bóqǔ zhōnglǎonián nǚxìng tóngqíng hòu dàihuò, lǜshī chēng shèxián xūjiǎ xuānchuán hé xiāofèi qīzhà.",
-      "ko": "일부 크리에이터가 AI로 “불쌍한 소년” 같은 비참한 이야기를 만들어 중장년 여성의 동정을 산 뒤 상품을 팔고 있습니다. 변호사는 허위 광고·소비자 기만에 해당한다고 지적했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741778.shtml"
+      "tag": "中新网 财经",
+      "date": "12-04 09:56",
+      "title": "金饰克价一夜大涨30元，再次突破1100元",
+      "hz": "12月4日国内金饰克价一夜大涨：周生生1123元涨30元、老凤祥1122元、周大福1123元、老庙1121元，全部重回1100元以上。当天下午国际金价又直线下跌。",
+      "py": "Shí'èr yuè sì rì guónèi jīnshì kèjià yí yè dàzhǎng: Zhōushēngshēng yìqiān yìbǎi èrshísān yuán zhǎng sānshí yuán、Lǎofèngxiáng yìqiān yìbǎi èrshí'èr yuán、Zhōudàfú yìqiān yìbǎi èrshísān yuán、Lǎomiào yìqiān yìbǎi èrshíyī yuán, quánbù chóng huí yìqiān yìbǎi yuán yǐshàng. Dāngtiān xiàwǔ guójì jīnjià yòu zhíxiàn xiàdiē.",
+      "ko": "12월 4일 중국 브랜드 금 장신구 1g 가격이 밤새 크게 올랐습니다. 저우성성 1,123위안(+30), 라오펑샹 1,122위안, 저우다푸 1,123위안, 라오먀오 1,121위안으로 모두 1,100위안을 다시 넘었고, 같은 날 오후 국제 금값은 곧바로 급락했습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742514.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 文化",
-      "date": "12-03 07:18",
-      "title": "84.5%受访者：年轻人正从“看”国潮走向“造”国潮",
-      "hz": "《2026青年国潮品牌年度观察报告》显示，84.5%的受访青年感到，越来越多人正从“看”国潮走向“造”国潮。",
-      "py": "《Èr líng èr liù qīngnián guócháo pǐnpái niándù guānchá bàogào》 xiǎnshì, bāshísì diǎn wǔ fēnzhī de shòufǎng qīngnián gǎndào, yuèláiyuè duō rén zhèng cóng “kàn” guócháo zǒuxiàng “zào” guócháo.",
-      "ko": "《2026 청년 국조 브랜드 연간 관찰 보고서》에 따르면 응답 청년 84.5%가 “보는 국조”에서 “만드는 국조”로 옮겨가는 사람이 늘고 있다고 느꼈습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-03/10741743.shtml"
+      "tag": "中新网 教育",
+      "date": "12-04 07:17",
+      "title": "高校给师生发“Token”，会改变什么",
+      "hz": "上海财经大学每人每周最高1亿Token，武汉大学每月3000万免费领，清华大学算力券每年释放1000万元额度；北邮“人人有算力”已开通约1.2万个账户，消耗超700亿Token。",
+      "py": "Shànghǎi cáijīng dàxué měi rén měi zhōu zuìgāo yí yì Token, Wǔhàn dàxué měi yuè sānqiān wàn miǎnfèi lǐng, Qīnghuá dàxué suànlì quàn měinián shìfàng yìqiān wàn yuán édù; Běiyóu “rén rén yǒu suànlì” yǐ kāitōng yuē yíwàn èrqiān gè zhànghù, xiāohào chāo qībǎi yì Token.",
+      "ko": "상하이재경대는 1인당 주 최대 1억 Token, 우한대는 월 3,000만 Token 무료, 칭화대는 연 1,000만 위안 규모 컴퓨팅 쿠폰을 풉니다. 베이징우전대 ‘모두에게 컴퓨팅을’은 계정 1만 2천 개를 열고 700억 Token 넘게 썼습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742422.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 铁路",
-      "date": "12-02 23:13",
-      "title": "12306上线新功能，网友：“不要静音车厢”终于可以选了！",
-      "hz": "12月1日起，12306购票页面新增“请不要为我分配静音车厢席位”选项，方便需要通话或带孩子的旅客。",
-      "py": "Shí’èr yuè yī rì qǐ, yāo èr sān líng liù gòupiào yèmiàn xīnzēng “qǐng búyào wèi wǒ fēnpèi jìngyīn chēxiāng xíwèi” xuǎnxiàng, fāngbiàn xūyào tōnghuà huò dài háizi de lǚkè.",
-      "ko": "12월 1일부터 12306 예매 화면에 “무음 객차 좌석을 배정하지 마세요” 옵션이 생겼습니다. 통화가 필요하거나 아이를 데리고 가는 승객을 위한 것입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-02/10741730.shtml"
+      "tag": "中新网 消费",
+      "date": "12-04 06:37",
+      "title": "多款三四百元的羽绒服卖断货 平价羽绒服热销，质价比靠啥托底？",
+      "hz": "北大399元文创羽绒服、山姆399.9元长款白鸭绒、胖东来200多元基础款接连卖断货，二手平台出现加价代购。专家称平价不等于劣质，关键看绒子含量是否如实标注（国标不低于50%）。",
+      "py": "Běidà sānbǎi jiǔshíjiǔ yuán wénchuàng yǔróngfú、Shānmǔ sānbǎi jiǔshíjiǔ diǎn jiǔ yuán chángkuǎn báiyāróng、Pàngdōnglái èrbǎi duō yuán jīchǔkuǎn jiēlián mài duànhuò, èrshǒu píngtái chūxiàn jiājià dàigòu. Zhuānjiā chēng píngjià bù děngyú lièzhì, guānjiàn kàn róngzi hánliàng shìfǒu rúshí biāozhù (guóbiāo bù dīyú bǎifēnzhī wǔshí).",
+      "ko": "베이징대 399위안 문창 패딩, 샘스클럽 399.9위안 롱 화이트덕다운, 팡둥라이 200위안대 기본형이 잇달아 완판되고 중고 플랫폼엔 웃돈 대행까지 등장했습니다. 전문가는 가성비가 곧 저질은 아니며 솜털 함량을 제대로 표시했는지가 핵심이라고 말합니다(국표 50% 이상).",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742406.shtml"
     }
   ]
 }
