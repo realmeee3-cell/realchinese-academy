@@ -29026,7 +29026,7 @@ window.V12 = (function () {
     buildLux();
     const focus = id ? ITEMS.find((x) => x.id === id) : null;
     const body = `
-      <div class="v12-sub">👜 <b>리얼 명품관 · 奢侈品</b> — 골드로 사면 바로 착용돼요. 지금 보유 <b>🪙 ${gold()}G</b>${V13.discountActive() ? ' · 🎁 10% 할인 중' : ''}</div>
+      <div class="v12-sub">👜 <b>리얼 명품관 · 奢侈品</b> — 골드로 사면 바로 착용돼요. 지금 보유 <b>🪙 ${Number(gold()).toLocaleString('ko-KR')}G</b>${V13.discountActive() ? ' · 🎁 10% 할인 중' : ''}</div>
       <div class="lux-grid">${ITEMS.map((it) => {
         const n = Lux.count(it.id);
         const worn = Lux.wear[it.slot] === it.id;
@@ -31199,7 +31199,7 @@ const BIZ_PLAN = [
     const disc = (V13.discountActive && V13.discountActive()) ? 0.9 : 1;
     const price = (p) => Math.max(1, Math.round(p * disc));
     const body = `
-      <div class="v12-sub">👜 <b>${b.name} · ${b.cn}</b> — 강남 명품거리 부티크. 보유 <b>🪙 ${goldNow()}G</b>${disc < 1 ? ' · 🎁 점원 10% 할인 중' : ''}</div>
+      <div class="v12-sub">👜 <b>${b.name} · ${b.cn}</b> — 강남 명품거리 부티크. 보유 <b>🪙 ${Number(goldNow()).toLocaleString('ko-KR')}G</b>${disc < 1 ? ' · 🎁 점원 10% 할인 중' : ''}</div>
       <div class="v14-vitrine">
         <div class="v14-mannequin"><span>🧍</span><small>트렌치</small></div>
         <div class="v14-mannequin"><span>👜</span><small>가방</small></div>
@@ -31282,7 +31282,7 @@ const BIZ_PLAN = [
     registerDrinks();
     const title = region === 'yeouido' ? '스타벅스 여의도점' : '스타벅스 강남점';
     const body = `
-      <div class="v12-sub">☕ <b>${title} · 星巴克</b> — 중국어로 주문해 보세요. 보유 <b>🪙 ${goldNow()}G</b> · 마신 잔 <b>${SbOwn.count}</b></div>
+      <div class="v12-sub">☕ <b>${title} · 星巴克</b> — 중국어로 주문해 보세요. 보유 <b>🪙 ${Number(goldNow()).toLocaleString('ko-KR')}G</b> · 마신 잔 <b>${SbOwn.count}</b></div>
       <div class="sbx-board">
         <div class="sbx-logo">★</div>
         <div class="sbx-lines"><b>STARBUCKS</b><small>星巴克 · 오늘의 커피</small></div>
