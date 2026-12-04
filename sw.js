@@ -1,8 +1,8 @@
-/* 리얼통번역 중국어 학원 — 서비스워커 (v16.29)
+/* 리얼통번역 중국어 학원 — 서비스워커 (v16.30)
    전략: 네트워크 우선(network-first)
    · 온라인일 때는 항상 새 배포본을 먼저 받아 쓴다 → 구버전 캐시 고착 없음
    · 네트워크가 없을 때만 캐시로 대신한다 (오프라인에서도 앱이 열린다) */
-const VERSION = 'v16.29';
+const VERSION = 'v16.30';
 const CACHE = 'realchinese-' + VERSION;
 const CORE = [
   './',

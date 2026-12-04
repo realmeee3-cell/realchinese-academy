@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-04-v16.29-luxury" />
+<meta name="app-build" content="2026-12-04-v16.30-furniture" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -22662,9 +22662,9 @@ window.V12 = (function () {
      🏢 아파트 단지 + 분양 + 판다
      ================================================================= */
   const APTS = [
-    { id: 'studio', icon: '🏡', name: '18평 원룸 스튜디오', price: 900, floor: 3, size: '실속형 · 1인 가구', x: -78, z: 12, w: 12, d: 10, h: 18 },
-    { id: 'suite', icon: '🏠', name: '25평 리얼 스위트', price: 2200, floor: 9, size: '거실+침실 2 · 신혼/가족', x: -78, z: 50, w: 12, d: 12, h: 30 },
-    { id: 'pent', icon: '🏙️', name: '34평 스카이 펜트하우스', price: 4500, floor: 21, size: '최상층 · 파노라마 뷰', x: -58, z: 14, w: 12, d: 12, h: 46 },
+    { id: 'studio', icon: '🏡', name: '18평 원룸 스튜디오', price: 4800000, floor: 3, size: '실속형 · 1인 가구', x: -78, z: 12, w: 12, d: 10, h: 18 },
+    { id: 'suite', icon: '🏠', name: '25평 리얼 스위트', price: 18000000, floor: 9, size: '거실+침실 2 · 신혼/가족', x: -78, z: 50, w: 12, d: 12, h: 30 },
+    { id: 'pent', icon: '🏙️', name: '34평 스카이 펜트하우스', price: 62000000, floor: 21, size: '최상층 · 파노라마 뷰', x: -58, z: 14, w: 12, d: 12, h: 46 },
   ];
   V12.APTS = APTS;
 
@@ -25114,32 +25114,36 @@ window.V12 = (function () {
     {
       id: 'appliance', icon: '📺', name: '리얼 가전매장', hz: '家电城', x: 41, z: 58,
       items: [
-        { id: 'tv', icon: '📺', name: '스마트TV', hz: '智能电视', py: 'zhì néng diàn shì', price: 120 },
-        { id: 'fridge', icon: '🧊', name: '냉장고', hz: '冰箱', py: 'bīng xiāng', price: 150 },
-        { id: 'air', icon: '🌬️', name: '공기청정기', hz: '空气净化器', py: 'kōng qì jìng huà qì', price: 90 },
-        { id: 'coffee', icon: '☕', name: '커피머신', hz: '咖啡机', py: 'kā fēi jī', price: 80 },
-        { id: 'robot', icon: '🤖', name: '로봇청소기', hz: '扫地机器人', py: 'sǎo dì jī qì rén', price: 110 },
+        { id: 'tv', icon: '📺', name: '스마트TV', hz: '智能电视', py: 'zhì néng diàn shì', price: 1850000 },
+        { id: 'fridge', icon: '🧊', name: '냉장고', hz: '冰箱', py: 'bīng xiāng', price: 2400000 },
+        { id: 'air', icon: '🌬️', name: '공기청정기', hz: '空气净化器', py: 'kōng qì jìng huà qì', price: 680000 },
+        { id: 'coffee', icon: '☕', name: '커피머신', hz: '咖啡机', py: 'kā fēi jī', price: 950000 },
+        { id: 'robot', icon: '🤖', name: '로봇청소기', hz: '扫地机器人', py: 'sǎo dì jī qì rén', price: 1200000 },
       ],
     },
     {
       id: 'furniture', icon: '🛋️', name: '리얼 가구점', hz: '家具店', x: 41, z: 66,
       items: [
-        { id: 'table', icon: '🪵', name: '원목 식탁', hz: '实木餐桌', py: 'shí mù cān zhuō', price: 100 },
-        { id: 'sofa', icon: '🛋️', name: '포근한 소파', hz: '舒适沙发', py: 'shū shì shā fā', price: 120 },
-        { id: 'bed', icon: '🛏️', name: '침대', hz: '床', py: 'chuáng', price: 140 },
-        { id: 'desk', icon: '🗄️', name: '책상', hz: '书桌', py: 'shū zhuō', price: 70 },
-        { id: 'shelf', icon: '📚', name: '책장', hz: '书架', py: 'shū jià', price: 60 },
+        { id: 'table', icon: '🪵', name: '원목 식탁', hz: '实木餐桌', py: 'shí mù cān zhuō', price: 780000 },
+        { id: 'sofa', icon: '🛋️', name: '포근한 소파', hz: '舒适沙发', py: 'shū shì shā fā', price: 1450000 },
+        { id: 'bed', icon: '🛏️', name: '침대', hz: '床', py: 'chuáng', price: 1850000 },
+        { id: 'desk', icon: '🗄️', name: '책상', hz: '书桌', py: 'shū zhuō', price: 380000 },
+        { id: 'shelf', icon: '📚', name: '책장', hz: '书架', py: 'shū jià', price: 260000 },
+        /* v16.30 — 하이엔드 가구 (650만~980만 G) */
+        { id: 'luxsofa', icon: '🛋️', name: '이탈리아 명품 소파', hz: '意大利真皮沙发', py: 'Yì dà lì zhēn pí shā fā', price: 8900000 },
+        { id: 'grandpiano', icon: '🎹', name: '그랜드피아노', hz: '三角钢琴', py: 'sān jiǎo gāng qín', price: 9800000 },
+        { id: 'homecinema', icon: '📽️', name: '대형 홈시네마', hz: '家庭影院', py: 'jiā tíng yǐng yuàn', price: 6500000 },
       ],
     },
     {
       id: 'daiso', icon: '🛍️', name: '리얼 다이소', hz: '大创 · 다이소', x: 41, z: 74,
       items: [
-        { id: 'lamp', icon: '🐼', name: '판다 무드등', hz: '熊猫小夜灯', py: 'xióng māo xiǎo yè dēng', price: 20 },
-        { id: 'plant', icon: '🪴', name: '미니 화분', hz: '小盆栽', py: 'xiǎo pén zāi', price: 10 },
-        { id: 'tower', icon: '🐈', name: '캣타워', hz: '猫爬架', py: 'māo pá jià', price: 30 },
-        { id: 'rug', icon: '🧶', name: '러그', hz: '地毯', py: 'dì tǎn', price: 15 },
-        { id: 'box', icon: '📦', name: '수납박스', hz: '收纳箱', py: 'shōu nà xiāng', price: 10 },
-        { id: 'mug', icon: '☕', name: '머그컵', hz: '马克杯', py: 'mǎ kè bēi', price: 10 },
+        { id: 'lamp', icon: '🐼', name: '판다 무드등', hz: '熊猫小夜灯', py: 'xióng māo xiǎo yè dēng', price: 95000 },
+        { id: 'plant', icon: '🪴', name: '미니 화분', hz: '小盆栽', py: 'xiǎo pén zāi', price: 48000 },
+        { id: 'tower', icon: '🐈', name: '캣타워', hz: '猫爬架', py: 'māo pá jià', price: 240000 },
+        { id: 'rug', icon: '🧶', name: '러그', hz: '地毯', py: 'dì tǎn', price: 185000 },
+        { id: 'box', icon: '📦', name: '수납박스', hz: '收纳箱', py: 'shōu nà xiāng', price: 42000 },
+        { id: 'mug', icon: '☕', name: '머그컵', hz: '马克杯', py: 'mǎ kè bēi', price: 28000 },
       ],
     },
   ];
@@ -25230,7 +25234,7 @@ window.V12 = (function () {
     buy(id) {
       const it = this.item(id);
       if (!it) return false;
-      if (gold() < it.price) { say('골드가 부족해요', `${it.price - gold()}G 더 필요해요`); sound('wrong'); return false; }
+      if (gold() < it.price) { say('골드가 부족해요', `${(it.price - gold()).toLocaleString('ko-KR')}G 더 필요해요`); sound('wrong'); return false; }
       spend(it.price);
       this.owned[id] = (this.owned[id] || 0) + 1;
       this.save();
@@ -25254,7 +25258,7 @@ window.V12 = (function () {
         return `<div class="mall-card">
           <b>${it.icon} ${it.name} ${n ? `<span style="color:#4f6a4c;font-size:10px">· 보유 ${n}</span>` : ''}</b>
           <small>${it.hz} · ${it.py}</small>
-          <span class="pr">${it.price}G</span>
+          <span class="pr">${Number(it.price).toLocaleString('ko-KR')}G</span>
           <div class="v12-row" style="margin-top:6px">
             <button class="v12-btn gold" style="min-height:32px;padding:0 10px;font-size:11px" data-buy="${it.id}">구매</button>
             <button class="v12-btn" style="min-height:32px;padding:0 10px;font-size:11px" data-hear="${it.id}">🔊</button>
@@ -25300,6 +25304,48 @@ window.V12 = (function () {
     rug: { p: [0.2, 0.03, 0.4], r: 0, build: () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.8), M(0xb98d5e, { roughness: 1 })); m.rotation.x = -Math.PI / 2; g.add(m); return g; } },
     box: { p: [3.4, 0.22, 4.2], r: 0.4, build: () => { const g = new THREE.Group(); g.add(bx(0.7, 0.45, 0.5, M(0xd9cbb0))); g.add(bx(0.72, 0.06, 0.52, M(0xb9a888), 0, 0.16, 0)); return g; } },
     mug: { p: [1.0, 0.66, -3.0], r: 0, build: () => { const g = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.16, 10), M(0xf3e6cd)); g.add(c); return g; } },
+    /* ===== v16.30 — 하이엔드 가구 3종 (내 집 방 배치) ===== */
+    luxsofa: { p: [5.6, 0, 4.4], r: Math.PI, build: () => {
+      const g = new THREE.Group();
+      const leather = M(0x5b2b28, { roughness: .55, metalness: .06 });
+      const gold = M(0xd9b877, { metalness: .88, roughness: .24 });
+      g.add(bx(3.1, 0.44, 1.15, leather, 0, 0.33, 0));
+      g.add(bx(3.1, 0.92, 0.3, leather, 0, 0.77, -0.44));
+      [-1.62, 1.62].forEach((dx) => g.add(bx(0.24, 0.62, 1.15, leather, dx, 0.5, 0)));
+      [-1, 0, 1].forEach((dx) => g.add(bx(0.92, 0.12, 1.0, M(0x6d3733, { roughness: .5 }), dx, 0.61, 0.02)));
+      [[-1.36, -0.45], [1.36, -0.45], [-1.36, 0.45], [1.36, 0.45]].forEach(([dx, dz]) => g.add(bx(0.09, 0.2, 0.09, gold, dx, 0.1, dz)));
+      return g;
+    } },
+    grandpiano: { p: [-5.8, 0, -3.9], r: 0.55, build: () => {
+      const g = new THREE.Group();
+      const body = M(0x14100e, { roughness: .18, metalness: .45 });
+      const gold = M(0xd9b877, { metalness: .9, roughness: .22 });
+      g.add(bx(1.5, 0.3, 1.5, body, 0, 0.66, 0));
+      const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.3, 20, 1, false, Math.PI, Math.PI), body);
+      tail.position.set(0, 0.66, -0.75); g.add(tail);
+      g.add(bx(1.44, 0.05, 1.44, M(0x1b1512, { roughness: .12, metalness: .55 }), 0, 0.83, 0));
+      const lidTail = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.05, 20, 1, false, Math.PI, Math.PI), M(0x1b1512, { roughness: .12, metalness: .55 }));
+      lidTail.position.set(0, 0.83, -0.75); g.add(lidTail);
+      g.add(bx(1.62, 0.09, 0.42, body, 0, 0.72, 0.92));
+      g.add(bx(1.5, 0.04, 0.3, M(0xfaf6ea, { roughness: .45 }), 0, 0.78, 0.95));
+      g.add(bx(1.5, 0.05, 0.1, M(0x0e0c0b, { roughness: .6 }), 0, 0.79, 0.86));
+      const desk = bx(1.0, 0.3, 0.03, M(0x1b1512), 0, 1.02, 0.55);
+      desk.rotation.x = -0.32; g.add(desk);
+      [[-0.6, 0.55], [0.6, 0.55], [0, -1.15]].forEach(([dx, dz]) => g.add(bx(0.1, 0.52, 0.1, body, dx, 0.26, dz)));
+      [-0.16, 0, 0.16].forEach((dx) => g.add(bx(0.09, 0.03, 0.13, gold, dx, 0.14, 0.78)));
+      return g;
+    } },
+    homecinema: { p: [7.56, 1.75, 0.9], r: -Math.PI / 2, build: () => {
+      const g = new THREE.Group();
+      g.add(bx(3.06, 1.8, 0.06, M(0x111214, { metalness: .5, roughness: .4 }), 0, 0, 0.02));
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.62), new THREE.MeshBasicMaterial({ color: 0x0d1a2a }));
+      scr.position.set(0, 0, 0.062); g.add(scr);
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.42), new THREE.MeshBasicMaterial({ color: 0x2f5b7d, transparent: true, opacity: .55 }));
+      glow.position.set(0, 0, 0.07); g.add(glow);
+      g.add(bx(3.0, 0.15, 0.2, M(0x15171a, { metalness: .4, roughness: .45 }), 0, -0.99, 0.1));
+      [-1.78, 1.78].forEach((dx) => g.add(bx(0.24, 0.84, 0.24, M(0x15171a, { metalness: .4 }), dx, -0.55, 0.12)));
+      return g;
+    } },
   };
   const DecoRoom = { built: false, meshes: {}, open: false };
   V12.DecoRoom = DecoRoom;
@@ -25465,7 +25511,7 @@ window.V12 = (function () {
     [
       { icon: '📺', name: '가전매장', sub: '家电城 · 스마트TV·냉장고', x: 41, z: 58 },
       { icon: '🛋️', name: '가구점', sub: '家具店 · 소파·침대·책상', x: 41, z: 66 },
-      { icon: '🛍️', name: '다이소', sub: '大创 · 10~30G 소품', x: 41, z: 74 },
+      { icon: '🛍️', name: '다이소', sub: '大创 · 3만~24만G 소품', x: 41, z: 74 },
       { icon: '📸', name: '인생네컷 부스', sub: '人生四格 · 4컷 촬영', x: 46, z: 84.6, noShop: true },
       { icon: '🛋️', name: '내 집 방 꾸미기', sub: '가구 배치 · 입주', x: 0, z: 0, fn: () => { V12.close('warpMenu'); if (V12.Home && V12.Home.owned) { V12.enterHome(true); setTimeout(openDecor, 600); } else V12.openRealty(); } },
     ].forEach((it) => {
@@ -28406,7 +28452,7 @@ window.V12 = (function () {
     if (!D || !it) return false;
     const price = it.price;
     if (gold() < price) {
-      say('골드가 부족해요', `${it.name}은 ${price}G · ${price - gold()}G 더 필요해요`, 2600);
+      say('골드가 부족해요', `${it.name}은 ${Number(price).toLocaleString('ko-KR')}G · ${(price - gold()).toLocaleString('ko-KR')}G 더 필요해요`, 2600);
       sound('wrong');
       return false;
     }
@@ -28414,7 +28460,7 @@ window.V12 = (function () {
     D.owned[id] = (D.owned[id] || 0) + 1;
     try { D.save(); } catch (e) {}
     sound('coin');
-    say(`${it.icon} ${it.name} 구매 완료!`, `${it.hz} · ${price}G · 방에 배치할 수 있어요`, 2600);
+    say(`${it.icon} ${it.name} 구매 완료!`, `${it.hz} · ${Number(price).toLocaleString('ko-KR')}G · 방에 배치할 수 있어요`, 2600);
     TTS(it.hz);
     try { if (window.Level) Level.add(3, 'shop'); } catch (e) {}
     return true;
@@ -28439,7 +28485,7 @@ window.V12 = (function () {
     const D = deco();
     const body = `
       <div class="v13-shop-top">
-        <span class="v13-shop-gold">🪙 <b>${gold()}</b>G</span>
+        <span class="v13-shop-gold">🪙 <b>${Number(gold()).toLocaleString('ko-KR')}</b>G</span>
         ${V13.discountActive ? (V13.discountActive() ? '<span class="v13-deal on">🎁 10% 할인 중</span>' : '') : ''}
         <span class="v13-shop-note">${s.hz} · 사면 내 집 방에 바로 배치</span>
       </div>
@@ -28449,14 +28495,14 @@ window.V12 = (function () {
         return `<div class="mall-card">
           <b>${it.icon} ${it.name}${n ? ` <span style="color:#4f6a4c;font-size:10px">· 보유 ${n}</span>` : ''}</b>
           <small>${it.hz} · ${it.py}</small>
-          <span class="pr">${it.price}G</span>
+          <span class="pr">${Number(it.price).toLocaleString('ko-KR')}G</span>
           <div class="v12-row" style="margin-top:6px;gap:5px">
             <button class="v12-btn gold" style="min-height:34px;padding:0 10px;font-size:11.5px" data-buy="${it.id}">${lack ? '구매' : '구매'}</button>
             <button class="v12-btn" style="min-height:34px;padding:0 8px;font-size:11.5px" data-place="${it.id}" ${n ? '' : 'disabled'}>배치</button>
             <button class="v12-btn" style="min-height:34px;padding:0 8px;font-size:11.5px" data-hear="${it.id}">🔊</button>
                         <button class="v12-btn" style="min-height:34px;padding:0 8px;font-size:11.5px" data-prev="${it.id}">👁</button>
           </div>
-          ${lack ? `<small class="v13-lack">${it.price - gold()}G 부족</small>` : ''}
+          ${lack ? `<small class="v13-lack">${(it.price - gold()).toLocaleString('ko-KR')}G 부족</small>` : ''}
         </div>`;
       }).join('')}</div>
       <div class="v12-row">
@@ -38627,14 +38673,14 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { id: 'baeminCourse', icon: '🍽️', name: '프리미엄 코스요리', hz: '高档套餐', py: 'gāodàng tàocān', price: 180000, food: 'bento' },
   ];
   const COUPANG = [
-    { id: 'snackbox', icon: '🍪', name: '간식 박스', hz: '零食大礼包', py: 'líng shí dà lǐ bāo', price: 30, prop: 'snackbox' },
-    { id: 'dailyset', icon: '🧴', name: '생필품 세트', hz: '生活用品套装', py: 'shēng huó yòng pǐn tào zhuāng', price: 40, prop: 'dailyset' },
-    { id: 'fanmini', icon: '🌀', name: '미니 선풍기', hz: '迷你风扇', py: 'mí nǐ fēng shàn', price: 25, prop: 'fan' },
-    { id: 'cushion', icon: '🛋️', name: '구름 쿠션', hz: '云朵坐垫', py: 'yún duǒ zuò diàn', price: 22, prop: 'cushion' },
-    { id: 'moodlight', icon: '💡', name: '무드등', hz: '小夜灯', py: 'xiǎo yè dēng', price: 28, prop: 'moodlight' },
-    { id: 'tumbler', icon: '🥤', name: '보온 텀블러', hz: '保温杯', py: 'bǎo wēn bēi', price: 24, prop: 'tumbler' },
-    { id: 'blanket', icon: '🛏️', name: '겨울 이불', hz: '冬被', py: 'dōng bèi', price: 45, prop: 'blanket' },
-    { id: 'storage', icon: '🗄️', name: '수납 선반', hz: '收纳架', py: 'shōu nà jià', price: 38, prop: 'storage' },
+    { id: 'snackbox', icon: '🍪', name: '간식 박스', hz: '零食大礼包', py: 'líng shí dà lǐ bāo', price: 42000, prop: 'snackbox' },
+    { id: 'dailyset', icon: '🧴', name: '생필품 세트', hz: '生活用品套装', py: 'shēng huó yòng pǐn tào zhuāng', price: 78000, prop: 'dailyset' },
+    { id: 'fanmini', icon: '🌀', name: '미니 선풍기', hz: '迷你风扇', py: 'mí nǐ fēng shàn', price: 65000, prop: 'fan' },
+    { id: 'cushion', icon: '🛋️', name: '구름 쿠션', hz: '云朵坐垫', py: 'yún duǒ zuò diàn', price: 95000, prop: 'cushion' },
+    { id: 'moodlight', icon: '💡', name: '무드등', hz: '小夜灯', py: 'xiǎo yè dēng', price: 120000, prop: 'moodlight' },
+    { id: 'tumbler', icon: '🥤', name: '보온 텀블러', hz: '保温杯', py: 'bǎo wēn bēi', price: 55000, prop: 'tumbler' },
+    { id: 'blanket', icon: '🛏️', name: '겨울 이불', hz: '冬被', py: 'dōng bèi', price: 310000, prop: 'blanket' },
+    { id: 'storage', icon: '🗄️', name: '수납 선반', hz: '收纳架', py: 'shōu nà jià', price: 240000, prop: 'storage' },
   ];
   const MAP = {};
   BAEMIN.concat(COUPANG).forEach((x) => { MAP[x.id] = x; });
@@ -50164,10 +50210,10 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
   const ITEMS = [
-    { id: 'cattower', ic: '🐈', name: '3D 캣타워', price: 60, desc: '고양이가 올라가 낮잠을 자요', bonus: '방치 수익 +10%', ry: 0.6, cands: [[-12.2, 2.6], [-12.2, 4.6], [-12.6, 0.6]] },
-    { id: 'tree', ic: '🎄', name: '겨울 크리스마스 트리', price: 90, desc: '전구가 반짝이는 로비 트리', bonus: '보상 코인 +10%', ry: 0, cands: [[-7.4, 2.2], [-5.6, 0.8], [-9.4, 2.2]] },
-    { id: 'espresso', ic: '☕', name: '프리미엄 에스프레소 머신', price: 120, desc: '라운지에 놓이는 머신', bonus: '방치 수익 +15%', ry: Math.PI, cands: [[7.2, 4.6], [7.6, 5.8], [6.4, 4.2]] },
-    { id: 'goldboard', ic: '🏆', name: '황금 칠판', price: 150, desc: '명예의 황금 칠판', bonus: '평점 +10%', ry: Math.PI, cands: [[4.6, 9.2], [4.2, 8.0], [-4.6, 9.2]] },
+    { id: 'cattower', ic: '🐈', name: '3D 캣타워', price: 260000, desc: '고양이가 올라가 낮잠을 자요', bonus: '방치 수익 +10%', ry: 0.6, cands: [[-12.2, 2.6], [-12.2, 4.6], [-12.6, 0.6]] },
+    { id: 'tree', ic: '🎄', name: '겨울 크리스마스 트리', price: 480000, desc: '전구가 반짝이는 로비 트리', bonus: '보상 코인 +10%', ry: 0, cands: [[-7.4, 2.2], [-5.6, 0.8], [-9.4, 2.2]] },
+    { id: 'espresso', ic: '☕', name: '프리미엄 에스프레소 머신', price: 1850000, desc: '라운지에 놓이는 머신', bonus: '방치 수익 +15%', ry: Math.PI, cands: [[7.2, 4.6], [7.6, 5.8], [6.4, 4.2]] },
+    { id: 'goldboard', ic: '🏆', name: '황금 칠판', price: 4200000, desc: '명예의 황금 칠판', bonus: '평점 +10%', ry: Math.PI, cands: [[4.6, 9.2], [4.2, 8.0], [-4.6, 9.2]] },
   ];
   const TREATS = [
     { id: 'churu', ic: '🍥', name: '츄르', price: 5, aff: 3, hz: '喵呜~ 还要！', py: 'miāo wū~ hái yào!', ko: '야옹~ 더 줘!' },
@@ -50431,13 +50477,13 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     const b = bonus();
     if (tab === 'interior') {
       body.innerHTML =
-        '<div class="v164h-sum">🪙 보유 골드 <b>' + money() + ' G</b> · 방치 수익 ×' + b.coins.toFixed(2) + ' · 평판 ×' + b.rep.toFixed(2) + '</div>' +
+        '<div class="v164h-sum">🪙 보유 골드 <b>' + money().toLocaleString('ko-KR') + ' G</b> · 방치 수익 ×' + b.coins.toFixed(2) + ' · 평판 ×' + b.rep.toFixed(2) + '</div>' +
         '<div class="v164h-grid">' + ITEMS.map((it) => {
           const has = owned(it.id);
           return '<button class="v164h-card' + (has ? ' on' : '') + '" data-item="' + it.id + '">' +
             '<b>' + it.ic + ' ' + it.name + (has ? ' ✅' : '') + '</b>' +
             '<small>' + it.desc + '</small>' +
-            '<em>' + (has ? '설치됨 · ' + it.bonus : it.price + ' G · ' + it.bonus) + '</em></button>';
+            '<em>' + (has ? '설치됨 · ' + it.bonus : Number(it.price).toLocaleString('ko-KR') + ' G · ' + it.bonus) + '</em></button>';
         }).join('') + '</div><div class="v164h-sum" style="margin-top:10px">설치한 소품은 로비에 실제로 나타나요. 방치 수익은 「📋 학원에서 있었던 일」 보상 받을 때 붙어요.</div>';
       body.querySelectorAll('[data-item]').forEach((btn) => {
         btn.onclick = () => buy(btn.dataset.item);
@@ -50469,7 +50515,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     if (owned(id)) { try { toast(it.name + '은(는) 이미 설치했어요', 1800); } catch (e) {} return false; }
     let ok = false;
     try { ok = Gold.spend(it.price); } catch (e) { ok = false; }
-    if (!ok) { try { toast('골드가 부족해요! (' + (it.price - money()) + 'G 남았어요)', 2400); } catch (e) {} return false; }
+    if (!ok) { try { toast('골드가 부족해요! (' + (it.price - money()).toLocaleString('ko-KR') + 'G 남았어요)', 2400); } catch (e) {} return false; }
     state.items[id] = 1;
     saveItems();
     buildItem(id);
@@ -60471,7 +60517,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.29';
+    return '16.30';
   })();
   var doc = document;
   var V15 = window.V15;
