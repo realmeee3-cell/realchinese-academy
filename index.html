@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-04-v16.31-seongsu" />
+<meta name="app-build" content="2026-12-04-v16.32-seongsu-moor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -32270,6 +32270,39 @@ const BIZ_PLAN = [
         });
       });
 
+      /* ---- v16.32 : 연무장길 서쪽·남쪽 끝 담장 ----
+         골목(x -104)이 끝난 뒤로 아무것도 없는 완충 녹지만 이어져
+         '건물·도로가 하나도 없는 빈 풀밭'으로 보이던 문제.
+         1960년대 붉은 벽돌 공장 골목답게 담장과 표지로 골목의 끝을 만든다. */
+      brickBox(g, -105.2, -104.4, -62.6, -15.4, 3.3);      /* 서쪽 담장 */
+      brickBox(g, -105.2, -46.2, -63.4, -62.6, 2.8);        /* 남쪽 담장 */
+      /* 담장 아래 화단 · 담쟁이 */
+      const ivyCols = [0x4f7a42, 0x5f8a4a, 0x6f9a55, 0x7fa85a];
+      for (let x = -103; x <= -48; x += 2.2) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.46, 7, 5), std(ivyCols[Math.abs(Math.round(x)) % 4]));
+        b.position.set(x, 0.42, -63.1); b.scale.set(1.25, 0.8, 1.0); g.add(b);
+      }
+      /* 서쪽 끝 표지판 — 골목을 따라 서쪽으로 걸어오면 정면으로 보인다 */
+      const endSign = board(4.6, 1.6, [
+        { t: '연무장길', c: '#fff3d2', s: .46 },
+        { t: 'SEONGSU ST. · 圣水洞 골목 끝', c: '#ffc98a', s: .2 },
+      ], { bg: '#3a2018' });
+      endSign.position.set(-103.6, 2.35, -43);
+      endSign.rotation.y = Math.PI / 2;
+      g.add(endSign);
+      /* 담장 앞 가로등 · 벤치 · 나무 */
+      lamp(g, -102.4, -52, 0);
+      lamp(g, -102.4, -33, 0);
+      bench(g, -101.4, -47.6, -Math.PI / 2);
+      tree(g, -101.6, -57.4, 1.0);
+      tree(g, -101.6, -27.6, 0.95);
+      /* 북쪽 생울타리 — 성수길에서 들어오는 동쪽 입구(x -70~-46)는 비워 둔다 */
+      for (let x = -104; x <= -70; x += 1.5) {
+        const h = new THREE.Mesh(new THREE.SphereGeometry(0.48, 7, 5), std(ivyCols[Math.abs(Math.round(x * 3)) % 4]));
+        h.position.set(x, 0.5, -17.9); h.scale.set(1.1, 0.82, 1.05); g.add(h);
+      }
+      V14.addSolid(-104.4, -70, -18.4, -17.4, 'ss-hedge');
+
       V14.G3 = V14.G3 || {};
       V14.G3.seongsu = g;
     } catch (e) { err(e.message); }
@@ -35083,6 +35116,65 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       for (let i = 0; i < 10; i++) bush(g, x0 + Math.random() * (x1 - x0), z0 + Math.random() * (z1 - z0));
     });
 
+    /* ---- v16.32 — 성수동 둘레 완충 녹지 : 빈 벌판 대신 공원 숲 ----
+       담장 밖으로 100m가 넘는 민둥 잔디만 있었다. 걸어 나가도 "빈 풀밭"이
+       보이지 않도록 나무·덤불을 채우고, 경계를 따라 가로수 길을 낸다. */
+    (function () {
+      const inSeongsu = (x, z) => x > -240 && x < -152 && z > -56 && z < 20;
+      const inRoad = (x, z) => x > -182 && x < -86 && z > 0 && z < 34;
+      /* ① 성수동 서쪽·남쪽 완충 띠 */
+      let n = 0;
+      for (let i = 0; i < 420 && n < 90; i++) {
+        const x = -306 + Math.random() * 206;      /* -306 ~ -100 */
+        const z = -104 + Math.random() * 164;      /* -104 ~ 60 */
+        if (inSeongsu(x, z) || inRoad(x, z)) continue;
+        tree(g, x, z, 0.85 + Math.random() * 0.55); n++;
+      }
+      for (let i = 0; i < 160; i++) {
+        const x = -234 + Math.random() * 74;
+        const z = -104 + Math.random() * 50;
+        if (inSeongsu(x, z)) continue;
+        tree(g, x, z, 0.8 + Math.random() * 0.5);
+      }
+      for (let i = 0; i < 140; i++) {
+        const x = -306 + Math.random() * 206;
+        const z = -104 + Math.random() * 164;
+        if (inSeongsu(x, z) || inRoad(x, z)) continue;
+        bush(g, x, z);
+      }
+      /* 담장 밖 서쪽 가로수 줄 — 골목 끝 너머가 숲길로 이어진다 */
+      for (let z = -60; z <= 10; z += 7) {
+        tree(g, -232 - Math.abs(z % 3) * 0.8, z, 1.0 + (z % 2 ? 0.05 : 0));
+      }
+      /* ② 캠퍼스 남쪽 빈 터(옛 성수동 자리) — 공원으로 만든다 */
+      const park = { x0: -76, x1: 40, z0: -66, z1: -22 };
+      const paved = plane(86, 6, mat(0xcfc6ae, { roughness: .96 }), -18, 0.014, -34);
+      paved.rotation.x = -Math.PI / 2; g.add(paved);
+      const paved2 = plane(6, 38, mat(0xcfc6ae, { roughness: .96 }), -60, 0.014, -46);
+      paved2.rotation.x = -Math.PI / 2; g.add(paved2);
+      for (let i = 0; i < 150; i++) {
+        const x = park.x0 + Math.random() * (park.x1 - park.x0);
+        const z = park.z0 + Math.random() * (park.z1 - park.z0);
+        if (Math.abs(z + 34) < 3.4 || Math.abs(x + 60) < 3.4) continue;   /* 산책로는 비워 둔다 */
+        try { if (V14.solidAt && V14.solidAt(x, z)) continue; } catch (e) {}
+        if (i % 3) bush(g, x, z); else tree(g, x, z, 0.75 + Math.random() * 0.45);
+      }
+      for (let x = -56; x <= 34; x += 15) {
+        lamp(g, x, -31.4);
+      }
+      for (const bz of [-44, -28]) {
+        for (const bx of [-42, -18, 8, 30]) {
+          try { if (V14.solidAt && V14.solidAt(bx, bz)) continue; } catch (e) {}
+          if (V14.bench) V14.bench(g, bx, bz, bz < -34 ? Math.PI : 0);
+        }
+      }
+      /* 공원 표지 — 캠퍼스에서 서쪽으로 나갈 때 보인다 */
+      const pkSign = sign(4.6, 1.5, [{ t: '캠퍼스 공원', c: '#f4ffe6', s: .42 }, { t: 'CAMPUS PARK · 校园公园', c: '#c8e8a8', s: .2 }],
+        { grad: [[0, '#22301f'], [1, '#2f4030']], borderColor: '#8fbf70' });
+      pkSign.position.set(8, 2.3, -24.4); pkSign.rotation.y = 0;
+      g.add(pkSign);
+    })();
+
     /* ---- 구역 안내 표지판 (동네 입구) ---- */
     const gate = (x, z, ry, t1, t2, col) => {
       const s = sign(6.4, 1.8, [{ t: t1, c: '#fff8e6', s: .4 }, { t: t2, c: col, s: .26 }],
@@ -35221,8 +35313,33 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       const old = V10.zoneName.bind(V10);
       const gn = { x0: 118 + 44, x1: 118 + 104, z0: 18 + 24, z1: 18 + 96 };
       const yo = { x0: 58 + 44, x1: 58 + 104, z0: -152 - 76, z1: -152 + 26 };
-      const ss = { x0: -122 - 110, x1: -122 - 40, z0: 26 - 70, z1: 26 - 14 };
+      /* v16.32 — 성수동 판정을 담장 밖 완충 녹지까지 넓힌다.
+         예전 ss 는 실제 지어진 구역보다 6m 큰 정도라, 골목 끝을 조금만 벗어나면
+         배지가 '강의실 · CLASSROOM' 으로 떨어졌다. */
+      const ss = { x0: -122 - 114, x1: -122 - 38, z0: 26 - 74, z1: 26 - 11 };
       const inR = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+      /* v16.32 — 야외 좌표가 옛 학원 실내 이름으로 떨어지던 문제.
+         옛 zoneName 은 `x < -1.45 && z < 1.5 → 강의실` 같은 전 세계 catch-all 이라
+         성수동 서쪽 벌판(x -300, z 0)도 '강의실 · CLASSROOM' 이었다.
+         ⇒ ① 학원 단지(강의실·자습실·정원·산스장·아파트) 안에서만 옛 이름을 쓰고
+           ② 아파트 단지는 따로 부르고
+           ③ 그 밖의 야외는 가장 가까운 동네 이름으로 부른다. */
+      const CAMPUS = { x0: -62, x1: 44, z0: -24, z1: 110 };
+      const APT = { x0: -88, x1: -44, z0: 4, z1: 58 };
+      const OUT = [
+        { x: -195, z: -14, far: '성수동 가는 길 · 圣水路' },
+        { x: 192, z: 63, far: '강남대로 · 江南大路' },
+        { x: 127, z: -162, far: '여의도 가는 길 · 汝矣岛路' },
+        { x: 0, z: 20, far: '야외 · 캠퍼스 밖' },
+      ];
+      function outdoorName(x, z) {
+        let far = OUT[3].far, bd = Infinity;
+        for (let i = 0; i < OUT.length; i++) {
+          const d = Math.hypot(OUT[i].x - x, OUT[i].z - z);
+          if (d < bd) { bd = d; far = OUT[i].far; }
+        }
+        return far;
+      }
       const fn = function (x, z) {
         if (V15.zoneOverride) { const zz = V15.zoneOverride(x, z); if (zz) return zz; }
         if (inR(gn, x, z)) return (z > 60 && x > 190) ? '강남 명품거리 · 江南名品街' : '강남역 · 江南站';
@@ -35238,8 +35355,14 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         if (x > 40 && x < 60 && z > 80 && z < 100) return '세븐일레븐 앞 · 便利店';
         if (x > 108 && x < 130 && z > 66 && z < 92) return '리얼은행 거리 · 银行街';
         if (x > -152 && x < -126 && z > 18 && z < 44) return '리얼 오락실 · 游戏厅';
-        if (x > -152 && x < -120 && z > 8 && z < 44) return '성수길 · 圣水路';
-        if (x > 515 && x < 555 && z > -12 && z < 12) return '집 앞 골목 · 家门前小巷';
+        /* v16.32 — 아파트 단지 · 우리 집 앞은 옛 이름 대신 제 이름으로 */
+        if (inR(APT, x, z)) return '아파트 단지 · 公寓';
+        if (x > -78 && x < 42 && z > -68 && z < -20) return '캠퍼스 공원 · 校园公园';
+        if (x > 468 && x < 582 && z > -16 && z < 16) return '집 앞 골목 · 家门前小巷';
+        /* v16.32 — 성수길은 학원 구역 밖(x -168~-96)까지 이어진다.
+           도로 끝(x -168, z 14)이 '야외 정원'으로 뜨던 것도 함께 고친다. */
+        if (x > -178 && x < -92 && z > 4 && z < 30) return '성수길 · 圣水路';
+        if (!inR(CAMPUS, x, z)) return outdoorName(x, z);
         return old(x, z);
       };
       fn.__v15 = true;
@@ -35264,6 +35387,25 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     else window.addEventListener('load', () => setTimeout(() => { try { buildWorld(); } catch (e) {} }, 900));
   } catch (e) {}
 
+  /* v16.32 — 어떤 경로로 들어와도 그 구역은 비어 있지 않게.
+     워프·지하철·도보·새로고침 어느 쪽이든 구역 이름이 잡히는 순간
+     그 구역의 빌더를 한 번 돌린다 (옛 버전의 lazyBuild 누락 대비). */
+  V15.autoBuild = function (name) {
+    try {
+      const n = String(name || '');
+      const map = { '성수': 'seongsu', '강남': 'gangnam', '여의도': 'yeouido' };
+      V15._auto = V15._auto || {};
+      Object.keys(map).forEach((k) => {
+        const id = map[k];
+        if (V15._auto[id] || n.indexOf(k) !== 0) return;
+        const b = V14.builders && V14.builders[id];
+        if (!b) return;
+        try { b(); } catch (e) { err('auto:' + id + ':' + e.message); }
+        V15._auto[id] = 1;
+      });
+    } catch (e) {}
+  };
+
   /* 구역 라벨도 새 이름으로 (v12 타이머는 옛 함수를 물고 있다) */
   try {
     if (window.V12 && V12._zoneTimer) { clearInterval(V12._zoneTimer); V12._zoneTimer = null; }
@@ -35273,6 +35415,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         if (!el || !window.V10 || !V10.zoneName) return;
         const n = V10.zoneName(Player.pos.x, Player.pos.z);
         if (n && el.textContent !== n) el.textContent = n;
+        V15.autoBuild(n);
       } catch (e) {}
     }, 700);
   } catch (e) {}
@@ -55418,7 +55561,10 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       var okHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       if (!okHost) return;
       var reg = function () {
-        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(function (err) {
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (r) {
+          /* v16.32 — 새로고침 없이 열어 둔 탭도 새 서비스워커를 빨리 받게 */
+          try { r.update(); } catch (e) {}
+        }).catch(function (err) {
           try { console.info('[pwa] 서비스워커 등록 실패:', err && err.message); } catch (e) {}
         });
       };
@@ -60527,7 +60673,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.31';
+    return '16.32';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -60721,7 +60867,18 @@ window.G14 = (function () {
   }
   setTimeout(checkVersion, 6000);
   setInterval(checkVersion, 120000);
-  doc.addEventListener('visibilitychange', function () { if (!doc.hidden) checkVersion(); });
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) return;
+    checkVersion();
+    /* v16.32 — 앱을 다시 열 때마다 서비스워커 갱신을 확인 */
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+        navigator.serviceWorker.getRegistrations().then(function (rs) {
+          rs.forEach(function (r) { try { r.update(); } catch (e) {} });
+        });
+      }
+    } catch (e) {}
+  });
 
   /* 서비스워커가 새로 제어권을 잡았을 때 (구버전 화면이면) 알림 */
   try {
