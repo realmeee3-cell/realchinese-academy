@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-04-v16.30-furniture" />
+<meta name="app-build" content="2026-12-04-v16.31-seongsu" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -31397,7 +31397,7 @@ const BIZ_PLAN = [
 
   /* ---------------- 등록 ---------------- */
   V14.addWarp({ id: 'gangnam', icon: '🏙️', name: '강남역', sub: '江南 · 빌딩숲·명품샵', x: 74.4, z: 45.2, yaw: 0 }, build);
-  V14.lazyBuild(build, 74, 58, 92);
+  V14.lazyBuild(build, 192, 76, 92);            /* v16.31: V15.SPACE.gangnam(+118,+18) 반영 — 걸어서 들어와도 지어지게 */
   setTimeout(() => { try { wireTaps(); } catch (e) { err('wire:' + e.message); } }, 1500);
   V14.gangnamInfo = () => ({
     built, crowd: V14.crowd.length, solids: V14.solids.length,
@@ -31990,7 +31990,7 @@ const BIZ_PLAN = [
   V14.addWarp({ id: 'yeouido', icon: '📈', name: '여의도역', sub: '汝矣岛 · 증권가·직장인', x: 69.5, z: -10.4, yaw: Math.PI }, build);
   /* 한강공원 잔디 — 한강·한강대교가 정면에 들어오는 방향으로 서 있다 */
   V14.addWarp({ id: 'hangang', icon: '🌊', name: '한강공원', sub: '汉江公园 · 한강·한강대교', x: 16, z: -36, yaw: 2.35 }, build);
-  V14.lazyBuild(build, 74, -8, 80);
+  V14.lazyBuild(build, 132, -160, 80);          /* v16.31: V15.SPACE.yeouido(+58,-152) 반영 */
   setTimeout(() => { try { hookCam(); } catch (e) {} }, 1600);
   V14.yeouidoInfo = () => ({ built, ride: Ride.kind, boat: !!(Y3 && Y3.boat) });
 })();
@@ -32076,8 +32076,9 @@ const BIZ_PLAN = [
       scene.add(g);
 
       /* 바닥 : 연무장길 붉은 벽돌 보도 */
-      const street = new THREE.Mesh(new THREE.PlaneGeometry(56, 8), new THREE.MeshStandardMaterial({
-        map: V14.tex(256, 256, (c, W, H) => {
+      /* v16.31 — 256px 텍스처를 56×8m 바닥에 한 번만 그려 벽돌이 9m×0.8m로 늘어나
+         길 전체가 거대한 횡단보도처럼 보였다. 18×3 반복으로 실제 벽돌 크기(약 0.52m×0.27m)로 맞춘다. */
+      const streetTex = V14.tex(256, 256, (c, W, H) => {
           c.fillStyle = '#a4553c'; c.fillRect(0, 0, W, H);
           for (let r = 0; r < 10; r++) {
             for (let k = 0; k < 6; k++) {
@@ -32086,7 +32087,12 @@ const BIZ_PLAN = [
               c.fillRect(k * W / 6 + (r % 2 ? 6 : 0), r * H / 10, W / 6 - 4, H / 10 - 4);
             }
           }
-        }),
+        });
+      streetTex.wrapS = streetTex.wrapT = THREE.RepeatWrapping;
+      streetTex.repeat.set(18, 3);
+      streetTex.anisotropy = 4;
+      const street = new THREE.Mesh(new THREE.PlaneGeometry(56, 8), new THREE.MeshStandardMaterial({
+        map: streetTex,
         roughness: .95,
       }));
       street.rotation.x = -Math.PI / 2;
@@ -32275,7 +32281,7 @@ const BIZ_PLAN = [
   }
 
   V14.addWarp({ id: 'seongsu', icon: '🧱', name: '성수동', sub: '圣水洞 · 연무장길 카페거리', x: -60, z: -41, yaw: Math.PI }, build);
-  V14.lazyBuild(build, -73, -40, 70);
+  V14.lazyBuild(build, -195, -14, 70);          /* v16.31: V15.SPACE.seongsu(-122,+26) 반영 — 성수동이 걸어서도 지어지게 */
   setTimeout(() => {
     if (V12 && V12.tapHandlers) {
       V12.tapHandlers['v14:ssStation'] = () => {
@@ -36024,6 +36030,9 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
       /* 건물 1층 색 띠 · 옥상 포인트 (텍스처가 회색빛이어도 색이 살아나게) */
       let bi = 0;
       const BANDS = [0xff5a7a, 0x2ad0c0, 0xffc14d, 0x6a8aff, 0x9a6aff, 0xff8a3c, 0x3fd8ff, 0xff4d8d];
+      /* v16.31 — 건물 바운딩박스는 월드 좌표인데 띠를 이미 오프셋된 그룹에 넣어
+         성수·강남·여의도에서 네온 띠가 허공(예: 성수 x=-334)에 떠 있었다. 그룹 위치만큼 빼서 로컬로 되돌린다. */
+      const gOffX = (g.position && g.position.x) || 0, gOffZ = (g.position && g.position.z) || 0;
       g.traverse((o) => {
         if (!o.isMesh || !o.material || !o.material.map) return;
         const bb = new THREE.Box3().setFromObject(o);
@@ -36034,13 +36043,14 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         o.__v15band = true;
         const c = BANDS[(bi++) % BANDS.length];
         const mid = bb.getCenter(new THREE.Vector3());
+        const lx = mid.x - gOffX, lz = mid.z - gOffZ, faceZ = bb.min.z - gOffZ;
         /* 건물 앞면에 가로 네온 띠 */
-        const band = box(wid * 1.01, 0.22, 0.22, emat(c, c, 1.15), mid.x, 3.4, bb.min.z - 0.15);
+        const band = box(wid * 1.01, 0.22, 0.22, emat(c, c, 1.15), lx, 3.4, faceZ - 0.15);
         g.add(band);
-        const band2 = box(wid * 1.01, 0.16, 0.22, emat(c, c, 1.0), mid.x, 3.05, bb.min.z - 0.15);
+        const band2 = box(wid * 1.01, 0.16, 0.22, emat(c, c, 1.0), lx, 3.05, faceZ - 0.15);
         g.add(band2);
         /* 옥상 포인트 */
-        const cap = box(wid * 0.5, 0.5, 0.5, emat(c, c, 0.85), mid.x, bb.max.y + 0.4, mid.z);
+        const cap = box(wid * 0.5, 0.5, 0.5, emat(c, c, 0.85), lx, bb.max.y + 0.4, lz);
         g.add(cap);
       });
       /* 무지개 횡단보도 (강남 교차로) */
@@ -60517,7 +60527,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.30';
+    return '16.31';
   })();
   var doc = document;
   var V15 = window.V15;
