@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-05T04:40:00+09:00",
-  "updatedLabel": "2026-12-05 04:40",
-  "source": "中新网 (2026-12-04 확인 기사 8건)",
+  "updated": "2026-12-06T04:20:00+09:00",
+  "updatedLabel": "2026-12-06 04:20",
+  "source": "中新网 (2026-12-05 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 科技",
-      "date": "12-04 15:52",
-      "title": "教会机器人干活有多难？走进具身机器人训练场",
-      "hz": "广东茂名数创超级工厂6400平方米，149台人形机器人排排练功。170多名数采员戴VR手柄手把手教机器人端水、装菜、拿汉堡，一天8小时真正产出数据只有4~4.5小时。",
-      "py": "Guǎngdōng Màomíng shùchuàng chāojí gōngchǎng liùqiān sìbǎi píngfāngmǐ, yìbǎi sìshíjiǔ tái rénxíng jīqìrén páipái liàn gōng. Yìbǎi qīshí duō míng shùcǎiyuán dài VR shǒubǐng shǒubǎshǒu jiāo jīqìrén duān shuǐ、zhuāng cài、ná hànbǎo, yì tiān bā xiǎoshí zhēnzhèng chǎnchū shùjù zhǐyǒu sì dào sì diǎn wǔ xiǎoshí.",
-      "ko": "광둥 마오밍 수창 슈퍼팩토리 6,400㎡에 휴먼로봇 149대가 줄지어 훈련 중입니다. 170여 명의 데이터 수집원이 VR로 물 따르기·반찬 담기·햄버거 집기를 손잡고 가르치며, 하루 8시간 중 실제 데이터 생산은 4~4.5시간뿐입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742713.shtml"
+      "tag": "中新网 体育",
+      "date": "12-05 21:10",
+      "title": "短道速滑世巡赛北京站：中国小将决赛再现“兔子战术”",
+      "hz": "2026—2027赛季短道速滑世界巡回赛北京站，王天佑在男子1500米A组决赛起跑后突然加速采用“兔子战术”，倒数第二圈被大部队追上，获第七名；张柏浩第六名。",
+      "py": "èr líng èr liù — èr líng èr qī sàijì duǎndào sùhuá shìjiè xúnhuí sài Běijīng zhàn, Wáng Tiānyòu zài nánzǐ yìqiān wǔbǎi mǐ A zǔ juésài qǐpǎo hòu tūrán jiāsù cǎiyòng “tùzi zhànshù”, dàoshǔ dì èr quān bèi dà bùduì zhuī shàng, huò dì qī míng; Zhāng Bǎihào dì liù míng.",
+      "ko": "2026-2027 시즌 쇼트트랙 월드투어 베이징 대회 남자 1500m A조 결승에서 왕톈유가 출발 직후 치고 나가는 '토끼 전술'을 썼지만 마지막 두 바퀴를 남기고 대열에 잡혀 7위, 장바이하오는 6위에 올랐습니다.",
+      "link": "https://www.chinanews.com.cn/ty/2026/12-05/10743513.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 社会",
-      "date": "12-04 15:27",
-      "title": "内容同质化、消费热情退潮 密室逃脱为何不“香”了",
-      "hz": "2026年密室逃脱市场规模预计175.9亿元，全国累计注册3100余家，在业只剩1300余家。二次到店率不足15%，平均生存不足两年。",
-      "py": "Èr líng èr liù nián mìshì táotuō shìchǎng guīmó yùjì yìbǎi qīshíwǔ diǎn jiǔ yì yuán, quánguó lěijì zhùcè sānqiān yìbǎi yú jiā, zàiyè zhǐ shèng yìqiān sānbǎi yú jiā. Èr cì dào diàn lǜ bùzú bǎifēnzhī shíwǔ, píngjūn shēngcún bùzú liǎng nián.",
-      "ko": "2026년 방탈출 시장 규모는 175.9억 위안으로 전망됩니다. 전국 누적 등록 3,100여 곳 중 영업 중은 1,300여 곳뿐이고, 재방문율 15% 미만·평균 수명 2년 미만입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742680.shtml"
+      "tag": "中新网 财经",
+      "date": "12-05 20:58",
+      "title": "11月中国仓储指数重回扩张区间 行业运行企稳向好",
+      "hz": "中国物流与采购联合会：11月中国仓储指数为51.4%，较上月回升1.6个百分点，时隔三个月重回扩张区间，业务量、设施利用率等分项指数同步回升。",
+      "py": "Zhōngguó wùliú yǔ cǎigòu liánhéhuì: shíyī yuè Zhōngguó cāngchǔ zhǐshù wèi wǔshíyī diǎn sì, jiào shàng yuè huíshēng yī diǎn liù gè bǎifēndiǎn, shí gé sān gè yuè chóng huí kuòzhāng qūjiān, yèwù liàng、shèshī lìyòng lǜ děng fēnxiàng zhǐshù tóngbù huíshēng.",
+      "ko": "중국물류구매연합회에 따르면 11월 중국 창고 지수는 51.4%로 전월보다 1.6%포인트 올라 석 달 만에 확장 국면으로 돌아왔고, 물동량·시설 가동률 등 세부 지수도 함께 올랐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-05/10743506.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 财经",
-      "date": "12-04 15:07",
-      "title": "金价银价大跌",
-      "hz": "12月4日国际金银直线下跌：现货黄金最低3641.79美元/盎司，日内最大跌幅2.43%；现货白银最低43.21美元，跌幅6.31%。",
-      "py": "Shí'èr yuè sì rì guójì jīn yín zhíxiàn xiàdiē: xiànhuò huángjīn zuìdī sānqiān liùbǎi sìshíyī diǎn qījiǔ měiyuán měi àngsī, rìnèi zuìdà diēfú bǎifēnzhī èr diǎn sìsān; xiànhuò báiyín zuìdī sìshísān diǎn èryī měiyuán, diēfú bǎifēnzhī liù diǎn sānyī.",
-      "ko": "12월 4일 국제 금·은값이 급락해 현물 금은 장중 최저 온스당 3,641.79달러(일중 최대 -2.43%), 현물 은은 43.21달러(-6.31%)까지 밀렸습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742712.shtml"
+      "tag": "中新网 科技",
+      "date": "12-05 20:10",
+      "title": "从舞台迈向工位 中国机器人开启“作业模式”",
+      "hz": "2026人形机器人与具身智能实景实训挑战赛在安徽马鞍山举行，百余支队伍围绕物流分拣、精密装配、酒店清洁等13个真实场景比拼，机器人从“舞台上跳”转向“工厂里干”。",
+      "py": "èr líng èr liù rénxíng jīqìrén yǔ jùshēn zhìnéng shíjǐng shíxùn tiǎozhàn sài zài Ānhuī Mǎ’ānshān jǔxíng, bǎi yú zhī duìwǔ wéirào wùliú fēnjiǎn、jīngmì zhuāngpèi、jiǔdiàn qīngjié děng shísān gè zhēnshí chǎngjǐng bǐpīn, jīqìrén cóng “wǔtái shàng tiào” zhuǎnxiàng “gōngchǎng lǐ gàn”.",
+      "ko": "2026 휴먼로봇·구현지능 실경 훈련 챌린지가 안후이 마안산에서 열려 100여 팀이 물류 분류·정밀 조립·호텔 청소 등 13개 실제 장면에서 겨뤘습니다. 로봇이 무대에서 춤추는 데서 공장에서 일하는 쪽으로 옮겨 갑니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-05/10743433.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 财经",
-      "date": "12-04 11:27",
-      "title": "10万元起买 大额存单门槛减半 多家银行四季度集中上新",
-      "hz": "央行《大额存单管理办法》：个人认购起点从20万元降到10万元，机构从1000万元降到500万元，转让渠道也拓宽，明年3月起施行。四季度已有十余家银行集中上新，三年期最受关注。",
-      "py": "Yāngháng《Dà'é cúndān guǎnlǐ bànfǎ》: gèrén rèngòu qǐdiǎn cóng èrshí wàn yuán jiàng dào shí wàn yuán, jīgòu cóng yìqiān wàn yuán jiàng dào wǔbǎi wàn yuán, zhuǎnràng qúdào yě tuòkuān, míngnián sān yuè qǐ shīxíng. Sì jìdù yǐ yǒu shí yú jiā yínháng jízhōng shàngxīn, sān nián qī zuì shòu guānzhù.",
-      "ko": "인민은행 《대액정기예금 관리방법》: 개인 가입 문턱이 20만 위안→10만 위안, 기관은 1,000만→500만 위안으로 낮아지고 양도 채널도 넓어져 내년 3월 시행됩니다. 4분기에만 10여 개 은행이 몰아서 출시했고 3년물이 인기입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742606.shtml"
+      "tag": "中新网 法治",
+      "date": "12-05 16:27",
+      "title": "物业费涨价 业主该不该交？最高人民法院给出指引",
+      "hz": "最高人民法院发布涉物业纠纷典型案例：物业费调整须经业主共同决定，未经表决擅自提价的仍按原合同标准收取，业主可要求退还多收部分。",
+      "py": "Zuìgāo Rénmín Fǎyuàn fābù shè wùyè jiūfēn diǎnxíng ànlì: wùyèfèi tiáozhěng xū jīng yèzhǔ gòngtóng juédìng, wèijīng biǎojué shànzì tíjià de réng àn yuán hétong biāozhǔn shōuqǔ, yèzhǔ kě yāoqiú tuìhuán duō shōu bùfen.",
+      "ko": "최고인민법원이 관리비 분쟁 전형 사례를 내놨습니다. 관리비 조정은 입주민 공동 결정을 거쳐야 하고, 표결 없이 임의로 올린 경우 원래 계약 기준으로 받아야 하며 초과분은 돌려줘야 합니다.",
+      "link": "https://www.chinanews.com.cn/fz/2026/12-05/10743342.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 健康",
-      "date": "12-04 10:02",
-      "title": "购物小票、外卖单据……几乎人人都摸过的它 真的会致癌吗？",
-      "hz": "热敏纸小票里的双酚A引发担忧。专家表示日常接触远达不到有害剂量，收银员戴薄膜手套、勤洗手就能规避；新版国标要求双酚A含量小于200mg/kg。",
-      "py": "Rèmǐnzhǐ xiǎopiào lǐ de shuāngfēn A yǐnfā dānyōu. Zhuānjiā biǎoshì rìcháng jiēchù yuǎn dádào bù yǒuhài jìliàng, shōuyínyuán dài báomó shǒutào、qín xǐshǒu jiù néng guībì; xīn bǎn guóbiāo yāoqiú shuāngfēn A hánliàng xiǎoyú èrbǎi háokè měi qiānkè.",
-      "ko": "열감지 영수증의 비스페놀A 논란. 전문가는 일상 접촉은 유해 용량에 훨씬 못 미친다며 얇은 장갑과 손 씻기로 충분하다고 했습니다. 새 국표는 비스페놀A 200mg/kg 미만을 요구합니다.",
-      "link": "https://www.chinanews.com.cn/jk/2026/12-04/10742520.shtml"
+      "tag": "中新网 文化",
+      "date": "12-05 16:02",
+      "title": "“中餐”等60项非遗列入联合国教科文组织非遗名录",
+      "hz": "联合国教科文组织第21届常会在福建厦门闭幕，60项非遗列入名录，来自48个国家，其中18项为多国联合申报；“中餐”等56项进入人类非遗代表作名录。",
+      "py": "Liánhéguó Jiàokēwén Zǔzhī dì èrshíyī jiè chánghuì zài Fújiàn Xiàmén bìmù, liùshí xiàng fēiyí lièrù mínglù, láizì sìshíbā gè guójiā, qízhōng shíbā xiàng wèi duōguó liánhé shēnbào; “zhōngcān” děng wǔshíliù xiàng jìnrù rénlèi fēiyí dàibiǎo zuò mínglù.",
+      "ko": "유네스코 제21차 상임위가 푸젠 샤먼에서 폐막했습니다. 48개국 60건이 목록에 올랐고 18건은 다국 공동 신청입니다. '중식' 등 56건은 인류무형문화유산 대표목록에 들어갔습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-05/10743301.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 财经",
-      "date": "12-04 09:56",
-      "title": "金饰克价一夜大涨30元，再次突破1100元",
-      "hz": "12月4日国内金饰克价一夜大涨：周生生1123元涨30元、老凤祥1122元、周大福1123元、老庙1121元，全部重回1100元以上。当天下午国际金价又直线下跌。",
-      "py": "Shí'èr yuè sì rì guónèi jīnshì kèjià yí yè dàzhǎng: Zhōushēngshēng yìqiān yìbǎi èrshísān yuán zhǎng sānshí yuán、Lǎofèngxiáng yìqiān yìbǎi èrshí'èr yuán、Zhōudàfú yìqiān yìbǎi èrshísān yuán、Lǎomiào yìqiān yìbǎi èrshíyī yuán, quánbù chóng huí yìqiān yìbǎi yuán yǐshàng. Dāngtiān xiàwǔ guójì jīnjià yòu zhíxiàn xiàdiē.",
-      "ko": "12월 4일 중국 브랜드 금 장신구 1g 가격이 밤새 크게 올랐습니다. 저우성성 1,123위안(+30), 라오펑샹 1,122위안, 저우다푸 1,123위안, 라오먀오 1,121위안으로 모두 1,100위안을 다시 넘었고, 같은 날 오후 국제 금값은 곧바로 급락했습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-04/10742514.shtml"
+      "tag": "中新网 社会",
+      "date": "12-05 15:23",
+      "title": "中东部大范围雨雪来袭 收好这份暴雨暴雪强对流防御指南",
+      "hz": "12月5日至8日中东部大范围雨雪，陕西、甘肃、山西、河北、河南、内蒙古局地有大到暴雪，安徽、江苏、江西、浙江、福建局地大到暴雨，中国气象局启动四级应急响应。",
+      "py": "shí’èr yuè wǔ rì zhì bā rì zhōngdōngbù dà fànwéi yǔxuě, Shǎnxī、Gānsù、Shānxī、Héběi、Hénán、Nèiménggǔ júdì yǒu dà dào bàoxuě, Ānhuī、Jiāngsū、Jiāngxī、Zhèjiāng、Fújiàn júdì dà dào bàoyǔ, Zhōngguó Qìxiàngjú qǐdòng sì jí yìngjí xiǎngyìng.",
+      "ko": "12월 5~8일 중동부에 큰 눈비가 옵니다. 산시·간쑤·산시(山西)·허베이·허난·내몽골 일부는 폭설, 안후이·장쑤·장시·저장·푸젠 일부는 폭우이고 기상청이 4급 비상 대응을 시작했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-05/10743307.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 教育",
-      "date": "12-04 07:17",
-      "title": "高校给师生发“Token”，会改变什么",
-      "hz": "上海财经大学每人每周最高1亿Token，武汉大学每月3000万免费领，清华大学算力券每年释放1000万元额度；北邮“人人有算力”已开通约1.2万个账户，消耗超700亿Token。",
-      "py": "Shànghǎi cáijīng dàxué měi rén měi zhōu zuìgāo yí yì Token, Wǔhàn dàxué měi yuè sānqiān wàn miǎnfèi lǐng, Qīnghuá dàxué suànlì quàn měinián shìfàng yìqiān wàn yuán édù; Běiyóu “rén rén yǒu suànlì” yǐ kāitōng yuē yíwàn èrqiān gè zhànghù, xiāohào chāo qībǎi yì Token.",
-      "ko": "상하이재경대는 1인당 주 최대 1억 Token, 우한대는 월 3,000만 Token 무료, 칭화대는 연 1,000만 위안 규모 컴퓨팅 쿠폰을 풉니다. 베이징우전대 ‘모두에게 컴퓨팅을’은 계정 1만 2천 개를 열고 700억 Token 넘게 썼습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742422.shtml"
+      "tag": "中新网 财经",
+      "date": "12-05 13:39",
+      "title": "月底前记得确认信息！这些证书能抵个税",
+      "hz": "2027年度个税专项附加扣除信息确认12月31日截止，取得《国家职业资格目录》内证书的当年，可按3600元标准定额扣除继续教育专项附加。",
+      "py": "èr líng èr qī niándù gèshuì zhuānxiàng fùjiā kòuchú xìnxī quèrèn shí’èr yuè sānshíyī rì jiézhǐ, qǔdé 《Guójiā zhíyè zīgé mùlù》 nèi zhèngshū de dāngnián, kě àn sānqiān liùbǎi yuán biāozhǔn dìng’é kòuchú jìxù jiàoyù zhuānxiàng fùjiā.",
+      "ko": "2027년도 개인소득세 특별공제 정보 확인이 12월 31일까지입니다. 국가직업자격 목록 안의 자격증을 취득한 해에 3,600위안 정액으로 계속교육 특별공제를 받을 수 있습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-05/10743275.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 消费",
-      "date": "12-04 06:37",
-      "title": "多款三四百元的羽绒服卖断货 平价羽绒服热销，质价比靠啥托底？",
-      "hz": "北大399元文创羽绒服、山姆399.9元长款白鸭绒、胖东来200多元基础款接连卖断货，二手平台出现加价代购。专家称平价不等于劣质，关键看绒子含量是否如实标注（国标不低于50%）。",
-      "py": "Běidà sānbǎi jiǔshíjiǔ yuán wénchuàng yǔróngfú、Shānmǔ sānbǎi jiǔshíjiǔ diǎn jiǔ yuán chángkuǎn báiyāróng、Pàngdōnglái èrbǎi duō yuán jīchǔkuǎn jiēlián mài duànhuò, èrshǒu píngtái chūxiàn jiājià dàigòu. Zhuānjiā chēng píngjià bù děngyú lièzhì, guānjiàn kàn róngzi hánliàng shìfǒu rúshí biāozhù (guóbiāo bù dīyú bǎifēnzhī wǔshí).",
-      "ko": "베이징대 399위안 문창 패딩, 샘스클럽 399.9위안 롱 화이트덕다운, 팡둥라이 200위안대 기본형이 잇달아 완판되고 중고 플랫폼엔 웃돈 대행까지 등장했습니다. 전문가는 가성비가 곧 저질은 아니며 솜털 함량을 제대로 표시했는지가 핵심이라고 말합니다(국표 50% 이상).",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-04/10742406.shtml"
+      "tag": "中新网 文娱",
+      "date": "12-05 13:27",
+      "title": "近70部影片定档 2026年电影贺岁档票房已超3亿元",
+      "hz": "近70部影片定档2026年贺岁档，票房已超3亿元。《复仇者联盟5：毁灭之日》12月16日、《沙丘3》12月31日上映；中影“预约放映”上半年成团1.78万场。",
+      "py": "jìn qīshí bù yǐngpiàn dìngdàng èr líng èr liù nián hèsuìdàng, piàofáng yǐ chāo sān yì yuán. 《Fùchóuzhě Liánméng wǔ: Huǐmiè zhī Rì》 shí’èr yuè shíliù rì、《Shāqiū sān》 shí’èr yuè sānshíyī rì shàngyìng; Zhōngyǐng “yùyuē fàngyìng” shàngbànnián chéngtuán yī diǎn qībā wàn chǎng.",
+      "ko": "2026년 연말 영화 시즌에 70편 가까운 작품이 걸렸고 박스오피스가 3억 위안을 넘었습니다. '어벤져스5: 파멸의 날'은 12월 16일, '듄3'은 12월 31일 개봉합니다. 중잉의 '예약 상영'은 상반기에 1만 7,800회 성사됐습니다.",
+      "link": "https://www.chinanews.com.cn/cul/2026/12-05/10743272.shtml"
     }
   ]
 }
