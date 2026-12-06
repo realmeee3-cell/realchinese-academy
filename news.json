@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-06T04:20:00+09:00",
-  "updatedLabel": "2026-12-06 04:20",
-  "source": "中新网 (2026-12-05 확인 기사 8건)",
+  "updated": "2026-12-07T04:30:00+09:00",
+  "updatedLabel": "2026-12-07 04:30",
+  "source": "中新网 (2026-12-06 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 体育",
-      "date": "12-05 21:10",
-      "title": "短道速滑世巡赛北京站：中国小将决赛再现“兔子战术”",
-      "hz": "2026—2027赛季短道速滑世界巡回赛北京站，王天佑在男子1500米A组决赛起跑后突然加速采用“兔子战术”，倒数第二圈被大部队追上，获第七名；张柏浩第六名。",
-      "py": "èr líng èr liù — èr líng èr qī sàijì duǎndào sùhuá shìjiè xúnhuí sài Běijīng zhàn, Wáng Tiānyòu zài nánzǐ yìqiān wǔbǎi mǐ A zǔ juésài qǐpǎo hòu tūrán jiāsù cǎiyòng “tùzi zhànshù”, dàoshǔ dì èr quān bèi dà bùduì zhuī shàng, huò dì qī míng; Zhāng Bǎihào dì liù míng.",
-      "ko": "2026-2027 시즌 쇼트트랙 월드투어 베이징 대회 남자 1500m A조 결승에서 왕톈유가 출발 직후 치고 나가는 '토끼 전술'을 썼지만 마지막 두 바퀴를 남기고 대열에 잡혀 7위, 장바이하오는 6위에 올랐습니다.",
-      "link": "https://www.chinanews.com.cn/ty/2026/12-05/10743513.shtml"
+      "tag": "中新网 财经",
+      "date": "12-06 19:17",
+      "title": "短保现制零食走俏 中国“新鲜经济”升温",
+      "hz": "天津一家商场里，柜台里的烘焙产品标注“当日现制”。主打“短保、现制、少添加”的零食门店在北京、上海、南京、长沙等城市核心商圈成为客流新入口，品类从坚果炒货向卤味、烘焙点心、果切和现制饮品延伸。艾媒咨询报告显示，选择新鲜零食专门店的首要原因中“日清模式”占50.2%、“新鲜度高”占48.1%；市场规模从2020年不足50亿元增至2025年180亿元，预计2026年仍将大幅增长。",
+      "py": "Tiānjīn yì jiā shāngchǎng lǐ, guìtái lǐ de hōngbèi chǎnpǐn biāozhù “dāngrì xiànzhì”. Zhǔdǎ “duǎnbǎo、xiànzhì、shǎo tiānjiā” de língshí méndiàn zài Běijīng、Shànghǎi、Nánjīng、Chángshā děng chéngshì héxīn shāngquān chéngwéi kèliú xīn rùkǒu, pǐnlèi cóng jiānguǒ chǎohuò xiàng lǔwèi、hōngbèi diǎnxin、guǒqiē hé xiànzhì yǐnpǐn yánshēn. Àiméi zīxún bàogào xiǎnshì, xuǎnzé xīnxiān língshí zhuānméndiàn de shǒuyào yuányīn zhōng “rìqīng móshì” zhàn bǎifēnzhī wǔshí diǎn èr、“xīnxiān dù gāo” zhàn bǎifēnzhī sìshíbā diǎn yī; shìchǎng guīmó cóng èr líng èr líng nián bùzú wǔshí yì yuán zēng zhì èr líng èr wǔ nián yìbǎi bāshí yì yuán, yùjì èr líng èr liù nián réng jiāng dàfú zēngzhǎng.",
+      "ko": "톈진의 한 쇼핑몰에서 매장 직원이 즉석 과자와 군밤을 진열하고 있습니다. 유통기한이 짧고 매장에서 직접 만든 간식 매장이 베이징·상하이·난징·창사 등 핵심 상권의 새 유입 통로가 됐고, 품목도 견과류에서 루웨이(조림)·베이커리·과일컵·즉석 음료로 넓어졌습니다. 아이메이 조사에서 선택 이유 1위는 '당일 생산·당일 판매' 50.2%, '신선도' 48.1%였고, 시장 규모는 2020년 50억 위안 미만에서 2025년 180억 위안으로 커졌습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-06/10743820.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 财经",
-      "date": "12-05 20:58",
-      "title": "11月中国仓储指数重回扩张区间 行业运行企稳向好",
-      "hz": "中国物流与采购联合会：11月中国仓储指数为51.4%，较上月回升1.6个百分点，时隔三个月重回扩张区间，业务量、设施利用率等分项指数同步回升。",
-      "py": "Zhōngguó wùliú yǔ cǎigòu liánhéhuì: shíyī yuè Zhōngguó cāngchǔ zhǐshù wèi wǔshíyī diǎn sì, jiào shàng yuè huíshēng yī diǎn liù gè bǎifēndiǎn, shí gé sān gè yuè chóng huí kuòzhāng qūjiān, yèwù liàng、shèshī lìyòng lǜ děng fēnxiàng zhǐshù tóngbù huíshēng.",
-      "ko": "중국물류구매연합회에 따르면 11월 중국 창고 지수는 51.4%로 전월보다 1.6%포인트 올라 석 달 만에 확장 국면으로 돌아왔고, 물동량·시설 가동률 등 세부 지수도 함께 올랐습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-05/10743506.shtml"
+      "tag": "中新网 社会",
+      "date": "12-06 18:02",
+      "title": "长三角多城接连刷新12月最高气温纪录",
+      "hz": "长三角部分地区6日迎来本轮升温的“顶峰”。5日浙江有40个县(市、区)创下当地12月最高气温纪录，安吉30.0℃；6日松阳31.7℃再破全省纪录，杭州主城区达到30.7℃。上海徐家汇10时许25.3℃、14时26.6℃，金山和松江突破30℃。中央气象台同日发布寒潮蓝色预警，6日14时至9日8时中东部大部将降温6℃—10℃，杭州9日至10日最高气温将跌至7℃左右。",
+      "py": "Chángsānjiǎo bùfèn dìqū liù rì yínglái běnlún shēngwēn de “dǐngfēng”. Wǔ rì Zhèjiāng yǒu sìshí gè xiàn (shì、qū) chuàngxià dāngdì shí'èr yuè zuìgāo qìwēn jìlù, Ānjí sānshí dù; liù rì Sōngyáng sānshíyī diǎn qī dù zài pò quánshěng jìlù, Hángzhōu zhǔchéngqū dádào sānshí diǎn qī dù. Shànghǎi Xújiāhuì shí shí xǔ èrshíwǔ diǎn sān dù、shísì shí èrshíliù diǎn liù dù, Jīnshān hé Sōngjiāng tūpò sānshí dù. Zhōngyāng qìxiàngtái tóngrì fābù háncháo lánsè yùjǐng, liù rì shísì shí zhì jiǔ rì bā shí zhōngdōngbù dàbù jiāng jiàngwēn liù zhì shí dù, Hángzhōu jiǔ rì zhì shí rì zuìgāo qìwēn jiāng diē zhì qī dù zuǒyòu.",
+      "ko": "장삼각 일부 지역이 6일 이번 상승세의 정점을 맞았습니다. 5일 저장성 40개 현이 12월 최고기온 기록을 새로 썼고 안지가 30.0도, 6일에는 쑹양이 31.7도로 성 기록을 다시 깼습니다. 항저우 도심도 30.7도까지 올랐습니다. 같은 날 중앙기상대는 한파 청색 경보를 내리고 6일 오후부터 9일 오전까지 중동부 대부분 지역이 6~10도 떨어지며, 항저우는 9~10일 최고 7도 안팎까지 내려간다고 예보했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-06/10743780.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 科技",
-      "date": "12-05 20:10",
-      "title": "从舞台迈向工位 中国机器人开启“作业模式”",
-      "hz": "2026人形机器人与具身智能实景实训挑战赛在安徽马鞍山举行，百余支队伍围绕物流分拣、精密装配、酒店清洁等13个真实场景比拼，机器人从“舞台上跳”转向“工厂里干”。",
-      "py": "èr líng èr liù rénxíng jīqìrén yǔ jùshēn zhìnéng shíjǐng shíxùn tiǎozhàn sài zài Ānhuī Mǎ’ānshān jǔxíng, bǎi yú zhī duìwǔ wéirào wùliú fēnjiǎn、jīngmì zhuāngpèi、jiǔdiàn qīngjié děng shísān gè zhēnshí chǎngjǐng bǐpīn, jīqìrén cóng “wǔtái shàng tiào” zhuǎnxiàng “gōngchǎng lǐ gàn”.",
-      "ko": "2026 휴먼로봇·구현지능 실경 훈련 챌린지가 안후이 마안산에서 열려 100여 팀이 물류 분류·정밀 조립·호텔 청소 등 13개 실제 장면에서 겨뤘습니다. 로봇이 무대에서 춤추는 데서 공장에서 일하는 쪽으로 옮겨 갑니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-05/10743433.shtml"
+      "tag": "中新网 法治",
+      "date": "12-06 17:50",
+      "title": "最高法：物业不作为不敢为将承担法律责任",
+      "hz": "最高人民法院日前发布的典型案例明确，物业服务人未履行法定义务的，要对不利后果承担责任。某小区业主私搭凉亭，物业书面通知停建并报告主管部门、协助制止，业主起诉索赔被驳回；另一起火灾案中，消防栓无水、灭火器无干粉且消防车通道被占，法院判物业承担30%赔偿责任、占道业主承担5%。",
+      "py": "Zuìgāo Rénmín Fǎyuàn rìqián fābù de diǎnxíng ànlì míngquè, wùyè fúwùrén wèi lǚxíng fǎdìng yìwù de, yào duì bùlì hòuguǒ chéngdān zérèn. Mǒu xiǎoqū yèzhǔ sī dā liángtíng, wùyè shūmiàn tōngzhī tíngjiàn bìng bàogào zhǔguǎn bùmén、xiézhù zhìzhǐ, yèzhǔ qǐsù suǒpéi bèi bóhuí; lìng yì qǐ huǒzāi àn zhōng, xiāofángshuān wú shuǐ、mièhuǒqì wú gānfěn qiě xiāofángchē tōngdào bèi zhàn, fǎyuàn pàn wùyè chéngdān bǎifēnzhī sānshí péicháng zérèn、zhàndào yèzhǔ chéngdān bǎifēnzhī wǔ.",
+      "ko": "최고인민법원이 최근 전형 사례를 내놓으며, 관리사무소가 법적 의무를 다하지 않으면 그 불리한 결과에 책임을 진다고 밝혔습니다. 한 단지에서 입주민이 정자를 불법으로 지었을 때 관리사무소가 서면 중단 통지와 당국 보고·저지 조치를 했고, 입주민의 손해배상 청구는 기각됐습니다. 또 다른 화재 사건에서는 소화전에 물이 없고 소화기 분말이 없었으며 소방차 통로가 막혀 관리사무소가 30%, 통로를 점유한 입주민이 5%를 배상하라고 판결했습니다.",
+      "link": "https://www.chinanews.com.cn/fz/2026/12-06/10743778.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 法治",
-      "date": "12-05 16:27",
-      "title": "物业费涨价 业主该不该交？最高人民法院给出指引",
-      "hz": "最高人民法院发布涉物业纠纷典型案例：物业费调整须经业主共同决定，未经表决擅自提价的仍按原合同标准收取，业主可要求退还多收部分。",
-      "py": "Zuìgāo Rénmín Fǎyuàn fābù shè wùyè jiūfēn diǎnxíng ànlì: wùyèfèi tiáozhěng xū jīng yèzhǔ gòngtóng juédìng, wèijīng biǎojué shànzì tíjià de réng àn yuán hétong biāozhǔn shōuqǔ, yèzhǔ kě yāoqiú tuìhuán duō shōu bùfen.",
-      "ko": "최고인민법원이 관리비 분쟁 전형 사례를 내놨습니다. 관리비 조정은 입주민 공동 결정을 거쳐야 하고, 표결 없이 임의로 올린 경우 원래 계약 기준으로 받아야 하며 초과분은 돌려줘야 합니다.",
-      "link": "https://www.chinanews.com.cn/fz/2026/12-05/10743342.shtml"
+      "tag": "中新网 社会",
+      "date": "12-06 14:59",
+      "title": "12月全国自然灾害风险形势发布 部分地区雪灾风险高",
+      "hz": "国家防灾减灾救灾委员会办公室、应急管理部等部门会商研判2026年12月全国自然灾害风险形势：东北、华北、西北、西藏部分地区雪灾风险高，华中、西南部分地区低温雨雪冰冻风险高；黄河上游宁蒙河段12月中旬出现首封，较常年明显偏晚；西南部分地区可能出现阶段性干旱。",
+      "py": "Guójiā fángzāi jiǎnzāi jiùzāi wěiyuánhuì bàngōngshì、yìngjí guǎnlǐbù děng bùmén huìshāng yánpàn èr líng èr liù nián shí'èr yuè quánguó zìrán zāihài fēngxiǎn xíngshì: Dōngběi、Huáběi、Xīběi、Xīzàng bùfèn dìqū xuězāi fēngxiǎn gāo, Huázhōng、Xīnán bùfèn dìqū dīwēn yǔxuě bīngdòng fēngxiǎn gāo; Huánghé shàngyóu Níngméng héduàn shí'èr yuè zhōngxún chūxiàn shǒufēng, jiào chángnián míngxiǎn piān wǎn; Xīnán bùfèn dìqū kěnéng chūxiàn jiēduànxìng gānhàn.",
+      "ko": "국가방재감재구재위원회 사무국과 응급관리부 등이 2026년 12월 전국 자연재해 위험 상황을 회의·판단해 발표했습니다. 동북·화북·서북·티베트 일부는 설해 위험이 높고 화중·서남 일부는 저온 우설·결빙 위험이 높습니다. 황허 상류 닝멍 구간은 12월 중순 처음 얼어붙어 평년보다 뚜렷이 늦고, 서남 일부는 단계적 가뭄이 올 수 있습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-06/10743691.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 文化",
-      "date": "12-05 16:02",
-      "title": "“中餐”等60项非遗列入联合国教科文组织非遗名录",
-      "hz": "联合国教科文组织第21届常会在福建厦门闭幕，60项非遗列入名录，来自48个国家，其中18项为多国联合申报；“中餐”等56项进入人类非遗代表作名录。",
-      "py": "Liánhéguó Jiàokēwén Zǔzhī dì èrshíyī jiè chánghuì zài Fújiàn Xiàmén bìmù, liùshí xiàng fēiyí lièrù mínglù, láizì sìshíbā gè guójiā, qízhōng shíbā xiàng wèi duōguó liánhé shēnbào; “zhōngcān” děng wǔshíliù xiàng jìnrù rénlèi fēiyí dàibiǎo zuò mínglù.",
-      "ko": "유네스코 제21차 상임위가 푸젠 샤먼에서 폐막했습니다. 48개국 60건이 목록에 올랐고 18건은 다국 공동 신청입니다. '중식' 등 56건은 인류무형문화유산 대표목록에 들어갔습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-05/10743301.shtml"
+      "tag": "中新网 财经",
+      "date": "12-06 14:34",
+      "title": "我国专精特新“小巨人”企业超1.9万家",
+      "hz": "工业和信息化部：截至目前我国累计培育专精特新“小巨人”企业超1.9万家、专精特新中小企业超15万家、科技和创新型中小企业超60万家。前三季度规模以上工业“小巨人”企业增加值同比增长11.2%，比全部规上工业高5.9个百分点；2025年平均研发强度6.9%，拥有发明专利55万项，占全国企业发明专利总数的14%。",
+      "py": "Gōngyè hé xìnxīhuà bù: jiézhi mùqián wǒguó lěijì péiyù zhuānjīngtèxīn “xiǎojùrén” qǐyè chāo yí wàn jiǔqiān jiā、zhuānjīngtèxīn zhōngxiǎo qǐyè chāo shíwǔ wàn jiā、kējì hé chuàngxīnxíng zhōngxiǎo qǐyè chāo liùshí wàn jiā. Qián sān jìdù guīmó yǐshàng gōngyè “xiǎojùrén” qǐyè zēngjiāzhí tóngbǐ zēngzhǎng bǎifēnzhī shíyī diǎn èr, bǐ quánbù guīshàng gōngyè gāo wǔ diǎn jiǔ gè bǎifēndiǎn; èr líng èr wǔ nián píngjūn yánfā qiángdù liù diǎn jiǔ, yōngyǒu fāmíng zhuānlì wǔshíwǔ wàn xiàng, zhàn quánguó qǐyè fāmíng zhuānlì zǒngshù de bǎifēnzhī shísì.",
+      "ko": "공업정보화부에 따르면 우리나라는 지금까지 전정특신(專精特新) '작은 거인' 기업 1만9천 곳 이상, 전문특신 중소기업 15만 곳 이상, 과학기술·혁신형 중소기업 60만 곳 이상을 육성했습니다. 3분기까지 규모 이상 공업 '작은 거인' 기업의 부가가치는 전년 대비 11.2% 늘어 전체 규모 이상 공업보다 5.9%포인트 높았습니다. 2025년 평균 연구개발 집약도는 6.9%, 발명특허 55만 건으로 전국 기업 발명특허의 14%를 차지합니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-06/10743679.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 社会",
-      "date": "12-05 15:23",
-      "title": "中东部大范围雨雪来袭 收好这份暴雨暴雪强对流防御指南",
-      "hz": "12月5日至8日中东部大范围雨雪，陕西、甘肃、山西、河北、河南、内蒙古局地有大到暴雪，安徽、江苏、江西、浙江、福建局地大到暴雨，中国气象局启动四级应急响应。",
-      "py": "shí’èr yuè wǔ rì zhì bā rì zhōngdōngbù dà fànwéi yǔxuě, Shǎnxī、Gānsù、Shānxī、Héběi、Hénán、Nèiménggǔ júdì yǒu dà dào bàoxuě, Ānhuī、Jiāngsū、Jiāngxī、Zhèjiāng、Fújiàn júdì dà dào bàoyǔ, Zhōngguó Qìxiàngjú qǐdòng sì jí yìngjí xiǎngyìng.",
-      "ko": "12월 5~8일 중동부에 큰 눈비가 옵니다. 산시·간쑤·산시(山西)·허베이·허난·내몽골 일부는 폭설, 안후이·장쑤·장시·저장·푸젠 일부는 폭우이고 기상청이 4급 비상 대응을 시작했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-05/10743307.shtml"
+      "tag": "中新网 科技",
+      "date": "12-06 10:35",
+      "title": "从“算力网”到“裁判舞” 年度学科热词里的时代镜像",
+      "hz": "2026年度学科研究前沿热点词涵盖18个学科领域共112个。“算力网”“量超融合”“存算一体”“超节点”指向系统集成；人工智能领域从“大语言模型”“具身智能”走到今年的“智能体”“具身导航”“智能体编程”；文化方面“裁判舞”“闪身步”“新大众文艺”“文化出海新三样”“音乐流域”同时入选。",
+      "py": "Èr líng èr liù niándù xuékē yánjiū qiányán rèdiǎncí hángài shíbā gè xuékē lǐngyù gòng yìbǎi yīshí'èr gè. “suànlì wǎng”“liàng chāo rónghé”“cún suàn yì tǐ”“chāo jiédiǎn” zhǐxiàng xìtǒng jíchéng; réngōng zhìnéng lǐngyù cóng “dà yǔyán móxíng”“jùshēn zhìnéng” zǒu dào jīnnián de “zhìnéngtǐ”“jùshēn dǎoháng”“zhìnéngtǐ biānchéng”; wénhuà fāngmiàn “cáipàn wǔ”“shǎnshēn bù”“xīn dàzhòng wényì”“wénhuà chūhǎi xīn sān yàng”“yīnyuè liúyù” tóngshí rùxuǎn.",
+      "ko": "2026년도 학과 연구 프런티어 핫워드는 18개 학과 분야 112개입니다. '컴퓨팅 파워 네트워크(算力网)', '양자·슈퍼컴퓨팅 융합', '저장·연산 일체', '초노드'는 시스템 통합을 가리키고, AI 분야는 대규모 언어모델·구현지능에서 올해 '에이전트(智能体)'·'구현 내비게이션'·'에이전트 프로그래밍'으로 넘어갔습니다. 문화 쪽에서는 '심판 댄스', '산선부(闪身步)', '신대중문예', '문화 해외진출 신삼양(웹소설·게임·드라마)', '음악 유역'이 함께 뽑혔습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-06/10743614.shtml"
     },
     {
       "id": 7,
       "tag": "中新网 财经",
-      "date": "12-05 13:39",
-      "title": "月底前记得确认信息！这些证书能抵个税",
-      "hz": "2027年度个税专项附加扣除信息确认12月31日截止，取得《国家职业资格目录》内证书的当年，可按3600元标准定额扣除继续教育专项附加。",
-      "py": "èr líng èr qī niándù gèshuì zhuānxiàng fùjiā kòuchú xìnxī quèrèn shí’èr yuè sānshíyī rì jiézhǐ, qǔdé 《Guójiā zhíyè zīgé mùlù》 nèi zhèngshū de dāngnián, kě àn sānqiān liùbǎi yuán biāozhǔn dìng’é kòuchú jìxù jiàoyù zhuānxiàng fùjiā.",
-      "ko": "2027년도 개인소득세 특별공제 정보 확인이 12월 31일까지입니다. 국가직업자격 목록 안의 자격증을 취득한 해에 3,600위안 정액으로 계속교육 특별공제를 받을 수 있습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-05/10743275.shtml"
+      "date": "12-06 08:49",
+      "title": "“算力金属”爆发，价格大涨350%！",
+      "hz": "AI算力产业链带动“算力金属”需求。金属铟价格从2020年不到每吨100万元涨到目前450万元左右，6年涨3.5倍；头部公司拿下预计不低于6.01亿美元的磷化铟衬底海外订单，部分产品排产已到未来数年。PCB微型钻针企业月产能从7000万支升至接近1.1亿支。钽比2025年初涨幅近两倍。",
+      "py": "AI suànlì chǎnyèliàn dàidòng “suànlì jīnshǔ” xūqiú. Jīnshǔ yīn jiàgé cóng èr líng èr líng nián bùdào měi dūn yìbǎi wàn yuán zhǎng dào mùqián sìbǎi wǔshí wàn yuán zuǒyòu, liù nián zhǎng sān diǎn wǔ bèi; tóubù gōngsī ná xià yùjì bù dīyú liù diǎn líng yī yì měiyuán de línhuàyīn chèndǐ hǎiwài dìngdān, bùfèn chǎnpǐn páichǎn yǐ dào wèilái shù nián. PCB wēixíng zuànzhēn qǐyè yuè chǎnnéng cóng qīqiān wàn zhī shēng zhì jiējìn yí yì yīqiān wàn zhī. Tǎn bǐ èr líng èr wǔ nián chū zhǎngfú jìn liǎng bèi.",
+      "ko": "AI 컴퓨팅 파워 산업망이 '계산력 금속' 수요를 끌어올렸습니다. 인듐 가격은 2020년 톤당 100만 위안 미만에서 현재 450만 위안 안팎으로 6년 만에 3.5배가 됐습니다. 한 선두 기업은 6억100만 달러 이상으로 추정되는 인화인듐 기판 해외 주문을 따냈고 일부 제품 납기는 수년 뒤까지 차 있습니다. PCB 미세 드릴 업체의 월 생산능력은 7천만 개에서 1억1천만 개로 늘었고, 탄탈럼은 2025년 초보다 두 배 가까이 올랐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-06/10743578.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 文娱",
-      "date": "12-05 13:27",
-      "title": "近70部影片定档 2026年电影贺岁档票房已超3亿元",
-      "hz": "近70部影片定档2026年贺岁档，票房已超3亿元。《复仇者联盟5：毁灭之日》12月16日、《沙丘3》12月31日上映；中影“预约放映”上半年成团1.78万场。",
-      "py": "jìn qīshí bù yǐngpiàn dìngdàng èr líng èr liù nián hèsuìdàng, piàofáng yǐ chāo sān yì yuán. 《Fùchóuzhě Liánméng wǔ: Huǐmiè zhī Rì》 shí’èr yuè shíliù rì、《Shāqiū sān》 shí’èr yuè sānshíyī rì shàngyìng; Zhōngyǐng “yùyuē fàngyìng” shàngbànnián chéngtuán yī diǎn qībā wàn chǎng.",
-      "ko": "2026년 연말 영화 시즌에 70편 가까운 작품이 걸렸고 박스오피스가 3억 위안을 넘었습니다. '어벤져스5: 파멸의 날'은 12월 16일, '듄3'은 12월 31일 개봉합니다. 중잉의 '예약 상영'은 상반기에 1만 7,800회 성사됐습니다.",
-      "link": "https://www.chinanews.com.cn/cul/2026/12-05/10743272.shtml"
+      "tag": "中新网 社会",
+      "date": "12-06 08:32",
+      "title": "中东部将有大范围雨雪和强降温天气 四川盆地等地有大雾天气",
+      "hz": "中央气象台：12月6日至8日中东部将出现大范围雨雪天气，内蒙古中部、陕西北部、山西北部等地局地有大暴雪(20～21毫米)，新增积雪5～8厘米、局地13厘米以上；6日8时至9日8时中东部大部降温6～10℃，吉林东部、江淮西部、江南中西部等地部分地区降温14～18℃。安徽中南部、江苏中南部有8～10级雷暴大风或冰雹，四川盆地、陕西关中等地有大雾。",
+      "py": "Zhōngyāng qìxiàngtái: shí'èr yuè liù rì zhì bā rì zhōngdōngbù jiāng chūxiàn dà fànwéi yǔxuě tiānqì, Nèiménggǔ zhōngbù、Shǎnxī běibù、Shānxī běibù děng dì júbù yǒu dà bàoxuě (èrshí zhì èrshíyī háomǐ), xīnzēng jīxuě wǔ zhì bā límǐ、júbù shíyī límǐ yǐshàng; liù rì bā shí zhì jiǔ rì bā shí zhōngdōngbù dàbù jiàngwēn liù zhì shí dù, Jílín dōngbù、Jiānghuái xībù、Jiāngnán zhōngxībù děng dì bùfèn dìqū jiàngwēn shísì zhì shíbā dù. Ānhuī zhōngnánbù、Jiāngsū zhōngnánbù yǒu bā zhì shí jí léibào dàfēng huò bīngbáo, Sìchuān péndì、Shǎnxī Guānzhōng děng dì yǒu dàwù.",
+      "ko": "중앙기상대에 따르면 12월 6~8일 중동부에 광범위한 비·눈이 내립니다. 내몽골 중부·산시 북부·산시(山西) 북부 등 일부는 폭설(20~21mm)로 새로 쌓이는 눈이 5~8cm, 많게는 13cm를 넘습니다. 6일 8시부터 9일 8시까지 중동부 대부분이 6~10도 떨어지고 지린 동부·장화이 서부·강남 중서부 일부는 14~18도 내려갑니다. 안후이 중남부·장쑤 중남부에는 8~10급 뇌우·돌풍이나 우박이, 쓰촨 분지·산시 관중에는 짙은 안개가 예보됐습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-06/10743572.shtml"
     }
   ]
 }
