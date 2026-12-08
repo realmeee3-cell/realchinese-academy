@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-08T04:30:00+09:00",
-  "updatedLabel": "2026-12-08 04:30",
-  "source": "中新网 (2026-12-07 확인 기사 8건)",
+  "updated": "2026-12-09T04:30:00+09:00",
+  "updatedLabel": "2026-12-09 04:30",
+  "source": "中新网 (2026-12-08 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 社会",
-      "date": "12-07 17:17",
-      "title": "双休从软性期望变为求职刚需 倒逼企业调整用工规则",
-      "hz": "越来越多求职者正在对单休岗位说“不”。记者采访发现，双休正从软性期望变为求职刚需，不少单休岗位不好招到人。随着违规用工的隐性成本上升，企业不得不调整用工规则。",
-      "py": "yuè lái yuè duō qiúzhízhě zhèngzài duì dānxiū gǎngwèi shuō “bù”. Jìzhě cǎifǎng fāxiàn, shuāngxiū zhèng cóng ruǎnxìng qīwàng biàn wéi qiúzhí gāngxū, bùshǎo dānxiū gǎngwèi bù hǎo zhāo dào rén. Suízhe wéiguī yònggōng de yǐnxìng chéngběn shàngshēng, qǐyè bùdébù tiáozhěng yònggōng guīzé.",
-      "ko": "단휴(주 1회 휴무) 일자리에 “싫다”고 말하는 구직자가 늘고 있습니다. 주 2일 휴무가 ‘바람’에서 ‘필수 조건’으로 바뀌면서 단휴 일자리는 사람 구하기가 어려워졌고, 위법 채용의 숨은 비용이 커지자 기업이 근무 규칙을 바꾸고 있다는 취재입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-07/10744337.shtml"
+      "tag": "中新网 要闻",
+      "date": "12-08 18:34",
+      "title": "2026年度全国基本医保参保人数13.31亿 连续两年增长",
+      "hz": "截至2026年11月底，2026年度全国基本医保参保人数13.31亿，已超过2025年基本医保参保总人数，连续两年实现增长，参保率稳定在95%。职工医保参保人数占比提高到29.56%，参保结构持续优化。",
+      "py": "jiézhì èr líng èr liù nián shíyī yuè dǐ, èr líng èr liù niándù quánguó jīběn yībǎo cānbǎo rénshù shísān diǎn sān yī yì, yǐ chāoguò èr líng èr wǔ nián jīběn yībǎo cānbǎo zǒng rénshù, liánxù liǎng nián shíxiàn zēngzhǎng, cānbǎolǜ wěndìng zài bǎifēnzhī jiǔshíwǔ. Zhígōng yībǎo cānbǎo rénshù zhànbǐ tígāo dào bǎifēnzhī èrshíjiǔ diǎn wǔ liù, cānbǎo jiégòu chíxù yōuhuà.",
+      "ko": "11월 말 기준 2026년도 전국 기본의료보험 가입자가 13.31억 명으로 지난해 총 가입자를 넘어 2년 연속 늘었고 가입률은 95%로 안정적입니다. 직장의료보험 가입자 비중은 29.56%로 올라 가입 구조가 개선됐습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-08/10745030.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 财经",
-      "date": "12-07 14:37",
-      "title": "中国科技企业出海：从“卖硬件”到“输出生态”",
-      "hz": "中国科技企业出海的叙事正悄然生变——不再只是“卖硬件”的性价比比拼，而是把背后的生态协议、算法服务与数据规则一并输出。深圳龙华区2025年人工智能及机器人集群产出规模达135.33亿元，企业数量达607家。",
-      "py": "Zhōngguó kējì qǐyè chūhǎi de xùshì zhèng qiāorán shēngbiàn — bú zài zhǐshì “mài yìngjiàn” de xìngjiàbǐ bǐpīn, érshì bǎ bèihòu de shēngtài xiéyì、suànfǎ fúwù yǔ shùjù guīzé yībìng shūchū. Shēnzhèn Lónghuá qū èr líng èr wǔ nián réngōng zhìnéng jí jīqìrén jíqún chǎnchū guīmó dá yìbǎi sānshíwǔ diǎn sān sān yì yuán, qǐyè shùliàng dá liùbǎi líng qī jiā.",
-      "ko": "중국 기술기업의 해외 진출이 ‘하드웨어 판매’의 가성비 경쟁에서 ‘생태계 수출’로 옮겨가고 있습니다. 생태계 규약과 알고리즘 서비스, 데이터 규칙을 함께 내보낸다는 설명입니다. 선전 룽화구의 AI·로봇 클러스터는 2025년 산출 135.33억 위안, 기업 607곳입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744209.shtml"
+      "tag": "中新网 社会",
+      "date": "12-08 17:27",
+      "title": "婴幼儿服装国家标准升级 强化重金属等化学物质限量管控",
+      "hz": "市场监管总局批准发布《机织婴幼儿服装》国家标准，适用于36个月及以下婴幼儿。标准从绳带附件、化学物质、服用质量三个维度提出要求，强化重金属、邻苯二甲酸酯等化学物质限量管控。",
+      "py": "shìchǎng jiānguǎn zǒngjú pīzhǔn fābù 《jīzhì yīngyòu'ér fúzhuāng》 guójiā biāozhǔn, shìyòng yú sānshíliù ge yuè jí yǐxià yīngyòu'ér. Biāozhǔn cóng shéngdài fùjiàn、huàxué wùzhì、fúyòng zhìliàng sān ge wéidù tíchū yāoqiú, qiánghuà zhòngjīnshǔ、línběn èrjiǎsuānzhǐ děng huàxué wùzhì xiànliàng guǎnkòng.",
+      "ko": "시장감독관리총국이 36개월 이하 영유아용 직물 의류 국가표준을 새로 냈습니다. 끈·부자재, 화학물질, 착용 품질 세 가지 기준을 세우고 중금속과 프탈레이트류 사용 한도를 강화했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744986.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 国际",
-      "date": "12-07 12:38",
-      "title": "美股开启23小时交易制",
-      "hz": "美国股市6日正式开启23小时交易制，纳斯达克等主要交易所将交易时间延长至每天23小时、每周5个交易日。美东时间21时至次日凌晨4时为新增的隔夜交易时段，每天20时至21时暂停交易以便系统维护。",
-      "py": "Měiguó gǔshì liù rì zhèngshì kāiqǐ èrshísān xiǎoshí jiāoyì zhì, Nàsīdáqì děng zhǔyào jiāoyìsuǒ jiāng jiāoyì shíjiān yáncháng zhì měitiān èrshísān xiǎoshí、měizhōu wǔ ge jiāoyìrì. Měidōng shíjiān èrshíyī shí zhì cìrì língchén sì shí wéi xīnzēng de géyè jiāoyì shíduàn, měitiān èrshí shí zhì èrshíyī shí zàntíng jiāoyì yǐbiàn xìtǒng wéihù.",
-      "ko": "미국 증시가 6일부터 23시간 거래제를 시작했습니다. 나스닥 등 주요 거래소가 하루 23시간, 주 5일 거래하며, 미 동부시간 밤 9시부터 새벽 4시가 새로 생긴 야간 세션입니다. 매일 저녁 8~9시는 시스템 점검과 정산을 위해 거래가 멈춥니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-07/10744128.shtml"
+      "tag": "中新网 社会",
+      "date": "12-08 15:43",
+      "title": "人社部等16部门印发通知部署开展服务业发展促就业行动",
+      "hz": "人力资源社会保障部等16部门印发通知，部署开展服务业发展促就业行动，聚焦科技服务、现代流通、软件和信息服务、金融服务、绿色低碳服务、商务服务六大领域，培育更多生产性服务业高质量就业岗位。",
+      "py": "rénlì zīyuán shèhuì bǎozhàngbù děng shíliù bùmén yìnfā tōngzhī, bùshǔ kāizhǎn fúwùyè fāzhǎn cù jiùyè xíngdòng, jùjiāo kējì fúwù、xiàndài liútōng、ruǎnjiàn hé xìnxī fúwù、jīnróng fúwù、lǜsè dītàn fúwù、shāngwù fúwù liù dà lǐngyù, péiyù gèng duō shēngchǎnxìng fúwùyè gāo zhìliàng jiùyè gǎngwèi.",
+      "ko": "인력자원사회보장부 등 16개 부처가 서비스업 발전으로 일자리를 늘리는 행동 계획을 냈습니다. 기술·물류·소프트웨어·금융·저탄소·비즈니스 서비스 6대 분야에서 생산자 서비스 일자리를 늘리겠다는 내용입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-08/10744885.shtml"
     },
     {
       "id": 4,
       "tag": "中新网 财经",
-      "date": "12-07 11:29",
-      "title": "“南菜北运”启动，今冬买菜贵不贵？",
-      "hz": "农业农村部最新发布，11月份全国“菜篮子”指数为111.42，环比下降1.52个点，同比下降19.6个点。11月份28种蔬菜全国平均批发价为每公斤4.11元，环比下降3.3%，同比下降28.3%。进入12月，供应地南移、露地转大棚，部分品种价格稳中略涨。",
-      "py": "Nóngyè nóngcūnbù zuìxīn fābù, shíyī yuèfèn quánguó “càilánzi” zhǐshù wéi yìbǎi yīshíyī diǎn sì èr, huánbǐ xiàjiàng yī diǎn wǔ èr ge diǎn, tóngbǐ xiàjiàng shíjiǔ diǎn liù ge diǎn. Shíyī yuèfèn èrshíbā zhǒng shūcài quánguó píngjūn pīfājià wéi měi gōngjīn sì diǎn yī yī yuán, huánbǐ xiàjiàng bǎifēnzhī sān diǎn sān, tóngbǐ xiàjiàng bǎifēnzhī èrshíbā diǎn sān. Jìnrù shí'èr yuè, gōngyìngdì nányí、lùdì zhuǎn dàpéng, bùfèn pǐnzhǒng jiàgé wěn zhōng lüè zhǎng.",
-      "ko": "11월 전국 ‘채소바구니’ 지수가 111.42로 전월보다 1.52포인트, 지난해 같은 달보다 19.6포인트 내렸습니다. 28종 채소 평균 도매가는 ㎏당 4.11위안으로 전월 대비 3.3%, 전년 대비 28.3% 하락했습니다. 다만 12월부터 공급지가 남쪽으로 옮겨가고 노지 재배가 비닐하우스로 바뀌면서 일부 품목은 조금씩 오르고 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-07/10744098.shtml"
+      "date": "12-08 15:06",
+      "title": "A股收评：三大指数集体涨超1%，超5200只个股飘红",
+      "hz": "8日，A股三大指数低开高走集体大涨。截至收盘，沪指涨1.08%，深证成指涨1.59%，创业板指涨1.51%，全市成交额1.57万亿元，超5200只个股上涨。航天军工爆发，贵金属、半导体、通信设备上涨。",
+      "py": "bā rì, A gǔ sān dà zhǐshù dī kāi gāo zǒu jítǐ dà zhǎng. Jiézhì shōupán, hùzhǐ zhǎng bǎifēnzhī yī diǎn líng bā, shēnzhèng chéngzhǐ zhǎng bǎifēnzhī yī diǎn wǔ jiǔ, chuàngyèbǎn zhǐ zhǎng bǎifēnzhī yī diǎn wǔ yī, quánshì chéngjiāo'é yī diǎn wǔ qī wàn yì yuán, chāo wǔqiān èrbǎi zhī gègǔ shàngzhǎng. Hángtiān jūngōng bàofā, guìjīnshǔ、bàndǎotǐ、tōngxìn shèbèi shàngzhǎng.",
+      "ko": "8일 A주 3대 지수가 모두 1% 넘게 올랐습니다. 상하이 1.08%, 선전 1.59%, 창업판 1.51%이고 거래대금은 1조 5,700억 위안, 5,200종목 넘게 상승했습니다. 항공우주·방산이 급등했고 귀금속·반도체·통신장비도 올랐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744846.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 教育",
-      "date": "12-07 10:39",
-      "title": "教育部部署做好2027届全国普通高校毕业生就业工作",
-      "hz": "教育部日前印发通知，部署做好2027届全国普通高校毕业生就业工作，要求全力拓宽就业渠道、持续提升服务质效、做实做细指导帮扶、健全供需适配机制。通知提出，办好第四届全国大学生职业规划大赛，加大人工智能“微专业”布点。",
-      "py": "Jiàoyùbù rìqián yìnfā tōngzhī, bùshǔ zuòhǎo èr líng èr qī jiè quánguó pǔtōng gāoděng yuànxiào bìyèshēng jiùyè gōngzuò, yāoqiú quánlì tuòkuān jiùyè qúdào、chíxù tíshēng fúwù zhìxiào、zuòshí zuòxì zhǐdǎo bāngfú、jiànquán gōngxū shìpèi jīzhì. Tōngzhī tíchū, bànhǎo dì sì jiè quánguó dàxuéshēng zhíyè guīhuà dàsài, jiādà réngōng zhìnéng “wēi zhuānyè” bùdiǎn.",
-      "ko": "교육부가 2027년 졸업생 취업 대책을 내놨습니다. 취업 경로 확대, 서비스 질 향상, 맞춤 지도·지원, 수급 적합성 확보를 4대 축으로 ▲‘特岗计划·西部计划·三支一扶’ 등 기층 프로젝트 ▲‘작지만 전문화된’ 단과대별 채용설명회 ▲어려운 졸업생 ‘1225’ 지원(전담 1명, 개별지도 2회, 현장 추천 2회, 맞춤 일자리 5개) 등을 담았습니다.",
-      "link": "https://www.chinanews.com.cn/edu/2026/12-07/10744026.shtml"
+      "tag": "中新网 社会",
+      "date": "12-08 11:16",
+      "title": "有人动辄聊几小时 AI聊天搭子靠谱吗？",
+      "hz": "腾讯研究院对2903名18岁至40岁青年网民的调查显示，当产生“难以对人说出口”的想法时，选择向AI倾诉的比例达到56%。有人会给AI设定性格和身份，让它成为虚拟朋友，甚至虚拟恋人。",
+      "py": "Téngxùn yánjiūyuàn duì liǎngqiān jiǔbǎi líng sān míng shíbā suì zhì sìshí suì qīngnián wǎngmín de diàochá xiǎnshì, dāng chǎnshēng “nányǐ duì rén shuō chūkǒu” de xiǎngfǎ shí, xuǎnzé xiàng AI qīngsù de bǐlì dádào bǎifēnzhī wǔshíliù. Yǒu rén huì gěi AI shèdìng xìnggé hé shēnfèn, ràng tā chéngwéi xūnǐ péngyou, shènzhì xūnǐ liànrén.",
+      "ko": "텐센트연구원이 18~40세 청년 2,903명을 조사했더니, 남에게 말하기 어려운 생각이 들 때 AI에 털어놓는다는 응답이 56%였습니다. AI에 성격과 신분을 설정해 가상 친구, 심지어 가상 연인으로 쓰는 사람도 있습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744681.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 社会",
-      "date": "12-07 09:36",
-      "title": "错峰休假，公益托管……“雪假”这样放 家长更踏实",
-      "hz": "近日，北方多地公布今年“雪假”安排。孩子放假了，家长还要上班，谁来照看？内蒙古呼伦贝尔鼓励全市机关、企事业单位统筹安排职工带薪休假、错峰调休；新疆阿勒泰地区明确在“雪假”期间开展校内免费托管服务。",
-      "py": "Jìnrì, běifāng duōdì gōngbù jīnnián “xuějià” ānpái. Háizi fàngjià le, jiāzhǎng hái yào shàngbān, shéi lái zhàokàn? Nèiménggǔ Hūlúnbèi'ěr gǔlì quánshì jīguān、qǐshìyè dānwèi tǒngchóu ānpái zhígōng dàixīn xiūjià、cuòfēng tiáoxiū; Xīnjiāng Ālètài dìqū míngquè zài “xuějià” qījiān kāizhǎn xiàonèi miǎnfèi tuōguǎn fúwù.",
-      "ko": "북방 여러 지역이 ‘눈 방학(雪假)’ 일정을 발표했습니다. 아이는 쉬는데 부모는 출근해야 하는 문제를 두고, 내몽골 후룬베이얼은 직장인 유급휴가·분산휴무를 권고하고, 신장 아러타이는 방학 중 무료 학교 돌봄을, 쓰촨 청두는 ‘교내+교외’ 공익 돌봄을 내놨습니다. 지린성은 의무교육 학생의 스키·스케이트 무료 체험을 지난해 1회에서 3회로 늘렸습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-07/10744000.shtml"
+      "tag": "中新网 财经",
+      "date": "12-08 11:14",
+      "title": "二〇二六中国经济高频词",
+      "hz": "词元是大模型处理信息的最小信息单元。数据显示，截至今年6月，我国日均词元调用量已突破500万亿，呈现爆发式增长趋势。先进制造业、服务业、新技术新业态成为2026年中国经济的高频词。",
+      "py": "cīyuán shì dàmóxíng chǔlǐ xìnxī de zuìxiǎo xìnxī dānyuán. Shùjù xiǎnshì, jiézhì jīnnián liù yuè, wǒguó rìjūn cīyuán diàoyòng liàng yǐ tūpò wǔbǎi wàn yì, chéngxiàn bàofāshì zēngzhǎng qūshì. Xiānjìn zhìzàoyè、fúwùyè、xīn jìshù xīn yètài chéngwéi èr líng èr liù nián Zhōngguó jīngjì de gāopíncí.",
+      "ko": "‘词元(토큰)’은 대형 모델이 정보를 처리하는 최소 단위입니다. 올해 6월 기준 중국의 하루 평균 토큰 호출량이 500조를 넘어 폭발적으로 늘었고, 첨단 제조업·서비스업·신기술·신업태가 2026년 중국 경제의 고빈도 키워드로 꼽혔습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744714.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 社会",
-      "date": "12-07 07:59",
-      "title": "寒潮+强对流+暴雪+大雾 中央气象台四预警齐发",
-      "hz": "12月7日，中央气象台发布寒潮黄色、强对流蓝色、暴雪蓝色、大雾黄色四预警。7日8时至9日8时，中东部大部地区降温6～10℃，吉林东部、江西中北部等地局地降温14～18℃，局地可达18℃以上；9日早晨最低气温0℃线将南压至苏皖北部至湖北中部一带。",
-      "py": "shí'èr yuè qī rì, Zhōngyāng qìxiàngtái fābù háncháo huángsè、qiángduìliú lánsè、bàoxuě lánsè、dàwù huángsè sì yùjǐng. Qī rì bā shí zhì jiǔ rì bā shí, zhōngdōngbù dàbù dìqū jiàngwēn liù zhì shí dù, Jílín dōngbù、Jiāngxī zhōngběibù děngdì júdì jiàngwēn shísì zhì shíbā dù, júdì kě dá shíbā dù yǐshàng; jiǔ rì zǎochén zuìdī qìwēn líng dù xiàn jiāng nányā zhì Sū-Wǎn běibù zhì Húběi zhōngbù yídài.",
-      "ko": "7일 중국 중앙기상대가 한파 황색, 강한 대류 청색, 폭설 청색, 안개 황색 등 4개 경보를 동시에 냈습니다. 7일 오전 8시부터 9일 오전 8시까지 중동부 대부분 지역이 6~10도, 지린 동부·장시 중북부 등은 14~18도, 국지적으로 18도 이상 떨어집니다. 9일 아침 최저기온 0도선은 안후이·장쑤 북부에서 후베이 중부까지 내려옵니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-07/10743967.shtml"
+      "tag": "中新网 财经",
+      "date": "12-08 09:44",
+      "title": "国补商品拆封后遇退换难题 政策红利与售后如何兼顾？",
+      "hz": "中国消费者协会调查显示，81.4%的消费者认为以旧换新政策对提升消费品质有帮助。但部分消费者反映，国补商品因核验需要当场拆封，商家随后以“已拆封”“已激活”为由拒绝退换货。",
+      "py": "Zhōngguó xiāofèizhě xiéhuì diàochá xiǎnshì, bǎifēnzhī bāshíyī diǎn sì de xiāofèizhě rènwéi yǐ jiù huàn xīn zhèngcè duì tíshēng xiāofèi pǐnzhì yǒu bāngzhù. Dàn bùfèn xiāofèizhě fǎnyìng, guóbǔ shāngpǐn yīn héyàn xūyào dāngchǎng chāifēng, shāngjiā suíhòu yǐ “yǐ chāifēng”“yǐ jīhuó” wéi yóu jùjué tuìhuànhuò.",
+      "ko": "중국소비자협회 조사에서 81.4%가 보상판매 정책이 소비 품질 향상에 도움이 된다고 답했습니다. 하지만 일부 소비자는 보조금 상품이 확인을 위해 그 자리에서 개봉돼야 하고, 판매자가 이후 ‘개봉·활성화’를 이유로 반품을 거절한다고 호소했습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744661.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 体育",
-      "date": "12-07 05:56",
-      "title": "国乒11战全胜收获混团世界杯四连冠",
-      "hz": "6日晚举行的2026年成都国际乒联混合团体世界杯决赛，中国队8:1战胜日本队，以11战全胜实现混团世界杯四连冠。本届赛事共吸引全球20支球队参赛。随着该项目纳入2028年洛杉矶奥运会，多支队伍派出主力阵容出战。",
-      "py": "liù rì wǎn jǔxíng de èr líng èr liù nián Chéngdū guójì pīnglián hùnhé tuántǐ shìjièbēi juésài, Zhōngguó duì bā bǐ yī zhànshèng Rìběn duì, yǐ shíyī zhàn quánshèng shíxiàn hùntuán shìjièbēi sìliánguàn. Běnjiè sàishì gòng xīyǐn quánqiú èrshí zhī qiúduì cānsài. Suízhe gāi xiàngmù nàrù èr líng èr bā nián Luòshānjī Àoyùnhuì, duō zhī duìwǔ pàichū zhǔlì zhènróng chūzhàn.",
-      "ko": "6일 저녁 청두에서 열린 2026 ITTF 혼합단체 월드컵 결승에서 중국이 일본을 8-1로 꺾고 11전 전승으로 대회 4연패를 달성했습니다. 이 종목이 2028 LA 올림픽 정식 종목이 되면서 20개 팀이 주전을 내보내 올림픽 방식을 미리 맞춰 봤습니다.",
-      "link": "https://www.chinanews.com.cn/ty/2026/12-07/10743953.shtml"
+      "tag": "中新网 社会",
+      "date": "12-08 08:14",
+      "title": "MCN批量打造“单身离异带娃”人设骗打赏 公安网安部门查处主播及机构",
+      "hz": "湖南衡阳某MCN机构旗下签约主播近300人，公司统一发放话术手册、培训镜头表情，教主播打造“单身离异带娃”等虚假人设，靠卖惨骗打赏。公安机关对涉事主播和机构实行“一案双查”。",
+      "py": "Húnán Héngyáng mǒu MCN jīgòu qíxià qiānyuē zhǔbō jìn sānbǎi rén, gōngsī tǒngyī fāfàng huàshù shǒucè、péixùn jìngtóu biǎoqíng, jiāo zhǔbō dǎzào “dānshēn líyì dài wá” děng xūjiǎ rénshè, kào màicǎn piàn dǎshǎng. Gōng'ān jīguān duì shèshì zhǔbō hé jīgòu shíxíng “yī àn shuāng chá”.",
+      "ko": "후난 헝양의 한 MCN 업체가 소속 진행자 300명 가까이에게 대본 매뉴얼을 나눠 주고 ‘싱글·이혼·육아’ 가짜 캐릭터를 만들게 해 불쌍한 척으로 후원금을 가로챘습니다. 공안은 진행자와 업체를 함께 조사하는 ‘一案双查’로 처벌했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744613.shtml"
     }
   ]
 }
