@@ -64930,6 +64930,27 @@ window.G14 = (function () {
         root.add(cap);
       });
 
+      /* ---- 도로 쪽(동편) 낮은 나무 울타리 + 겨울 화분 ---- */
+      (function () {
+        const fx = 2.62;
+        [-1.45, -0.1, 1.25].forEach(function (z) {
+          root.add(box(0.09, 0.7, 0.09, M2(woodD, 0.9), fx, 0.35, z));
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), std(0xf7f7f3, { roughness: 1 }));
+          cap.scale.set(1.1, 0.45, 1.1);
+          cap.position.set(fx, 0.71, z);
+          root.add(cap);
+        });
+        root.add(box(0.05, 0.06, 2.78, M2(wood, 0.9), fx, 0.52, -0.1));
+        root.add(box(0.05, 0.06, 2.78, M2(wood, 0.9), fx, 0.3, -0.1));
+        root.add(cyl(0.19, 0.15, 0.28, M2(0x7a4a34, 0.9), fx + 0.02, 0.14, -1.62, 10));
+        root.add(cyl(0.205, 0.205, 0.045, std(0xf6f4ee, { roughness: 1 }), fx + 0.02, 0.29, -1.62, 10));
+        [[0.24, 0.19], [0.18, 0.15], [0.11, 0.13]].forEach(function (c, i) {
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(c[0], c[1], 8), M2(i ? 0x356647 : 0x2f5b3f, 0.95));
+          cone.position.set(fx + 0.02, 0.38 + i * 0.14, -1.62);
+          root.add(cone);
+        });
+      })();
+
       /* ---- 전구 줄 ---- */
       for (let i = 0; i < 11; i++) {
         const t = i / 10;
