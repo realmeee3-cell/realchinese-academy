@@ -65530,7 +65530,7 @@ window.G14 = (function () {
       }
       root.add(box(4.82, 0.04, 0.12, M2(gold, 0.42, 0.4), 0, 2.47, 1.76));
       for (let i = 0; i < 9; i++) {
-        root.add(box(0.5, 0.15, 0.06, M2(i % 2 ? cream : creamD, 0.86), -1.94 + i * 0.485, 2.34, 1.72));
+        root.add(box(0.5, 0.15, 0.06, M2(i % 2 ? cream : creamD, 0.86), -1.94 + i * 0.485, 2.36, 1.60));
       }
       /* 용마루 + 지붕 위 붕어빵 장식 */
       root.add(box(0.36, 0.16, 0.16, M2(gold, 0.4, 0.4), 0, 2.53, -1.42));
@@ -65544,20 +65544,22 @@ window.G14 = (function () {
       /* ---- 양면 간판 (앞 z+ / 뒤 z-) ---- */
       (function () {
         const lines = [
-          { t: '🐟 墨鱼麻糍鲷鱼烧', c: '#fff1d0', s: 0.34 },
-          { t: '흑임자 모찌붕어빵 · 붕세권', c: '#f5dfab', s: 0.155 },
+          { t: '🐟 墨鱼麻糍鲷鱼烧', c: '#241b16', s: 0.34 },
+          { t: '흑임자 모찌붕어빵 · 붕세권', c: '#7a4f2c', s: 0.16 },
         ];
-        const fb = board(3.3, 0.62, lines, { bg: '#221812', borderColor: 'rgba(238,198,128,.9)' });
-        fb.position.set(0, 2.0, 1.69);
+        const fb = board(3.3, 0.62, lines, { bg: '#f7edd8', borderColor: 'rgba(150,110,60,.95)' });
+        fb.position.set(0, 1.72, 2.02);
         fb.material.side = THREE.FrontSide;
         root.add(fb);
-        root.add(box(3.34, 0.65, 0.05, M2(inkD, 0.9), 0, 2.0, 1.665));
-        const bb = board(3.3, 0.62, lines, { bg: '#221812', borderColor: 'rgba(238,198,128,.9)' });
-        bb.position.set(0, 2.0, -1.58);
+        root.add(box(3.34, 0.05, 0.05, M2(0x96742a, 0.5, 0.3), 0, 2.06, 2.0));
+        root.add(box(3.34, 0.05, 0.05, M2(0x96742a, 0.5, 0.3), 0, 1.39, 2.0));
+        const bb = board(3.3, 0.62, lines, { bg: '#f7edd8', borderColor: 'rgba(150,110,60,.95)' });
+        bb.position.set(0, 1.72, -1.58);
         bb.rotation.y = Math.PI;
         bb.material.side = THREE.FrontSide;
         root.add(bb);
-        root.add(box(3.34, 0.65, 0.05, M2(inkD, 0.9), 0, 2.0, -1.555));
+        root.add(box(3.34, 0.05, 0.05, M2(0x96742a, 0.5, 0.3), 0, 2.06, -1.56));
+        root.add(box(3.34, 0.05, 0.05, M2(0x96742a, 0.5, 0.3), 0, 1.39, -1.56));
       })();
 
       /* ---- 카운터 + 철판 붕어빵 틀 2판 ---- */
