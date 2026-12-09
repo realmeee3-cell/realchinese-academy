@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-09T04:30:00+09:00",
-  "updatedLabel": "2026-12-09 04:30",
-  "source": "中新网 (2026-12-08 확인 기사 8건)",
-  "count": 8,
-  "news": [
-    {
-      "id": 1,
-      "tag": "中新网 要闻",
-      "date": "12-08 18:34",
-      "title": "2026年度全国基本医保参保人数13.31亿 连续两年增长",
-      "hz": "截至2026年11月底，2026年度全国基本医保参保人数13.31亿，已超过2025年基本医保参保总人数，连续两年实现增长，参保率稳定在95%。职工医保参保人数占比提高到29.56%，参保结构持续优化。",
-      "py": "jiézhì èr líng èr liù nián shíyī yuè dǐ, èr líng èr liù niándù quánguó jīběn yībǎo cānbǎo rénshù shísān diǎn sān yī yì, yǐ chāoguò èr líng èr wǔ nián jīběn yībǎo cānbǎo zǒng rénshù, liánxù liǎng nián shíxiàn zēngzhǎng, cānbǎolǜ wěndìng zài bǎifēnzhī jiǔshíwǔ. Zhígōng yībǎo cānbǎo rénshù zhànbǐ tígāo dào bǎifēnzhī èrshíjiǔ diǎn wǔ liù, cānbǎo jiégòu chíxù yōuhuà.",
-      "ko": "11월 말 기준 2026년도 전국 기본의료보험 가입자가 13.31억 명으로 지난해 총 가입자를 넘어 2년 연속 늘었고 가입률은 95%로 안정적입니다. 직장의료보험 가입자 비중은 29.56%로 올라 가입 구조가 개선됐습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-08/10745030.shtml"
-    },
-    {
-      "id": 2,
-      "tag": "中新网 社会",
-      "date": "12-08 17:27",
-      "title": "婴幼儿服装国家标准升级 强化重金属等化学物质限量管控",
-      "hz": "市场监管总局批准发布《机织婴幼儿服装》国家标准，适用于36个月及以下婴幼儿。标准从绳带附件、化学物质、服用质量三个维度提出要求，强化重金属、邻苯二甲酸酯等化学物质限量管控。",
-      "py": "shìchǎng jiānguǎn zǒngjú pīzhǔn fābù 《jīzhì yīngyòu'ér fúzhuāng》 guójiā biāozhǔn, shìyòng yú sānshíliù ge yuè jí yǐxià yīngyòu'ér. Biāozhǔn cóng shéngdài fùjiàn、huàxué wùzhì、fúyòng zhìliàng sān ge wéidù tíchū yāoqiú, qiánghuà zhòngjīnshǔ、línběn èrjiǎsuānzhǐ děng huàxué wùzhì xiànliàng guǎnkòng.",
-      "ko": "시장감독관리총국이 36개월 이하 영유아용 직물 의류 국가표준을 새로 냈습니다. 끈·부자재, 화학물질, 착용 품질 세 가지 기준을 세우고 중금속과 프탈레이트류 사용 한도를 강화했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744986.shtml"
-    },
-    {
-      "id": 3,
-      "tag": "中新网 社会",
-      "date": "12-08 15:43",
-      "title": "人社部等16部门印发通知部署开展服务业发展促就业行动",
-      "hz": "人力资源社会保障部等16部门印发通知，部署开展服务业发展促就业行动，聚焦科技服务、现代流通、软件和信息服务、金融服务、绿色低碳服务、商务服务六大领域，培育更多生产性服务业高质量就业岗位。",
-      "py": "rénlì zīyuán shèhuì bǎozhàngbù děng shíliù bùmén yìnfā tōngzhī, bùshǔ kāizhǎn fúwùyè fāzhǎn cù jiùyè xíngdòng, jùjiāo kējì fúwù、xiàndài liútōng、ruǎnjiàn hé xìnxī fúwù、jīnróng fúwù、lǜsè dītàn fúwù、shāngwù fúwù liù dà lǐngyù, péiyù gèng duō shēngchǎnxìng fúwùyè gāo zhìliàng jiùyè gǎngwèi.",
-      "ko": "인력자원사회보장부 등 16개 부처가 서비스업 발전으로 일자리를 늘리는 행동 계획을 냈습니다. 기술·물류·소프트웨어·금융·저탄소·비즈니스 서비스 6대 분야에서 생산자 서비스 일자리를 늘리겠다는 내용입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-08/10744885.shtml"
-    },
-    {
-      "id": 4,
-      "tag": "中新网 财经",
-      "date": "12-08 15:06",
-      "title": "A股收评：三大指数集体涨超1%，超5200只个股飘红",
-      "hz": "8日，A股三大指数低开高走集体大涨。截至收盘，沪指涨1.08%，深证成指涨1.59%，创业板指涨1.51%，全市成交额1.57万亿元，超5200只个股上涨。航天军工爆发，贵金属、半导体、通信设备上涨。",
-      "py": "bā rì, A gǔ sān dà zhǐshù dī kāi gāo zǒu jítǐ dà zhǎng. Jiézhì shōupán, hùzhǐ zhǎng bǎifēnzhī yī diǎn líng bā, shēnzhèng chéngzhǐ zhǎng bǎifēnzhī yī diǎn wǔ jiǔ, chuàngyèbǎn zhǐ zhǎng bǎifēnzhī yī diǎn wǔ yī, quánshì chéngjiāo'é yī diǎn wǔ qī wàn yì yuán, chāo wǔqiān èrbǎi zhī gègǔ shàngzhǎng. Hángtiān jūngōng bàofā, guìjīnshǔ、bàndǎotǐ、tōngxìn shèbèi shàngzhǎng.",
-      "ko": "8일 A주 3대 지수가 모두 1% 넘게 올랐습니다. 상하이 1.08%, 선전 1.59%, 창업판 1.51%이고 거래대금은 1조 5,700억 위안, 5,200종목 넘게 상승했습니다. 항공우주·방산이 급등했고 귀금속·반도체·통신장비도 올랐습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744846.shtml"
-    },
-    {
-      "id": 5,
-      "tag": "中新网 社会",
-      "date": "12-08 11:16",
-      "title": "有人动辄聊几小时 AI聊天搭子靠谱吗？",
-      "hz": "腾讯研究院对2903名18岁至40岁青年网民的调查显示，当产生“难以对人说出口”的想法时，选择向AI倾诉的比例达到56%。有人会给AI设定性格和身份，让它成为虚拟朋友，甚至虚拟恋人。",
-      "py": "Téngxùn yánjiūyuàn duì liǎngqiān jiǔbǎi líng sān míng shíbā suì zhì sìshí suì qīngnián wǎngmín de diàochá xiǎnshì, dāng chǎnshēng “nányǐ duì rén shuō chūkǒu” de xiǎngfǎ shí, xuǎnzé xiàng AI qīngsù de bǐlì dádào bǎifēnzhī wǔshíliù. Yǒu rén huì gěi AI shèdìng xìnggé hé shēnfèn, ràng tā chéngwéi xūnǐ péngyou, shènzhì xūnǐ liànrén.",
-      "ko": "텐센트연구원이 18~40세 청년 2,903명을 조사했더니, 남에게 말하기 어려운 생각이 들 때 AI에 털어놓는다는 응답이 56%였습니다. AI에 성격과 신분을 설정해 가상 친구, 심지어 가상 연인으로 쓰는 사람도 있습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744681.shtml"
-    },
-    {
-      "id": 6,
-      "tag": "中新网 财经",
-      "date": "12-08 11:14",
-      "title": "二〇二六中国经济高频词",
-      "hz": "词元是大模型处理信息的最小信息单元。数据显示，截至今年6月，我国日均词元调用量已突破500万亿，呈现爆发式增长趋势。先进制造业、服务业、新技术新业态成为2026年中国经济的高频词。",
-      "py": "cīyuán shì dàmóxíng chǔlǐ xìnxī de zuìxiǎo xìnxī dānyuán. Shùjù xiǎnshì, jiézhì jīnnián liù yuè, wǒguó rìjūn cīyuán diàoyòng liàng yǐ tūpò wǔbǎi wàn yì, chéngxiàn bàofāshì zēngzhǎng qūshì. Xiānjìn zhìzàoyè、fúwùyè、xīn jìshù xīn yètài chéngwéi èr líng èr liù nián Zhōngguó jīngjì de gāopíncí.",
-      "ko": "‘词元(토큰)’은 대형 모델이 정보를 처리하는 최소 단위입니다. 올해 6월 기준 중국의 하루 평균 토큰 호출량이 500조를 넘어 폭발적으로 늘었고, 첨단 제조업·서비스업·신기술·신업태가 2026년 중국 경제의 고빈도 키워드로 꼽혔습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744714.shtml"
-    },
-    {
-      "id": 7,
-      "tag": "中新网 财经",
-      "date": "12-08 09:44",
-      "title": "国补商品拆封后遇退换难题 政策红利与售后如何兼顾？",
-      "hz": "中国消费者协会调查显示，81.4%的消费者认为以旧换新政策对提升消费品质有帮助。但部分消费者反映，国补商品因核验需要当场拆封，商家随后以“已拆封”“已激活”为由拒绝退换货。",
-      "py": "Zhōngguó xiāofèizhě xiéhuì diàochá xiǎnshì, bǎifēnzhī bāshíyī diǎn sì de xiāofèizhě rènwéi yǐ jiù huàn xīn zhèngcè duì tíshēng xiāofèi pǐnzhì yǒu bāngzhù. Dàn bùfèn xiāofèizhě fǎnyìng, guóbǔ shāngpǐn yīn héyàn xūyào dāngchǎng chāifēng, shāngjiā suíhòu yǐ “yǐ chāifēng”“yǐ jīhuó” wéi yóu jùjué tuìhuànhuò.",
-      "ko": "중국소비자협회 조사에서 81.4%가 보상판매 정책이 소비 품질 향상에 도움이 된다고 답했습니다. 하지만 일부 소비자는 보조금 상품이 확인을 위해 그 자리에서 개봉돼야 하고, 판매자가 이후 ‘개봉·활성화’를 이유로 반품을 거절한다고 호소했습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-08/10744661.shtml"
-    },
-    {
-      "id": 8,
-      "tag": "中新网 社会",
-      "date": "12-08 08:14",
-      "title": "MCN批量打造“单身离异带娃”人设骗打赏 公安网安部门查处主播及机构",
-      "hz": "湖南衡阳某MCN机构旗下签约主播近300人，公司统一发放话术手册、培训镜头表情，教主播打造“单身离异带娃”等虚假人设，靠卖惨骗打赏。公安机关对涉事主播和机构实行“一案双查”。",
-      "py": "Húnán Héngyáng mǒu MCN jīgòu qíxià qiānyuē zhǔbō jìn sānbǎi rén, gōngsī tǒngyī fāfàng huàshù shǒucè、péixùn jìngtóu biǎoqíng, jiāo zhǔbō dǎzào “dānshēn líyì dài wá” děng xūjiǎ rénshè, kào màicǎn piàn dǎshǎng. Gōng'ān jīguān duì shèshì zhǔbō hé jīgòu shíxíng “yī àn shuāng chá”.",
-      "ko": "후난 헝양의 한 MCN 업체가 소속 진행자 300명 가까이에게 대본 매뉴얼을 나눠 주고 ‘싱글·이혼·육아’ 가짜 캐릭터를 만들게 해 불쌍한 척으로 후원금을 가로챘습니다. 공안은 진행자와 업체를 함께 조사하는 ‘一案双查’로 처벌했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-08/10744613.shtml"
-    }
-  ]
+ "updated": "2026-12-10T04:30:00+09:00",
+ "updatedLabel": "2026-12-10 04:30",
+ "source": "中新网 (2026-12-09 확인 기사 8건)",
+ "count": 8,
+ "news": [
+  {
+   "id": 1,
+   "tag": "中新网 财经",
+   "date": "12-09 21:53",
+   "title": "事关每家电费！电能表计量智慧管理工作指南发布",
+   "hz": "市场监管总局印发《电能表计量智慧管理工作指南》，推动供电企业统一电子档案、开展状态评价和分级风险预警，运用大数据和人工智能提升非现场监管效能。指南要求每月推送电子电费结算单，公示电价收费标准和投诉举报方式。",
+   "py": "shìchǎng jiānguǎn zǒngjú yìnfā 《diànnéngbiǎo jìliàng zhìhuì guǎnlǐ gōngzuò zhǐnán》, tuīdòng gōngdiàn qǐyè tǒngyī diànzǐ dàng’àn、kāizhǎn zhuàngtài píngjià hé fēnjí fēngxiǎn yùjǐng, yùnyòng dàshùjù hé réngōng zhìnéng tíshēng fēixiànchǎng jiānguǎn xiàonéng. Zhǐnán yāoqiú měi yuè tuīsòng diànzǐ diànfèi jiésuàndān, gōngshì diànjià shōufèi biāozhǔn hé tóusù jǔbào fāngshì.",
+   "ko": "시장감독관리총국이 《전력량계 계량 지혜관리 업무 지침》을 발표했습니다. 전력회사의 전자 대장 통일, 상태 평가와 단계별 위험 경보, 빅데이터·AI를 활용한 비대면 감독 강화가 핵심입니다. 매달 전자 전기요금 정산서를 보내고 요금 기준과 신고 창구를 공개하도록 했습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-09/10745723.shtml"
+  },
+  {
+   "id": 2,
+   "tag": "中新网 社会",
+   "date": "12-09 15:58",
+   "title": "我国将建立全国统一的数字人身份标识体系",
+   "hz": "我国元宇宙领域首个强制性国家标准《元宇宙 分类与标识 数字人身份标识要求》正式立项，将建立全国统一的数字人身份标识体系，明确身份编码规则和标识注册、呈现要求，适用于AI生成、扫描重建、手工建模等所有建模方式。",
+   "py": "wǒguó yuányǔzhòu lǐngyù shǒu ge qiángzhìxìng guójiā biāozhǔn 《yuányǔzhòu fēnlèi yǔ biāoshí shùzìrén shēnfèn biāoshí yāoqiú》 zhèngshì lìxiàng, jiāng jiànlì quánguó tǒngyī de shùzìrén shēnfèn biāoshí tǐxì, míngquè shēnfèn biānmǎ guīzé hé biāoshí zhùcè、chéngxiàn yāoqiú, shìyòng yú AI shēngchéng、sǎomiáo chóngjiàn、shǒugōng jiànmó děng suǒyǒu jiànmó fāngshì.",
+   "ko": "중국 메타버스 분야 첫 강제성 국가표준 《메타버스 분류·표기 — 디지털 휴먼 신원 표기 요구》가 정식 입안됐습니다. 전국 통일 디지털 휴먼 신원 체계를 만들고, AI 생성·스캔 재구성·수작업 모델링 등 모든 방식에 적용되는 신원 코드 규칙을 정합니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-09/10745559.shtml"
+  },
+  {
+   "id": 3,
+   "tag": "中新网 财经",
+   "date": "12-09 15:51",
+   "title": "全国铁路12月28日起实行新的列车运行图",
+   "hz": "12月28日零时起全国铁路实行2027年一季度列车运行图，同时实施第二批车次变更并启用新的动车组车次编码体系。调图后图定旅客列车12418列，其中最高时速350公里的G字头复兴号1358列。",
+   "py": "shí’èr yuè èrshíbā rì líng shí qǐ quánguó tiělù shíxíng èr líng èr qī nián yī jìdù lièchē yùnxíngtú, tóngshí shíshī dì èr pī chēcì biàngēng bìng qǐyòng xīn de dòngchēzǔ chēcì biānmǎ tǐxì. Tiáotú hòu túdìng lǚkè lièchē yí wàn èrqiān sìbǎi yīshíbā liè, qízhōng zuìgāo shísù sānbǎi wǔshí gōnglǐ de G zìtóu Fùxīnghào yìqiān sānbǎi wǔshíbā liè.",
+   "ko": "12월 28일 0시부터 전국 철도가 2027년 1분기 운행도로 바뀌고, 두 번째 열차번호 변경과 새 동차편성 번호 체계가 시행됩니다. 조정 후 정기 여객열차는 1만 2,418편이고, 최고속도 350km/h G호 복흥호는 1,358편입니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-09/10745552.shtml"
+  },
+  {
+   "id": 4,
+   "tag": "中新网 文化",
+   "date": "12-09 14:31",
+   "title": "“汉语盘点2026”前五字词出炉 融、人、词元（token）等入选",
+   "hz": "“汉语盘点2026”年度各组前五位字词揭晓：国内字为融、严、智、启、稳，国内词为词元(token)、“十五五”开局、反内卷、微短剧等；国际字为人、治、和、芯、谈。最终结果12月21日公布，同时发布十大网络流行语。",
+   "py": "“Hànyǔ pándiǎn èr líng èr liù” niándù gè zǔ qián wǔ wèi zìcí jiēxiǎo: guónèi zì wéi róng、yán、zhì、qǐ、wěn, guónèi cí wéi cíyuán (token)、“shíwǔwǔ” kāijú、fǎn nèijuǎn、wēiduǎnjù děng; guójì zì wéi rén、zhì、hé、xīn、tán. Zuìzhōng jiéguǒ shí’èr yuè èrshíyī rì gōngbù, tóngshí fābù shí dà wǎngluò liúxíngyǔ.",
+   "ko": "‘한어반점 2026’ 전 5위가 발표됐습니다. 국내 글자는 融·严·智·启·稳, 국내 단어는 词元(token)·‘十五五’开局·反内卷·微短剧 등이고, 국제 글자는 人·治·和·芯·谈입니다. 최종 결과는 12월 21일 발표되며 10대 인터넷 유행어도 함께 공개됩니다.",
+   "link": "https://www.chinanews.com.cn/cul/2026/12-09/10745477.shtml"
+  },
+  {
+   "id": 5,
+   "tag": "中新网 财经",
+   "date": "12-09 11:27",
+   "title": "趋同交易有了基准 惩治内幕交易与“老鼠仓”新规拟出台",
+   "hz": "证监会就内幕交易、利用未公开信息交易(“老鼠仓”)两份行政处罚实施规则征求意见，把内幕信息界定、交易主体划分、成交金额核算、裁量阶次逐一细化，意见反馈截止2027年1月4日。",
+   "py": "zhèngjiānhuì jiù nèimù jiāoyì、lìyòng wèi gōngkāi xìnxī jiāoyì (“lǎoshǔcāng”) liǎng fèn xíngzhèng chǔfá shíshī guīzé zhēngqiú yìjiàn, bǎ nèimù xìnxī jièdìng、jiāoyì zhǔtǐ huàfēn、chéngjiāo jīn’é hésuàn、cáiliàng jiēcì zhúyī xìhuà, yìjiàn fǎnkuì jiézhǐ èr líng èr qī nián yī yuè sì rì.",
+   "ko": "중국 증감회가 내부자거래와 ‘쥐창(미공개정보 이용거래)’ 두 가지 행정처벌 시행규칙 초안을 의견수렴에 부쳤습니다. 내부정보 범위, 거래 주체 구분, 거래금액 산정, 처벌 단계를 세부 규정으로 명문화했고, 의견 접수는 2027년 1월 4일까지입니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-09/10745394.shtml"
+  },
+  {
+   "id": 6,
+   "tag": "中新网 财经",
+   "date": "12-09 10:16",
+   "title": "外贸连续9月超过4万亿元，中国制造惠及世界",
+   "hz": "海关总署数据显示，前11个月我国货物贸易进出口总值49.8万亿元，同比增长20.8%，其中出口28.87万亿元、增长18.1%。外贸进出口总值连续9个月超过4万亿元。",
+   "py": "hǎiguān zǒngshǔ shùjù xiǎnshì, qián shíyī ge yuè wǒguó huòwù màoyì jìnchūkǒu zǒngzhí sìshíjiǔ diǎn bā wàn yì yuán, tóngbǐ zēngzhǎng bǎifēnzhī èrshí diǎn bā, qízhōng chūkǒu èrshíbā diǎn bā qī wàn yì yuán、zēngzhǎng bǎifēnzhī shíbā diǎn yī. Wàimào jìnchūkǒu zǒngzhí liánxù jiǔ ge yuè chāoguò sì wàn yì yuán.",
+   "ko": "해관총서에 따르면 1~11월 중국 화물무역 수출입 총액은 49.8조 위안으로 전년 대비 20.8% 늘었고, 수출은 28.87조 위안으로 18.1% 증가했습니다. 수출입 총액은 9개월 연속 4조 위안을 넘었습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-09/10745333.shtml"
+  },
+  {
+   "id": 7,
+   "tag": "中新网 财经",
+   "date": "12-09 10:11",
+   "title": "国家统计局：11月工业生产者出厂价格同比上涨5.3%",
+   "hz": "国家统计局数据显示，11月全国工业生产者出厂价格同比上涨5.3%，环比下降0.3%；工业生产者购进价格同比上涨8.4%。1—11月平均出厂价格比上年同期上涨2.9%。",
+   "py": "guójiā tǒngjìjú shùjù xiǎnshì, shíyī yuè quánguó gōngyè shēngchǎnzhě chūchǎng jiàgé tóngbǐ shàngzhǎng bǎifēnzhī wǔ diǎn sān, huánbǐ xiàjiàng bǎifēnzhī líng diǎn sān; gōngyè shēngchǎnzhě gòujìn jiàgé tóngbǐ shàngzhǎng bǎifēnzhī bā diǎn sì. Yī zhì shíyī yuè píngjūn chūchǎng jiàgé bǐ shàngnián tóngqī shàngzhǎng bǎifēnzhī èr diǎn jiǔ.",
+   "ko": "국가통계국에 따르면 11월 공업생산자 출하가격(PPI)은 전년 대비 5.3% 올랐고 전월 대비로는 0.3% 내렸습니다. 구매가격은 전년 대비 8.4% 상승했고, 1~11월 평균 출하가격은 2.9% 올랐습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-09/10745304.shtml"
+  },
+  {
+   "id": 8,
+   "tag": "中新网 社会",
+   "date": "12-09 08:52",
+   "title": "消费品国家标准升级工作方案发布 如何筑牢质量安全防线？",
+   "hz": "市场监管总局(国家标准委)印发《加快推进消费品国家标准升级工作方案(2026—2028年)》，前瞻布局智能消费、兴趣消费等新兴领域标准，推动消费品供给从功能满足向品质引领跃升。",
+   "py": "shìchǎng jiānguǎn zǒngjú (guójiā biāozhǔnwěi) yìnfā 《jiākuài tuījìn xiāofèipǐn guójiā biāozhǔn shēngjí gōngzuò fāng’àn (èr líng èr liù zhì èr líng èr bā nián)》, qiánzhān bùjú zhìnéng xiāofèi、xìngqù xiāofèi děng xīnxīng lǐngyù biāozhǔn, tuīdòng xiāofèipǐn gōngjǐ cóng gōngnéng mǎnzú xiàng pǐnzhì yǐnlǐng yuèshēng.",
+   "ko": "시장감독관리총국(국가표준위)이 《소비재 국가표준 승급 작업방안(2026~2028)》을 발표했습니다. 스마트 소비·취미 소비 같은 신영역 표준을 미리 배치하고, 소비재 공급을 기능 충족에서 품질 선도로 끌어올린다는 계획입니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-09/10745262.shtml"
+  }
+ ]
 }
