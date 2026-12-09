@@ -65395,7 +65395,7 @@ window.G14 = (function () {
         root.add(sn);
       }
       /* 홍등 기둥 4 — 포차 앞 양갈래 */
-      [[-38.6, -30.4], [-34.0, -30.2], [-29.4, -30.4]].forEach(function (p, i) {
+      [[-39.4, -30.4], [-28.6, -30.4]].forEach(function (p, i) {
         root.add(cyl(0.1, 0.14, 0.1, S(0x2f3138, 0.9), p[0], 0.05, p[1], 10));
         root.add(cyl(0.045, 0.055, 2.2, S(0x3a2f28, 0.85), p[0], 1.14, p[1], 8));
         root.add(cyl(0.08, 0.08, 0.05, S(0xb9903f, 0.45), p[0], 2.26, p[1], 10));
@@ -65416,14 +65416,12 @@ window.G14 = (function () {
         root.add(snow);
       });
       /* 기둥 사이 처진 전구 줄 */
-      [[-38.4, -34.1], [-33.9, -29.6]].forEach(function (seg) {
-        for (let i = 1; i <= 4; i++) {
-          const t = i / 5;
-          const b = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 5), glow(0xffe6b8, 0.9));
-          b.position.set(seg[0] + (seg[1] - seg[0]) * t, 2.24 - Math.sin(t * Math.PI) * 0.22, -30.3);
-          root.add(b);
-        }
-      });
+      for (let i = 1; i <= 9; i++) {
+        const t = i / 10;
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 5), glow(0xffe6b8, 0.9));
+        b.position.set(-39.4 + 10.8 * t, 2.24 - Math.sin(t * Math.PI) * 0.26, -30.3);
+        root.add(b);
+      }
       /* 겨울 화분 2 */
       [[-39.0, -27.4], [-28.9, -27.4]].forEach(function (p) {
         root.add(cyl(0.19, 0.15, 0.28, S(0x7a4a34, 0.9), p[0], 0.14, p[1], 10));
