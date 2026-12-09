@@ -50082,7 +50082,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     },
     '2026-12-10': {
       student: [
-        { hz: '校园公园西边支起了鲫鱼饼摊，黑色的皮，掰开会拉丝。', py: 'xiàoyuán gōngyuán xībiān zhī qǐ le jìyúbǐng tān, hēisè de pí, bāi kāi huì lāsī.', ko: '캠퍼스 공원 서쪽에 붕어빵 노점이 섰어요. 검은 반죽인데 쪼개면 쭉 늘어나요.' },
+        { hz: '校园公园北边支起了鲫鱼饼摊，黑色的皮，掰开会拉丝。', py: 'xiàoyuán gōngyuán běibiān zhī qǐ le jìyúbǐng tān, hēisè de pí, bāi kāi huì lāsī.', ko: '캠퍼스 공원 서쪽에 붕어빵 노점이 섰어요. 검은 반죽인데 쪼개면 쭉 늘어나요.' },
         { hz: '宿舍里都在说“存肌肉就是存未来”，我也开始练了。', py: 'sùshè lǐ dōu zài shuō “cún jīròu jiùshì cún wèilái”, wǒ yě kāishǐ liàn le.', ko: '기숙사에서 다들 ‘근육 저축이 미래 저축’이라고 해서 저도 운동을 시작했어요.' },
         { hz: '“汉语盘点2026”开始投票了，我投了“融”和“词元”。', py: '“Hànyǔ pándiǎn èr líng èr liù” kāishǐ tóupiào le, wǒ tóu le “róng” hé “cíyuán”.', ko: '‘한어반점 2026’ 투표가 시작됐어요. 저는 ‘融’과 ‘词元’에 투표했어요.' },
       ],
@@ -65180,10 +65180,16 @@ window.G14 = (function () {
        인터랙션 717%↑. ‘결혼 재촉 대신 근육 재촉’, 근육은 몸의 연금.
      - 11월 PPI 전년비 +5.3%·구매가격 +8.4%(국가통계국 12/9),
        외무역 1~11월 49.8조 위안(+20.8%)·9개월 연속 4조 위안 돌파.
-   · 자리: 캠퍼스 공원 서편 잔디 — 월드 좌표 (-30.0, -43.5).
-     실측(발자국 4.8×3.6): 벤치(-18,-44) 8.78m·(-42,-44) 8.90m,
-     v16.36 애플사탕 부스 24.4m, v16.37 모찌 부스 46m, 산책로(z=-37)
-     남쪽 끝 4.5m. 회전 0 → 앞면이 +z(북쪽 산책로).
+   · 자리: 캠퍼스 공원 북쪽 잔디 띠 — 월드 좌표 (-34.0, -26.5), 회전 180°.
+     (브리프의 ‘공원 서편’ 후보지는 실측해 보니 **v13 러닝트랙 타원**
+      중심(-24,-42)·외곽 x±18.9 / z±12.6 안이어서 포차가 트랙 인필드에
+      들어가고 붕어빵 골목이 주로(走路)를 가로질렀다 → 트랙 밖 북쪽
+      잔디 띠로 옮겼다.)
+     실측(발자국 7.3×4.1): 가로등(-40.2,-31.4) 5.1m·(-26,-31.4) 5.3m,
+     공원 벤치(-42,-28) 5.1m, 트랙 북쪽 끝(x=-34에서 z=-31.3) 3.8m,
+     산책로(z=-31) 3.5m, v16.36 애플사탕 부스 31m, v16.37 모찌 부스
+     51m, 공원 북쪽 경계 수목 1.4m(가지 끝 기준). 회전 180° → 앞면이
+     남쪽 산책로를 향한다.
    · 구성: 먹물/차콜 × 크림 × 골드 포차 파빌리온 + 양면 간판
      + 철판 붕어빵 틀 2판(먹물·슈크림 각 6마리) + 유리 쇼케이스 큰 붕어빵
      + 군고구마 화로 드럼 + 어묵 냄비 + 스탠딩 메뉴판 + 세로 배너
@@ -65279,8 +65285,8 @@ window.G14 = (function () {
   }
 
   /* ---------------- 3D 부스 ---------------- */
-  /* 캠퍼스 공원 서편 잔디 — 월드 좌표 (-30.0,-43.5). 앞면(+z)이 북쪽 산책로. */
-  const PX = -30.0, PZ = -43.5;
+  /* 캠퍼스 공원 북쪽 잔디 띠 — 월드 좌표 (-34.0,-26.5). 회전 180° → 앞면이 남쪽 산책로(z=-37~-31). */
+  const PX = -34.0, PZ = -25.2, PROT = Math.PI;
   const B = { built: false, group: null, alley: null, edge: null };
 
   /* 붕어빵 한 마리 — 몸통 + 꼬리 + 등지느러미 + 눈 + 골드 칼집 */
@@ -65377,80 +65383,68 @@ window.G14 = (function () {
       B.alley = root;
       const S = (c, r) => std(c, { roughness: r === undefined ? 0.95 : r });
       const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, emissive: c, emissiveIntensity: i });
-      const Z = -38.6;
-      const xs = [-6.2, -11.3, -16.4, -21.5, -26.6];
-      /* 디딤돌 12장 — 애플사탕 부스에서 포차까지 겨울 눈길 */
-      for (let i = 0; i < 12; i++) {
-        const x = -4.4 - i * 2.02;
-        const st = box(1.0, 0.05, 0.64, S(i % 2 ? 0x9f9a90 : 0xa9a39a), x, 0.026, Z + (i % 2 ? 0.06 : -0.05));
-        st.rotation.y = (i % 2 ? 0.04 : -0.05);
+      /* 포차 앞(남쪽)에서 산책로(z=-31)까지 — 짧은 붕어빵 마당 */
+      for (let i = 0; i < 3; i++) {
+        const zz = -29.6 + i * 0.75;
+        const st = box(0.92, 0.05, 0.6, S(i % 2 ? 0xa9a39a : 0x9f9a90), -34.0 + (i % 2 ? 0.1 : -0.06), 0.028, zz);
+        st.rotation.y = (i % 2 ? 0.05 : -0.04);
         root.add(st);
+        const sn = new THREE.Mesh(new THREE.SphereGeometry(0.42, 9, 6), std(0xf7f6f2, { roughness: 1, emissive: 0x8a8a84, emissiveIntensity: 0.1 }));
+        sn.scale.set(1.0, 0.07, 0.62);
+        sn.position.set(-33.98 + (i % 2 ? 0.1 : -0.06), 0.012, zz + 0.02);
+        root.add(sn);
       }
-      /* 홍등 기둥 5 — 포차 골목 */
-      xs.forEach(function (x, i) {
-        root.add(cyl(0.1, 0.14, 0.1, S(0x2f3138, 0.9), x, 0.05, Z, 10));
-        root.add(cyl(0.045, 0.055, 2.2, S(0x3a2f28, 0.85), x, 1.14, Z, 8));
-        root.add(cyl(0.08, 0.08, 0.05, S(0xb9903f, 0.45), x, 2.26, Z, 10));
+      /* 홍등 기둥 4 — 포차 앞 양갈래 */
+      [[-38.6, -30.4], [-34.0, -30.2], [-29.4, -30.4]].forEach(function (p, i) {
+        root.add(cyl(0.1, 0.14, 0.1, S(0x2f3138, 0.9), p[0], 0.05, p[1], 10));
+        root.add(cyl(0.045, 0.055, 2.2, S(0x3a2f28, 0.85), p[0], 1.14, p[1], 8));
+        root.add(cyl(0.08, 0.08, 0.05, S(0xb9903f, 0.45), p[0], 2.26, p[1], 10));
         const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.135, 10, 8), glow(0xd94a3f, 0.95));
         lantern.scale.set(1, 1.22, 1);
-        lantern.position.set(x, 2.4, Z);
+        lantern.position.set(p[0], 2.4, p[1]);
         root.add(lantern);
         const band = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.011, 5, 12), S(0xf3d79a, 0.5));
         band.rotation.x = Math.PI / 2;
-        band.position.set(x, 2.4, Z);
+        band.position.set(p[0], 2.4, p[1]);
         root.add(band);
         const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.11, 6), S(0xd9b25c, 0.6));
-        tassel.position.set(x, 2.16, Z);
+        tassel.position.set(p[0], 2.16, p[1]);
         root.add(tassel);
         const snow = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), std(0xf7f7f3, { roughness: 1 }));
         snow.scale.set(1.1, 0.35, 1.1);
-        snow.position.set(x, 2.55, Z);
+        snow.position.set(p[0], 2.55, p[1]);
         root.add(snow);
-        if (i < xs.length - 1) {
-          const nx = xs[i + 1];
-          for (let k = 1; k <= 3; k++) {
-            const t = k / 4;
-            const b = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 5), glow(0xffe6b8, 0.9));
-            b.position.set(x + (nx - x) * t, 2.24 - Math.sin(t * Math.PI) * 0.22, Z + (i % 2 ? 0.05 : -0.05));
-            root.add(b);
-          }
+      });
+      /* 기둥 사이 처진 전구 줄 */
+      [[-38.4, -34.1], [-33.9, -29.6]].forEach(function (seg) {
+        for (let i = 1; i <= 4; i++) {
+          const t = i / 5;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 5), glow(0xffe6b8, 0.9));
+          b.position.set(seg[0] + (seg[1] - seg[0]) * t, 2.24 - Math.sin(t * Math.PI) * 0.22, -30.3);
+          root.add(b);
         }
       });
-      /* 포차 앞에서 산책로로 이어지는 디딤돌 5 (부스 발자국 밖 — 골목 그룹) */
-      for (let i = 0; i < 5; i++) {
-        const zz = -41.1 + i * 1.15;
-        const st = box(0.92, 0.05, 0.6, S(i % 2 ? 0xa9a39a : 0x9f9a90, 0.98), -29.5 + i * 0.12, 0.028, zz);
-        st.rotation.y = (i % 2 ? 0.05 : -0.04);
-        root.add(st);
-        const sn = new THREE.Mesh(new THREE.SphereGeometry(0.4, 9, 6),
-          std(0xf7f6f2, { roughness: 1, emissive: 0x8a8a84, emissiveIntensity: 0.1 }));
-        sn.scale.set(1.0, 0.07, 0.6);
-        sn.position.set(-29.48 + i * 0.12, 0.012, zz + 0.02);
-        root.add(sn);
-      }
-      /* 겨울 화분 3 */
-      [-8.8, -18.9, -24.0].forEach(function (x) {
-        root.add(cyl(0.19, 0.15, 0.28, S(0x7a4a34, 0.9), x, 0.14, Z + 0.95, 10));
-        root.add(cyl(0.205, 0.205, 0.045, std(0xf6f4ee, { roughness: 1 }), x, 0.29, Z + 0.95, 10));
+      /* 겨울 화분 2 */
+      [[-39.0, -27.4], [-28.9, -27.4]].forEach(function (p) {
+        root.add(cyl(0.19, 0.15, 0.28, S(0x7a4a34, 0.9), p[0], 0.14, p[1], 10));
+        root.add(cyl(0.205, 0.205, 0.045, std(0xf6f4ee, { roughness: 1 }), p[0], 0.29, p[1], 10));
         [[0.24, 0.2], [0.18, 0.16], [0.11, 0.14]].forEach(function (c, i) {
           const cone = new THREE.Mesh(new THREE.ConeGeometry(c[0], c[1], 8), S(i ? 0x356647 : 0x2f5b3f, 0.95));
-          cone.position.set(x, 0.38 + i * 0.14, Z + 0.95);
+          cone.position.set(p[0], 0.38 + i * 0.14, p[1]);
           root.add(cone);
         });
         const cap = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.09, 8), S(0xf7f7f3, 0.95));
-        cap.position.set(x, 0.72, Z + 0.95);
+        cap.position.set(p[0], 0.72, p[1]);
         root.add(cap);
       });
-      /* 포차 뒤편 겨울 나무 2 + 골목 입구 안내판 */
-      makeWinterTree(std, cyl, -33.6, -46.6, 0.95, root);
-      makeWinterTree(std, cyl, -27.2, -47.2, 0.82, root);
-      root.add(box(0.06, 0.62, 0.06, S(0x2f3138, 0.9), -4.9, 0.31, Z + 0.42));
-      const sb = V14.board(0.72, 0.3, [{ t: '🐟 붕어빵 골목', c: '#ffe9c8', s: 0.38 }],
+      /* 산책로 쪽 작은 안내판 */
+      root.add(box(0.06, 0.62, 0.06, S(0x2f3138, 0.9), -31.6, 0.31, -30.1));
+      const sb = V14.board(0.72, 0.3, [{ t: '🐟 붕어빵 마당', c: '#ffe9c8', s: 0.38 }],
         { bg: '#2a1d18', borderColor: 'rgba(217,160,90,.8)' });
-      sb.position.set(-4.9, 0.66, Z + 0.46);
+      sb.position.set(-31.6, 0.66, -30.06);
       sb.material.side = THREE.FrontSide;
       root.add(sb);
-      root.add(box(0.72, 0.3, 0.03, S(0xe2cfae, 0.9), -4.9, 0.66, Z + 0.43));
+      root.add(box(0.72, 0.3, 0.03, S(0xe2cfae, 0.9), -31.6, 0.66, -30.09));
     } catch (e) { E('alley:' + e.message); }
   }
 
@@ -65494,6 +65488,7 @@ window.G14 = (function () {
       const root = new THREE.Group();
       root.name = 'v1638pocha';
       root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
       w.add(root);
       B.group = root;
 
@@ -65785,9 +65780,26 @@ window.G14 = (function () {
       root.add(hit);
       V12.hit(hit, 'v1638:pocha');
       V14.addSolid(PX - 2.45, PX + 2.45, PZ - 1.85, PZ + 1.85, 'v1638pocha');
+      /* ---- 자리 정리 : 부스에 걸린 잔디 수풀·잡목만 걷어낸다 (공원 랜덤 식생) ---- */
       try {
-        V14.makeCrowd({ x: PX - 2.95, z: PZ + 1.15, name: '캠퍼스윤슬', yaw: 1.45, shirt: 0x24242a, pants: 0x3a3a40, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
-        V14.makeCrowd({ x: PX + 3.05, z: PZ + 2.62, name: '캠퍼스도경', yaw: -2.35, shirt: 0xd9b25c, pants: 0x2f2a26, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        w.children.forEach(function (c) {
+          if (c === root || c.name === 'v1638alley' || c.name === 'v1638edge' || c.name === 'v1637starlight') return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 4.5 || sz > 4.5 || sy > 5.5 || b.max.y < 0.25) return;   /* 벤치·가로등·부스는 제외 */
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 4.0) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      try {
+        V14.makeCrowd({ x: PX + 3.15, z: PZ - 0.35, name: '캠퍼스윤슬', yaw: -1.45, shirt: 0x24242a, pants: 0x3a3a40, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
+        V14.makeCrowd({ x: PX - 2.55, z: PZ - 2.55, name: '캠퍼스도경', yaw: 2.35, shirt: 0xd9b25c, pants: 0x2f2a26, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
       } catch (e) {}
       buildAlley();
       buildEdge();
@@ -65837,7 +65849,7 @@ window.G14 = (function () {
     body.innerHTML =
       '<div class="v1638-wrap">' +
       '<div class="v1638-hero"><b>🐟 墨鱼麻糍鲷鱼烧 · 흑임자 모찌붕어빵 포차</b>' +
-      '<i>오징어 먹물 반죽에 흑임자 커스터드와 쫀득한 모찌를 채운 검은 붕어빵, 겨울 붕어빵 골목의 끝</i>' +
+      '<i>오징어 먹물 반죽에 흑임자 커스터드와 쫀득한 모찌를 채운 검은 붕어빵, 산책로 옆 겨울 붕어빵 마당</i>' +
       '<s>성수 까붕이 · 슬라임 붕어빵 포차 · 墨鱼麻糍 ¥18 · 烤红薯 ¥12</s></div>' +
       '<div class="v1638-stamp">🐟 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '붕어빵 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
       '<div class="v1638-grid">' + MENU.map((it) =>
