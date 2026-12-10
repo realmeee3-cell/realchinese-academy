@@ -66289,8 +66289,8 @@ window.G14 = (function () {
       const cone = new THREE.Mesh(new THREE.ConeGeometry(c[0], c[1], 14), std(i % 2 ? green2 : green, { roughness: 0.94 }));
       cone.position.set(tx, c[2], tz);
       root.add(cone);
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(c[0] * 0.99, c[1] * 0.24, 14), std(snowW, { roughness: 1, emissive: 0x8f8f8a, emissiveIntensity: 0.1 }));
-      cap.position.set(tx, c[2] + c[1] * 0.33, tz);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(c[0] * 0.9, c[1] * 0.3, 14), std(snowW, { roughness: 1, emissive: 0x8f8f8a, emissiveIntensity: 0.1 }));
+      cap.position.set(tx, c[2] - c[1] * 0.35, tz);
       root.add(cap);
     });
     /* 꼭대기 눈 + 금별 */
@@ -66645,7 +66645,7 @@ window.G14 = (function () {
       } catch (e) { E('clear:' + e.message); }
       try {
         V14.makeCrowd({ x: PX + 1.05, z: PZ + 0.62, name: '캠퍼스유진', yaw: 0.2, shirt: 0x1b2740, pants: 0x2a3a5c, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
-        V14.makeCrowd({ x: PX - 1.35, z: PZ - 2.45, name: '캠퍼스시우', yaw: Math.PI - 0.25, shirt: 0xb8443c, pants: 0x232a3a, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
+        V14.makeCrowd({ x: PX - 2.55, z: PZ - 2.15, name: '캠퍼스시우', yaw: Math.PI - 0.55, shirt: 0xb8443c, pants: 0x232a3a, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
       } catch (e) {}
       buildSnow();
       M.built = true;
