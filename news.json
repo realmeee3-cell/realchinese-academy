@@ -1,88 +1,88 @@
 {
- "updated": "2026-12-11T04:30:00+09:00",
- "updatedLabel": "2026-12-11 04:30",
- "source": "中新网 (2026-12-10 확인 기사 8건)",
+ "updated": "2026-12-12T04:30:00+09:00",
+ "updatedLabel": "2026-12-12 04:30",
+ "source": "中新网 (2026-12-11 확인 기사 8건)",
  "count": 8,
  "news": [
   {
    "id": 1,
    "tag": "中新网 财经",
-   "date": "12-10 18:10",
-   "title": "中央经济工作会议在北京举行 习近平发表重要讲话",
-   "hz": "中央经济工作会议12月9日至10日在北京举行，习近平发表重要讲话，总结2026年经济工作、部署2027年经济工作。会议提出把实施扩大内需战略和就业优先战略摆在突出位置，实施更加积极有效的财政政策和适度宽松的货币政策，深入推进“人工智能+”行动，提高劳动报酬和居民收入“两个比重”。",
-   "py": "Zhōngyāng jīngjì gōngzuò huìyì shí’èr yuè jiǔ rì zhì shí rì zài Běijīng jǔxíng, Xí Jìnpíng fābiǎo zhòngyào jiǎnghuà, zǒngjié èr líng èr liù nián jīngjì gōngzuò, bùshǔ èr líng èr qī nián jīngjì gōngzuò. Huìyì tíchū bǎ shíshī kuòdà nèixū zhànlüè hé jiùyè yōuxiān zhànlüè bǎi zài tūchū wèizhì, shíshī gèngjiā jījí yǒuxiào de cáizhèng zhèngcè hé shìdù kuānsōng de huòbì zhèngcè, shēnrù tuījìn “réngōng zhìnéng jiā” xíngdòng, tígāo láodòng bàochóu hé jūmín shōurù “liǎng ge bǐzhòng”.",
-   "ko": "중앙경제공작회의가 12월 9~10일 베이징에서 열렸습니다. 시진핑 주석이 2026년 경제를 결산하고 2027년을 배치하는 연설을 했습니다. 내수 확대 전략과 고용 우선 전략을 ‘눈에 띄는 자리’에 두고, 더 적극적이고 효과적인 재정정책과 ‘적절히 완화된’ 통화정책, ‘인공지능+’ 행동 추진, 노동보수와 주민소득의 ‘두 비중’ 제고를 내걸었습니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-10/10746346.shtml"
+   "date": "12-11 22:08",
+   "title": "财政部等三部门发布平潭综合实验区货物进出口税收政策",
+   "hz": "财政部、海关总署、税务总局联合印发通知，自2027年1月1日起对平潭综合实验区实施货物进出口税收政策，主岛“一线”放开、“二线”管住。",
+   "py": "Cáizhèngbù, Hǎiguān zǒngshǔ, Shuìwù zǒngjú liánhé yìnfā tōngzhī, zì èr líng èr qī nián yī yuè yī rì qǐ duì Píngtán zōnghé shíyàn qū shíshī huòwù jìnchūkǒu shuìshōu zhèngcè, zhǔdǎo “yīxiàn” fàngkāi, “èrxiàn” guǎnzhù.",
+   "ko": "재정부·해관총서·세무총국이 공동 통지문을 내어 2027년 1월 1일부터 핑탄종합실험구에 화물 수출입 세수 정책을 시행합니다. 주도는 ‘1선 개방·2선 관리’ 구조입니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-11/10747147.shtml"
   },
   {
    "id": 2,
-   "tag": "中新网 国际",
-   "date": "12-10 05:56",
-   "title": "美联储宣布加息25个基点",
-   "hz": "美联储9日以12票赞成、0票反对，把联邦基金利率目标区间上调25个基点至4.00%至4.25%，为9月中旬启动加息以来第二次加息。官员对2026年底利率的预测中值为4.1%、2027年底为4.6%，并释放继续加息的信号。",
-   "py": "Měiliánchù jiǔ rì yǐ shí’èr piào zànchéng, líng piào fǎnduì, bǎ liánbāng jījīn lìlǜ mùbiāo qūjiān shàngtiáo èrshíwǔ ge jīdiǎn zhì bǎi fēn zhī sì diǎn líng líng zhì bǎi fēn zhī sì diǎn èr wǔ, wéi jiǔ yuè zhōngxún qǐdòng jiāxī yǐlái dì èr cì jiāxī. Guānyuán duì èr líng èr liù niándǐ lìlǜ de yùcè zhōngzhí wéi bǎi fēn zhī sì diǎn yī, èr líng èr qī niándǐ wéi bǎi fēn zhī sì diǎn liù, bìng shìfàng jìxù jiāxī de xìnhào.",
-   "ko": "연준이 9일 만장일치(12대 0)로 기준금리 목표 범위를 25bp 올려 4.00~4.25%로 했습니다. 9월 중순 인상 사이클을 시작한 뒤 두 번째입니다. 위원들이 내놓은 2026년 말 금리 전망 중간값은 4.1%, 2027년 말은 4.6%로 추가 인상 가능성을 열어 두었습니다.",
-   "link": "https://www.chinanews.com.cn/gj/2026/12-10/10745872.shtml"
+   "tag": "中新网 财经",
+   "date": "12-11 20:45",
+   "title": "中国证监会严肃查处晶华微财务造假案件",
+   "hz": "证监会对晶华微财务造假作出处罚事先告知，拟罚公司1.1亿元，5名责任人合计罚4200万元并市场禁入3至10年，上交所将启动退市程序。",
+   "py": "Zhèngjiānhuì duì Jīnghuáwēi cáiwù zàojiǎ zuòchū chǔfá shìxiān gàozhī, nǐ fá gōngsī yī diǎn yī yì yuán, wǔ míng zérènrén héjì fá sìqiān èrbǎi wàn yuán bìng shìchǎng jìnrù sān zhì shí nián, Shàngjiāosuǒ jiāng qǐdòng tuìshì chéngxù.",
+   "ko": "증권감독관리위원회가 징화웨이의 분식회계에 대해 사전 처벌 통지를 했습니다. 회사에 1억 1,000만 위안, 책임자 5명에 합계 4,200만 위안과 3~10년 증시 진입 금지, 상하이거래소는 상장폐지 절차를 시작합니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-11/10747142.shtml"
   },
   {
    "id": 3,
    "tag": "中新网 财经",
-   "date": "12-10 16:32",
-   "title": "前11月中国汽车出口量突破1000万辆",
-   "hz": "中国汽车工业协会：11月汽车产销分别完成317.2万辆和309万辆，环比增长3.6%和2.5%；1至11月累计产销2949万辆和2937.6万辆，同比均下降5.6%，其中出口1030.3万辆，同比增长62.4%。",
-   "py": "Zhōngguó qìchē gōngyè xiéhuì: shíyī yuè qìchē chǎnxiāo fēnbié wánchéng sānbǎi yīshíqī diǎn èr wàn liàng hé sānbǎi líng jiǔ wàn liàng, huánbǐ zēngzhǎng bǎi fēn zhī sān diǎn liù hé bǎi fēn zhī èr diǎn wǔ; yī zhì shíyī yuè lěijì chǎnxiāo liǎngqiān jiǔbǎi sìshíjiǔ wàn liàng hé liǎngqiān jiǔbǎi sānshíqī diǎn liù wàn liàng, tóngbǐ jūn xiàjiàng bǎi fēn zhī wǔ diǎn liù, qízhōng chūkǒu yìqiān líng sānshí wàn liàng, tóngbǐ zēngzhǎng bǎi fēn zhī liùshí’èr diǎn sì.",
-   "ko": "중국자동차공업협회에 따르면 11월 생산·판매는 317만 2,000대·309만 대로 전월보다 3.6%·2.5% 늘었습니다. 1~11월 누적은 2,949만 대·2,937만 6,000대로 지난해보다 5.6% 줄었지만, 수출이 1,030만 3,000대로 62.4% 급증하며 처음 1,000만 대를 넘었습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-10/10746232.shtml"
+   "date": "12-11 16:32",
+   "title": "我国牵头制定的全球首个法定数字货币ISO国际标准发布",
+   "hz": "我国牵头制定的全球首个法定数字货币ISO国际标准《数字货币硬件钱包安全参考模型》获批发布，编号ISO 13133:2026。",
+   "py": "wǒguó qiāntóu zhìdìng de quánqiú shǒu ge fǎdìng shùzì huòbì ISO guójì biāozhǔn 《shùzì huòbì yìngjiàn qiánbāo ānquán cānkǎo móxíng》 huòpī fābù, biānhào ISO yī sān yī sān sān: èr líng èr liù.",
+   "ko": "중국이 주도해 만든 세계 첫 법정 디지털화폐 ISO 국제표준 《디지털화폐 하드웨어 지갑 보안 참조 모델》이 승인·발표됐습니다. 번호는 ISO 13133:2026이고 20여 개국 전문가가 참여했습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-11/10746917.shtml"
   },
   {
    "id": 4,
    "tag": "中新网 财经",
-   "date": "12-10 15:07",
-   "title": "A股收评：超4600只个股飘红，三大指数集体收涨",
-   "hz": "10日A股三大指数高开高走，午后涨幅略有收窄。截至收盘，沪指涨0.49%，深证成指涨1.20%，创业板指涨1.52%，超4600只个股上涨；餐饮旅游大涨，半导体、贵金属、地产上涨，石油天然气领跌。",
-   "py": "shí rì A gǔ sān dà zhǐshù gāokāi gāozǒu, wǔhòu zhǎngfú lüèyǒu shōuzhǎi. Jiézhì shōupán, Hùzhǐ zhǎng bǎi fēn zhī líng diǎn sì jiǔ, Shēnzhèng chéngzhǐ zhǎng bǎi fēn zhī yī diǎn èr líng, Chuàngyèbǎn zhǐ zhǎng bǎi fēn zhī yī diǎn wǔ èr, chāo sìqiān liùbǎi zhī gè gǔ shàngzhǎng; cānyǐn lǚyóu dàzhǎng, bàndǎotǐ, guìjīnshǔ, dìchǎn shàngzhǎng, shíyóu tiānránqì lǐng diē.",
-   "ko": "10일 A주 3대 지수가 강하게 출발해 오후 들어 상승폭을 일부 줄였습니다. 상하이종합 +0.49%, 선전성분 +1.20%, 창업판 +1.52%로 마감했고 4,600여 종목이 올랐습니다. 외식·여행이 크게 뛰었고 반도체·귀금속·부동산이 강세, 석유·천연가스는 약세였습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-10/10746152.shtml"
+   "date": "12-11 19:15",
+   "title": "关系肉、盐、奶等 23项食品安全新国标“亮相”",
+   "hz": "国家卫健委和市场监督管理总局公布23项食品安全国家标准及修改单，涉及调制乳、糕点面包、食用盐、熟肉制品，累计标准已达1797项。",
+   "py": "Guójiā wèijiànwěi hé shìchǎng jiāndū guǎnlǐ zǒngjú gōngbù èrshísān xiàng shípǐn ānquán guójiā biāozhǔn jí xiūgǎi dān, shèjí tiáozhìrǔ, gāodiǎn miànbāo, shíyòng yán, shúròu zhìpǐn, lěijì biāozhǔn yǐ dá yīqiān qībǎi jiǔshíqī xiàng.",
+   "ko": "국가위생건강위원회와 시장감독관리총국이 식품안전 국가표준 23항과 수정서를 공표했습니다. 조제유·과자빵·식용소금·조리육류가 대상이고 누적 표준은 1,797항이 됐습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-11/10746913.shtml"
   },
   {
    "id": 5,
-   "tag": "中新网 社会",
-   "date": "12-10 14:02",
-   "title": "今年1至11月全国跨省异地就医直接结算3.4亿人次",
-   "hz": "国家医保局：2026年1至11月，全国跨省异地就医直接结算3.4亿人次，减少群众垫付2007.58亿元。",
-   "py": "Guójiā yībǎojú: èr líng èr liù nián yī zhì shíyī yuè, quánguó kuàshěng yìdì jiùyī zhíjiē jiésuàn sān diǎn sì yì réncì, jiǎnshǎo qúnzhòng diànfù liǎngqiān líng qī diǎn wǔ bā yì yuán.",
-   "ko": "국가의료보장국이 밝혔습니다. 2026년 1~11월 전국 성 간 원격지 진료 직접 결산이 3억 4,000만 인차에 이르렀고, 환자가 먼저 내야 했던 돈 2,007억 5,800만 위안을 줄였습니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-10/10746112.shtml"
+   "tag": "中新网 财经",
+   "date": "12-11 10:24",
+   "title": "拼豆、捏捏等带火指尖情绪消费",
+   "hz": "抖音“脆皮捏捏”话题播放量一个月从24亿涨到58亿，拼豆近一年在三大平台线上卖了15.7亿元。",
+   "py": "Dǒuyīn “cuìpí niēniē” huàtí bōfàngliàng yí ge yuè cóng èrshísì yì zhǎng dào wǔshíbā yì, pīn dòu jìn yì nián zài sān dà píngtái xiànshàng mài le shíwǔ diǎn qī yì yuán.",
+   "ko": "도우인 ‘脆皮捏捏’ 화제 재생 수가 한 달 만에 24억에서 58억으로 늘었고, 拼豆는 최근 1년간 3대 플랫폼에서 온라인 매출 15억 7,000만 위안을 기록했습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-11/10746710.shtml"
   },
   {
    "id": 6,
    "tag": "中新网 社会",
-   "date": "12-10 17:34",
-   "title": "12月中旬中东部地区将有持续性低温雨雪冰冻天气",
-   "hz": "中央气象台：预计12月中旬冷空气活动频繁，中东部地区有持续性低温雨雪冰冻天气，主要过程出现在12日至15日、17日至20日。陕西南部、河南中南部、湖北等地部分地区有大到暴雪，局地大暴雪，新增积雪深度30至35厘米。",
-   "py": "Zhōngyāng qìxiàngtái: yùjì shí’èr yuè zhōngxún lěngkōngqì huódòng pínfán, zhōngdōngbù dìqū yǒu chíxùxìng dīwēn yǔxuě bīngdòng tiānqì, zhǔyào guòchéng chūxiàn zài shí’èr rì zhì shíwǔ rì, shíqī rì zhì èrshí rì. Shǎnxī nánbù, Hénán zhōngnánbù, Húběi děngdì bùfen dìqū yǒu dà dào bàoxuě, júdì dàbàoxuě, xīnzēng jīxuě shēndù sānshí zhì sānshíwǔ límǐ.",
-   "ko": "중앙기상대가 12월 중순 한파가 잦아지며 중동부에 며칠씩 이어지는 저온·눈비·결빙이 온다고 예보했습니다. 주요 과정은 12~15일과 17~20일. 산시 남부·허난 중남부·후베이 일부는 큰 눈에서 폭설, 국지 대폭설로 새로 쌓이는 눈이 30~35cm에 이릅니다.",
-   "link": "https://www.chinanews.com.cn/sh/2026/12-10/10746318.shtml"
+   "date": "12-11 15:51",
+   "title": "铁路会员积分，年底会清零吗？答案在这里",
+   "hz": "铁路常旅客会员积分自进账起连续12个月有效，100积分抵1元，首次兑换需累计1万分，最多可设8名受让人。",
+   "py": "tiělù chánglǚkè huìyuán jīfēn zì jìnzhàng qǐ liánxù shí’èr ge yuè yǒuxiào, yìbǎi jīfēn dǐ yī yuán, shǒucì duìhuàn xū lěijì yī wàn fēn, zuì duō kě shè bā míng shòuràngrén.",
+   "ko": "철도 상용여객 회원 포인트는 적립된 날부터 12개월 유효하고, 100포인트가 1위안이며, 첫 교환은 1만 포인트를 모아야 합니다. 양도 대상은 최대 8명까지 지정할 수 있습니다.",
+   "link": "https://www.chinanews.com.cn/sh/2026/12-11/10746707.shtml"
   },
   {
    "id": 7,
    "tag": "中新网 社会",
-   "date": "12-10 19:14",
-   "title": "北京交通部门指导网约车平台开展车内“异味”治理",
-   "hz": "北京市交通委指导滴滴、首汽约车、火箭出行、旗妙出行等网约车平台开展冬季车内“异味”治理，倡导司机勤开窗通风、乘客不在车内食用有异味食物，并指导平台通过向多名乘客核实、剔除偶发投诉等方式避免误评误伤司机。",
-   "py": "Běijīng shì jiāotōng wěi zhǐdǎo Dīdī, Shǒuqì yuēchē, Huǒjiàn chūxíng, Qímiào chūxíng děng wǎngyuēchē píngtái kāizhǎn dōngjì chēnèi “yìwèi” zhìlǐ, chàngdǎo sījī qín kāichuāng tōngfēng, chéngkè bù zài chēnèi shíyòng yǒu yìwèi shíwù, bìng zhǐdǎo píngtái tōngguò xiàng duō míng chéngkè héshí, tīchú ǒufā tóusù děng fāngshì bìmiǎn wùpíng wùshāng sījī.",
-   "ko": "베이징시 교통위가 디디·서우치 약차·훠젠·치먀오 등 호출 플랫폼에 겨울철 차 안 냄새 개선을 지도했습니다. 기사에게 자주 창을 열도록 권하고 승객에게 냄새 나는 음식을 먹지 않도록 안내하며, 플랫폼에는 여러 승객에게 확인하고 우발적 민원을 걸러 기사가 억울하게 평가되지 않도록 하라고 했습니다.",
-   "link": "https://www.chinanews.com.cn/sh/2026/12-10/10746379.shtml"
+   "date": "12-11 08:39",
+   "title": "中央气象台：12日起中东部将有低温雨雪冰冻天气",
+   "hz": "中央气象台预计12日起中东部有低温雨雪冰冻天气，12日至15日河南中南部、湖北等地局地有大暴雪，最强时段为14日至15日。",
+   "py": "Zhōngyāng qìxiàngtái yùjì shí’èr rì qǐ zhōngdōngbù yǒu dīwēn yǔxuě bīngdòng tiānqì, shí’èr rì zhì shíwǔ rì Hénán zhōngnánbù, Húběi děngdì júdì yǒu dàbàoxuě, zuìqiáng shíduàn wéi shísì rì zhì shíwǔ rì.",
+   "ko": "중앙기상대는 12일부터 중동부에 저온·눈비·결빙이 온다고 예보했습니다. 12~15일 허난 중남부·후베이 등지의 국지에는 대폭설이 내리고, 가장 센 시기는 14~15일입니다.",
+   "link": "https://www.chinanews.com.cn/sh/2026/12-11/10746638.shtml"
   },
   {
    "id": 8,
-   "tag": "中新网 财经",
-   "date": "12-10 20:04",
-   "title": "我国牵头的鲍鱼繁育养殖ISO国际标准成功立项",
-   "hz": "我国提出的《鲍鱼苗种繁育与海区养殖技术指南》获国际标准化组织(ISO)批准正式立项，将规范亲鲍培育、诱导催产、人工授精、底栖硅藻培养、海区养殖设施与饵料投喂等环节。全球约95%的鲍鱼产量来自人工养殖，其中海区养殖约占九成。",
-   "py": "wǒguó tíchū de 《Bàoyú miáozhǒng fányù yǔ hǎiqū yǎngzhí jìshù zhǐnán》 huò guójì biāozhǔnhuà zǔzhī (ISO) pīzhǔn zhèngshì lìxiàng, jiāng guīfàn qīn bào péiyù, yòudǎo cuīchǎn, réngōng shòujīng, dǐqī guīzǎo péiyǎng, hǎiqū yǎngzhí shèshī yǔ ěrliào tóuwèi děng huánjié. Quánqiú yuē bǎi fēn zhī jiǔshíwǔ de bàoyú chǎnliàng láizì réngōng yǎngzhí, qízhōng hǎiqū yǎngzhí yuē zhàn jiǔ chéng.",
-   "ko": "중국이 제안한 《전복 종묘 번식·해역 양식 기술 지침》이 ISO 승인으로 정식立项(과제 채택)됐습니다. 친어 사육, 산란 유도, 인공 수정, 저서 규조류 배양, 해역 시설과 사료 급이까지 표준화합니다. 세계 전복 생산의 약 95%가 양식산이고 그 가운데 약 90%가 해역 양식입니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-10/10746384.shtml"
+   "tag": "中新网 国际",
+   "date": "12-11 11:17",
+   "title": "韩国国会通过最高法院院长弹劾动议案",
+   "hz": "韩国国会10日以169票赞成通过大法院院长曹喜大弹劾动议案，曹喜大当晚被停职，弹劾案将进入宪法法院审理。",
+   "py": "Hánguó guóhuì shí rì yǐ yībǎi liùshíjiǔ piào zànchéng tōngguò Dàfǎyuàn yuànzhǎng Cáo Xǐdà tánhé dòngyì’àn, Cáo Xǐdà dāngwǎn bèi tíngzhí, tánhé’àn jiāng jìnrù xiànfǎ fǎyuàn shěnlǐ.",
+   "ko": "한국 국회가 10일 169표 찬성으로 조희대 대법원장 탄핵소추안을 통과시켰습니다. 조 원장은 그날 밤 직무가 정지됐고, 탄핵안은 헌법재판소 심판으로 넘어갑니다.",
+   "link": "https://www.chinanews.com.cn/gj/2026/12-11/10746606.shtml"
   }
  ]
 }
