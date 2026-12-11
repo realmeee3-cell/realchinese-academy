@@ -67369,7 +67369,7 @@ window.G14 = (function () {
 
       /* ---- 双十二 · 心价比 입간판 ---- */
       (function () {
-        const ax = 0.95, az = 2.46;
+        const ax = -1.15, az = 2.5;
         root.add(box(1.1, 0.05, 0.62, M2(cherryD, 0.9), ax, 0.05, az));
         root.add(box(0.05, 0.9, 0.05, M2(goldD, 0.5, 0.3), ax - 0.44, 0.48, az));
         root.add(box(0.05, 0.9, 0.05, M2(goldD, 0.5, 0.3), ax + 0.44, 0.48, az));
@@ -67449,7 +67449,7 @@ window.G14 = (function () {
 
       /* ---- 디딤돌 ---- */
       for (let i = 0; i < 3; i++) {
-        const st = box(0.9, 0.05, 0.58, M2(i % 2 ? 0xb08a86 : 0xa07d78), -0.5 + (i % 2 ? 0.08 : -0.05), 0.028, 1.5 + i * 0.55);
+        const st = box(0.9, 0.05, 0.58, M2(i % 2 ? 0xb08a86 : 0xa07d78), 0.6 + (i % 2 ? 0.08 : -0.05), 0.028, 1.5 + i * 0.55);
         st.rotation.y = (i % 2 ? 0.05 : -0.04);
         root.add(st);
       }
@@ -67483,7 +67483,7 @@ window.G14 = (function () {
       } catch (e) { E('clear:' + e.message); }
       try {
         V14.makeCrowd({ x: PX - 0.9, z: PZ - 0.2, name: '캠퍼스하린', yaw: 0.15, shirt: 0x7d1220, pants: 0x2a1c1a, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
-        V14.makeCrowd({ x: PX + 1.5, z: PZ - 2.5, name: '캠퍼스도윤', yaw: Math.PI - 0.3, shirt: 0xe8dcc4, pants: 0x30323a, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
+        V14.makeCrowd({ x: PX + 2.1, z: PZ - 3.9, name: '캠퍼스도윤', yaw: Math.PI - 0.9, shirt: 0xe8dcc4, pants: 0x30323a, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
       } catch (e) {}
       buildBackTrees();
       M.built = true;
