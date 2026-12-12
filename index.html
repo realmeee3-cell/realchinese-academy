@@ -71093,6 +71093,7 @@ window.G14 = (function () {
           if (!isFinite(b.min.x)) return;
           const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
           if (sx > 4.5 || sz > 4.5 || sy > 5.5 || b.max.y < 0.25) return;
+          if (b.max.y > 1.3) return;                                        /* 사람·가로수·기둥은 건드리지 않는다 */
           if (sy > 3.0 && sx < 0.8 && sz < 0.8) return;
           const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
           const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
@@ -71231,8 +71232,9 @@ window.G14 = (function () {
       if (w && B.group) {
         const me = new THREE.Box3().setFromObject(B.group);
         let best = 99;
+        const MINE = { '성수새봄': 1, '성수하준': 1, '성수지안': 1, '성수도경': 1 };
         w.children.forEach(function (c) {
-          if (c === B.group) return;
+          if (c === B.group || MINE[c.name]) return;
           let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
           if (!isFinite(b.min.x)) return;
           const bw = b.max.x - b.min.x, bd = b.max.z - b.min.z;
