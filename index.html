@@ -68322,6 +68322,936 @@ window.G14 = (function () {
 
 
 
+
+<script id="v1642carol">
+/* =====================================================================
+   v16.42 🎄 크리스마스 캐롤 BGM (Web Audio · 외부 파일 0 · 저작권 0)
+   ---------------------------------------------------------------------
+   · 징글벨 → We Wish You a Merry Christmas → Deck the Halls → Silent Night 메들리
+   · BGM 목록(.bgm-opt)에 「🎄 크리스마스 캐롤」 트랙을 넣고, 12월에는 기본 선택
+   · 소리는 Music.gain 안쪽(duck 게인)으로 넣는다 → BGM 켜기/끄기·볼륨 규칙 그대로
+   · 발음(TTS)·노래방·무전기 등 다른 소리가 나면 AudioGuard 규칙대로 캐롤을 즉시 낮춘다
+   ===================================================================== */
+(function () {
+  if (window.XCarols) return;
+  const M = window.Music;
+  if (!M || typeof Music === 'undefined') return;
+  const C = (window.XCarols = {
+    ver: '16.42', errors: [], playing: false, notes: 0, songs: 0,
+    ducked: false, song: 0, idx: 0, nextAt: 0, gain: null, duckNode: null, trackIndex: -1,
+  });
+  const E = (m) => { try { if (C.errors.length < 40) C.errors.push(String(m).slice(0, 140)); } catch (e) {} };
+
+  /* ---------------- 악보 (MIDI 번호 · 박) ---------------- */
+  /* C4=60, G4=67, C5=72 */
+  const SONGS = [
+    { name: 'Jingle Bells', bpm: 138,
+      chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+      mel: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, 0.5],
+        [64, 4], [65, 1], [65, 1], [65, 1.5], [65, 0.5], [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
+        [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'We Wish You a Merry Christmas', bpm: 126,
+      chords: [[67, 71, 74], [60, 64, 67], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [69, 1], [67, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'Deck the Halls', bpm: 132,
+      chords: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [65, 1], [64, 1], [62, 1], [60, 2], [67, 2],
+        [67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [64, 1], [62, 1], [60, 1], [60, 3], [0, 1]] },
+    { name: 'Silent Night', bpm: 88,
+      chords: [[60, 64, 67], [57, 60, 64], [55, 59, 62], [60, 64, 67]],
+      mel: [[67, 2], [69, 1], [67, 1], [64, 3], [67, 2], [69, 1], [67, 1], [64, 3],
+        [62, 2], [62, 1], [59, 3], [60, 2], [60, 1], [55, 3],
+        [67, 2], [69, 1], [67, 1], [64, 3], [62, 2], [62, 1], [59, 3],
+        [60, 1], [62, 1], [64, 1], [62, 1], [59, 1], [55, 4]] },
+  ];
+  C.songNames = SONGS.map((s) => s.name);
+  const mid = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  /* ---------------- BGM 목록에 트랙 추가 ---------------- */
+  try {
+    const arr = Music.tracks || window.__V166_BGM;
+    if (arr && !arr.some((t) => t.id === 'carol')) {
+      arr.push({
+        id: 'carol', emoji: '🎄', name: '크리스마스 캐롤', sub: 'JINGLE BELLS · 메들리', spb: 0.42,
+        pat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+        style: 'carol',
+      });
+    }
+    if (arr) C.trackIndex = arr.findIndex((t) => t.id === 'carol');
+  } catch (e) { E('track:' + e.message); }
+
+  /* 시퀀서는 캐롤 트랙에서 소리를 내지 않는다 (멜로디는 이 엔진이 직접 연주) */
+  try {
+    if (!M.__x42carol) {
+      const prevStep = M.playStep;
+      M.playStep = function (i, t) {
+        if (this.style === 'carol') { this.lastNoteAt = performance.now(); return; }
+        return prevStep.call(this, i, t);
+      };
+      const prevIntro = M.intro;
+      M.intro = function (t) {
+        if (this.style === 'carol') { this.firstNoteAt = this.firstNoteAt || performance.now(); return; }
+        return prevIntro.call(this, t);
+      };
+      M.__x42carol = 1;
+    }
+  } catch (e) { E('patch:' + e.message); }
+
+  /* ---------------- 출력 버스 ---------------- */
+  function bus() {
+    if (C.duckNode && C.duckNode.context) return true;
+    try {
+      if (!M.ctx) { if (!M.ensure()) return false; }
+      if (!M.ctx) return false;
+      if (!M.gain) { if (!M.ensure()) return false; }
+      const c = M.ctx;
+      const d = c.createGain();
+      d.gain.value = 1;
+      d.connect(M.gain);
+      C.duckNode = d;
+      return true;
+    } catch (e) { E('bus:' + e.message); return false; }
+  }
+
+  /* ---------------- 악기 ---------------- */
+  function tone(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o1 = c.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    const o2 = c.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2.001, t);
+    const g = c.createGain();
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t + Math.max(0.12, dur * 0.55));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.18);
+    const g2 = c.createGain(); g2.gain.value = 0.34;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(C.duckNode);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.25); o2.stop(t + dur + 0.25);
+    /* 오르골 반짝임 */
+    const b = c.createOscillator(); b.type = 'sine';
+    b.frequency.setValueAtTime(freq * 3.01, t);
+    const bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.linearRampToValueAtTime(vol * 0.22, t + 0.008);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.9, dur * 0.8));
+    b.connect(bg); bg.connect(C.duckNode);
+    b.start(t); b.stop(t + 1.0);
+  }
+  function bass(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o = c.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(C.duckNode);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pad(notes, t, dur, vol) {
+    notes.forEach((m, k) => {
+      const c = M.ctx; if (!c || !C.duckNode) return;
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(mid(m), t);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.35 + k * 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(C.duckNode);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  /* ---------------- 스케줄러 ---------------- */
+  /* C.song / C.idx 를 이어서 1.2초 앞까지 예약한다 */
+  function schedule() {
+    const c = M.ctx;
+    if (!c || !C.duckNode) return;
+    const horizon = c.currentTime + 1.2;
+    let guard = 0;
+    while (C.nextAt < horizon && guard++ < 64) {
+      const S = SONGS[C.song % SONGS.length];
+      const beat = 60 / S.bpm;
+      const item = S.mel[C.idx];
+      if (!item) { C.song++; C.idx = 0; C.beatsIn = 0; continue; }
+      const n = item[0];
+      const beats = item[1] || 1;
+      const dur = beats * beat;
+      const t = Math.max(C.nextAt, c.currentTime + 0.02);
+      /* 마디 위치 → 코드 패드 + 베이스 */
+      C.beatsIn = C.beatsIn || 0;
+      if (C.beatsIn % 8 === 0) {
+        const ch = S.chords[(C.beatsIn / 8) % S.chords.length];
+        pad(ch, t, 8 * beat * 0.96, 0.05);
+        bass(mid(ch[0] - 24), t, 4 * beat, 0.09);
+      } else if (C.beatsIn % 4 === 0) {
+        const ch = S.chords[(Math.floor(C.beatsIn / 8)) % S.chords.length];
+        bass(mid(ch[0] - 24), t, 2 * beat, 0.06);
+      }
+      if (n) {
+        tone(mid(n), t, dur * 0.96, 0.16);
+        C.notes++;
+        /* 마지막 음이면 옥타브 위 반짝임 */
+        if (beats >= 2) tone(mid(n + 12), t + dur * 0.5, dur * 0.4, 0.05);
+      }
+      C.beatsIn += beats;
+      C.nextAt = t + dur;
+      C.idx++;
+      if (C.idx >= S.mel.length) { C.song++; C.idx = 0; C.beatsIn = 0; }
+    }
+  }
+
+  function start() {
+    if (!bus()) return false;
+    const c = M.ctx;
+    try { if (c.state === 'suspended') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    C.playing = true;
+    C.nextAt = c.currentTime + 0.08;
+    C.idx = 0; C.song = 0; C.beatsIn = 0;
+    schedule();
+    return true;
+  }
+  function stop() {
+    C.playing = false;
+    try { if (C.duckNode) C.duckNode.gain.cancelScheduledValues(M.ctx.currentTime); } catch (e) {}
+  }
+
+  /* ---------------- 다른 소리와 겹치지 않게 ---------------- */
+  function setDuck(on) {
+    if (C.ducked === on) return;
+    C.ducked = on;
+    try {
+      if (!C.duckNode) return;
+      const g = C.duckNode.gain, t = M.ctx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(Math.max(0.0001, g.value), t);
+      g.linearRampToValueAtTime(on ? 0.0 : 1.0, t + (on ? 0.12 : 0.5));
+    } catch (e) {}
+  }
+  function busy() {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (e) {}
+    try {
+      const m = document.getElementById('ktvModal');
+      if (m && m.classList.contains('show')) return true;
+    } catch (e) {}
+    try {
+      const list = document.querySelectorAll('audio,video');
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.paused && !a.ended) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  try {
+    const g = window.AudioGuard;
+    if (g && !g.__x42carol) {
+      const prev = g.begin;
+      g.begin = function (kind, btn) {
+        const r = prev.apply(g, arguments);
+        try { if (String(kind).indexOf('carol') < 0) setDuck(true); } catch (e) {}
+        return r;
+      };
+      g.__x42carol = 1;
+    }
+  } catch (e) { E('guard:' + e.message); }
+
+  /* ---------------- 동기화 루프 ---------------- */
+  let duckT = 0;
+  const loop = setInterval(function () {
+    try {
+      const want = !!(M.on && M.style === 'carol');
+      if (want && !C.playing) start();
+      if (!want && C.playing) stop();
+      if (C.playing) {
+        schedule();
+        const b = busy();
+        if (b) { duckT = performance.now(); setDuck(true); }
+        else if (C.ducked && performance.now() - duckT > 700) setDuck(false);
+      } else if (C.ducked) setDuck(false);
+    } catch (e) { E('loop:' + e.message); }
+  }, 260);
+  C.timer = loop;
+
+  /* ---------------- 12월 기본 시즌 BGM ---------------- */
+  try {
+    const d = new Date();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('rtb_academy_bgm_v1') || 'null'); } catch (e) {}
+    if (d.getMonth() === 11 && C.trackIndex >= 0 && (!saved || typeof saved.track !== 'number')) {
+      M.track = C.trackIndex;
+      try { M.applyTrack(); } catch (e) {}
+      try { if (window.renderBgmUI) renderBgmUI(); } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* BGM 메뉴를 다시 그려도 캐롤 항목이 남도록 */
+  const repaint = setInterval(function () {
+    try {
+      const box = document.getElementById('bgmList');
+      if (!box) return;
+      const has = box.querySelector('[data-bgm="carol"]');
+      if (!has) {
+        if (window.BgmMenu && BgmMenu.build) { try { BgmMenu.build(); } catch (e) {} }
+        if (window.BgmMenu && BgmMenu.paint) { try { BgmMenu.paint(); } catch (e) {} }
+      }
+    } catch (e) {}
+  }, 2500);
+  C.repaint = repaint;
+
+  C.info = function () {
+    return {
+      ver: C.ver, playing: C.playing, ducked: C.ducked, notes: C.notes, song: SONGS[C.song % SONGS.length].name,
+      trackIndex: C.trackIndex, musicOn: !!(M.on), style: M.style, ctx: (M.ctx && M.ctx.state) || 'none',
+      errors: C.errors.slice(0, 5),
+    };
+  };
+  C.start = start; C.stop = stop;
+  C.pick = function () {
+    try {
+      if (C.trackIndex < 0) return false;
+      M.pick(C.trackIndex, true);
+      return true;
+    } catch (e) { return false; }
+  };
+})();
+</script>
+
+<script id="v1642carol">
+/* =====================================================================
+   v16.42 🎄 크리스마스 캐롤 BGM (Web Audio · 외부 파일 0 · 저작권 0)
+   ---------------------------------------------------------------------
+   · 징글벨 → We Wish You a Merry Christmas → Deck the Halls → Silent Night 메들리
+   · BGM 목록(.bgm-opt)에 「🎄 크리스마스 캐롤」 트랙을 넣고, 12월에는 기본 선택
+   · 소리는 Music.gain 안쪽(duck 게인)으로 넣는다 → BGM 켜기/끄기·볼륨 규칙 그대로
+   · 발음(TTS)·노래방·무전기 등 다른 소리가 나면 AudioGuard 규칙대로 캐롤을 즉시 낮춘다
+   ===================================================================== */
+(function () {
+  if (window.XCarols) return;
+  let M = null;
+  try { M = (typeof Music !== 'undefined') ? Music : window.Music; } catch (e) {}
+  if (!M) return;
+  const C = (window.XCarols = {
+    ver: '16.42', errors: [], playing: false, notes: 0, songs: 0,
+    ducked: false, song: 0, idx: 0, nextAt: 0, gain: null, duckNode: null, trackIndex: -1,
+  });
+  const E = (m) => { try { if (C.errors.length < 40) C.errors.push(String(m).slice(0, 140)); } catch (e) {} };
+
+  /* ---------------- 악보 (MIDI 번호 · 박) ---------------- */
+  /* C4=60, G4=67, C5=72 */
+  const SONGS = [
+    { name: 'Jingle Bells', bpm: 138,
+      chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+      mel: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, 0.5],
+        [64, 4], [65, 1], [65, 1], [65, 1.5], [65, 0.5], [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
+        [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'We Wish You a Merry Christmas', bpm: 126,
+      chords: [[67, 71, 74], [60, 64, 67], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [69, 1], [67, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'Deck the Halls', bpm: 132,
+      chords: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [65, 1], [64, 1], [62, 1], [60, 2], [67, 2],
+        [67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [64, 1], [62, 1], [60, 1], [60, 3], [0, 1]] },
+    { name: 'Silent Night', bpm: 88,
+      chords: [[60, 64, 67], [57, 60, 64], [55, 59, 62], [60, 64, 67]],
+      mel: [[67, 2], [69, 1], [67, 1], [64, 3], [67, 2], [69, 1], [67, 1], [64, 3],
+        [62, 2], [62, 1], [59, 3], [60, 2], [60, 1], [55, 3],
+        [67, 2], [69, 1], [67, 1], [64, 3], [62, 2], [62, 1], [59, 3],
+        [60, 1], [62, 1], [64, 1], [62, 1], [59, 1], [55, 4]] },
+  ];
+  C.songNames = SONGS.map((s) => s.name);
+  const mid = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  /* ---------------- BGM 목록에 트랙 추가 ---------------- */
+  try {
+    const arr = Music.tracks || window.__V166_BGM;
+    if (arr && !arr.some((t) => t.id === 'carol')) {
+      arr.push({
+        id: 'carol', emoji: '🎄', name: '크리스마스 캐롤', sub: 'JINGLE BELLS · 메들리', spb: 0.42,
+        pat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+        style: 'carol',
+      });
+    }
+    if (arr) C.trackIndex = arr.findIndex((t) => t.id === 'carol');
+  } catch (e) { E('track:' + e.message); }
+
+  /* 시퀀서는 캐롤 트랙에서 소리를 내지 않는다 (멜로디는 이 엔진이 직접 연주) */
+  try {
+    if (!M.__x42carol) {
+      const prevStep = M.playStep;
+      M.playStep = function (i, t) {
+        if (this.style === 'carol') { this.lastNoteAt = performance.now(); return; }
+        return prevStep.call(this, i, t);
+      };
+      const prevIntro = M.intro;
+      M.intro = function (t) {
+        if (this.style === 'carol') { this.firstNoteAt = this.firstNoteAt || performance.now(); return; }
+        return prevIntro.call(this, t);
+      };
+      M.__x42carol = 1;
+    }
+  } catch (e) { E('patch:' + e.message); }
+
+  /* ---------------- 출력 버스 ---------------- */
+  function bus() {
+    if (C.duckNode && C.duckNode.context) return true;
+    try {
+      if (!M.ctx) { if (!M.ensure()) return false; }
+      if (!M.ctx) return false;
+      if (!M.gain) { if (!M.ensure()) return false; }
+      const c = M.ctx;
+      const d = c.createGain();
+      d.gain.value = 1;
+      d.connect(M.gain);
+      C.duckNode = d;
+      return true;
+    } catch (e) { E('bus:' + e.message); return false; }
+  }
+
+  /* ---------------- 악기 ---------------- */
+  function tone(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o1 = c.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    const o2 = c.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2.001, t);
+    const g = c.createGain();
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t + Math.max(0.12, dur * 0.55));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.18);
+    const g2 = c.createGain(); g2.gain.value = 0.34;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(C.duckNode);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.25); o2.stop(t + dur + 0.25);
+    /* 오르골 반짝임 */
+    const b = c.createOscillator(); b.type = 'sine';
+    b.frequency.setValueAtTime(freq * 3.01, t);
+    const bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.linearRampToValueAtTime(vol * 0.22, t + 0.008);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.9, dur * 0.8));
+    b.connect(bg); bg.connect(C.duckNode);
+    b.start(t); b.stop(t + 1.0);
+  }
+  function bass(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o = c.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(C.duckNode);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pad(notes, t, dur, vol) {
+    notes.forEach((m, k) => {
+      const c = M.ctx; if (!c || !C.duckNode) return;
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(mid(m), t);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.35 + k * 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(C.duckNode);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  /* ---------------- 스케줄러 ---------------- */
+  /* C.song / C.idx 를 이어서 1.2초 앞까지 예약한다 */
+  function schedule() {
+    const c = M.ctx;
+    if (!c || !C.duckNode) return;
+    const horizon = c.currentTime + 1.2;
+    let guard = 0;
+    while (C.nextAt < horizon && guard++ < 64) {
+      const S = SONGS[C.song % SONGS.length];
+      const beat = 60 / S.bpm;
+      const item = S.mel[C.idx];
+      if (!item) { C.song++; C.idx = 0; C.beatsIn = 0; continue; }
+      const n = item[0];
+      const beats = item[1] || 1;
+      const dur = beats * beat;
+      const t = Math.max(C.nextAt, c.currentTime + 0.02);
+      /* 마디 위치 → 코드 패드 + 베이스 */
+      C.beatsIn = C.beatsIn || 0;
+      if (C.beatsIn % 8 === 0) {
+        const ch = S.chords[(C.beatsIn / 8) % S.chords.length];
+        pad(ch, t, 8 * beat * 0.96, 0.05);
+        bass(mid(ch[0] - 24), t, 4 * beat, 0.09);
+      } else if (C.beatsIn % 4 === 0) {
+        const ch = S.chords[(Math.floor(C.beatsIn / 8)) % S.chords.length];
+        bass(mid(ch[0] - 24), t, 2 * beat, 0.06);
+      }
+      if (n) {
+        tone(mid(n), t, dur * 0.96, 0.16);
+        C.notes++;
+        /* 마지막 음이면 옥타브 위 반짝임 */
+        if (beats >= 2) tone(mid(n + 12), t + dur * 0.5, dur * 0.4, 0.05);
+      }
+      C.beatsIn += beats;
+      C.nextAt = t + dur;
+      C.idx++;
+      if (C.idx >= S.mel.length) { C.song++; C.idx = 0; C.beatsIn = 0; }
+    }
+  }
+
+  function start() {
+    if (!bus()) return false;
+    const c = M.ctx;
+    try { if (c.state === 'suspended') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    C.playing = true;
+    C.nextAt = c.currentTime + 0.08;
+    C.idx = 0; C.song = 0; C.beatsIn = 0;
+    schedule();
+    return true;
+  }
+  function stop() {
+    C.playing = false;
+    try { if (C.duckNode) C.duckNode.gain.cancelScheduledValues(M.ctx.currentTime); } catch (e) {}
+  }
+
+  /* ---------------- 다른 소리와 겹치지 않게 ---------------- */
+  function setDuck(on) {
+    if (C.ducked === on) return;
+    C.ducked = on;
+    try {
+      if (!C.duckNode) return;
+      const g = C.duckNode.gain, t = M.ctx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(Math.max(0.0001, g.value), t);
+      g.linearRampToValueAtTime(on ? 0.0 : 1.0, t + (on ? 0.12 : 0.5));
+    } catch (e) {}
+  }
+  function busy() {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (e) {}
+    try {
+      const m = document.getElementById('ktvModal');
+      if (m && m.classList.contains('show')) return true;
+    } catch (e) {}
+    try {
+      const list = document.querySelectorAll('audio,video');
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.paused && !a.ended) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  try {
+    const g = window.AudioGuard;
+    if (g && !g.__x42carol) {
+      const prev = g.begin;
+      g.begin = function (kind, btn) {
+        const r = prev.apply(g, arguments);
+        try { if (String(kind).indexOf('carol') < 0) setDuck(true); } catch (e) {}
+        return r;
+      };
+      g.__x42carol = 1;
+    }
+  } catch (e) { E('guard:' + e.message); }
+
+  /* ---------------- 동기화 루프 ---------------- */
+  let duckT = 0;
+  const loop = setInterval(function () {
+    try {
+      const want = !!(M.on && M.style === 'carol');
+      if (want && !C.playing) start();
+      if (!want && C.playing) stop();
+      if (C.playing) {
+        schedule();
+        const b = busy();
+        if (b) { duckT = performance.now(); setDuck(true); }
+        else if (C.ducked && performance.now() - duckT > 700) setDuck(false);
+      } else if (C.ducked) setDuck(false);
+    } catch (e) { E('loop:' + e.message); }
+  }, 260);
+  C.timer = loop;
+
+  /* ---------------- 12월 기본 시즌 BGM ---------------- */
+  try {
+    const d = new Date();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('rtb_academy_bgm_v1') || 'null'); } catch (e) {}
+    if (d.getMonth() === 11 && C.trackIndex >= 0 && (!saved || typeof saved.track !== 'number')) {
+      M.track = C.trackIndex;
+      try { M.applyTrack(); } catch (e) {}
+      try { if (window.renderBgmUI) renderBgmUI(); } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* BGM 메뉴를 다시 그려도 캐롤 항목이 남도록 */
+  const repaint = setInterval(function () {
+    try {
+      const box = document.getElementById('bgmList');
+      if (!box) return;
+      const has = box.querySelector('[data-bgm="carol"]');
+      if (!has) {
+        if (window.BgmMenu && BgmMenu.build) { try { BgmMenu.build(); } catch (e) {} }
+        if (window.BgmMenu && BgmMenu.paint) { try { BgmMenu.paint(); } catch (e) {} }
+      }
+    } catch (e) {}
+  }, 2500);
+  C.repaint = repaint;
+
+  C.info = function () {
+    return {
+      ver: C.ver, playing: C.playing, ducked: C.ducked, notes: C.notes, song: SONGS[C.song % SONGS.length].name,
+      trackIndex: C.trackIndex, musicOn: !!(M.on), style: M.style, ctx: (M.ctx && M.ctx.state) || 'none',
+      errors: C.errors.slice(0, 5),
+    };
+  };
+  C.start = start; C.stop = stop;
+  C.pick = function () {
+    try {
+      if (C.trackIndex < 0) return false;
+      M.pick(C.trackIndex, true);
+      return true;
+    } catch (e) { return false; }
+  };
+})();
+</script>
+
+<script id="v1642carol">
+/* =====================================================================
+   v16.42 🎄 크리스마스 캐롤 BGM (Web Audio · 외부 파일 0 · 저작권 0)
+   ---------------------------------------------------------------------
+   · 징글벨 → We Wish You a Merry Christmas → Deck the Halls → Silent Night 메들리
+   · BGM 목록(.bgm-opt)에 「🎄 크리스마스 캐롤」 트랙을 넣고, 12월에는 기본 선택
+   · 소리는 Music.gain 안쪽(duck 게인)으로 넣는다 → BGM 켜기/끄기·볼륨 규칙 그대로
+   · 발음(TTS)·노래방·무전기 등 다른 소리가 나면 AudioGuard 규칙대로 캐롤을 즉시 낮춘다
+   ===================================================================== */
+(function () {
+  if (window.XCarols) return;
+  let M = null;
+  try { M = (typeof Music !== 'undefined') ? Music : window.Music; } catch (e) {}
+  if (!M) return;
+  const C = (window.XCarols = {
+    ver: '16.42', errors: [], playing: false, notes: 0, songs: 0,
+    ducked: false, song: 0, idx: 0, nextAt: 0, gain: null, duckNode: null, trackIndex: -1,
+  });
+  const E = (m) => { try { if (C.errors.length < 40) C.errors.push(String(m).slice(0, 140)); } catch (e) {} };
+
+  /* ---------------- 악보 (MIDI 번호 · 박) ---------------- */
+  /* C4=60, G4=67, C5=72 */
+  const SONGS = [
+    { name: 'Jingle Bells', bpm: 138,
+      chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+      mel: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, 0.5],
+        [64, 4], [65, 1], [65, 1], [65, 1.5], [65, 0.5], [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
+        [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'We Wish You a Merry Christmas', bpm: 126,
+      chords: [[67, 71, 74], [60, 64, 67], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [69, 1], [67, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'Deck the Halls', bpm: 132,
+      chords: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [65, 1], [64, 1], [62, 1], [60, 2], [67, 2],
+        [67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [64, 1], [62, 1], [60, 1], [60, 3], [0, 1]] },
+    { name: 'Silent Night', bpm: 88,
+      chords: [[60, 64, 67], [57, 60, 64], [55, 59, 62], [60, 64, 67]],
+      mel: [[67, 2], [69, 1], [67, 1], [64, 3], [67, 2], [69, 1], [67, 1], [64, 3],
+        [62, 2], [62, 1], [59, 3], [60, 2], [60, 1], [55, 3],
+        [67, 2], [69, 1], [67, 1], [64, 3], [62, 2], [62, 1], [59, 3],
+        [60, 1], [62, 1], [64, 1], [62, 1], [59, 1], [55, 4]] },
+  ];
+  C.songNames = SONGS.map((s) => s.name);
+  const mid = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  /* ---------------- BGM 목록에 트랙 추가 ---------------- */
+  try {
+    const arr = Music.tracks || window.__V166_BGM;
+    if (arr && !arr.some((t) => t.id === 'carol')) {
+      arr.push({
+        id: 'carol', emoji: '🎄', name: '크리스마스 캐롤', sub: 'JINGLE BELLS · 메들리', spb: 0.42,
+        pat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+        style: 'carol',
+      });
+    }
+    if (arr) C.trackIndex = arr.findIndex((t) => t.id === 'carol');
+  } catch (e) { E('track:' + e.message); }
+
+  /* 시퀀서는 캐롤 트랙에서 소리를 내지 않는다 (멜로디는 이 엔진이 직접 연주) */
+  try {
+    if (!M.__x42carol) {
+      const prevStep = M.playStep;
+      M.playStep = function (i, t) {
+        if (this.style === 'carol') { this.lastNoteAt = performance.now(); return; }
+        return prevStep.call(this, i, t);
+      };
+      const prevIntro = M.intro;
+      M.intro = function (t) {
+        if (this.style === 'carol') { this.firstNoteAt = this.firstNoteAt || performance.now(); return; }
+        return prevIntro.call(this, t);
+      };
+      M.__x42carol = 1;
+    }
+  } catch (e) { E('patch:' + e.message); }
+
+  /* ---------------- 출력 버스 ---------------- */
+  function bus() {
+    if (C.duckNode && C.duckNode.context) return true;
+    try {
+      if (!M.ctx) { if (!M.ensure()) return false; }
+      if (!M.ctx) return false;
+      if (!M.gain) { if (!M.ensure()) return false; }
+      const c = M.ctx;
+      const d = c.createGain();
+      d.gain.value = 1;
+      d.connect(M.gain);
+      C.duckNode = d;
+      return true;
+    } catch (e) { E('bus:' + e.message); return false; }
+  }
+
+  /* ---------------- 악기 ---------------- */
+  function tone(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o1 = c.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    const o2 = c.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2.001, t);
+    const g = c.createGain();
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t + Math.max(0.12, dur * 0.55));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.18);
+    const g2 = c.createGain(); g2.gain.value = 0.34;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(C.duckNode);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.25); o2.stop(t + dur + 0.25);
+    /* 오르골 반짝임 */
+    const b = c.createOscillator(); b.type = 'sine';
+    b.frequency.setValueAtTime(freq * 3.01, t);
+    const bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.linearRampToValueAtTime(vol * 0.22, t + 0.008);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.9, dur * 0.8));
+    b.connect(bg); bg.connect(C.duckNode);
+    b.start(t); b.stop(t + 1.0);
+  }
+  function bass(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o = c.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(C.duckNode);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pad(notes, t, dur, vol) {
+    notes.forEach((m, k) => {
+      const c = M.ctx; if (!c || !C.duckNode) return;
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(mid(m), t);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.35 + k * 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(C.duckNode);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  /* ---------------- 스케줄러 ---------------- */
+  /* C.song / C.idx 를 이어서 1.2초 앞까지 예약한다 */
+  function schedule() {
+    const c = M.ctx;
+    if (!c || !C.duckNode) return;
+    const horizon = c.currentTime + 1.2;
+    let guard = 0;
+    while (C.nextAt < horizon && guard++ < 64) {
+      const S = SONGS[C.song % SONGS.length];
+      const beat = 60 / S.bpm;
+      const item = S.mel[C.idx];
+      if (!item) { C.song++; C.idx = 0; C.beatsIn = 0; continue; }
+      const n = item[0];
+      const beats = item[1] || 1;
+      const dur = beats * beat;
+      const t = Math.max(C.nextAt, c.currentTime + 0.02);
+      /* 마디 위치 → 코드 패드 + 베이스 */
+      C.beatsIn = C.beatsIn || 0;
+      if (C.beatsIn % 8 === 0) {
+        const ch = S.chords[(C.beatsIn / 8) % S.chords.length];
+        pad(ch, t, 8 * beat * 0.96, 0.05);
+        bass(mid(ch[0] - 24), t, 4 * beat, 0.09);
+      } else if (C.beatsIn % 4 === 0) {
+        const ch = S.chords[(Math.floor(C.beatsIn / 8)) % S.chords.length];
+        bass(mid(ch[0] - 24), t, 2 * beat, 0.06);
+      }
+      if (n) {
+        tone(mid(n), t, dur * 0.96, 0.16);
+        C.notes++;
+        /* 마지막 음이면 옥타브 위 반짝임 */
+        if (beats >= 2) tone(mid(n + 12), t + dur * 0.5, dur * 0.4, 0.05);
+      }
+      C.beatsIn += beats;
+      C.nextAt = t + dur;
+      C.idx++;
+      if (C.idx >= S.mel.length) { C.song++; C.idx = 0; C.beatsIn = 0; }
+    }
+  }
+
+  function start() {
+    if (!bus()) return false;
+    const c = M.ctx;
+    try { if (c.state === 'suspended') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    C.playing = true;
+    C.nextAt = c.currentTime + 0.08;
+    C.idx = 0; C.song = 0; C.beatsIn = 0;
+    schedule();
+    return true;
+  }
+  function stop() {
+    C.playing = false;
+    try { if (C.duckNode) C.duckNode.gain.cancelScheduledValues(M.ctx.currentTime); } catch (e) {}
+  }
+
+  /* ---------------- 다른 소리와 겹치지 않게 ---------------- */
+  function setDuck(on) {
+    if (C.ducked === on) return;
+    C.ducked = on;
+    try {
+      if (!C.duckNode) return;
+      const g = C.duckNode.gain, t = M.ctx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(Math.max(0.0001, g.value), t);
+      g.linearRampToValueAtTime(on ? 0.0 : 1.0, t + (on ? 0.12 : 0.5));
+    } catch (e) {}
+  }
+  function busy() {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (e) {}
+    try {
+      const m = document.getElementById('ktvModal');
+      if (m && m.classList.contains('show')) return true;
+    } catch (e) {}
+    try {
+      const list = document.querySelectorAll('audio,video');
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.paused && !a.ended) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  try {
+    const g = window.AudioGuard;
+    if (g && !g.__x42carol) {
+      const prev = g.begin;
+      g.begin = function (kind, btn) {
+        const r = prev.apply(g, arguments);
+        try {
+          if (String(kind).indexOf('carol') < 0) { duckT = performance.now() + 1400; setDuck(true); }
+        } catch (e) {}
+        return r;
+      };
+      g.__x42carol = 1;
+    }
+  } catch (e) { E('guard:' + e.message); }
+
+  /* ---------------- 동기화 루프 ---------------- */
+  let duckT = 0;
+  const loop = setInterval(function () {
+    try {
+      const want = !!(M.on && M.style === 'carol');
+      if (want && !C.playing) start();
+      if (!want && C.playing) stop();
+      if (C.playing) {
+        schedule();
+        const now = performance.now();
+        if (busy()) duckT = now + 800;
+        if (now < duckT) setDuck(true);
+        else if (C.ducked) setDuck(false);
+      } else if (C.ducked) setDuck(false);
+    } catch (e) { E('loop:' + e.message); }
+  }, 260);
+  C.timer = loop;
+
+  /* ---------------- 12월 기본 시즌 BGM ---------------- */
+  try {
+    const d = new Date();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('rtb_academy_bgm_v1') || 'null'); } catch (e) {}
+    if (d.getMonth() === 11 && C.trackIndex >= 0 && (!saved || typeof saved.track !== 'number')) {
+      M.track = C.trackIndex;
+      try { M.applyTrack(); } catch (e) {}
+      try { if (window.renderBgmUI) renderBgmUI(); } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* BGM 메뉴를 다시 그려도 캐롤 항목이 남도록 */
+  const repaint = setInterval(function () {
+    try {
+      const box = document.getElementById('bgmList');
+      if (!box) return;
+      const has = box.querySelector('[data-bgm="carol"]');
+      if (!has) {
+        if (window.BgmMenu && BgmMenu.build) { try { BgmMenu.build(); } catch (e) {} }
+        if (window.BgmMenu && BgmMenu.paint) { try { BgmMenu.paint(); } catch (e) {} }
+      }
+    } catch (e) {}
+  }, 2500);
+  C.repaint = repaint;
+
+  C.info = function () {
+    return {
+      ver: C.ver, playing: C.playing, ducked: C.ducked, notes: C.notes, song: SONGS[C.song % SONGS.length].name,
+      trackIndex: C.trackIndex, musicOn: !!(M.on), style: M.style, ctx: (M.ctx && M.ctx.state) || 'none',
+      errors: C.errors.slice(0, 5),
+    };
+  };
+  C.start = start; C.stop = stop;
+  C.pick = function () {
+    try {
+      if (C.trackIndex < 0) return false;
+      M.pick(C.trackIndex, true);
+      return true;
+    } catch (e) { return false; }
+  };
+})();
+</script>
+
 <script id="v1642xmas">
 /* =====================================================================
    v16.42 🎄 게임 안 전체 크리스마스 — 실내(로비·강의실·자습실·카페·라운지·KTV)
@@ -69226,6 +70156,333 @@ window.G14 = (function () {
   /* 시험용 API */
   X.snowTest = function (x, z) {
     try { Player.pos.set(x, 0, z); return X.info(); } catch (e) { return 'E:' + e.message; }
+  };
+})();
+</script>
+<script id="v1642carol">
+/* =====================================================================
+   v16.42 🎄 크리스마스 캐롤 BGM (Web Audio · 외부 파일 0 · 저작권 0)
+   ---------------------------------------------------------------------
+   · 징글벨 → We Wish You a Merry Christmas → Deck the Halls → Silent Night 메들리
+   · BGM 목록(.bgm-opt)에 「🎄 크리스마스 캐롤」 트랙을 넣고, 12월에는 기본 선택
+   · 소리는 Music.gain 안쪽(duck 게인)으로 넣는다 → BGM 켜기/끄기·볼륨 규칙 그대로
+   · 발음(TTS)·노래방·무전기 등 다른 소리가 나면 AudioGuard 규칙대로 캐롤을 즉시 낮춘다
+   ===================================================================== */
+(function () {
+  if (window.XCarols) return;
+  let M = null;
+  try { M = (typeof Music !== 'undefined') ? Music : window.Music; } catch (e) {}
+  if (!M) return;
+  const C = (window.XCarols = {
+    ver: '16.42', errors: [], playing: false, notes: 0, songs: 0,
+    ducked: false, song: 0, idx: 0, nextAt: 0, gain: null, duckNode: null, trackIndex: -1,
+  });
+  const E = (m) => { try { if (C.errors.length < 40) C.errors.push(String(m).slice(0, 140)); } catch (e) {} };
+
+  /* ---------------- 악보 (MIDI 번호 · 박) ---------------- */
+  /* C4=60, G4=67, C5=72 */
+  const SONGS = [
+    { name: 'Jingle Bells', bpm: 138,
+      chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+      mel: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, 0.5],
+        [64, 4], [65, 1], [65, 1], [65, 1.5], [65, 0.5], [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5],
+        [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'We Wish You a Merry Christmas', bpm: 126,
+      chords: [[67, 71, 74], [60, 64, 67], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [72, 1], [72, 1], [74, 1], [72, 1], [71, 1], [69, 2],
+        [67, 1], [69, 1], [67, 1], [64, 1], [62, 2], [67, 2]] },
+    { name: 'Deck the Halls', bpm: 132,
+      chords: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [60, 64, 67]],
+      mel: [[67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [65, 1], [64, 1], [62, 1], [60, 2], [67, 2],
+        [67, 1], [67, 1], [64, 1], [62, 1], [60, 1], [62, 1], [64, 2],
+        [65, 1], [64, 1], [62, 1], [60, 1], [60, 3], [0, 1]] },
+    { name: 'Silent Night', bpm: 88,
+      chords: [[60, 64, 67], [57, 60, 64], [55, 59, 62], [60, 64, 67]],
+      mel: [[67, 2], [69, 1], [67, 1], [64, 3], [67, 2], [69, 1], [67, 1], [64, 3],
+        [62, 2], [62, 1], [59, 3], [60, 2], [60, 1], [55, 3],
+        [67, 2], [69, 1], [67, 1], [64, 3], [62, 2], [62, 1], [59, 3],
+        [60, 1], [62, 1], [64, 1], [62, 1], [59, 1], [55, 4]] },
+  ];
+  C.songNames = SONGS.map((s) => s.name);
+  const mid = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  /* ---------------- BGM 목록에 트랙 추가 ---------------- */
+  try {
+    const arr = Music.tracks || window.__V166_BGM;
+    if (arr && !arr.some((t) => t.id === 'carol')) {
+      arr.push({
+        id: 'carol', emoji: '🎄', name: '크리스마스 캐롤', sub: 'JINGLE BELLS · 메들리', spb: 0.42,
+        pat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        chords: [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+        style: 'carol',
+      });
+    }
+    if (arr) C.trackIndex = arr.findIndex((t) => t.id === 'carol');
+  } catch (e) { E('track:' + e.message); }
+
+  /* 시퀀서는 캐롤 트랙에서 소리를 내지 않는다 (멜로디는 이 엔진이 직접 연주) */
+  try {
+    if (!M.__x42carol) {
+      const prevStep = M.playStep;
+      M.playStep = function (i, t) {
+        if (this.style === 'carol') { this.lastNoteAt = performance.now(); return; }
+        return prevStep.call(this, i, t);
+      };
+      const prevIntro = M.intro;
+      M.intro = function (t) {
+        if (this.style === 'carol') { this.firstNoteAt = this.firstNoteAt || performance.now(); return; }
+        return prevIntro.call(this, t);
+      };
+      M.__x42carol = 1;
+    }
+  } catch (e) { E('patch:' + e.message); }
+
+  /* ---------------- 출력 버스 ---------------- */
+  function bus() {
+    if (C.duckNode && C.duckNode.context) return true;
+    try {
+      if (!M.ctx) { if (!M.ensure()) return false; }
+      if (!M.ctx) return false;
+      if (!M.gain) { if (!M.ensure()) return false; }
+      const c = M.ctx;
+      const d = c.createGain();
+      d.gain.value = 1;
+      d.connect(M.gain);
+      C.duckNode = d;
+      return true;
+    } catch (e) { E('bus:' + e.message); return false; }
+  }
+
+  /* ---------------- 악기 ---------------- */
+  function tone(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o1 = c.createOscillator();
+    o1.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    const o2 = c.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2.001, t);
+    const g = c.createGain();
+    const lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2600, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t + Math.max(0.12, dur * 0.55));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.18);
+    const g2 = c.createGain(); g2.gain.value = 0.34;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(C.duckNode);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.25); o2.stop(t + dur + 0.25);
+    /* 오르골 반짝임 */
+    const b = c.createOscillator(); b.type = 'sine';
+    b.frequency.setValueAtTime(freq * 3.01, t);
+    const bg = c.createGain();
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.linearRampToValueAtTime(vol * 0.22, t + 0.008);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.9, dur * 0.8));
+    b.connect(bg); bg.connect(C.duckNode);
+    b.start(t); b.stop(t + 1.0);
+  }
+  function bass(freq, t, dur, vol) {
+    const c = M.ctx; if (!c || !C.duckNode) return;
+    const o = c.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(C.duckNode);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pad(notes, t, dur, vol) {
+    notes.forEach((m, k) => {
+      const c = M.ctx; if (!c || !C.duckNode) return;
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(mid(m), t);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.35 + k * 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(C.duckNode);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  /* ---------------- 스케줄러 ---------------- */
+  /* C.song / C.idx 를 이어서 1.2초 앞까지 예약한다 */
+  function schedule() {
+    const c = M.ctx;
+    if (!c || !C.duckNode) return;
+    const horizon = c.currentTime + 1.2;
+    let guard = 0;
+    while (C.nextAt < horizon && guard++ < 64) {
+      const S = SONGS[C.song % SONGS.length];
+      const beat = 60 / S.bpm;
+      const item = S.mel[C.idx];
+      if (!item) { C.song++; C.idx = 0; C.beatsIn = 0; continue; }
+      const n = item[0];
+      const beats = item[1] || 1;
+      const dur = beats * beat;
+      const t = Math.max(C.nextAt, c.currentTime + 0.02);
+      /* 마디 위치 → 코드 패드 + 베이스 */
+      C.beatsIn = C.beatsIn || 0;
+      if (C.beatsIn % 8 === 0) {
+        const ch = S.chords[(C.beatsIn / 8) % S.chords.length];
+        pad(ch, t, 8 * beat * 0.96, 0.05);
+        bass(mid(ch[0] - 24), t, 4 * beat, 0.09);
+      } else if (C.beatsIn % 4 === 0) {
+        const ch = S.chords[(Math.floor(C.beatsIn / 8)) % S.chords.length];
+        bass(mid(ch[0] - 24), t, 2 * beat, 0.06);
+      }
+      if (n) {
+        tone(mid(n), t, dur * 0.96, 0.16);
+        C.notes++;
+        /* 마지막 음이면 옥타브 위 반짝임 */
+        if (beats >= 2) tone(mid(n + 12), t + dur * 0.5, dur * 0.4, 0.05);
+      }
+      C.beatsIn += beats;
+      C.nextAt = t + dur;
+      C.idx++;
+      if (C.idx >= S.mel.length) { C.song++; C.idx = 0; C.beatsIn = 0; }
+    }
+  }
+
+  function start() {
+    if (!bus()) return false;
+    const c = M.ctx;
+    try { if (c.state === 'suspended') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    C.playing = true;
+    C.nextAt = c.currentTime + 0.08;
+    C.idx = 0; C.song = 0; C.beatsIn = 0;
+    schedule();
+    return true;
+  }
+  function stop() {
+    C.playing = false;
+    try { if (C.duckNode) C.duckNode.gain.cancelScheduledValues(M.ctx.currentTime); } catch (e) {}
+  }
+
+  /* ---------------- 다른 소리와 겹치지 않게 ---------------- */
+  function setDuck(on) {
+    if (C.ducked === on) return;
+    C.ducked = on;
+    try {
+      if (!C.duckNode) return;
+      const g = C.duckNode.gain, t = M.ctx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(Math.max(0.0001, g.value), t);
+      g.linearRampToValueAtTime(on ? 0.0 : 1.0, t + (on ? 0.12 : 0.5));
+    } catch (e) {}
+  }
+  function busy() {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) return true; } catch (e) {}
+    try {
+      const m = document.getElementById('ktvModal');
+      if (m && m.classList.contains('show')) return true;
+    } catch (e) {}
+    try {
+      const list = document.querySelectorAll('audio,video');
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.paused && !a.ended) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  try {
+    const g = window.AudioGuard;
+    if (g && !g.__x42carol) {
+      const prev = g.begin;
+      g.begin = function (kind, btn) {
+        const r = prev.apply(g, arguments);
+        try {
+          if (String(kind).indexOf('carol') < 0) { duckT = performance.now() + 1400; setDuck(true); }
+        } catch (e) {}
+        return r;
+      };
+      g.__x42carol = 1;
+    }
+  } catch (e) { E('guard:' + e.message); }
+
+  /* speak() 자체를 감싸 어떤 TTS 경로든 캐롤을 먼저 낮춘다 */
+  try {
+    ['speak', 'TTS', 'speakKo'].forEach(function (fn) {
+      try {
+        const f = window[fn];
+        if (typeof f !== 'function' || f.__x42carol) return;
+        const w = function () {
+          try { duckT = performance.now() + 1500; setDuck(true); } catch (e) {}
+          return f.apply(this, arguments);
+        };
+        w.__x42carol = 1;
+        window[fn] = w;
+      } catch (e) {}
+    });
+  } catch (e) { E('wrap:' + e.message); }
+
+  /* ---------------- 동기화 루프 ---------------- */
+  let duckT = 0;
+  const loop = setInterval(function () {
+    try {
+      const want = !!(M.on && M.style === 'carol');
+      if (want && !C.playing) start();
+      if (!want && C.playing) stop();
+      if (C.playing) {
+        schedule();
+        const now = performance.now();
+        if (busy()) duckT = now + 800;
+        if (now < duckT) setDuck(true);
+        else if (C.ducked) setDuck(false);
+      } else if (C.ducked) setDuck(false);
+    } catch (e) { E('loop:' + e.message); }
+  }, 260);
+  C.timer = loop;
+
+  /* ---------------- 12월 기본 시즌 BGM ---------------- */
+  try {
+    const d = new Date();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('rtb_academy_bgm_v1') || 'null'); } catch (e) {}
+    if (d.getMonth() === 11 && C.trackIndex >= 0 && (!saved || typeof saved.track !== 'number')) {
+      M.track = C.trackIndex;
+      try { M.applyTrack(); } catch (e) {}
+      try { if (window.renderBgmUI) renderBgmUI(); } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* BGM 메뉴를 다시 그려도 캐롤 항목이 남도록 */
+  const repaint = setInterval(function () {
+    try {
+      const box = document.getElementById('bgmList');
+      if (!box) return;
+      const has = box.querySelector('[data-bgm="carol"]');
+      if (!has) {
+        if (window.BgmMenu && BgmMenu.build) { try { BgmMenu.build(); } catch (e) {} }
+        if (window.BgmMenu && BgmMenu.paint) { try { BgmMenu.paint(); } catch (e) {} }
+      }
+    } catch (e) {}
+  }, 2500);
+  C.repaint = repaint;
+
+  C.info = function () {
+    return {
+      ver: C.ver, playing: C.playing, ducked: C.ducked, notes: C.notes, song: SONGS[C.song % SONGS.length].name,
+      trackIndex: C.trackIndex, musicOn: !!(M.on), style: M.style, ctx: (M.ctx && M.ctx.state) || 'none',
+      errors: C.errors.slice(0, 5),
+    };
+  };
+  C.start = start; C.stop = stop;
+  C.pick = function () {
+    try {
+      if (C.trackIndex < 0) return false;
+      M.pick(C.trackIndex, true);
+      return true;
+    } catch (e) { return false; }
   };
 })();
 </script>
