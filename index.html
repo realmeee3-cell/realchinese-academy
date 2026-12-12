@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-12-v16.42-fullxmas" />
+<meta name="app-build" content="2026-12-13-v16.43-tteok" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49568,6 +49568,13 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🪙', hz: '数字货币ISO标准', py: 'shùzì huòbì ISO biāozhǔn', ko: '디지털화폐 ISO 표준 — 12/11 ISO 13133:2026 《数字货币硬件钱包安全参考模型》 발표, 중국 주도.' },
     { ic: '🚢', hz: '智利车厘子海运季', py: 'Zhìlì chēlízi hǎiyùn jì', ko: '칠레 체리 해운 시즌 — 12월 중순부터 해운 컨테이너 집중 입항, 头茬 공수품 가격 전년 대비 30%↓.' },
     { ic: '🥶', hz: '低温雨雪冰冻', py: 'dīwēn yǔxuě bīngdòng', ko: '저온·눈비·결빙 — 12~15일 중동부 폭설·기온 8~10℃ 하강, 허난·후베이 국지 대폭설.' },
+    /* v16.43 — 2026-12-13 기준 떡지순례·중국 디저트·吃谷·六张网 */
+    { ic: '🍡', hz: '水果糯米糍', py: 'shuǐguǒ nuòmǐcí', ko: '과일 찹쌀떡 — 성수에서 시작해 백화점·편의점으로 번진 떡 디저트. 낱개 3,500~6,500원.' },
+    { ic: '🍕', hz: '披萨蒸糕', py: 'pīsà zhēnggāo', ko: '피자설기 — 백설기 위에 치즈·페퍼로니. 부산 영도다리떡방이 시작, 9월 SNS 언급 1만 건.' },
+    { ic: '🧁', hz: '上海饼', py: 'Shànghǎi bǐng', ko: '상하이빙 — 일본이 한국식 과일 찹쌀떡을 부르는 이름(中青报 12/8). 버터떡은 黄油饼.' },
+    { ic: '🎁', hz: '吃谷', py: 'chī gǔ', ko: '츠구 — 굿즈(goods) 사기. 2024 중국 谷子경제 1,689억 위안, 小红书 谷子日常 12억 뷰.' },
+    { ic: '🧈', hz: '黄油年糕', py: 'huángyóu niángāo', ko: '버터떡 — 겉바속쫀. 한국에서 유행해 일본에서 黄油饼으로 불리며 퍼졌어요.' },
+    { ic: '🕸️', hz: '六张网', py: 'liù zhāng wǎng', ko: '육장망 — 12/12 중앙경제공작회의가 강조한 물류·에너지·수리 등 6대 네트워크.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49586,6 +49593,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-10': ['鲷鱼烧', '墨鱼麻糍', '汉语盘点', '囤Token', '纯过日子', '阿普瑞风', '存肌肉就是存未来'],
     '2026-12-11': ['咖啡馆飘雪', '雪人泡澡拿铁', '氛围税', 'OOTS', '中式辣感', '扩大内需', '贺岁档'],
     '2026-12-12': ['车厘子冰糖葫芦', '车厘莓莓', '双十二', 'AI购物', '心价比', '拼豆', '智利车厘子海运季'],
+    '2026-12-13': ['水果糯米糍', '披萨蒸糕', '上海饼', '吃谷', '黄油年糕', '六张网'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -50198,6 +50206,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '拼豆线上一年卖到十五点七亿，到店体验已经卷到九块九了。', py: 'pīn dòu xiànshàng yì nián mài dào shíwǔ diǎn qī yì, dào diàn tǐyàn yǐjīng juǎn dào jiǔ kuài jiǔ le.', ko: '拼豆 온라인 매출이 1년에 15.7억 위안이고, 매장 체험은 9.9위안까지 내려갔어요.' },
         { hz: '我国牵头的法定数字货币硬件钱包安全标准，ISO已经发布了。', py: 'wǒguó qiāntóu de fǎdìng shùzì huòbì yìngjiàn qiánbāo ānquán biāozhǔn, ISO yǐjīng fābù le.', ko: '중국이 주도한 법정 디지털화폐 하드웨어 지갑 보안 표준이 ISO에서 발표됐어요.' },
         { hz: '十二号起中东部有低温雨雪冰冻，河南湖北局地有大暴雪。', py: 'shí’èr hào qǐ zhōngdōngbù yǒu dīwēn yǔxuě bīngdòng, Hénán Húběi júdì yǒu dàbàoxuě.', ko: '12일부터 중동부에 저온·눈비·결빙이 있고 허난·후베이 일부는 대폭설이에요.' },
+      ],
+    },
+    '2026-12-13': {
+      student: [
+        { hz: '圣水那家水果糯米糍现在要拿号，前面排着七百多组。', py: 'Shèngshuǐ nà jiā shuǐguǒ nuòmǐcí xiànzài yào ná hào, qiánmiàn pái zhe qībǎi duō zǔ.', ko: '성수 그 과일 찹쌀떡집은 이제 번호표를 뽑아야 하는데, 앞에 700팀 넘게 서 있어요.' },
+        { hz: '披萨蒸糕是咸的，芝士一拉丝就上热门。', py: 'pīsà zhēnggāo shì xián de, zhīshì yì lā sī jiù shàng rèmén.', ko: '피자설기는 짭짤한데, 치즈가 쭉 늘어나면 바로 인기 글이 돼요.' },
+        { hz: '日本朋友问我“上海饼”是什么，其实就是水果麻糍。', py: 'Rìběn péngyou wèn wǒ “Shànghǎi bǐng” shì shénme, qíshí jiùshì shuǐguǒ máci.', ko: '일본 친구가 ‘上海饼’이 뭐냐고 물어서, 그게 바로 과일 마찌라고 했어요.' },
+      ],
+      seongsu: [
+        { hz: '我们这条街周末要等两个小时，大家都拿着号去逛别的店。', py: 'wǒmen zhè tiáo jiē zhōumò yào děng liǎng gè xiǎoshí, dàjiā dōu ná zhe hào qù guàng bié de diàn.', ko: '우리 거리는 주말에 두 시간을 기다려야 해서, 다들 번호표를 들고 다른 가게를 둘러봐요.' },
+        { hz: '巧克力糯米糕今天也卖完了，明天早点来吧。', py: 'qiǎokèlì nuòmǐgāo jīntiān yě mài wán le, míngtiān zǎo diǎn lái ba.', ko: '초코 찹쌀떡은 오늘도 다 팔렸어요, 내일 일찍 오세요.' },
+        { hz: '冬天第一颗草莓糯米糍，谁给你买？', py: 'dōngtiān dì yī kē cǎoméi nuòmǐcí, shéi gěi nǐ mǎi?', ko: '겨울 첫 딸기 찹쌀떡, 누가 사 줄 거예요?' },
+      ],
+      gangnam: [
+        { hz: '百货店的年糕柜台，开门十分钟就排到一百四十组。', py: 'bǎihuòdiàn de niángāo guìtái, kāimén shí fēnzhōng jiù pái dào yìbǎi sìshí zǔ.', ko: '백화점 떡 매장은 문 열고 10분 만에 140팀까지 대기가 붙어요.' },
+        { hz: '今年韩国甜点的关键词是“口感”，不是甜度。', py: 'jīnnián Hánguó tiándiǎn de guānjiàncí shì “kǒugǎn”, bú shì tiándù.', ko: '올해 한국 디저트의 키워드는 ‘식감’이지 당도가 아니에요.' },
+        { hz: '这波年糕热到底是潮流还是长跑，专家也在吵。', py: 'zhè bō niángāo rè dàodǐ shì cháoliú háishì chángpǎo, zhuānjiā yě zài chǎo.', ko: '이번 떡 열풍이 유행인지 장기전인지, 전문가들도 논쟁 중이에요.' },
+      ],
+      teacher: [
+        { hz: '“糯米糍”是中国南方的说法，韩语里叫“찹쌀떡”。', py: '“nuòmǐcí” shì Zhōngguó nánfāng de shuōfǎ, Hányǔ lǐ jiào “chapssaltteok”.', ko: '‘糯米糍’은 중국 남방의 말이고, 한국어로는 ‘찹쌀떡’이라고 해요.' },
+        { hz: '“蒸糕”是蒸出来的米糕，别和“蛋糕”弄混。', py: '“zhēnggāo” shì zhēng chūlái de mígāo, bié hé “dàngāo” nòng hùn.', ko: '‘蒸糕’는 쪄서 만든 떡이고, ‘蛋糕(케이크)’와 헷갈리면 안 돼요.' },
+        { hz: '“排队打卡”里的打卡，是留下到访记录，不是上班打卡。', py: '“páiduì dǎkǎ” lǐ de dǎkǎ, shì liúxià dàofǎng jìlù, bú shì shàngbān dǎkǎ.', ko: '‘排队打卡’의 打卡는 방문 기록을 남기는 것이지, 출근 체크가 아니에요.' },
+      ],
+      cafe: [
+        { hz: '糯米皮要现做，放冰箱两小时就变硬了。', py: 'nuòmǐ pí yào xiàn zuò, fàng bīngxiāng liǎng xiǎoshí jiù biàn yìng le.', ko: '찹쌀피는 바로 만들어야 하고, 냉장고에 두 시간 두면 딱딱해져요.' },
+        { hz: '今天草莓糯米糍只剩四个，先到先得。', py: 'jīntiān cǎoméi nuòmǐcí zhǐ shèng sì gè, xiān dào xiān dé.', ko: '오늘 딸기 찹쌀떡은 네 개만 남아서 먼저 온 사람이 가져가요.' },
+        { hz: '配一杯热茉莉茶，比咖啡更合适。', py: 'pèi yì bēi rè mòlì chá, bǐ kāfēi gèng héshì.', ko: '따뜻한 자스민 차 한 잔을 곁들이면 커피보다 잘 어울려요.' },
+      ],
+      yeouido: [
+        { hz: '一万韩元以下的甜点，队伍还是最长。', py: 'yí wàn Hányuán yǐxià de tiándiǎn, duìwu háishì zuì cháng.', ko: '1만 원 이하 디저트가 여전히 줄이 제일 길어요.' },
+        { hz: '交通运输部把低温雨雪冰冻防御响应提到三级了。', py: 'Jiāotōng yùnshūbù bǎ dīwēn yǔxuě bīngdòng fángyù xiǎngyìng tí dào sān jí le.', ko: '교통운수부가 저온·눈비·결빙 방어 대응을 3급으로 올렸어요.' },
+        { hz: '中央经济工作会议定调明年，“六张网”被提了两次。', py: 'Zhōngyāng jīngjì gōngzuò huìyì dìng diào míngnián, “liù zhāng wǎng” bèi tí le liǎng cì.', ko: '중앙경제공작회의가 내년 방향을 정했는데, ‘육장망’이 두 번 언급됐어요.' },
       ],
     },
   };
@@ -61021,7 +61061,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.42';
+    return '16.43';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -70486,6 +70526,734 @@ window.G14 = (function () {
   };
 })();
 </script>
+
+<script id="v1643tteok">
+/* =====================================================================
+   v16.43 🍡 떡지순례 팝업 — 「水果糯米糍 · 披萨蒸糕 · 圣水 糯米糕铺」
+   ---------------------------------------------------------------------
+   · 현실 근거(2026-12-08~12 확인)
+     - 「떡지순례(tteok-ji-sun-rye)」: '떡' + '성지순례'. 유명 떡집을 찾아
+       다니는 2030 소비 문화. 개점 전부터 줄 서는 '떡픈런(떡+오픈런)',
+       콘서트 티켓팅급 경쟁 '떡켓팅'까지 신조어가 생겼다.
+     - 12/11 헤럴드경제: 과일 찹쌀떡 '한정선(韓貞仙)' 매장은 번호표
+       750번대를 받고 12~15시를 기다려도 원하는 메뉴가 품절. 외식 예약
+       앱 캐치테이블 '전국 웨이팅 TOP100' 11일 1위는 초코찹쌀떡 '올기'
+       성수점(일평균 예약 2,704명). 추이: 두쫀쿠 → 버터떡 → 피자설기
+       → 한정선 → 머랭롤.
+     - 12/10 중앙일보: 백화점 식품관이 '제주 빵지순례' '광주 떡지순례'
+       팝업으로 오전 6시 30분부터 줄을 세운다.
+     - 피자설기: 부산 영도다리떡방이 백설기에 치즈·페퍼로니를 올려 시작.
+       SNS 언급 4월 100건 미만 → 8월 2,000여건 → 9월 1만건 이상
+       (썸트렌드), 판매 확인 매장 9월 252곳 → 10월 624곳.
+     - 떡 구매액: 2025.9~2026.8 포장 떡 1,519억원(+31.2%), 20대 이하
+       +45.5%, 모찌류 +161.5%(엠브레인). 올해 1~11월 제과점 4,142곳
+       신규 개업(+18%).
+     - 12/8 中国青年网: 한국에서 뜬 과일 찹쌀떡이 일본에서 「上海饼」,
+       버터떡이 「黄油饼」으로 불리며 유행. 21세 한국인 김소정(음)은
+       부산에서 30분 줄 서 '上海水果麻糬'를 샀다.
+     - 小红书 '吃谷'(goods 음차, 굿즈 사기): 2024 중국 谷子경제 1,689억
+       위안(+40%), 小红书 '谷子日常' 12억 뷰.
+     - 12/12 中央经济工作会议 '六张网' — 물류·에너지·수리 등 6대 네트워크.
+   · 자리: 성수 팝업 마당 동쪽 끝 — 세계관 로컬좌표 (-20.6,-27.6)
+     = 월드 (-142.6,-1.6). v16.33~v16.35 팝업 줄(평균浮羽绒服·咒语糖葫芦·
+     通过路径)에서 동쪽으로 4.6m 이상 떨어진 빈 눈밭. 브리프의 성수동/북촌
+     '빈 잔디' 요구를 성수 팝업 마당의 빈 눈밭으로 충족(상세 실측은 notes.md).
+   · 구성: 한지 크림 × 팥 브라운 × 금 파빌리온 + 눈 덮인 처마(눈 드리블)
+     + 크리스마스 리스 + 전구 줄 + 유리 쇼케이스(과일 찹쌀떡 5·요거트 떡 2·
+       피자설기 1판) + 대기번호 전광판(现在排队 750 号) + 스탠딩 메뉴판
+     + 세로 배너(糯米糍铺) + 포장 한지 주머니 + 눈더미 + 겨울 화분
+     + 스태프 성수새봄 · 줄 서는 손님 2명
+   · 표현 7개: 水果糯米糍 · 披萨蒸糕 · 排队打卡 · 限量抢购 ·
+               咬一口爆汁 · 吃谷 · 纯过日子
+   · 보상: 첫 클릭 +3G · 5개 달성 +10G(1회) · 糯米糍 +8·蒸糕 +8·爆汁 +5
+   · 저장 키 rtb_v1643_tteok_v1 · 비용 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1643T) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1643T = window.V1643T || { errors: [], version: '16.43', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1643_tteok_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; o.ticket = o.ticket || 0; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0, ticket: 0 };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-08~12 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'nuomi', ic: '🍡', name: '水果糯米糍 · 과일 찹쌀떡',
+      hz: '韩国的水果糯米糍要排两个小时，切开才能看到整颗水果。',
+      py: 'Hánguó de shuǐguǒ nuòmǐcí yào pái liǎng gè xiǎoshí, qiē kāi cái néng kàndào zhěng kē shuǐguǒ.',
+      ko: '한국 과일 찹쌀떡은 두 시간을 줄 서야 하고, 잘라야 통과일이 보여요.',
+      tip: '찹쌀떡은 중국어로 糯米糕·糯米糍(nuòmǐcí). 12/11 헤럴드경제 기준 한정선 매장은 번호표 750번대를 받고 12~15시를 기다려도 원하는 메뉴가 품절될 만큼 줄이 깁니다. 낱개 3,500~6,500원, 딸기·통귤·골드키위·무화과·홍시·요거트 크림. 12/8 中国青年网은 이 한국식 과일 찹쌀떡이 일본에서 「上海饼(Shànghǎi bǐng)」으로 불리며 유행한다고 전했어요.',
+      energy: 8 },
+    { id: 'pizza', ic: '🍕', name: '披萨蒸糕 · 피자설기',
+      hz: '白米糕上放芝士和香肠，咸咸的“披萨蒸糕”火了。',
+      py: 'bái mígāo shàng fàng zhīshì hé xiāngcháng, xián xián de “pīsà zhēnggāo” huǒ le.',
+      ko: '백설기 위에 치즈와 소시지를 올린 짭짤한 ‘피자설기’가 유행이에요.',
+      tip: '蒸糕(zhēnggāo)는 찐 떡(설기). 부산 영도다리떡방이 백설기에 치즈·페퍼로니·올리브를 올려 시작했어요. SNS 언급량이 4월 100건 미만 → 8월 2,000여건 → 9월 1만건 이상(썸트렌드), 판매 매장은 9월 252곳 → 10월 624곳으로 두 배 넘게 늘었습니다. 올해 1~11월 새로 문 연 제과점만 4,142곳(+18%).',
+      energy: 8 },
+    { id: 'paidui', ic: '🧍', name: '排队打卡 · 줄서서 인증샷',
+      hz: '现在买年糕要拿号，前面还有七百多组。',
+      py: 'xiànzài mǎi niángāo yào ná hào, qiánmiàn hái yǒu qībǎi duō zǔ.',
+      ko: '요즘 떡 사려면 번호표를 뽑아야 하고, 앞에 700팀 넘게 있어요.',
+      tip: '排队(páiduì)=줄 서기, 打卡(dǎkǎ)=방문 인증(출근 체크가 아니라 ‘다녀갔다’ 기록). 한국에서는 ‘떡픈런(떡+오픈런)’·‘떡켓팅(떡+티켓팅)’이라는 말까지 생겼어요. 12/11 캐치테이블 전국 웨이팅 1위는 성수 ‘올기’(초코찹쌀떡), 일평균 예약 2,704명.',
+      energy: 0 },
+    { id: 'xianliang', ic: '🛒', name: '限量抢购 · 한정 수량 몰려 사기',
+      hz: '便利店的联名年糕，一个月卖了一百多万个。',
+      py: 'biànlìdiàn de liánmíng niángāo, yí gè yuè mài le yìbǎi duō wàn gè.',
+      ko: '편의점 협업 떡이 한 달에 100만 개 넘게 팔렸어요.',
+      tip: '限量(xiànliàng)=한정 수량, 抢购(qiǎnggòu)=몰려 사기. GS25 ‘한정선 요거트 찹쌀떡’(3,900원)은 출시 첫날 10만 개, 한 달 70만~100만 개가 팔려 9월 퀵커머스 매출 1위에 올랐어요. 후속 ‘피스타치오 찹쌀떡’은 앱 예약이 열린 6분 만에 준비 수량이 완판됐습니다.',
+      energy: 0 },
+    { id: 'baozhi', ic: '🍓', name: '咬一口爆汁 · 한 입 베면 즙이 터짐',
+      hz: '薄薄的糯米皮里包着整颗草莓，咬一口就爆汁。',
+      py: 'báo báo de nuòmǐ pí lǐ bāo zhe zhěng kē cǎoméi, yǎo yì kǒu jiù bào zhī.',
+      ko: '얇은 찹쌀피에 딸기를 통째로 넣어서, 한 입 베면 즙이 터져요.',
+      tip: '爆汁(bào zhī)=한 입에 과즙이 터짐, 爆浆(bào jiāng)=크림이 흘러나옴. 떡피가 얇을수록 단면이 예쁘고, 반으로 가른 단면이 숏폼에서 퍼지는 이유예요. 집에 가져가면 냉장 1~2일 안에 먹고, 상온에 두면 떡이 금방 굳습니다.',
+      energy: 5 },
+    { id: 'chigu', ic: '🎁', name: '吃谷 · 굿즈 사기(덕질 소비)',
+      hz: '二次元朋友说这个月又“吃谷”吃穷了。',
+      py: 'èrcìyuán péngyou shuō zhège yuè yòu “chī gǔ” chī qióng le.',
+      ko: '오타쿠 친구가 이번 달 또 굿즈 사느라 거덜 났대요.',
+      tip: '吃谷(chī gǔ)은 谷子(goods의 음차)를 산다는 뜻이에요. 谷子는 애니·게임 굿즈(徽章 배지·立牌 아크릴·卡牌). 2024년 중국 谷子경제 규모는 1,689억 위안(+40%), 小红书 ‘谷子日常’ 조회 12억 회. 晒谷=자랑하기, 痛包=굿즈 잔뜩 단 가방.',
+      energy: 0 },
+    { id: 'chun', ic: '🧘', name: '纯过日子 · 순하게 현생 살기',
+      hz: '不追大目标，先把今天过好，这叫“纯过日子”。',
+      py: 'bù zhuī dà mùbiāo, xiān bǎ jīntiān guò hǎo, zhè jiào “chún guò rìzi”.',
+      ko: '큰 목표를 쫓지 않고 오늘 하루를 잘 사는 것, 그게 ‘순하게 현생 살기’예요.',
+      tip: '2026년 샤오홍슈에서 인기인 태도예요. 대단한 목표 대신 밥·잠·저축 같은 생활 기본을 챙기는 것. 떡 사러 두 시간 줄을 서는 것도 “오늘의 작은 목표”라며 纯过日子로 받아들이는 분위기입니다.',
+      energy: 0 },
+  ];
+
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D 부스 ---------------- */
+  const PX = -142.6, PZ = -1.6, PROT = -Math.PI / 2;   /* 앞면이 서쪽(팝업 거리) 쪽 */
+  const B = { built: false, group: null };
+
+  /* 찹쌀떡 한 알 — 흰 떡피 + 단면 색 + 위 과일 */
+  function makeTteok(std, x, y, z, kind, r) {
+    r = r || 0.082;
+    const g = new THREE.Group();
+    const skin = new THREE.MeshStandardMaterial({ color: 0xfdfaf2, roughness: 0.92 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), skin);
+    body.scale.set(1, 0.9, 1);
+    g.add(body);
+    /* 단면 띠 — 과일 속이 비치는 느낌 */
+    const fill = { straw: 0xd8374f, kiwi: 0x8dbf4e, grape: 0xb9d06a, fig: 0x7a3a5c, choco: 0x4a2a1e, yogurt: 0xf3e7d4 }[kind] || 0xd8374f;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.99, r * 0.95, r * 0.42, 14, 1, true), std(fill, { roughness: 0.7 }));
+    band.position.y = -r * 0.04;
+    g.add(band);
+    if (kind === 'straw') {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(r * 0.36, r * 0.5, 10), std(0xd4243c, { roughness: 0.6 }));
+      f.position.y = r * 0.86;
+      f.rotation.x = Math.PI;
+      g.add(f);
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(r * 0.3, r * 0.16, 6), std(0x4a7a3a, { roughness: 0.85 }));
+      leaf.position.y = r * 1.06;
+      g.add(leaf);
+    } else if (kind === 'kiwi') {
+      const f = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.42, r * 0.42, r * 0.16, 12), std(0x9ccf5a, { roughness: 0.7 }));
+      f.position.y = r * 0.88;
+      g.add(f);
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.16, r * 0.16, r * 0.18, 8), std(0xf2f0c8, { roughness: 0.8 }));
+      core.position.y = r * 0.9;
+      g.add(core);
+    } else if (kind === 'grape') {
+      for (let i = 0; i < 3; i++) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(r * 0.2, 8, 7), std(0xbcd472, { roughness: 0.5 }));
+        s.position.set((i - 1) * r * 0.24, r * 0.86, (i % 2 ? 0.02 : -0.02));
+        g.add(s);
+      }
+    } else if (kind === 'fig') {
+      const f = new THREE.Mesh(new THREE.SphereGeometry(r * 0.3, 10, 8), std(0x8e3f63, { roughness: 0.6 }));
+      f.scale.set(1, 0.8, 1);
+      f.position.y = r * 0.86;
+      g.add(f);
+    } else if (kind === 'choco') {
+      const f = new THREE.Mesh(new THREE.SphereGeometry(r * 0.28, 10, 8), std(0x3a2218, { roughness: 0.55 }));
+      f.scale.set(1, 0.7, 1);
+      f.position.y = r * 0.86;
+      g.add(f);
+    } else if (kind === 'yogurt') {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(r * 0.34, r * 0.44, 10), std(0xfbf3e4, { roughness: 0.95 }));
+      f.position.y = r * 1.0;
+      g.add(f);
+      const ber = new THREE.Mesh(new THREE.SphereGeometry(r * 0.14, 8, 6), std(0x4a4a86, { roughness: 0.5 }));
+      ber.position.set(r * 0.1, r * 1.24, 0.01);
+      g.add(ber);
+    }
+    g.position.set(x, y, z);
+    return g;
+  }
+
+  /* 피자설기 한 판 — 베이지 설기 + 치즈 + 페퍼로니 + 올리브 */
+  function makePizzaSeolgi(std, x, y, z, s) {
+    s = s || 1;
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.09, 0.3), std(0xefe2c6, { roughness: 0.95 })).translateY(0.045));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.345, 0.022, 0.305), std(0xf0b53c, { roughness: 0.7 })).translateY(0.1));
+    [[-0.08, 0.05], [0.07, 0.06], [0.0, -0.06], [-0.1, -0.07], [0.11, -0.06]].forEach(function (p, i) {
+      const pep = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.014, 12), std(0xc23a2e, { roughness: 0.65 }));
+      pep.position.set(p[0], 0.116, p[1]);
+      g.add(pep);
+      if (i % 2 === 0) {
+        const ol = new THREE.Mesh(new THREE.SphereGeometry(0.017, 7, 6), std(0x2b2a24, { roughness: 0.6 }));
+        ol.position.set(p[0] + 0.03, 0.122, p[1] + 0.03);
+        g.add(ol);
+      }
+    });
+    g.position.set(x, y, z);
+    g.scale.set(s, s, s);
+    g.rotation.y = 0.2;
+    return g;
+  }
+
+  /* 한지 포장 주머니 */
+  function makeWrap(std, x, y, z, col, s) {
+    s = s || 1;
+    const g = new THREE.Group();
+    const m = std(col, { roughness: 0.9 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 9), m);
+    body.scale.set(1, 1.15, 1);
+    body.position.y = 0.085;
+    g.add(body);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.05, 0.05, 8), m);
+    neck.position.y = 0.175;
+    g.add(neck);
+    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 10), std(0xd9ae52, { roughness: 0.5, metalness: 0.3 }));
+    tie.rotation.x = Math.PI / 2;
+    tie.position.y = 0.178;
+    g.add(tie);
+    g.position.set(x, y, z);
+    g.scale.set(s, s, s);
+    return g;
+  }
+
+  /* 크리스마스 리스 */
+  function makeWreath(std, x, y, z, r, faceZ) {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.24, 8, 20), std(0x2f6b45, { roughness: 0.9 }));
+    if (faceZ === false) ring.rotation.y = Math.PI / 2;
+    g.add(ring);
+    const berryM = new THREE.MeshStandardMaterial({ color: 0xc4272f, roughness: 0.4, emissive: 0x3a0608, emissiveIntensity: 0.4 });
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2 + 0.3;
+      const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.16, 7, 6), berryM);
+      if (faceZ === false) b.position.set(i % 2 ? 0.02 : -0.02, Math.sin(a) * r, Math.cos(a) * r);
+      else b.position.set(Math.cos(a) * r, Math.sin(a) * r, 0.02);
+      g.add(b);
+    }
+    const bow = new THREE.Mesh(new THREE.BoxGeometry(r * 0.54, r * 0.2, r * 0.14), std(0xc4272f, { roughness: 0.55 }));
+    bow.position.set(0, -r * 0.95, 0.03);
+    g.add(bow);
+    g.position.set(x, y, z);
+    return g;
+  }
+
+  function build() {
+    if (B.built) return;
+    const w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      const root = new THREE.Group();
+      root.name = 'v1643tteok';
+      root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
+      w.add(root);
+      B.group = root;
+
+      const paper = 0xf7efdd, paperD = 0xe6d9c0, bean = 0x6b3f36, beanD = 0x4a2a24,
+        gold = 0xd9ae52, goldD = 0x9c7a2e, iron = 0x40302a, snow = 0xf9f8f4,
+        straw = 0xd4243c, kiwi = 0x8dbf4e, cream = 0xfbf5e6, pine = 0x2f6b45;
+      const M2 = (c, r, m) => std(c, { roughness: r === undefined ? 0.88 : r, metalness: m || 0 });
+      const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, emissive: c, emissiveIntensity: i });
+
+      /* ---- 눈 덮인 바닥 · 나무 데크 ---- */
+      root.add(box(5.4, 0.02, 4.0, M2(0xeef2f5, 0.98), 0, 0.012, 0.05));
+      root.add(box(4.9, 0.05, 3.4, M2(0x8a6647, 0.94), 0, 0.04, 0.05));
+      for (let i = -1; i <= 1; i++) root.add(box(4.9, 0.012, 0.03, M2(0x6f4f36, 0.6, 0.15), 0, 0.072, i * 0.9 + 0.05));
+
+      /* ---- 뒷판 : 한지 크림 · 팥 패널 + 금 띠 ---- */
+      for (let i = 0; i < 8; i++) {
+        root.add(box(0.55, 1.94, 0.09, M2(i % 4 === 1 ? bean : paper, 0.9), -1.925 + i * 0.55, 1.05, -1.44));
+      }
+      root.add(box(4.42, 0.12, 0.13, M2(gold, 0.42, 0.35), 0, 2.06, -1.42));
+      root.add(box(4.42, 0.1, 0.13, M2(beanD, 0.6), 0, 0.07, -1.42));
+      /* 옆 날개 */
+      [-1.79, 1.79].forEach(function (x) {
+        root.add(box(0.1, 1.92, 1.44, M2(bean, 0.9), x + (x > 0 ? 0.36 : -0.36), 1.04, -0.7));
+        root.add(box(0.12, 0.09, 1.5, M2(gold, 0.44, 0.35), x + (x > 0 ? 0.36 : -0.36), 2.02, -0.7));
+      });
+      /* 기둥 4 */
+      [-2.2, 2.2].forEach(function (x) {
+        [-1.54, 1.46].forEach(function (z) {
+          root.add(box(0.09, 2.32, 0.09, M2(iron, 0.6, 0.3), x, 1.16, z));
+          root.add(box(0.13, 0.09, 0.13, M2(gold, 0.44, 0.4), x, 2.3, z));
+        });
+      });
+
+      /* ---- 지붕 : 크림 슬래브 + 눈 + 처마 눈 드리블 + 금 테두리 ---- */
+      root.add(box(4.9, 0.1, 3.5, M2(cream, 0.92), 0, 2.38, 0.02));
+      root.add(box(4.94, 0.12, 3.54, M2(snow, 1), 0, 2.5, 0.02));
+      root.add(box(4.96, 0.03, 0.1, M2(gold, 0.42, 0.4), 0, 2.34, 1.72));
+      /* 처마 끝 고드름·눈 드리블 */
+      for (let i = 0; i < 11; i++) {
+        const t = i / 10;
+        const drop = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.11 + (i % 3) * 0.05, 7), M2(snow, 0.95));
+        drop.position.set(-1.95 + 3.9 * t, 2.28, 1.76);
+        drop.rotation.x = Math.PI;
+        root.add(drop);
+      }
+      /* 용마루 위 눈더미 */
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 7), M2(snow, 1));
+      cap.scale.set(2.4, 0.32, 0.7);
+      cap.position.set(0, 2.58, -1.4);
+      root.add(cap);
+
+      /* ---- 크리스마스 리스 (처마 가운데) ---- */
+      root.add(makeWreath(std, 0, 2.42, 1.74, 0.27, true));
+      /* 리스 양옆 미니 트리 장식 */
+      [-1.85, 1.85].forEach(function (x) {
+        root.add(cyl(0.075, 0.1, 0.18, M2(0x8a6647, 0.9), x, 2.54, 1.3, 8));
+        [[0.19, 0.26, 2.72], [0.15, 0.22, 2.9], [0.1, 0.18, 3.06]].forEach(function (c) {
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(c[0], c[1], 8), M2(pine, 0.94));
+          cone.position.set(x, c[2], 1.3);
+          root.add(cone);
+          const snowCap = new THREE.Mesh(new THREE.ConeGeometry(c[0] * 0.96, c[1] * 0.24, 8), M2(snow, 1));
+          snowCap.position.set(x, c[2] + c[1] * 0.34, 1.3);
+          root.add(snowCap);
+        });
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.042, 0), glow(0xffd98a, 1));
+        star.position.set(x, 3.18, 1.3);
+        root.add(star);
+      });
+
+      /* ---- 양면 파사드 간판 ---- */
+      (function () {
+        const lines = [
+          { t: '🍡 糯米糕铺 · 떡지순례', c: '#5c332a', s: 0.32 },
+          { t: '水果糯米糍 · 披萨蒸糕 · 圣水', c: '#a8402e', s: 0.15 },
+        ];
+        const fb = board(3.1, 0.54, lines, { bg: '#fbf3e2', borderColor: 'rgba(107,63,54,.9)' });
+        fb.position.set(0, 2.0, 1.84);
+        fb.material.side = THREE.FrontSide;
+        root.add(fb);
+        root.add(box(3.16, 0.045, 0.05, M2(gold, 0.42, 0.4), 0, 2.29, 1.82));
+        root.add(box(3.16, 0.045, 0.05, M2(gold, 0.42, 0.4), 0, 1.71, 1.82));
+        const bb = board(3.1, 0.54, lines, { bg: '#fbf3e2', borderColor: 'rgba(107,63,54,.9)' });
+        bb.position.set(0, 2.0, -1.51);
+        bb.rotation.y = Math.PI;
+        bb.material.side = THREE.FrontSide;
+        root.add(bb);
+        root.add(box(3.16, 0.045, 0.05, M2(gold, 0.42, 0.4), 0, 2.29, -1.49));
+        root.add(box(3.16, 0.045, 0.05, M2(gold, 0.42, 0.4), 0, 1.71, -1.49));
+      })();
+
+      /* ---- 카운터 ---- */
+      root.add(box(3.3, 0.8, 0.58, M2(bean, 0.92), -0.1, 0.4, 0.9));
+      root.add(box(3.38, 0.05, 0.64, M2(cream, 0.6), -0.1, 0.82, 0.9));
+      root.add(box(3.32, 0.4, 0.05, M2(0x7d4a3e, 0.88), -0.1, 0.34, 1.18));
+      for (let i = 0; i < 5; i++) root.add(box(0.52, 0.4, 0.02, M2(beanD, 0.82), -1.25 + i * 0.57, 0.34, 1.19));
+      root.add(box(3.32, 0.03, 0.04, M2(gold, 0.42, 0.4), -0.1, 0.58, 1.2));
+      /* 뒷 진열 선반 2단 */
+      root.add(box(3.2, 0.05, 0.34, M2(0x7d4a3e, 0.9), -0.1, 1.2, -1.24));
+      root.add(box(3.2, 0.05, 0.3, M2(0x7d4a3e, 0.9), -0.1, 1.52, -1.24));
+      /* 천장등 2 + 매달린 램프 */
+      [-1.2, 1.2].forEach(function (lx) {
+        root.add(cyl(0.012, 0.012, 0.22, M2(iron, 0.7, 0.3), lx, 2.14, -0.1, 5));
+        const sh = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.09, 10), M2(0xa8473f, 0.5, 0.35));
+        sh.position.set(lx, 2.0, -0.1);
+        root.add(sh);
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), glow(0xffdca8, 1.0));
+        bl.position.set(lx, 1.95, -0.1);
+        root.add(bl);
+      });
+
+      /* ---- 유리 쇼케이스 : 과일 찹쌀떡 5 + 요거트 떡 2 + 피자설기 ---- */
+      (function () {
+        const cx = -0.95, cz = 0.92;
+        root.add(box(1.4, 0.42, 0.5, M2(cream, 0.9), cx, 0.21, cz - 0.24));
+        root.add(box(1.44, 0.05, 0.54, M2(bean, 0.88), cx, 0.45, cz - 0.24));
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0xd6e8f2, transparent: true, opacity: 0.16, roughness: 0.05, metalness: 0.05, side: THREE.DoubleSide,
+        });
+        const h = 0.44, y = 0.48 + h / 2;
+        root.add(box(1.36, h, 0.02, glassMat, cx, y, cz + 0.01));
+        [-0.67, 0.67].forEach(function (dx) { root.add(box(0.02, h, 0.5, glassMat, cx + dx, y, cz - 0.24)); });
+        root.add(box(1.36, 0.02, 0.5, glassMat, cx, 0.48 + h, cz - 0.24));
+        root.add(box(1.32, h - 0.04, 0.02, M2(0x4a2a24, 0.88), cx, y + 0.02, cz - 0.47));
+        /* 과일 찹쌀떡 5 — 뒤 3 + 앞 2 */
+        [['straw', -0.42], ['kiwi', -0.14], ['grape', 0.14], ['fig', -0.28], ['choco', 0.02]].forEach(function (p, i) {
+          const zz = i < 3 ? cz - 0.36 : cz - 0.16;
+          root.add(makeTteok(std, cx + p[1], 0.5, zz, p[0], i < 3 ? 0.078 : 0.072));
+        });
+        /* 유리 앞 태그 */
+        const tag = board(0.68, 0.15, [{ t: '糯米糍 ¥3,500', c: '#5c332a', s: 0.4 }], { bg: '#fbf3e2', borderColor: 'rgba(107,63,54,.6)' });
+        tag.position.set(cx, 0.62, 1.26);
+        tag.material.side = THREE.FrontSide;
+        root.add(tag);
+      })();
+
+      /* ---- 오른쪽 진열 : 피자설기 + 요거트 떡 + 한지 포장 ---- */
+      (function () {
+        const cx = 0.66, cz = 0.92;
+        /* 나무 쟁반 */
+        root.add(cyl(0.3, 0.32, 0.03, M2(0x8a6647, 0.9), cx, 0.86, cz, 16));
+        root.add(makePizzaSeolgi(std, cx - 0.02, 0.88, cz - 0.02, 1.0));
+        /* 요거트 찹쌀떡 2 */
+        root.add(makeTteok(std, cx + 0.3, 0.95, cz + 0.18, 'yogurt', 0.07));
+        root.add(makeTteok(std, cx + 0.3, 0.95, cz + 0.02, 'yogurt', 0.062));
+        /* 한지 포장 주머니 3 */
+        root.add(makeWrap(std, cx - 0.34, 0.85, cz + 0.16, 0xf6d3d8, 1.0));
+        root.add(makeWrap(std, cx - 0.44, 0.85, cz + 0.02, 0xd9e6c4, 0.95));
+        root.add(makeWrap(std, cx - 0.3, 0.85, cz - 0.32, 0xf3e2b6, 0.9));
+        /* 작은 가격 표찰 */
+        const t2 = board(0.54, 0.14, [{ t: '蒸糕 ¥4,000', c: '#5c332a', s: 0.38 }], { bg: '#fbf3e2', borderColor: 'rgba(107,63,54,.6)' });
+        t2.position.set(cx, 0.66, 1.26);
+        t2.material.side = THREE.FrontSide;
+        root.add(t2);
+      })();
+
+      /* ---- 대기번호 전광판 (재치 포인트) ---- */
+      (function () {
+        const bx = 2.02, bz = 1.9;
+        root.add(box(0.07, 1.72, 0.07, M2(iron, 0.7, 0.3), bx, 0.86, bz));
+        root.add(box(0.74, 0.6, 0.06, M2(0x1b1b20, 0.6, 0.3), bx, 1.78, bz));
+        const bd = board(0.7, 0.56, [
+          { t: '🎫 现在排队', c: '#ffe9a8', s: 0.2 },
+          { t: '750 号', c: '#ff6b5e', s: 0.44 },
+          { t: '预计 2 小时', c: '#bff0c0', s: 0.17 },
+        ], { bg: '#12121a', borderColor: 'rgba(217,174,82,.8)' });
+        bd.position.set(bx, 1.78, bz + 0.05);
+        bd.material.side = THREE.FrontSide;
+        root.add(bd);
+        const bd2 = bd.clone(); bd2.rotation.y = Math.PI; bd2.position.set(bx, 1.78, bz - 0.02);
+        root.add(bd2);
+      })();
+
+      /* ---- 스탠딩 메뉴판 ---- */
+      (function () {
+        const mx = -2.0, mz = 1.94;
+        root.add(box(0.92, 0.05, 0.56, M2(beanD, 0.9), mx, 0.05, mz));
+        root.add(box(0.06, 1.28, 0.06, M2(beanD, 0.9), mx, 0.7, mz - 0.04));
+        root.add(box(0.98, 0.86, 0.05, M2(beanD, 0.9), mx, 1.3, mz - 0.06));
+        root.add(box(1.0, 0.88, 0.03, M2(gold, 0.5, 0.35), mx, 1.3, mz - 0.09));
+        const mb = board(0.94, 0.82, [
+          { t: '🍡 糯米糕铺', c: '#5c332a', s: 0.17 },
+          { t: '水果糯米糍 ¥3,500', c: '#8a4a2e', s: 0.12 },
+          { t: '披萨蒸糕 ¥4,000', c: '#8a4a2e', s: 0.12 },
+          { t: '酸奶糯米糍 ¥3,800', c: '#8a4a2e', s: 0.12 },
+          { t: '떡지순례 · 圣水', c: '#b06a3a', s: 0.11 },
+        ], { bg: '#fbf3e2', borderColor: 'rgba(107,63,54,.9)' });
+        mb.position.set(mx, 1.3, mz - 0.035);
+        mb.material.side = THREE.FrontSide;
+        root.add(mb);
+      })();
+
+      /* ---- 세로 배너 糯米糍铺 ---- */
+      (function () {
+        const bx = -2.12, bz = -0.6;
+        root.add(box(0.06, 2.04, 0.06, M2(goldD, 0.6, 0.3), bx, 1.02, bz));
+        root.add(box(0.36, 1.06, 0.03, M2(bean, 0.9), bx, 1.52, bz + 0.09));
+        const vb = board(0.32, 1.0, [
+          { t: '糯', c: '#fff3e0', s: 0.2 },
+          { t: '米', c: '#fff3e0', s: 0.2 },
+          { t: '糍', c: '#f0d49a', s: 0.2 },
+          { t: '铺', c: '#f0d49a', s: 0.2 },
+        ], { bg: '#5c332a', borderColor: 'rgba(217,174,82,.6)' });
+        vb.position.set(bx, 1.52, bz + 0.11);
+        vb.material.side = THREE.FrontSide;
+        root.add(vb);
+      })();
+
+      /* ---- 입간판 : 떡지순례 · 排队打卡 ---- */
+      (function () {
+        const ax = 1.62, az = 2.62;
+        root.add(box(1.06, 0.05, 0.6, M2(beanD, 0.9), ax, 0.05, az));
+        root.add(box(0.05, 0.86, 0.05, M2(goldD, 0.5, 0.3), ax - 0.42, 0.46, az));
+        root.add(box(0.05, 0.86, 0.05, M2(goldD, 0.5, 0.3), ax + 0.42, 0.46, az));
+        const ab = board(1.0, 0.58, [
+          { t: '🍡 排队打卡', c: '#fff3e0', s: 0.17 },
+          { t: '떡지순례 · 떡켓팅', c: '#f0d49a', s: 0.11 },
+        ], { bg: '#6b3f36', borderColor: 'rgba(217,174,82,.9)' });
+        ab.position.set(ax, 0.9, az - 0.02);
+        ab.material.side = THREE.FrontSide;
+        root.add(ab);
+      })();
+
+      /* ---- 전구 줄 ---- */
+      for (let i = 0; i < 11; i++) {
+        const t = i / 10;
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.027, 6, 5), glow(0xffdca8, 1.0));
+        bulb.position.set(-1.95 + 3.9 * t, 2.2 - Math.sin(t * Math.PI) * 0.08, 1.62);
+        root.add(bulb);
+      }
+      for (let i = 0; i < 6; i++) {
+        const t = i / 5;
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.023, 6, 5), glow(0xffe8c4, 0.9));
+        bulb.position.set(2.06, 2.18 - Math.sin(t * Math.PI) * 0.1, -1.2 + 2.4 * t);
+        root.add(bulb);
+      }
+
+      /* ---- 눈더미 · 겨울 화분 · 디딤돌 · 눈사람 미니 ---- */
+      [[-2.5, 1.7, 0.16], [2.5, 1.66, 0.15], [-2.42, -1.5, 0.13], [2.4, -1.46, 0.12], [0.4, 2.42, 0.1]].forEach(function (p) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 10, 7),
+          std(snow, { roughness: 1, emissive: 0x8c8c88, emissiveIntensity: 0.12 }));
+        s.scale.set(1.35, 0.3, 1.1);
+        s.position.set(p[0], p[2] * 0.22, p[1]);
+        root.add(s);
+      });
+      [[-2.56, 1.62], [2.54, 1.56]].forEach(function (p) {
+        root.add(cyl(0.21, 0.16, 0.3, M2(0x5c332a, 0.9), p[0], 0.15, p[1], 10));
+        root.add(cyl(0.225, 0.225, 0.05, M2(snow, 1), p[0], 0.31, p[1], 10));
+        [[0.27, 0.22], [0.2, 0.18], [0.13, 0.15]].forEach(function (c, i) {
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(c[0], c[1], 8), M2(i ? 0x33614a : 0x2c5442, 0.95));
+          cone.position.set(p[0], 0.42 + i * 0.16, p[1]);
+          root.add(cone);
+        });
+        const cap2 = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.1, 8), M2(snow, 0.95));
+        cap2.position.set(p[0], 0.79, p[1]);
+        root.add(cap2);
+      });
+      for (let i = 0; i < 3; i++) {
+        const st = box(0.88, 0.05, 0.56, M2(i % 2 ? 0xb9c6cf : 0xa9b6bf), 0.5 + (i % 2 ? 0.07 : -0.05), 0.028, 1.5 + i * 0.54);
+        st.rotation.y = (i % 2 ? 0.05 : -0.04);
+        root.add(st);
+      }
+      /* 미니 눈사람 */
+      (function () {
+        const sx = 2.36, sz = 2.5;
+        const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), M2(snow, 1));
+        b1.position.set(sx, 0.19, sz);
+        root.add(b1);
+        const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), M2(snow, 1));
+        b2.position.set(sx, 0.46, sz);
+        root.add(b2);
+        const b3 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), M2(snow, 1));
+        b3.position.set(sx, 0.65, sz);
+        root.add(b3);
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.1, 7), M2(0xe08a3a, 0.7));
+        nose.position.set(sx, 0.65, sz + 0.1);
+        nose.rotation.x = Math.PI / 2;
+        root.add(nose);
+        const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.1, 10), M2(0xc4272f, 0.8));
+        hat.position.set(sx, 0.75, sz);
+        root.add(hat);
+      })();
+
+      /* ---- 누르면 열리는 판 · 충돌 · 스태프와 줄 서는 손님 ---- */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(5.0, 2.6, 3.6),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.3, 0.1);
+      root.add(hit);
+      V12.hit(hit, 'v1643:tteok');
+      V14.addSolid(PX - 1.9, PX + 1.95, PZ - 2.5, PZ + 2.5, 'v1643tteok');
+
+      try {
+        V14.makeCrowd({ x: PX + 0.5, z: PZ + 0.4, name: '성수새봄', yaw: -Math.PI / 2, shirt: 0x6b3f36, pants: 0x30231f, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
+        V14.makeCrowd({ x: PX - 2.85, z: PZ + 2.65, name: '성수하준', yaw: Math.PI / 2 - 0.2, shirt: 0xd9c9a8, pants: 0x2a2f38, skin: 0xf2cfae, hair: 0x2a201a, bag: true });
+        V14.makeCrowd({ x: PX - 3.35, z: PZ + 3.75, name: '성수지안', yaw: Math.PI / 2 + 0.15, shirt: 0xc4576a, pants: 0x3b3f47, skin: 0xf7dcc2, hair: 0x4a3527, bag: false });
+        V14.makeCrowd({ x: PX - 3.9, z: PZ + 4.9, name: '성수도경', yaw: Math.PI / 2, shirt: 0x8fb2c9, pants: 0x54606b, skin: 0xefc49f, hair: 0x241d19, bag: true });
+      } catch (e) {}
+
+      /* ---- 자리 정리 : 부스에 걸린 잔디 수풀·잡목만 걷어낸다 ---- */
+      try {
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        w.children.forEach(function (c) {
+          if (c === root) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 4.5 || sz > 4.5 || sy > 5.5 || b.max.y < 0.25) return;
+          if (sy > 3.0 && sx < 0.8 && sz < 0.8) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 3.4) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      M.built = true;
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  const CSS = [
+    '#v1643Tteok .sheet{max-height:calc(100vh - 12px - var(--sat) - var(--sab));padding-top:calc(14px + var(--sat))}',
+    '.v1643-wrap{display:flex;flex-direction:column;gap:5px}',
+    '.v1643-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#6b3f36,#43251f);border:1px solid rgba(217,174,82,.6)}',
+    '.v1643-hero b{display:block;font-size:12px;color:#ffefd6}',
+    '.v1643-hero i{display:block;font-size:10px;color:#e6cfb8;font-style:normal;line-height:1.35;margin-top:2px}',
+    '.v1643-hero s{display:block;font-size:9px;color:#c9a894;text-decoration:none;margin-top:2px}',
+    '.v1643-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}',
+    '.v1643-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#2c1c18;border:1px solid rgba(217,174,82,.35);text-align:left;overflow:hidden}',
+    '.v1643-b b{font-size:11px;color:#ffefd6;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '.v1643-b small{font-size:9px;color:#cdb7ac;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '.v1643-b.done{background:#3d2417;border-color:rgba(217,174,82,.85)}',
+    '.v1643-out{display:none;border-radius:10px;padding:5px 8px;background:#3a231b;border:1px solid rgba(217,174,82,.5);font-size:10px;line-height:1.38;color:#e6d5c8;word-break:break-word;max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '.v1643-out b{display:block;font-size:11.5px;color:#ffefd6;margin-bottom:1px;line-height:1.3}',
+    '.v1643-out small{display:block;color:#b7a094;font-size:9px;line-height:1.3}',
+    '.v1643-tip{font-size:8.5px;color:#a08e84;line-height:1.35}',
+    '.v1643-stamp{font-size:9.5px;color:#ffefd6;font-weight:800}',
+    '.v1643-tk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    '.v1643-tkb{border-radius:9px;padding:5px 9px;font-size:10px;font-weight:700;color:#3a231b;background:#f0d49a;border:1px solid rgba(107,63,54,.5)}',
+    '.v1643-tkt{font-size:10px;color:#ffd9a0;line-height:1.3}',
+    '@media (max-width:400px){.v1643-b b{font-size:10px}.v1643-b{padding:5px 6px}.v1643-grid{gap:4px}}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1643css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1643css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function ticket() {
+    const st = load();
+    const n = 1 + Math.floor(Math.random() * 899);
+    st.ticket = n;
+    store(st);
+    let msg;
+    if (n < 30) msg = '🎉 바로 입장! 오늘 운 좋은 날이에요.';
+    else if (n < 150) msg = '⏱️ 약 20분 — 근처 카페 한 바퀴 돌고 오세요.';
+    else if (n < 400) msg = '☕ 한 시간쯤 — 대림창고 구경하기 딱이에요.';
+    else if (n < 700) msg = '🥶 두 시간 — 장갑 꼭 챙기세요.';
+    else msg = '😭 세 시간… 오늘은 그냥 내일 다시 오는 걸 추천해요.';
+    return { n: n, msg: msg };
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1643Tteok', '🍡 糯米糕铺 · 떡지순례', '성수 팝업 마당 · 2026.12.13');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1643-wrap">' +
+      '<div class="v1643-hero"><b>🍡 水果糯米糍 · 披萨蒸糕 · 떡지순례 팝업</b>' +
+      '<i>한지 크림·팥 브라운 파빌리온, 눈 덮인 처마와 리스, 유리 쇼케이스에 과일 찹쌀떡 5알·요거트 떡·피자설기 한 판 — 옆엔 「现在排队 750 号」 전광판</i>' +
+      '<s>헤럴드경제 12/11 “대기번호 750번, 3시간 줄 서도 못 사” · 中青报 12/8 “上海饼” · 吃谷 · 纯过日子</s></div>' +
+      '<div class="v1643-stamp">🍡 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '떡 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1643-grid">' + MENU.map((it) =>
+        '<button class="v1643-b' + (s.got[it.id] ? ' done' : '') + '" data-v1643="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1643-out" id="v1643Out"></div>' +
+      '<div class="v1643-tk"><button class="v1643-tkb" id="v1643Tk">🎫 대기번호 뽑기</button><span class="v1643-tkt" id="v1643Tkt">' + (s.ticket ? '지난번호 ' + s.ticket + '번' : '오늘 몇 번째일까요?') + '</span></div>' +
+      '<div class="v1643-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 스탬프 5개에 +10G · 糯米糍 +8·蒸糕 +8·爆汁 +5 에너지.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1643Out');
+    body.querySelectorAll('[data-v1643]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter(x => x.id === b.getAttribute('data-v1643'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#c9a894">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#8a5a12">+' + r.gold + ' G' + (r.bonus ? ' (떡 세트 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#2f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수새봄' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🍡 糯米糕铺', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1643-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1643]').forEach((bb) => {
+            if (st2.got[bb.getAttribute('data-v1643')]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1643-stamp');
+        if (stamp) stamp.textContent = '🍡 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '떡 세트 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    const tk = body.querySelector('#v1643Tk');
+    const tkt = body.querySelector('#v1643Tkt');
+    if (tk) tk.onclick = () => {
+      const t = ticket();
+      if (tkt) tkt.textContent = '🎫 ' + t.n + '번 · ' + t.msg;
+      try { speak(t.n + '号', null, { who: '성수새봄' }); } catch (e) {}
+    };
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1643:tteok'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    try { build(); } catch (e) { E('boot:' + e.message); }
+  }
+  setTimeout(boot, 5400);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2700);
+
+  M.info = function () {
+    const s = load();
+    let clear = null, nearest = '';
+    try {
+      const w = V15.world && V15.world.group;
+      if (w && B.group) {
+        const me = new THREE.Box3().setFromObject(B.group);
+        let best = 99;
+        w.children.forEach(function (c) {
+          if (c === B.group) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const bw = b.max.x - b.min.x, bd = b.max.z - b.min.z;
+          if (bw > 40 || bd > 40 || b.max.y < 0.12) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (dx === 0 && dz === 0) { if (best > 0) { best = 0; nearest = c.name || c.type; } return; }
+          const d = Math.sqrt(dx * dx + dz * dz);
+          if (d < best) { best = d; nearest = c.name || c.type; }
+        });
+        clear = Math.round(best * 100) / 100;
+      }
+    } catch (e) { E('clear:' + e.message); }
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, ticket: s.ticket,
+      pos: [PX, PZ], clear: clear, nearest: nearest, cleared: M.cleared || 0, errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build; M.ticket = ticket;
+  M.reset = function () { try { localStorage.removeItem('rtb_v1643_tteok_v1'); } catch (e) {} };
+})();
+</script>
+<!--V1643TTEOK-END-->
 
 </body>
 </html>
