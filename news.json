@@ -1,88 +1,88 @@
 {
- "updated": "2026-12-13T04:40:00+09:00",
- "updatedLabel": "2026-12-13 04:40",
- "source": "中新网 (2026-12-12 확인 기사 8건)",
- "count": 8,
- "news": [
-  {
-   "id": 1,
-   "tag": "中新网 时政",
-   "date": "12-12 21:13",
-   "title": "首个、首艘、首次！本周我国硬核成果持续上新",
-   "hz": "本周中国硬核成果密集上新：12月11日高分七号02星成功发射，12月8日全球首艘风帆助力甲醇双燃料汽车滚装船“沪荣”轮交付，可载7800辆车。",
-   "py": "běn zhōu Zhōngguó yìnghé chéngguǒ mìjí shàngxīn: shí’èr yuè shíyī rì Gāofēn qī hào líng èr xīng chénggōng fāshè, shí’èr yuè bā rì quánqiú shǒu sōu fēngfān zhùlì jiǎchún shuāng ránliào dònglì qìchē gǔnzhuāngchuán “Hùróng” lún jiāofù, kě zài qīqiān bābǎi liàng chē.",
-   "ko": "이번 주 중국은 우주·조선·교통·에너지에서 성과를 잇달아 냈습니다. 12월 11일 가오펀 7호 02호 위성 발사 성공, 8일 세계 첫 돛 보조 메탄올 이중연료 자동차 운반선 ‘후룽’호 인도(7,800대 적재)입니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-12/10747591.shtml"
-  },
-  {
-   "id": 2,
-   "tag": "中新网 国际",
-   "date": "12-12 21:11",
-   "title": "（国际观察）马东铁首段工程通车 将为区域经济合作打开新空间",
-   "hz": "由中国企业承建的马来西亚东海岸铁路12日迎来首段（哥打巴鲁至鹅唛段）通车，历时10年，全线建成后将连接东西海岸港口。",
-   "py": "yóu Zhōngguó qǐyè chéngjiàn de Mǎláixīyà dōng hǎi’àn tiělù shí’èr rì yínglái shǒu duàn (Gēdǎbālǔ zhì Égǎo duàn) tōngchē, lìshí shí nián, quánxiàn jiànchéng hòu jiāng liánjiē dōngxī hǎi’àn gǎngkǒu.",
-   "ko": "중국 기업이 시공한 말레이시아 동해안 철도(ECRL)가 12일 첫 구간(코타바루~고옴박) 개통을 맞았습니다. 10년이 걸렸고, 전 구간이 완성되면 동·서해안 항만을 잇습니다.",
-   "link": "https://www.chinanews.com.cn/aseaninfo/2026/12-12/10747557.shtml"
-  },
-  {
-   "id": 3,
-   "tag": "中新网 财经",
-   "date": "12-12 19:21",
-   "title": "上下游配套技术集中亮相中国航展 国产航空产业链呈现哪些新特点？",
-   "hz": "第十六届中国航展上，航空上下游配套技术集中亮相，从材料工艺到整机配套，国产航空产业链补上细分空白。",
-   "py": "dì shíliù jiè Zhōngguó hángzhǎn shàng, hángkōng shàngxiàyóu pèitào jìshù jízhōng liàngxiàng, cóng cáiliào gōngyì dào zhěngjī pèitào, guóchǎn hángkōng chǎnyèliàn bǔ shàng xìfēn kòngbái.",
-   "ko": "제16회 중국 에어쇼에서 항공 상하류 협력 기술이 집중 공개됐습니다. 소재·공정부터 기체 부품까지 중국 항공 산업망이 세부 공백을 메우고 있습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-12/10747529.shtml"
-  },
-  {
-   "id": 4,
-   "tag": "中新网 财经",
-   "date": "12-12 15:47",
-   "title": "（经济观察）封关一年，海南商业航天加速出海",
-   "hz": "海南自贸港全岛封关一年，海南商业航天发射场二期合练启动，航天数据通过合规路径跨境流通，服务新加坡、泰国客户。",
-   "py": "Hǎinán zìyòugǎng quándǎo fēngguān yì nián, Hǎinán shāngyè hángtiān fāshèchǎng èr qī héliàn qǐdòng, hángtiān shùjù tōngguò héguī lùjìng kuàjìng liútōng, fúwù Xīnjiāpō, Tàiguó kèhù.",
-   "ko": "하이난 자유무역항 전도 봉쇄 1년을 맞아 하이난 상업우주 발사장 2기 합동훈련이 시작됐고, 위성 데이터가 적법 경로로 국경을 넘어 싱가포르·태국 고객에게 서비스됩니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-12/10747433.shtml"
-  },
-  {
-   "id": 5,
-   "tag": "中新网 社会",
-   "date": "12-12 14:16",
-   "title": "交通运输部启动低温雨雪冰冻三级防御响应",
-   "hz": "中央气象台12日10时发布暴雪蓝色预警，交通运输部将低温雨雪冰冻防御响应由四级提升至三级，河南、湖北、安徽等地局地有暴雪。",
-   "py": "Zhōngyāng qìxiàngtái shí’èr rì shí shí fābù bàoxuě lánsè yùjǐng, Jiāotōng yùnshūbù jiāng dīwēn yǔxuě bīngdòng fángyù xiǎngyìng yóu sì jí tíshēng zhì sān jí, Hénán, Húběi, Ānhuī děng dì júdì yǒu bàoxuě.",
-   "ko": "중앙기상대가 12일 10시 폭설 청색 경보를 발표했고, 교통운수부는 저온·눈비·결빙 방어 대응을 4급에서 3급으로 올렸습니다. 허난·후베이·안후이 일부는 폭설입니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-12/10747402.shtml"
-  },
-  {
-   "id": 6,
-   "tag": "中新网 财经",
-   "date": "12-12 11:45",
-   "title": "两岸交流门户厦门翔安国际机场将于2027年1月投用",
-   "hz": "厦门翔安国际机场已具备投用条件，计划2027年1月21日零时起投运，届时高崎机场同步关闭，可满足年旅客吞吐量4500万人次。",
-   "py": "Xiàmén Xiáng’ān guójì jīchǎng yǐ jùbèi tóuyòng tiáojiàn, jìhuà èr líng èr qī nián yī yuè èrshíyī rì líng shí qǐ tóuyùn, nà shí Gāoqí jīchǎng tóngbù guānbì, kě mǎnzú nián lǚkè tūntǔliàng sìqiān wǔbǎi wàn réncì.",
-   "ko": "샤먼 샹안 국제공항이 운영 가능한 상태를 갖춰 2027년 1월 21일 0시부터 운항을 시작합니다. 가오치 공항은 같은 시각 문을 닫고, 연간 여객 4,500만 명을 처리할 수 있습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-12/10747337.shtml"
-  },
-  {
-   "id": 7,
-   "tag": "中新网 社会",
-   "date": "12-12 09:23",
-   "title": "“星星很大”的云南丽江进入最佳观星季 10条观星线路供选",
-   "hz": "2026年观星季11日在云南丽江玉龙雪山甘海子启动，当地推出10种观星旅游产品、10条特色线路。",
-   "py": "èr líng èr liù nián guānxīng jì shíyī rì zài Yúnnán Lìjiāng Yùlóng xuěshān Gānhǎizi qǐdòng, dāngdì tuīchū shí zhǒng guānxīng lǚyóu chǎnpǐn, shí tiáo tèsè xiànlù.",
-   "ko": "2026 관측 시즌이 11일 윈난 리장 위룽설산 간하이즈에서 시작됐고, 현지가 별 관측 관광 상품 10종과 특색 코스 10개를 내놓았습니다.",
-   "link": "https://www.chinanews.com.cn/sh/2026/12-12/10747303.shtml"
-  },
-  {
-   "id": 8,
-   "tag": "中新网 体育",
-   "date": "12-12 09:23",
-   "title": "王楚钦回应连续两天一日双赛：不需要过度解读",
-   "hz": "2026年WTT香港总决赛男单八分之一决赛，王楚钦战胜法国选手艾利克斯·勒布伦；当日混双半决赛他与孙颖莎搭档晋级决赛。",
-   "py": "èr líng èr liù nián WTT Xiānggǎng zǒngjuésài nán dān bā fēn zhī yī juésài, Wáng Chǔqīn zhànshèng Fǎguó xuǎnshǒu Àilìkèsī Lèbùlún; dāngrì hùnshuāng bànjuésài tā yǔ Sūn Yǐngshā dāpèng jìnjí juésài.",
-   "ko": "2026 WTT 홍콩 파이널 남자 단식 16강에서 왕추친이 프랑스의 알렉시 르브룅을 꺾었고, 같은 날 혼합복식 준결승에서 쑨잉사와 함께 결승에 올랐습니다.",
-   "link": "https://www.chinanews.com.cn/ty/2026/12-12/10747304.shtml"
-  }
- ]
+  "updated": "2026-12-14T04:30:00+09:00",
+  "updatedLabel": "2026-12-14 04:30",
+  "source": "中新网 (2026-12-13 확인 기사 8건)",
+  "count": 8,
+  "news": [
+    {
+      "id": 1,
+      "tag": "中新网 体育",
+      "date": "12-13 23:25",
+      "title": "世界羽联巡回赛总决赛：国羽3金2银收官",
+      "hz": "2026年世界羽联巡回赛总决赛13日在杭州收官，中国队收获3金2银，刘圣书/谭宁首次夺得女双冠军，冯彦哲/黄东萍混双两连冠。",
+      "py": "èr líng èr liù nián shìjiè yǔlián xúnhuísài zǒngjuésài shísān rì zài Hángzhōu shōuguān, Zhōngguó duì shōuhuò sān jīn liǎng yín, Liú Shèngshū/Tán Níng shǒucì duódé nǚshuāng guànjūn, Féng Yànzhé/Huáng Dōngpíng hùnshuāng liǎng lián guàn.",
+      "ko": "2026 세계배드민턴연맹(BWF) 월드투어 파이널이 13일 항저우에서 막을 내렸습니다. 중국은 금 3·은 2를 땄고, 류성서/탄닝이 여자복식 첫 우승, 펑옌저/황둥핑은 혼합복식 2연패를 이뤘습니다.",
+      "link": "https://www.chinanews.com.cn/ty/2026/12-13/10748027.shtml"
+    },
+    {
+      "id": 2,
+      "tag": "中新网 时政",
+      "date": "12-13 21:56",
+      "title": "第十六届中国航展参展装备透露出三重信号",
+      "hz": "第十六届中国航展13日在珠海闭幕，参展装备集中登场，外界从中读出无人化、体系化、出口竞争力三重信号。",
+      "py": "dì shíliù jiè Zhōngguó hángzhǎn shísān rì zài Zhūhǎi bìmù, cānzhǎn zhuāngbèi jízhōng dēngchǎng, wàijiè cóng zhōng dú chū wúrénhuà, tǐxìhuà, chūkǒu jìngzhēnglì sān chóng xìnhào.",
+      "ko": "제16회 중국 국제항공우주박람회(중국 에어쇼)가 13일 주하이에서 폐막했습니다. 무인화·체계화·수출 경쟁력이라는 세 가지 신호를 읽을 수 있다는 분석이 나옵니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-13/10748014.shtml"
+    },
+    {
+      "id": 3,
+      "tag": "中新网 财经",
+      "date": "12-13 20:41",
+      "title": "聚才强“链”产研协同 浙江金华促机器人产业加速跑",
+      "hz": "浙江金华经济技术开发区把人才和产业链绑在一起，四足机器人样机已经交付，关节扭矩、电机温度等参数在测试台上实时更新。",
+      "py": "Zhèjiāng Jīnhuá jīngjì jìshù kāifāqū bǎ réncái hé chǎnyèliàn bǎng zài yìqǐ, sìzú jīqìrén yàngjī yǐjīng jiāofù, guānjié niǔjù, diànjī wēndù děng cānshù zài cèshìtái shàng shíshí gēngxīn.",
+      "ko": "저장성 진화 경제기술개발구가 인재와 산업망을 결합해 로봇 산업을 키우고 있습니다. 네 발 로봇 시제품이 이미 납품됐고, 관절 토크·모터 온도 같은 값이 측정대에서 실시간으로 갱신됩니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-13/10747974.shtml"
+    },
+    {
+      "id": 4,
+      "tag": "中新网 体育",
+      "date": "12-13 20:39",
+      "title": "千名青少年花式跳绳点亮哈尔滨冬日",
+      "hz": "哈尔滨13日举行花样跳绳展演公开赛，55支队伍、1000余名青少年同场表演，为“尔滨”的冬天添了热闹。",
+      "py": "Hā’ěrbīn shísān rì jǔxíng huāyàng tiàoshéng zhǎnyǎn gōngkāisài, wǔshíwǔ zhī duìwǔ, yìqiān yú míng qīngshàonián tóngchǎng biǎoyǎn, wèi “Ěrbīn” de dōngtiān tiān le rènao.",
+      "ko": "하얼빈에서 13일 꽃식 줄넘기 시연 공개대회가 열렸습니다. 55개 팀, 1,000여 명의 청소년이 함께 공연해 '얼빈(하얼빈 애칭)'의 겨울을 뜨겁게 달궜습니다.",
+      "link": "https://www.chinanews.com.cn/ty/2026/12-13/10747972.shtml"
+    },
+    {
+      "id": 5,
+      "tag": "中新网 港澳",
+      "date": "12-13 22:38",
+      "title": "全球20台机器人挑战香港行山径 清华大学团队夺冠",
+      "hz": "香港麦理浩径一带举行机器人极限挑战赛，全球20台机器人在1小时内完成1公里户外环线，清华大学青岚战队以270.83分夺冠。",
+      "py": "Xiānggǎng Màilǐhào jìng yídài jǔxíng jīqìrén jíxiàn tiǎozhànsài, quánqiú èrshí tái jīqìrén zài yì xiǎoshí nèi wánchéng yì gōnglǐ hùwài huánxiàn, Qīnghuá dàxué Qīnglán zhànduì yǐ èrbǎi qīshí diǎn bā sān fēn duóguàn.",
+      "ko": "홍콩 마클리호 경로 일대에서 로봇 극한 도전 대회가 열렸습니다. 전 세계 20대 로봇이 1시간 안에 1km 야외 순환 코스를 완주했고, 칭화대 칭란 팀이 270.83점으로 우승했습니다.",
+      "link": "https://www.chinanews.com.cn/dwq/2026/12-13/10748022.shtml"
+    },
+    {
+      "id": 6,
+      "tag": "中新网 文化",
+      "date": "12-13 21:14",
+      "title": "让厚重文物知识融入大众日常 《2027陕博日历·巍巍大唐》新书正式发布",
+      "hz": "陕西历史博物馆《2027陕博日历·巍巍大唐》12日发布，这套文创日历从2017年开始做，已经走过十年。",
+      "py": "Shǎnxī lìshǐ bówùguǎn 《èr líng èr qī Shǎnbó rìlì · wēiwēi Dàtáng》 shí’èr rì fābù, zhè tào wénchuàng rìlì cóng èr líng yī qī nián kāishǐ zuò, yǐjīng zǒuguò shí nián.",
+      "ko": "산시역사박물관이 《2027 산박 캘린더·위엄있는 대당》을 12일 공개했습니다. 2017년 시작한 이 문화상품 캘린더는 올해 10년을 맞았습니다.",
+      "link": "https://www.chinanews.com.cn/cul/2026/12-13/10748007.shtml"
+    },
+    {
+      "id": 7,
+      "tag": "中新网 财经",
+      "date": "12-13 20:11",
+      "title": "中国队首夺2026年世界无人机竞速锦标赛团体冠军",
+      "hz": "2026年世界无人机竞速锦标赛12日在广州落幕，中国队第一次拿到团体冠军，共收获2金2银2铜。",
+      "py": "èr líng èr liù nián shìjiè wúrénjī jìngsù jǐnbiāosài shí’èr rì zài Guǎngzhōu luòmù, Zhōngguó duì dì yī cì ná dào tuántǐ guànjūn, gòng shōuhuò liǎng jīn liǎng yín liǎng tóng.",
+      "ko": "2026 세계 드론 레이싱 선수권이 12일 광저우에서 폐막했습니다. 중국이 처음 단체 우승을 차지했고 금 2·은 2·동 2를 땄습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-13/10747946.shtml"
+    },
+    {
+      "id": 8,
+      "tag": "中新网 体育",
+      "date": "12-13 21:30",
+      "title": "WTT香港总决赛：孙颖莎夺得女单冠军",
+      "hz": "WTT香港总决赛女单决赛，孙颖莎战胜队友王艺迪夺冠，她还和王楚钦拿下混双冠军。",
+      "py": "WTT Xiānggǎng zǒngjuésài nǚdān juésài, Sūn Yǐngshā zhànshèng duìyǒu Wáng Yìdí duóguàn, tā hái hé Wáng Chǔqīn ná xià hùnshuāng guànjūn.",
+      "ko": "WTT 홍콩 파이널 여자단식 결승에서 쑨잉사가 동료 왕이디를 꺾고 우승했습니다. 왕추친과 함께 혼합복식 우승도 차지했습니다.",
+      "link": "https://www.chinanews.com.cn/ty/2026/12-13/10748012.shtml"
+    }
+  ]
 }
