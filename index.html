@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-14-v16.45-applecandy" />
+<meta name="app-build" content="2026-12-14-v16.46-plaza" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1723,7 +1723,7 @@ body.riding #joyWrap,body.riding #actions{display:none !important}
 #w12Tag.show{display:block}
 
 /* ---- 7) 정수기 · 프린터 말풍선 라벨 ---- */
-#v12Toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.96);z-index:125;
+#v12Toast{position:fixed;left:50%;top:17%;transform:translate(-50%,-50%) scale(.96);z-index:125;pointer-events:none;
   display:none;flex-direction:column;align-items:center;gap:4px;padding:14px 20px;border-radius:20px;
   background:rgba(28,23,18,.86);color:#fff6e4;text-align:center;max-width:86vw}
 #v12Toast.show{display:flex}
@@ -35491,6 +35491,10 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
           if (z < -178) return '여의도 한강공원 · 汝矣岛汉江公园';
           return '여의도역 · 汝矣岛站';
         }
+        /* v16.46 — 떡지순례·애플탕후루 등 팝업 부스가 모인 '성수 팝업 마당'은
+           성수동 골목이 아니라 광장이므로 제 이름으로 부른다. (배지가 '성수동 가는 길'로 뜨던 문제) */
+        const PLAZA = { x0: -166, x1: -118, z0: -16, z1: 8 };
+        if (inR(PLAZA, x, z)) return '성수 팝업 마당 · 圣水快闪广场';
         if (inR(ss, x, z)) return '성수동 연무장길 · 圣水洞';
         /* v15 새 구역 */
         if (z > 108 && x > -40 && x < 30) return '북촌 한옥마을 · 北村韩屋村';
@@ -49006,6 +49010,11 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
   /* ---------------- UI ---------------- */
   const CSS = [
     '.v163-sheet{width:min(560px,96vw);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:18px 15px calc(16px + var(--sab))}',
+    /* v16.46 — 돌아왔을 때 자동으로 뜨는 일지는 화면 아래 카드로: 가운데(부스·NPC) 탭을 막지 않고 12초 뒤 스스로 닫힌다 */
+    '.modal.v163-auto{align-items:flex-end;background:rgba(18,22,20,.10)}',
+    '#v163SimsModal.v163-auto .v163-sheet{max-height:44vh !important;height:auto !important;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 84px) !important;box-shadow:0 14px 34px -16px rgba(0,0,0,.45)}',
+    '.modal.v163-auto .v163-foot{display:none}',
+    '.modal.v163-auto .v163-hd small::after{content:" · 잠시 후 사라져요"}',
     '.v163-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 10px}',
     '.v163-hd b{display:block;font-family:var(--serif,Georgia,serif);font-size:19px;letter-spacing:.01em;line-height:1.2}',
     '.v163-hd small{display:block;font-size:10.5px;color:#8b7c66;letter-spacing:.06em;margin-top:3px}',
@@ -49349,17 +49358,26 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     paintBadge();
   }
 
-  function open() {
+  var _autoT = 0;
+  function open(auto) {
     ensureDom();
     tab = (D.pending && !D.pending.claimed && D.pending.fresh) ? 'live' : tab;
     render();
     try { if (window.V12 && V12.open) V12.open('v163SimsModal'); else document.getElementById('v163SimsModal').classList.add('show'); } catch (e) {}
+    /* v16.46 — 자동으로 뜬 경우: 아래 카드로 띄우고 12초 뒤 자동으로 닫는다 */
+    try {
+      var m = document.getElementById('v163SimsModal');
+      clearTimeout(_autoT);
+      if (m) m.classList.toggle('v163-auto', !!auto);
+      if (auto) _autoT = setTimeout(function () { try { close(); } catch (e) {} }, 12000);
+    } catch (e) {}
     if (D.pending) D.pending.fresh = false;
     save();
   }
   function close() {
+    clearTimeout(_autoT);
     const m = document.getElementById('v163SimsModal');
-    if (m) m.classList.remove('show');
+    if (m) { m.classList.remove('show'); m.classList.remove('v163-auto'); }
     try { if (window.V12 && V12.syncModalState) V12.syncModalState(); } catch (e) {}
   }
 
@@ -49472,7 +49490,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         if (typeof State === 'undefined' || !State || !State.joined) return;
         if (document.body.classList.contains('modal-open')) return;
         clearInterval(g);
-        open();
+        open(true);   /* v16.46: 자동 표시 = 아래 카드 + 12초 자동 닫힘 */
       } catch (e) {}
     }, 1200);
   })();
@@ -70328,7 +70346,7 @@ window.G14 = (function () {
       hit.position.set(0, 1.3, 0.1);
       root.add(hit);
       V12.hit(hit, 'v1643:tteok');
-      V14.addSolid(PX - 1.9, PX + 1.95, PZ - 2.5, PZ + 2.5, 'v1643tteok');
+      V14.addSolid(PX - 2.35, PX + 2.35, PZ - 2.55, PZ + 2.55, 'v1643tteok');   /* v16.46: 외형 4.9x5.6 에 맞춤(모서리 통과 방지) */
 
       try {
         V14.makeCrowd({ x: PX + 0.5, z: PZ + 0.4, name: '성수새봄', yaw: -Math.PI / 2, shirt: 0x6b3f36, pants: 0x30231f, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
@@ -71189,7 +71207,7 @@ window.G14 = (function () {
       hit.position.set(0, 1.3, 0.2);
       root.add(hit);
       V12.hit(hit, 'v1645:apple');
-      V14.addSolid(PX - 1.9, PX + 1.95, PZ - 2.5, PZ + 2.7, 'v1645apple');
+      V14.addSolid(PX - 2.9, PX + 2.9, PZ - 2.6, PZ + 2.6, 'v1645apple');   /* v16.46: 외형 6.4x5.6 에 맞춤(모서리 통과 방지) */
 
       try {
         V14.makeCrowd({ x: PX + 0.35, z: PZ + 0.5, name: '성수초설', yaw: -Math.PI / 2 + 0.25, shirt: 0xc4272f, pants: 0x30231f, skin: 0xf3d3b6, hair: 0x241a16, bag: false });
@@ -71388,6 +71406,171 @@ window.G14 = (function () {
   };
   M.open = open; M.menu = MENU; M.build = build; M.draw = draw;
   M.reset = function () { try { localStorage.removeItem('rtb_v1645_apple_v1'); } catch (e) {} };
+})();
+</script>
+
+<script id="v1646plaza">
+/* =====================================================================
+   v16.46 ❄️ 성수 팝업 마당 정비 — 흰 벌판 → 눈 덮인 광장
+   ---------------------------------------------------------------------
+   · 문제: 겨울 snowify 가 잔디·바닥 텍스처를 지워 단색(#e7eff5)으로 덮어,
+     떡지순례(-142.6,-1.6)·애플탕후루(-156,-5) 부스가 모인 자리가
+     텍스처 없는 평평한 흰 벌판으로 보였다(전미님 "빈 벌판" 제보 계열).
+   · 수정: 광장 바닥에 눈 덮인 보도블록 텍스처(줄눈·눈결·발자국)를 깔고,
+     부스 앞 보행길 3줄 · 입구 연결로 · 눈더미 12개 · 광장 표지 · 가로등 2 · 벤치 1
+     을 넣어 허허벌판 느낌을 없앤다.
+   · 좌표: 월드 x -168~-120, z -19~5 (성수동 골목과 성수 팝업 마당 사이).
+     부스·행인·통행로와 겹치지 않게 바닥(y 0.022)·보행길(y 0.032)만 깔고,
+     눈더미는 부스 발자국에서 1.5m 이상 떨어진 자리에만 둔다.
+   · 비용 0원 · 텍스처 1장(512px) · 메시 약 30개 (모바일 부담 없음)
+   ===================================================================== */
+(function () {
+  if (window.V1646P) return;
+  var V14 = window.V14, V15 = window.V15;
+  if (!V14) return;
+  var M = (window.V1646P = window.V1646P || { errors: [], built: false, version: '16.46' });
+  var E = function (m) { try { if (M.errors.length < 60) M.errors.push(String(m).slice(0, 160)); } catch (e) {} };
+  var B = { built: false, group: null };
+
+  function paveTex() {
+    var t = V14.tex(512, 512, function (c, W, H) {
+      /* 줄눈은 살짝 회청색, 블록은 눈처럼 흰색 — 멀리서도 보도블록 결이 보이게 */
+      c.fillStyle = '#dfe7f0'; c.fillRect(0, 0, W, H);
+      var rows = 8, cols = 6, rh = H / rows, cw = W / cols;
+      for (var r = 0; r < rows; r++) {
+        var off = (r % 2) ? cw / 2 : 0;
+        for (var k = -1; k <= cols; k++) {
+          var x = k * cw + off, y = r * rh;
+          var g = 246 + ((r * 13 + k * 29) % 7);
+          c.fillStyle = 'rgb(' + g + ',' + (g + 2) + ',' + (g + 4) + ')';
+          c.fillRect(x + 2.2, y + 2.2, cw - 4.4, rh - 4.4);
+        }
+      }
+      for (var i = 0; i < 300; i++) {
+        var x2 = Math.random() * W, y2 = Math.random() * H, rr = Math.random() * 1.7 + 0.4;
+        c.fillStyle = 'rgba(255,255,255,' + (0.5 + Math.random() * 0.45) + ')';
+        c.beginPath(); c.arc(x2, y2, rr, 0, 6.2832); c.fill();
+      }
+      for (var f = 0; f < 22; f++) {
+        var fx = Math.random() * W, fy = Math.random() * H;
+        c.fillStyle = 'rgba(203,215,227,.45)';
+        c.beginPath(); c.ellipse(fx, fy, 2.6, 4.4, Math.random() * 3, 0, 6.2832); c.fill();
+      }
+    });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(8, 4);
+    t.anisotropy = 4;
+    return t;
+  }
+
+  function build() {
+    if (B.built) return;
+    var w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      var root = new THREE.Group();
+      root.name = 'v1646plaza';
+      w.add(root);
+      B.group = root;
+
+      var snowM = new THREE.MeshStandardMaterial({ color: 0xfbfdff, roughness: 1 });
+      var pathM = new THREE.MeshStandardMaterial({ color: 0xe4ebf2, roughness: .92 });
+      var poleM = new THREE.MeshStandardMaterial({ color: 0x4a4f56, roughness: .55, metalness: .35 });
+      var woodM = new THREE.MeshStandardMaterial({ color: 0x8a6647, roughness: .88 });
+
+      /* ---- 1) 광장 바닥 : 눈 덮인 보도블록 ---- */
+      var floor = new THREE.Mesh(new THREE.PlaneGeometry(48, 24),
+        new THREE.MeshStandardMaterial({ map: paveTex(), roughness: .94 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.set(-144, 0.022, -7);
+      floor.receiveShadow = true;
+      root.add(floor);
+
+      /* ---- 2) 보행길 (부스 앞 · 입구) ---- */
+      function path(wd, dp, x, z, rot) {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), pathM);
+        m.rotation.set(-Math.PI / 2, 0, rot || 0);
+        m.position.set(x, 0.032, z);
+        root.add(m);
+      }
+      path(44, 3.2, -145, -9.6);                 /* 광장을 가로지르는 주 보행길 */
+      path(3.0, 5.6, -143.0, -6.4);              /* 떡지순례 부스 앞으로 */
+      path(3.0, 2.6, -156.0, -8.4);              /* 애플탕후루 부스 앞으로 */
+      path(4.0, 4.0, -144.0, 4.2);               /* 북쪽 팝업 줄(겨울 팝업)로 */
+      path(10.5, 4.2, -171.5, -15.2, 0.52);      /* 성수동 골목 쪽 입구 연결로 */
+      /* 길 가장자리 눈 턱 */
+      [-11.4, -7.8].forEach(function (z) {
+        for (var x = -166; x <= -124; x += 6) {
+          var lip = new THREE.Mesh(new THREE.SphereGeometry(0.42, 7, 5), snowM);
+          lip.position.set(x, 0.03, z);
+          lip.scale.set(1.5, 0.3, 0.9);
+          root.add(lip);
+        }
+      });
+
+      /* ---- 3) 눈더미 (부스·길과 겹치지 않는 자리) ---- */
+      var mounds = [
+        [-166, -4.4, 1.15], [-164, -13.2, 1.0], [-150, -15.6, 1.25], [-137, -14.2, 0.95],
+        [-129, -13.0, 1.1], [-124, -6.0, 0.9], [-125.5, 1.2, 1.05], [-136, 2.6, 0.9],
+        [-148, 2.4, 1.0], [-160.5, 1.6, 1.1], [-161.5, -10.4, 0.85], [-132.5, -3.2, 0.8],
+        [-152.5, -14.4, 0.8], [-141.5, 3.0, 0.7]
+      ];
+      mounds.forEach(function (m) {
+        var s = new THREE.Mesh(new THREE.SphereGeometry(m[2], 9, 7), snowM);
+        s.position.set(m[0], 0.02, m[1]);
+        s.scale.set(1.15, 0.34, 0.95);
+        s.rotation.y = (m[0] * 0.7) % 3.14;
+        root.add(s);
+      });
+
+      /* ---- 4) 광장 표지 ---- */
+      var sign = V14.board(3.8, 1.25, [
+        { t: '성수 팝업 마당', c: '#fff3d2', s: 0.42 },
+        { t: 'SEONGSU POP-UP PLAZA · 圣水快闪广场', c: '#ffc98a', s: 0.2 }
+      ], { bg: '#2f2119' });
+      sign.position.set(-165.4, 2.05, -9.6);
+      sign.rotation.y = Math.PI / 2;
+      root.add(sign);
+      [-1.5, 1.5].forEach(function (d) {
+        var p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 2.1, 8), woodM);
+        p.position.set(-165.4, 1.05, -9.6 + d);
+        root.add(p);
+      });
+      /* 표지 아래 눈더미 */
+      var foot = new THREE.Mesh(new THREE.SphereGeometry(0.9, 9, 7), snowM);
+      foot.position.set(-165.4, 0.02, -9.6);
+      foot.scale.set(1.3, 0.26, 1.0);
+      root.add(foot);
+
+      /* ---- 5) 가로등 · 벤치 (스케일감) ---- */
+      try { V14.lamp(root, -160.5, -4.0, 0); } catch (e) { E('lamp1:' + e.message); }
+      try { V14.lamp(root, -131.0, -9.6, 0); } catch (e) { E('lamp2:' + e.message); }
+      try { V14.bench(root, -137.5, -6.2, Math.PI); } catch (e) { E('bench:' + e.message); }
+
+      /* ---- 6) 겨울 화분 2개 (입구) ---- */
+      [[-164.2, -6.6], [-163.6, -12.6]].forEach(function (p, i) {
+        var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.28, 0.52, 10), woodM);
+        pot.position.set(p[0], 0.26, p[1]);
+        root.add(pot);
+        var bush = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6),
+          new THREE.MeshStandardMaterial({ color: i ? 0x5f8a4a : 0x4f7a42, roughness: .95 }));
+        bush.position.set(p[0], 0.72, p[1]);
+        bush.scale.set(1, 0.8, 1);
+        root.add(bush);
+      });
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  setTimeout(build, 5600);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2700);
+
+  M.info = function () {
+    var n = 0;
+    try { if (B.group) B.group.traverse(function (o) { if (o.isMesh) n++; }); } catch (e) {}
+    return { built: B.built, meshes: n, errors: M.errors.slice(0, 6) };
+  };
+  M.build = build;
 })();
 </script>
 </body>
