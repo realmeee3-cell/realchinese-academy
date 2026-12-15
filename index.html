@@ -72587,6 +72587,55 @@ window.G14 = (function () {
         root.add(wr);
       })();
 
+      /* ---- 사이트 정돈 : 눈 치운 길 · 나무 울타리 · 겨울 가로수 · 가로등 ---- */
+      (function () {
+        const pathC = 0xe9e3d7, stone = 0xd8d2c4;
+        /* 마당 쪽으로 이어지는 짧은 눈 치운 길 */
+        root.add(box(2.0, 0.05, 3.6, SM(pathC, 0.96), 0, 0.045, 3.4));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.10, 0.10, 3.6, snow, k * 1.02, 0.07, 3.4));
+        });
+        for (let i = 0; i < 4; i++) {
+          const st = box(0.9, 0.03, 0.5, SM(stone, 0.92), -0.45 + (i % 2) * 0.9, 0.075, 1.9 + i * 1.0);
+          root.add(st);
+        }
+        /* 나무 울타리 (양옆) */
+        [-1, 1].forEach(function (k) {
+          [1.7, 3.0, 4.3, 5.4].forEach(function (z, i) {
+            root.add(cyl(0.05, 0.06, 0.62, SM(woodD, 0.85), k * 1.22, 0.31, z, 7));
+            if (i < 3) {
+              const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.28, 5), SM(0xb08a62, 0.9));
+              rope.rotation.x = Math.PI / 2;
+              rope.position.set(k * 1.22, 0.50, z + 0.65);
+              root.add(rope);
+            }
+          });
+        });
+        /* 겨울 가로수 2 + 가로등 */
+        function winterTree(tx, tz, sc) {
+          root.add(cyl(0.09 * sc, 0.11 * sc, 1.15 * sc, SM(0x6b5238, 0.95), tx, 0.58 * sc, tz, 7));
+          [0, 1, 2].forEach(function (i) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry((0.90 - i * 0.22) * sc, (0.92 - i * 0.10) * sc, 9),
+              std(0x2f5f4a, { roughness: 0.94 }));
+            cone.position.set(tx, (1.20 + i * 0.62) * sc, tz);
+            root.add(cone);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry((0.86 - i * 0.22) * sc, 0.20 * sc, 9), snow);
+            cap.position.set(tx, (1.56 + i * 0.62) * sc, tz);
+            root.add(cap);
+          });
+        }
+        winterTree(-3.5, -2.5, 1.05);
+        winterTree(3.55, -2.6, 0.95);
+        (function () {
+          const lx = 2.75, lz = 1.9;
+          root.add(cyl(0.045, 0.055, 2.30, SM(0x4a4340, 0.7, 0.3), lx, 1.15, lz, 7));
+          root.add(box(0.30, 0.06, 0.30, SM(0x3a3431, 0.6, 0.35), lx, 2.30, lz));
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow(0xffdfae, 1.25));
+          bulb.position.set(lx, 2.18, lz);
+          root.add(bulb);
+        })();
+      })();
+
       /* ---- 누르면 열리는 판 · 충돌 ---- */
       const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.2),
         new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
