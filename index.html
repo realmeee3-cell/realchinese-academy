@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-15-v16.47-harbin" />
+<meta name="app-build" content="2026-12-16-v16.48-meringue" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49742,6 +49742,13 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '☀️', hz: '洪荒70', py: 'Hónghuāng qīshí', ko: '훙황70 — 상하이 린강 전고온 초전도 토카막. 12/11 19,835초(5시간 30분) 플라스마 운전 세계 신기록.' },
     { ic: '🧓', hz: '银发经济', py: 'yínfà jīngjì', ko: '실버경제 — 养老에서 享老로. 스마트 악기·적노화 개조·중의약养生까지, 12/14 인민일보가 소비 확대 3대 축으로 소개.' },
     { ic: '🌨️', hz: '上海初雪', py: 'Shànghǎi chūxuě', ko: '상하이 첫눈 — 12/14 더우인 열소 783만 열도. 남방 첫눈 예보에 장갑·목도리 판매가 먼저 뛰었어요.' },
+    /* v16.48 — 2026-12-15 기준 머랭롤(蛋白霜卷)·떠먹는 디저트·木薯·완판 */
+    { ic: '🧁', hz: '蛋白霜卷', py: 'dànbáishuāng juǎn', ko: '머랭롤 — 달걀흰자 머랭 시트에 생크림·과일을 말아 넣은 디저트. 12/4 신세계 강남 팝업 300개가 2시간 만에 완판.' },
+    { ic: '🍰', hz: '帕夫洛娃卷蛋糕', py: 'Pàfūluòwá juǎn dàngāo', ko: '파블로바 롤케이크 — 머랭롤의 별칭. CU가 12/17 피스타치오 맛 4,900원으로 편의점 최초 출시.' },
+    { ic: '🍠', hz: '木薯', py: 'mùshǔ', ko: '카사바(타피오카) — “软绵绵又哏啾啾” 식감으로 古茗·蜜雪·瑞幸 밀크티 토핑 대세. 샤오홍슈 2억 뷰.' },
+    { ic: '🈳', hz: '售罄', py: 'shòuqìng', ko: '완판 — 12월 디저트 팝업은 하루 물량이 정해져 오전에 동이 나요. “맛있다”보다 자주 보이는 두 글자.' },
+    { ic: '🫧', hz: '口感经济', py: 'kǒugǎn jīngjì', ko: '식감 경제 — 겉바속촉·쫀득·오도독. 두바이 쫀득쿠키→버터떡→과일찹쌀떡→머랭롤로 이어진 2026 디저트 흐름.' },
+    { ic: '🥣', hz: '固体杨枝甘露', py: 'gùtǐ yángzhī gānlù', ko: '고체 양즈간루 — 숟가락으로 떠먹는 디저트형 밀크티. 茶百道 복귀 18일 720만 잔, 더우인 40억 재생.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49763,6 +49770,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-13': ['水果糯米糍', '披萨蒸糕', '上海饼', '吃谷', '黄油年糕', '六张网'],
     '2026-12-14': ['初雪苹果糖', '苹果糖', '初雪火锅', '咬文嚼字十大流行语', '手搓', '一人公司', '夯爆了', '不烧心'],
     '2026-12-15': ['网红大雪人', '冰与火之歌', '坏回暖', '冰雪假期', '洪荒70', '上海初雪', 'OOTS', '纯过日子'],
+    '2026-12-16': ['蛋白霜卷', '木薯', '固体杨枝甘露', '口感经济', '售罄', '帕夫洛娃卷蛋糕', '固体草莓奶冻', '挖着吃'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -50472,6 +50480,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '上海那个“人造太阳”跑了五个半小时，破了二十三年的纪录。', py: 'Shànghǎi nà ge “rénzào tàiyáng” pǎo le wǔ ge bàn xiǎoshí, pò le èrshísān nián de jìlù.', ko: '상하이 그 “인공태양”이 다섯 시간 반을 돌아 23년 기록을 깼어요.' },
         { hz: '卫星互联网三十一组又上去了，长征十二号第十一次飞。', py: 'wèixīng hùliánwǎng sānshíyī zǔ yòu shàngqù le, Chángzhēng shí’èr hào dì shíyī cì fēi.', ko: '위성 인터넷 31조가 또 올라갔어요, 창정 12호의 11번째 비행이에요.' },
         { hz: 'G20今天在迈阿密开场，议程砍到只剩经济议题。', py: 'G20 jīntiān zài Mài’āmì kāichǎng, yìchéng kǎn dào zhǐ shèng jīngjì yìtí.', ko: 'G20가 오늘 마이애미에서 개막했는데 의제가 경제만 남을 정도로 줄었어요.' },
+      ],
+    },
+    '2026-12-16': {
+      student: [
+        { hz: '这周小红书全在刷蛋白霜卷，切开的时候“咔嚓”一声，太解压了。', py: 'zhè zhōu Xiǎohóngshū quán zài shuā dànbáishuāng juǎn, qiē kāi de shíhou “kāchā” yì shēng, tài jiěyā le.', ko: '이번 주 샤오홍슈는 온통 머랭롤이에요. 자를 때 “바삭” 소리가 나는데 너무 힐링이에요.' },
+        { hz: '一块一万多韩元，我还是先等便利店四千九的那款吧。', py: 'yí kuài yí wàn duō Hánguó yuán, wǒ háishì xiān děng biànlìdiàn sìqiān jiǔ de nà kuǎn ba.', ko: '한 조각에 만 원이 넘으니, 저는 편의점 4,900원짜리를 먼저 기다릴래요.' },
+        { hz: '冬天喝奶茶不能只用吸管了，得用勺子挖着吃。', py: 'dōngtiān hē nǎichá bù néng zhǐ yòng xīguǎn le, děi yòng sháozi wā zhe chī.', ko: '겨울엔 밀크티를 빨대로만 마실 수 없어요. 숟가락으로 떠먹어야 해요.' },
+      ],
+      seongsu: [
+        { hz: '圣水洞附近新开了一家甜品屋，奶油和莓果的味道像雪一样轻。', py: 'Shèngshuǐdòng fùjìn xīn kāi le yì jiā tiándiǎn wū, nǎiyóu hé méiguǒ de wèidao xiàng xuě yíyàng qīng.', ko: '성수동 근처에 디저트 가게가 새로 문을 열었는데, 크림과 베리 맛이 눈처럼 가벼워요.' },
+        { hz: '十点半第一轮就卖完了，我跑第二趟才买到一块。', py: 'shí diǎn bàn dì yī lún jiù mài wán le, wǒ pǎo dì èr tàng cái mǎi dào yí kuài.', ko: '10시 반 첫 판매에서 다 팔려서 두 번째에 가서야 한 조각 샀어요.' },
+        { hz: '现代百货十八号开始做蛋白霜卷快闪，就在贸易中心店。', py: 'Xiàndài bǎihuò shíbā hào kāishǐ zuò dànbáishuāng juǎn kuàishǎn, jiù zài Màoyì Zhōngxīn diàn.', ko: '현대백화점이 18일부터 머랭롤 팝업을 하는데, 무역센터점이래요.' },
+      ],
+      gangnam: [
+        { hz: '百货店的甜品柜台像时装秀，今天轮到蛋白霜卷上场。', py: 'bǎihuòdiàn de tiándiǎn guìtái xiàng shízhuāng xiù, jīntiān lúndào dànbáishuāng juǎn shàngchǎng.', ko: '백화점 디저트 매대는 패션쇼 같아서, 오늘은 머랭롤 차례예요.' },
+        { hz: '一块一万三，切开一半分给同事，还是觉得贵。', py: 'yí kuài yí wàn sān, qiē kāi yí bàn fēn gěi tóngshì, háishì juéde guì.', ko: '한 조각 1만 3천 원, 반 잘라 동료에게 나눠 줘도 비싼 느낌이에요.' },
+        { hz: '蚕室的圣诞市集里，草莓帕夫洛娃卷的队最长。', py: 'Cánshì de shèngdàn shìjí lǐ, cǎoméi Pàfūluòwá juǎn de duì zuì cháng.', ko: '잠실 크리스마스 마켓에서 딸기 파블로바 롤 줄이 제일 길어요.' },
+      ],
+      teacher: [
+        { hz: '“蛋白霜卷”就是蛋白打发的霜，里面卷奶油，名字很直白。', py: '“dànbáishuāng juǎn” jiùshì dànbái dǎfā de shuāng, lǐmiàn juǎn nǎiyóu, míngzi hěn zhíbái.', ko: '“蛋白霜卷”은 달걀흰자를 거품 낸 머랭에 크림을 말았다는 뜻이에요. 이름이 아주 직관적이죠.' },
+        { hz: '“挖着吃”三个字很好用：挖着吃蛋糕、挖着吃西瓜。', py: '“wā zhe chī” sān ge zì hěn hǎo yòng: wā zhe chī dàngāo, wā zhe chī xīguā.', ko: '“挖着吃”는 세 글자만으로 참 유용해요. 케이크 떠먹기, 수박 파먹기 다 돼요.' },
+        { hz: '“售罄”就是卖完了，海报上一出现，就是提醒你要早去。', py: '“shòuqìng” jiùshì mài wán le, hǎibào shàng yì chūxiàn, jiùshì tíxǐng nǐ yào zǎo qù.', ko: '“售罄”은 다 팔렸다는 뜻이에요. 포스터에 이 글자가 뜨면 일찍 오라는 신호죠.' },
+      ],
+      cafe: [
+        { hz: '今天配了一块蛋白霜卷，美式都变得温柔了。', py: 'jīntiān pèi le yí kuài dànbáishuāng juǎn, měishì dōu biàn de wēnróu le.', ko: '오늘 머랭롤 한 조각을 곁들였더니 아메리카노도 부드러워졌어요.' },
+        { hz: '勺子不够用了，客人全在挖着吃，杯子得备大一号。', py: 'sháozi bú gòu yòng le, kèrén quán zài wā zhe chī, bēizi děi bèi dà yí hào.', ko: '숟가락이 모자라요. 다들 떠먹으니 컵을 한 사이즈 크게 준비해야 해요.' },
+        { hz: '木薯炖奶卖得比拿铁快，软绵绵又哏啾啾说的就是它。', py: 'mùshǔ dùn nǎi mài de bǐ nátiě kuài, ruǎnmiánmián yòu gēnjiūjiū shuō de jiùshì tā.', ko: '카사바 우유 조림이 라테보다 빨리 나가요. “말랑하고 쫀득하다”는 말이 딱 이거예요.' },
+      ],
+      yeouido: [
+        { hz: '海南的中欧班列首发了，海口到莫斯科九千五百公里，二十八天到。', py: 'Hǎinán de zhōng’ōu bānliè shǒufā le, Hǎikǒu dào Mòsīkē jiǔqiān wǔbǎi gōnglǐ, èrshíbā tiān dào.', ko: '하이난 중유럽 화물열차가 첫 출발했어요. 하이커우에서 모스크바까지 9,500km, 28일 걸린대요.' },
+        { hz: '湖北大雪，武汉的中小学昨天停课一天，高速上还在撒融雪剂。', py: 'Húběi dàxuě, Wǔhàn de zhōngxiǎoxué zuótiān tíngkè yì tiān, gāosù shàng hái zài sǎ róngxuějì.', ko: '후베이에 폭설이라 우한 초·중·고가 어제 하루 휴교했고, 고속도로엔 아직 제설제를 뿌리고 있어요.' },
+        { hz: '载人深潜的“深海勇士”号完成第一千次下潜了。', py: 'zàirén shēnqián de “Shēnhǎi Yǒngshì” hào wánchéng dì yīqiān cì xiàqiǎn le.', ko: '유인 심해잠수정 “선하이융스”호가 1,000번째 잠수를 마쳤어요.' },
       ],
     },
   };
@@ -61295,7 +61335,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.47';
+    return '16.48';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -72191,6 +72231,596 @@ window.G14 = (function () {
     return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, draw: s.draw,
       pos: [PX, PZ], clear: clear, nearest: nearest, lane: lane, cleared: M.cleared || 0,
       height: 3.84, errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build; M.draw = draw;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<script id="v1648meringue">
+/* =====================================================================
+   v16.48 🧁 「蛋白霜卷 · 挖着吃甜品屋」 — 머랭롤 & 떠먹는 디저트 팝업
+   ---------------------------------------------------------------------
+   · 현실 근거(2026-12-13~15 확인)
+     - 「머랭롤」 = 蛋白霜卷 / 帕夫洛娃卷蛋糕(Pavlova roll cake). 달걀흰자
+       머랭 시트에 생크림·과일을 말아 넣은 디저트. 12/4 신세계백화점 강남점
+       새들러하우스 팝업 300개가 2시간여 만에 완판(오픈런·반차 오픈런),
+       한 조각 1만~1만3천 원(매일경제·연합뉴스·한국경제TV 12/6).
+       현대백화점 무역센터점은 12/18~2027-01-03 성수동 디저트 브랜드
+       아바(AVA) 머랭롤 팝업. CU는 12/17 업계 최초 피스타치오 머랭롤
+       4,900원 출시, 이달 말까지 라즈베리요거트 순차 출시(BGF 12/13~14).
+       Dessert Trader 12/12 기준 30일 검색 273,980회(과일찹쌀떡에 이어 2위).
+     - 「挖着吃」 — 숟가락으로 떠먹는 디저트형 밀크티. 茶百道 固体杨枝甘露
+       복귀 18일 720만 잔(0.26초당 1잔·시리즈 전년비 +80%·GMV 1억 위안),
+       더우인 관련 재생 40억 회, 샤오홍슈 토론 160만. 12/4 固体草莓奶冻 출시
+       프리세일 400만 잔+, 12/17 草莓·青提 芭菲杯.
+     - 「木薯 哏啾啾」 — 古茗 桃胶木薯炖奶가 다시 断货王, 蜜雪·瑞幸도 가세.
+       샤오홍슈 木薯 태그 2억 뷰·토론 100만+, 더우인 #木薯糖水 9.7억 재생.
+       “软绵绵又哏啾啾” 식감이 핵심.
+   · 자리: 성수 팝업 마당 남쪽 눈밭 — 월드 (-152.0, -30.0), 앞면 +z(마당 쪽).
+     0.5m 그리드 + 메시 단위 실측(발자국 5.2×4.6): 가장 가까운 메시
+     v15world 가로수 9.08m, v1646plaza 광장 소품 11.21m — 브리프의 3m 이격을
+     크게 웃돈다(실측치는 notes.md). 성수 마당 안쪽은 v16.43/45/46 부스로
+     가득 차 이번에도 마당 밖 눈밭을 썼다. 워프(-182,-15)와 30m, 마당
+     부스 줄과 10m 이상 — 통로·기존 부스를 막지 않는다.
+   · 구성(저폴리·경량): 파스텔 크림×버터×베리 어닝 부스 + 양면 간판
+     (🧁 蛋白霜卷 · 挖着吃甜品屋) + 유리 쇼케이스(머랭롤 3종·떠먹는 딸기
+     밀크푸딩 컵·타피오카 컵) + 스탠딩 메뉴판 + 포토 입간판 + 겨울 전구
+     + 원형 테이블·스툴 + 눈더미 + 스태프·손님 NPC
+   · 표현 7개: 蛋白霜卷 · 帕夫洛娃卷蛋糕 · 挖着吃 · 固体草莓奶冻 ·
+              木薯 哏啾啾 · 售罄 · 口感经济
+   · 보상: 표현마다 하루 1회 +3G · 5개 +10G(1회) · 음식 항목 V166.feed()
+   · 재치: 「🧁 오늘의 디저트 식감 뽑기」 7종 — 보상 없음·마지막 결과 저장
+   · 저장 키 rtb_v1648_meringue_v1 · 0원 · 기기 저장
+   · 같은 블록에서 v16.40 車厘子 모달의 어두운 카드 본문 대비를
+     #v1640Cherry 스코프 크림 카드로 개선한다(다른 UI 영향 없음).
+   ===================================================================== */
+(function () {
+  if (window.V1648M) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1648M = window.V1648M || { errors: [], version: '16.48', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1648_meringue_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; o.draw = o.draw || ''; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0, draw: '' };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-13~15 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'meringue', ic: '🧁', name: '蛋白霜卷 · 머랭롤',
+      hz: '韩国最近最火的甜点是蛋白霜卷，一块一万多韩元，两个小时就卖光了。',
+      py: 'Hánguó zuìjìn zuì huǒ de tiándiǎn shì dànbáishuāng juǎn, yí kuài yí wàn duō Hánguó yuán, liǎng ge xiǎoshí jiù mài guāng le.',
+      ko: '요즘 한국에서 제일 인기 있는 디저트가 머랭롤인데, 한 조각에 만 원이 넘는데도 두 시간 만에 다 팔려요.',
+      tip: '蛋白霜卷(dànbáishuāng juǎn)은 달걀흰자 머랭을 얇게 구워 생크림·과일을 말아 넣은 디저트예요. 중국어로 帕夫洛娃卷蛋糕(Pavlova roll)라고도 해요. 12/4 신세계백화점 강남점 팝업 300개가 판매 시작 두 시간여 만에 완판됐고, 한 조각 1만~1만3천 원이에요. “부서진 거라도 주세요” 하는 손님이 나올 정도였대요.',
+      energy: 8 },
+    { id: 'pavlova', ic: '🍰', name: '帕夫洛娃卷蛋糕 · 파블로바 롤',
+      hz: '帕夫洛娃本来是澳洲的蛋白霜甜点，现在被韩国做成了卷蛋糕。',
+      py: 'Pàfūluòwá běnlái shì Àozhōu de dànbáishuāng tiándiǎn, xiànzài bèi Hánguó zuò chéng le juǎn dàngāo.',
+      ko: '파블로바는 원래 호주의 머랭 디저트인데, 지금은 한국이 롤케이크로 만들어 냈어요.',
+      tip: '파블로바는 겉은 바삭하고 속은 쫀득한 머랭 케이크예요. 머랭롤은 이걸 롤 모양으로 다시 만든 것이라 帕夫洛娃卷蛋糕라고 불러요. 12/17부터는 CU 편의점에서 피스타치오 머랭롤 4,900원으로 업계 최초 출시하고, 이달 말까지 라즈베리요거트 맛도 나와요. 백화점 가격의 절반이에요.',
+      energy: 6 },
+    { id: 'wachi', ic: '🥄', name: '挖着吃 · 떠먹기',
+      hz: '冬天喝奶茶要挖着吃，一杯里全是料，勺子根本不够用。',
+      py: 'dōngtiān hē nǎichá yào wā zhe chī, yì bēi lǐ quán shì liào, sháozi gēnběn bú gòu yòng.',
+      ko: '겨울엔 밀크티도 떠먹어야 해요. 한 컵이 온통 토핑이라 숟가락이 모자랄 정도예요.',
+      tip: '挖着吃(wā zhe chī)는 “파 먹다·떠먹다”. 차백도 固体杨枝甘露가 복귀 18일 만에 720만 잔(0.26초당 1잔), 시리즈 매출이 지난해보다 80% 늘었고 단일 상품 GMV 1억 위안을 넘었어요. 더우인 관련 재생은 40억 회. 매장마다 “식사용 숟가락이 모자란다”는 이야기가 나와요.',
+      energy: 8 },
+    { id: 'naidong', ic: '🍓', name: '固体草莓奶冻 · 고체 딸기 밀크푸딩',
+      hz: '十二月四号刚上的固体草莓奶冻，预售就卖了四百万杯。',
+      py: 'shí’èr yuè sì hào gāng shàng de gùtǐ cǎoméi nǎidòng, yùshòu jiù mài le sìbǎi wàn bēi.',
+      ko: '12월 4일에 막 나온 고체 딸기 밀크푸딩이 예약 판매만 400만 잔을 팔았어요.',
+      tip: '固体(gùtǐ)는 “고체”. 음료를 푸딩처럼 굳혀 숟가락으로 떠먹는 형태예요. 固体草莓奶冻는 12/4 출시 뒤 공식 계정이 영상 14개를 연달아 올리며 1+1 프로모션을 했고, 프리세일 단계에서 400만 잔을 넘겼어요. 12/17에는 草莓·青提 芭菲杯가 나와요.',
+      energy: 8 },
+    { id: 'mushu', ic: '🍠', name: '木薯 哏啾啾 · 카사바 쫀득',
+      hz: '木薯吃起来软绵绵又哏啾啾，今年冬天奶茶里都在加它。',
+      py: 'mùshǔ chī qǐlái ruǎnmiánmián yòu gēnjiūjiū, jīnnián dōngtiān nǎichá lǐ dōu zài jiā tā.',
+      ko: '카사바는 먹으면 말랑하면서도 쫀득쫀득한데, 올겨울 밀크티마다 이걸 넣고 있어요.',
+      tip: '木薯(mùshǔ)는 카사바=타피오카예요. 哏啾啾(gēnjiūjiū)는 “쫀득쫀득·오도독” 하는 식감을 뜻하는 요즘 말이에요(软绵绵 = 말랑말랑). 古茗 桃胶木薯炖奶가 다시 완판 대열이고 蜜雪·瑞幸도 따라 냈어요. 샤오홍슈 木薯 태그 2억 뷰, 더우인 #木薯糖水 9.7억 재생.',
+      energy: 6 },
+    { id: 'shouqing', ic: '🈳', name: '售罄 · 완판',
+      hz: '比“好吃”出现得更频繁的两个字是“售罄”，去之前先看小程序。',
+      py: 'bǐ “hǎochī” chūxiàn de gèng pínfán de liǎng ge zì shì “shòuqìng”, qù zhīqián xiān kàn xiǎochéngxù.',
+      ko: '“맛있다”보다 더 자주 보이는 두 글자는 “완판”이에요. 가기 전에 미니앱으로 재고부터 확인하세요.',
+      tip: '售罄(shòuqìng)은 “다 팔림”. 12월 디저트 팝업은 하루 물량이 정해져 있어 오전에 동이 나는 일이 많아요. CU처럼 편의점으로 내려오면 접근성은 좋아지지만, 머랭이 잘 부서져서 유통 중 파손을 막는 게 숙제라고 업계가 말해요.',
+      energy: 0 },
+    { id: 'kougan', ic: '🫧', name: '口感经济 · 식감 경제',
+      hz: '现在的甜点卖的是口感：外脆内软、糯叽叽、哏啾啾，一口要有三种感觉。',
+      py: 'xiànzài de tiándiǎn mài de shì kǒugǎn: wài cuì nèi ruǎn, nuòjījī, gēnjiūjiū, yì kǒu yào yǒu sān zhǒng gǎnjué.',
+      ko: '요즘 디저트는 식감을 팔아요. 겉바속촉, 쫀득, 오도독 — 한 입에 세 가지 느낌이어야 하죠.',
+      tip: '口感(kǒugǎn)은 “식감”. 머랭롤은 바삭하게 부서지는 머랭 + 사르르 녹는 크림의 대비가 인기 요인이라, 업계는 배송·냉장 진열 뒤에도 그 바삭함을 지키는 기술을 경쟁하고 있어요. 올해 두바이 쫀득쿠키 → 버터떡 → 과일찹쌀떡 → 머랭롤로 이어진 흐름이 전부 식감 중심이에요.',
+      energy: 0 },
+  ];
+
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D : 蛋白霜卷 · 挖着吃甜品屋 ---------------- */
+  const PX = -152.0, PZ = -30.0, PROT = 0;   /* 앞면(+z)이 성수 팝업 마당 쪽 */
+  const B = { built: false, group: null };
+
+  function build() {
+    if (B.built) return;
+    const w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      const root = new THREE.Group();
+      root.name = 'v1648meringue';
+      root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
+      w.add(root);
+      B.group = root;
+      M.group = root;
+
+      const cream = 0xfdf3e4, creamD = 0xf1e0c6, butter = 0xf3d69b, berry = 0xd85b77,
+        berryD = 0xb03e58, pink = 0xf8cad4, wood = 0xc9a97f, woodD = 0x8f7350,
+        gold = 0xd9ae52, coal = 0x3a3230, mint = 0xbfe0d4, glassM = 0xd9eef5;
+      const SM = (c, r, m) => std(c, { roughness: r === undefined ? 0.9 : r, metalness: m || 0 });
+      const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, emissive: c, emissiveIntensity: i });
+      const snow = std(0xf7fbff, { roughness: 0.96, emissive: 0xbcd6ea, emissiveIntensity: 0.10 });
+      const glass = new THREE.MeshStandardMaterial({ color: glassM, transparent: true, opacity: 0.30, roughness: 0.05, metalness: 0.04, side: THREE.DoubleSide, depthWrite: false });
+
+      /* ---- 눈밭 받침 + 눈더미 ---- */
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.9, 0.08, 22), snow);
+      pad.scale.set(1.05, 1, 0.82);
+      pad.position.y = 0.03;
+      root.add(pad);
+      [[-2.05, 1.25, 0.24], [2.1, -1.15, 0.20], [-1.5, -1.5, 0.17], [2.2, 1.35, 0.15], [0.3, -1.75, 0.13]].forEach(function (p) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 9, 7), snow);
+        s.scale.set(1.35, 0.32, 1.05);
+        s.position.set(p[0], p[2] * 0.22, p[1]);
+        root.add(s);
+      });
+
+      /* ---- 어닝 부스 본체 ---- */
+      (function () {
+        const W = 3.5, D = 2.3;
+        /* 바닥 데크 */
+        root.add(box(W + 0.4, 0.12, D + 0.5, SM(creamD, 0.95), 0, 0.06, 0));
+        /* 뒤·옆 벽 */
+        root.add(box(W, 2.5, 0.10, SM(cream, 0.92), 0, 1.32, -D / 2));
+        root.add(box(0.10, 2.5, D, SM(cream, 0.92), -W / 2, 1.32, 0));
+        root.add(box(0.10, 2.5, D, SM(cream, 0.92), W / 2, 1.32, 0));
+        /* 벽 하단 베리 띠 */
+        root.add(box(W, 0.34, 0.06, SM(berryD, 0.9), 0, 0.55, -D / 2 + 0.07));
+        root.add(box(0.06, 0.34, D, SM(berryD, 0.9), -W / 2 + 0.07, 0.55, 0));
+        root.add(box(0.06, 0.34, D, SM(berryD, 0.9), W / 2 - 0.07, 0.55, 0));
+        /* 기둥 2 (앞) */
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.06, 0.06, 2.55, SM(gold, 0.42, 0.45), k * (W / 2 - 0.05), 1.28, D / 2 - 0.05, 8));
+        });
+        /* 어닝 (파스텔 크림→버터 줄무늬) */
+        const n = 9, aw = W + 0.5, ad = 1.5;
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const m = SM(i % 2 ? butter : cream, 0.9);
+          const pl = box(pw, 0.07, ad, m, -aw / 2 + pw * (i + 0.5), 2.56, D / 2 - ad / 2 + 0.16);
+          pl.rotation.x = -0.16;
+          root.add(pl);
+        }
+        /* 어닝 물결 끝 (스캘럽) — 어닝 끝단에 붙여 작게 */
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const sc = new THREE.Mesh(new THREE.SphereGeometry(pw * 0.40, 10, 7), SM(i % 2 ? butter : cream, 0.9));
+          sc.scale.set(1, 0.42, 0.30);
+          sc.position.set(-aw / 2 + pw * (i + 0.5), 2.47, D / 2 + 0.30);
+          root.add(sc);
+        }
+        /* 어닝 위 눈 */
+        root.add(box(aw, 0.05, ad * 0.9, snow, 0, 2.63, D / 2 - ad / 2 + 0.16));
+        /* 카운터 */
+        root.add(box(W - 0.5, 0.85, 0.52, SM(creamD, 0.9), 0, 0.46, D / 2 - 0.42));
+        root.add(box(W - 0.42, 0.06, 0.58, SM(wood, 0.72), 0, 0.905, D / 2 - 0.42));
+        root.add(box(W - 0.5, 0.30, 0.04, SM(pink, 0.9), 0, 0.40, D / 2 - 0.17));
+        /* 진열장 (유리) */
+        root.add(box(W - 0.7, 0.05, 0.62, SM(glassM, 0.2, 0.05), 0, 1.28, D / 2 - 0.44));
+        root.add(box(W - 0.7, 0.03, 0.62, SM(glassM, 0.2, 0.05), 0, 0.94, D / 2 - 0.44));
+        const gy = 1.60;
+        root.add(box(0.035, 0.66, 0.62, glass, -(W - 0.7) / 2, gy - 0.33, D / 2 - 0.44));
+        root.add(box(0.035, 0.66, 0.62, glass, (W - 0.7) / 2, gy - 0.33, D / 2 - 0.44));
+        root.add(box(W - 0.7, 0.66, 0.03, glass, 0, gy - 0.33, D / 2 - 0.75));
+        root.add(box(W - 0.7, 0.03, 0.62, glass, 0, gy, D / 2 - 0.44));
+        /* 진열장 안 머랭롤 3종 (말린 롤 단면) */
+        [[-0.95, cream, pink], [0.0, 0xf7e6c9, 0xe8a7b6], [0.95, 0xefe4f7, 0xc79ad6]].forEach(function (p) {
+          const rz = D / 2 - 0.44, rx = p[0];
+          const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.5, 16), SM(p[1], 0.88));
+          roll.rotation.z = Math.PI / 2;
+          roll.position.set(rx, 1.11, rz);
+          root.add(roll);
+          /* 크림 단면 */
+          [-1, 1].forEach(function (k) {
+            const face = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.03, 14), SM(p[2], 0.8));
+            face.rotation.z = Math.PI / 2;
+            face.position.set(rx + k * 0.26, 1.11, rz);
+            root.add(face);
+          });
+          /* 위쪽 크림 + 베리 한 알 */
+          const berryB = new THREE.Mesh(new THREE.SphereGeometry(0.055, 9, 7), std(0xc4272f, { roughness: 0.4 }));
+          berryB.position.set(rx, 1.30, rz);
+          root.add(berryB);
+        });
+        /* 떠먹는 딸기 밀크푸딩 컵 2 + 타피오카 컵 1 (숟가락 포함) */
+        [[-0.9, 0.02], [0.9, 0.02]].forEach(function (p) {
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.085, 0.20, 14, 1, true), glass);
+          cup.position.set(p[0], 1.72, D / 2 - 0.40);
+          root.add(cup);
+          const pud = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.13, 14), SM(0xf7d9e0, 0.62));
+          pud.position.set(p[0], 1.68, D / 2 - 0.40);
+          root.add(pud);
+          const jam = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.086, 0.035, 14), std(0xd2323f, { roughness: 0.35 }));
+          jam.position.set(p[0], 1.755, D / 2 - 0.40);
+          root.add(jam);
+          const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.24, 0.02), SM(0xcfd6da, 0.35, 0.6));
+          spoon.position.set(p[0] + 0.10, 1.78, D / 2 - 0.36);
+          spoon.rotation.z = 0.22;
+          root.add(spoon);
+        });
+        (function () {
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.22, 14, 1, true), glass);
+          cup.position.set(0, 1.73, D / 2 - 0.40);
+          root.add(cup);
+          for (let i = 0; i < 5; i++) {
+            const t = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 6), SM(i % 2 ? 0xd9bf92 : 0xe6d2ae, 0.75));
+            t.position.set(-0.04 + (i % 3) * 0.045, 1.66 + Math.floor(i / 3) * 0.05, D / 2 - 0.40 + (i % 2) * 0.03);
+            root.add(t);
+          }
+          const milk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.07, 14), SM(0xfaf3e6, 0.7));
+          milk.position.set(0, 1.70, D / 2 - 0.40);
+          root.add(milk);
+        })();
+        /* 뒤 선반 */
+        root.add(box(W - 0.8, 0.05, 0.30, SM(wood, 0.8), 0, 1.62, -D / 2 + 0.22));
+        for (let i = 0; i < 4; i++) {
+          const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 10), SM(i % 2 ? pink : butter, 0.8));
+          jar.position.set(-0.9 + i * 0.6, 1.71, -D / 2 + 0.22);
+          root.add(jar);
+        }
+      })();
+
+      /* ---- 양면 간판 (앞/뒤 모두 바로 읽힘) ---- */
+      (function () {
+        const by = 3.62, bw = 3.4;
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.05, 0.06, 1.1, SM(gold, 0.45, 0.4), k * (bw / 2 - 0.18), 2.86, 0.55, 8));
+        });
+        const sb = board(bw, 0.72, [
+          { t: '🧁 蛋白霜卷 · 挖着吃甜品屋', c: '#8d3450', s: 0.26 },
+          { t: '머랭롤 팝업 · CU 12/17 출시 4,900원 · 帕夫洛娃卷蛋糕', c: '#8a5a3a', s: 0.13 },
+        ], { bg: '#fdf3e4', borderColor: 'rgba(216,91,119,.85)' });
+        sb.position.set(0, by, 0.56);
+        root.add(sb);
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by + 0.38, 0.54));
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by - 0.38, 0.54));
+        /* 간판 위 눈 */
+        root.add(box(bw + 0.1, 0.05, 0.12, snow, 0, by + 0.44, 0.56));
+      })();
+
+      /* ---- 스탠딩 메뉴판 ---- */
+      (function () {
+        const mx = -2.45, mz = 1.45;
+        root.add(box(0.9, 0.05, 0.5, SM(berryD, 0.9), mx, 0.035, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx - 0.36, 0.55, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx + 0.36, 0.55, mz));
+        const mb = board(0.88, 0.70, [
+          { t: '🧁 蛋白霜卷', c: '#8d3450', s: 0.19 },
+          { t: '머랭롤 ¥9,500', c: '#6b4a33', s: 0.13 },
+          { t: '挖着吃奶冻 ¥7,000', c: '#6b4a33', s: 0.115 },
+          { t: '木薯糖水 ¥6,500', c: '#6b4a33', s: 0.115 },
+        ], { bg: '#fdf3e4', borderColor: 'rgba(216,91,119,.75)' });
+        mb.position.set(mx, 1.10, mz - 0.02);
+        root.add(mb);
+      })();
+
+      /* ---- 포토 입간판 ---- */
+      (function () {
+        const ax = 2.45, az = 1.45;
+        root.add(box(0.95, 0.05, 0.5, SM(berryD, 0.9), ax, 0.035, az));
+        root.add(box(0.05, 1.0, 0.05, SM(gold, 0.45, 0.4), ax - 0.38, 0.53, az));
+        root.add(box(0.05, 1.0, 0.05, SM(gold, 0.45, 0.4), ax + 0.38, 0.53, az));
+        const ab = board(0.92, 0.58, [
+          { t: '📸 挖着吃打卡', c: '#8d3450', s: 0.17 },
+          { t: '勺子举高一点更好看', c: '#8a5a3a', s: 0.085 },
+        ], { bg: '#fdf3e4', borderColor: 'rgba(216,91,119,.75)' });
+        ab.position.set(ax, 1.03, az - 0.02);
+        root.add(ab);
+      })();
+
+      /* ---- 원형 테이블 2 + 스툴 3 ---- */
+      (function () {
+        [[-1.55, 2.55], [1.55, 2.55]].forEach(function (p, i) {
+          root.add(cyl(0.05, 0.05, 0.72, SM(woodD, 0.7), p[0], 0.36, p[1], 8));
+          const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 18), SM(cream, 0.85));
+          top.position.set(p[0], 0.74, p[1]);
+          root.add(top);
+          /* 테이블 위 컵 */
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.075, 0.16, 12), SM(i ? pink : butter, 0.7));
+          cup.position.set(p[0] + 0.12, 0.85, p[1] - 0.06);
+          root.add(cup);
+        });
+        [[-2.15, 2.25], [-1.0, 2.95], [1.0, 2.95]].forEach(function (p) {
+          root.add(cyl(0.17, 0.15, 0.09, SM(berry, 0.85), p[0], 0.44, p[1], 12));
+          root.add(cyl(0.05, 0.05, 0.42, SM(woodD, 0.75), p[0], 0.21, p[1], 8));
+        });
+      })();
+
+      /* ---- 겨울 전구 줄 · 리스 ---- */
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.033, 6, 5), glow(0xffe2b0, 1));
+        bl.position.set(-1.9 + 3.8 * t, 2.42 - Math.sin(t * Math.PI) * 0.10, 1.18);
+        root.add(bl);
+      }
+      (function () {
+        const wr = new THREE.Group();
+        wr.add(new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.055, 8, 16), SM(0x2f6b45, 0.9)));
+        for (let i = 0; i < 5; i++) {
+          const a = i / 5 * Math.PI * 2 + 0.3;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 7, 6), std(0xd85b77, { roughness: 0.45, emissive: 0x3a0610, emissiveIntensity: 0.3 }));
+          b.position.set(Math.cos(a) * 0.21, Math.sin(a) * 0.21, 0.03);
+          wr.add(b);
+        }
+        wr.position.set(-1.35, 1.95, -1.09);
+        root.add(wr);
+      })();
+
+      /* ---- 누르면 열리는 판 · 충돌 ---- */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.2),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.4, 0.4);
+      root.add(hit);
+      V12.hit(hit, 'v1648:meringue');
+      V14.addSolid(PX - 2.1, PX + 2.1, PZ - 1.35, PZ + 1.35, 'v1648meringue');
+      V14.addSolid(PX + 2.02, PX + 2.88, PZ + 1.16, PZ + 1.74, 'v1648photo');
+      V14.addSolid(PX - 2.88, PX - 2.02, PZ + 1.16, PZ + 1.74, 'v1648menu');
+      /* 뒷벽 포스터 (남쪽 눈밭에서 볼 때 빈 벽이 되지 않게) */
+      (function () {
+        const pb = board(2.0, 0.72, [
+          { t: '🧁 一只一万韩元 · 两小时售罄', c: '#8d3450', s: 0.135 },
+          { t: '蛋白霜卷 · 帕夫洛娃卷蛋糕 · 12/17 CU 4,900원', c: '#8a5a3a', s: 0.10 },
+        ], { bg: '#fdf3e4', borderColor: 'rgba(216,91,119,.7)' });
+        pb.position.set(0, 1.55, -1.32);
+        pb.rotation.y = Math.PI;
+        root.add(pb);
+      })();
+
+      try {
+        B.npcs = [];
+        const n1 = V14.makeCrowd({ x: PX, z: PZ + 1.9, name: '성수마들', yaw: Math.PI, shirt: 0xf3d69b, pants: 0x7a6a58, skin: 0xf3d3b6, hair: 0x2a1c17, bag: false });
+        const n2 = V14.makeCrowd({ x: PX + 0.55, z: PZ + 3.5, name: '디저트하윤', yaw: Math.PI - 0.35, shirt: 0xd85b77, pants: 0x3f3a44, skin: 0xefc49f, hair: 0x33241c, bag: true });
+        if (n1 && n1.root) B.npcs.push(n1.root);
+        if (n2 && n2.root) B.npcs.push(n2.root);
+        M.npcs = B.npcs;
+      } catch (e) {}
+
+      /* ---- 자리 정리 : 부스에 걸린 잔디·랜덤 가로수만 걷어낸다 (사람·건물은 그대로) ---- */
+      try {
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        const KEEP = /v14in|v15busroads|v1643|v1645|v1646|v1647|v1648/;
+        w.children.forEach(function (c) {
+          if (c === root) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 5.0 || sz > 5.0 || sy > 6.5 || b.max.y < 0.25) return;
+          const nm = String(c.name || '') + '|' + (c.userData && c.userData.tag ? c.userData.tag : '');
+          if (KEEP.test(nm)) return;
+          let p = c.parent, bad = false;
+          while (p) { if (p.name && KEEP.test(p.name)) { bad = true; break; } p = p.parent; }
+          if (bad) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 3.6) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      M.built = true;
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 (크림 시트에 맞춘 라이트 팔레트) ---------------- */
+  const CSS = [
+    '#v1648Meringue .sheet{max-height:calc(100vh - 12px - var(--sat) - var(--sab));padding-top:calc(14px + var(--sat));padding-bottom:calc(10px + var(--sab))}',
+    '#v1648Meringue .v1648-wrap{display:flex;flex-direction:column;gap:5px}',
+    '#v1648Meringue .v1648-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#fdeef2,#f8e2c9);border:1px solid rgba(216,91,119,.42)}',
+    '#v1648Meringue .v1648-hero b{display:block;font-size:12px;color:#7b2b45}',
+    '#v1648Meringue .v1648-hero i{display:block;font-size:10px;color:#6b4a44;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1648Meringue .v1648-hero s{display:block;font-size:9px;color:#8a6a62;text-decoration:none;margin-top:2px}',
+    '#v1648Meringue .v1648-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}',
+    '#v1648Meringue .v1648-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffaf4;border:1px solid rgba(216,91,119,.28);text-align:left;overflow:hidden}',
+    '#v1648Meringue .v1648-b b{font-size:11px;color:#7b2b45;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1648Meringue .v1648-b small{font-size:9px;color:#6f544c;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1648Meringue .v1648-b.done{background:#fde6ec;border-color:rgba(216,91,119,.7)}',
+    '#v1648Meringue .v1648-out{display:none;border-radius:10px;padding:6px 9px;background:#fdf5ee;border:1px solid rgba(216,91,119,.26);font-size:10px;line-height:1.4;color:#3d2b26;word-break:break-word;max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1648Meringue .v1648-out b{display:block;font-size:11.5px;color:#7b2b45;margin-bottom:1px;line-height:1.3}',
+    '#v1648Meringue .v1648-out small{display:block;color:#8a6a62;font-size:9px;line-height:1.3}',
+    '#v1648Meringue .v1648-tip{font-size:8.5px;color:#8a6a62;line-height:1.35}',
+    '#v1648Meringue .v1648-stamp{font-size:9.5px;color:#7b2b45;font-weight:800}',
+    '#v1648Meringue .v1648-tk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    '#v1648Meringue .v1648-tkb{border-radius:9px;padding:5px 9px;font-size:10px;font-weight:700;color:#5a2135;background:#f7d4b0;border:1px solid rgba(216,91,119,.45)}',
+    '#v1648Meringue .v1648-tkt{font-size:10px;color:#6b4a44;line-height:1.3}',
+    '@media (max-width:400px){#v1648Meringue .v1648-b b{font-size:10px}#v1648Meringue .v1648-b{padding:5px 6px}#v1648Meringue .v1648-grid{gap:4px}}',
+    /* ---- v16.40 車厘子 모달: 어두운 카드 → 라이트(크림) 카드 + 짙은 글자 (#v1640Cherry 스코프) ---- */
+    '#v1640Cherry .v1640-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#fdeef0,#f7e3dc);border:1px solid rgba(168,31,44,.42)}',
+    '#v1640Cherry .v1640-hero b{display:block;font-size:12px;color:#7d1220}',
+    '#v1640Cherry .v1640-hero i{display:block;font-size:10px;color:#5f4038;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1640Cherry .v1640-hero s{display:block;font-size:9px;color:#7d5c50;text-decoration:none;margin-top:2px}',
+    '#v1640Cherry .v1640-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffaf5;border:1px solid rgba(168,31,44,.26);text-align:left;overflow:hidden}',
+    '#v1640Cherry .v1640-b b{font-size:11px;color:#7d1220;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1640Cherry .v1640-b small{font-size:9px;color:#6b4c42;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1640Cherry .v1640-b.done{background:#fbe4e2;border-color:rgba(168,31,44,.66)}',
+    '#v1640Cherry .v1640-out{display:none;border-radius:10px;padding:6px 9px;background:#fdf3ee;border:1px solid rgba(168,31,44,.26);font-size:10px;line-height:1.4;color:#3c2a24;word-break:break-word;max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1640Cherry .v1640-out b{display:block;font-size:11.5px;color:#7d1220;margin-bottom:1px;line-height:1.3}',
+    '#v1640Cherry .v1640-out small{display:block;color:#7d5c50;font-size:9px;line-height:1.3}',
+    '#v1640Cherry .v1640-out span[style*="color:#c9a894"]{color:#7d5c50 !important}',
+    '#v1640Cherry .v1640-tip{font-size:8.5px;color:#7d5c50;line-height:1.35}',
+    '#v1640Cherry .v1640-stamp{font-size:9.5px;color:#7d1220;font-weight:800}',
+    '@media (max-width:400px){#v1640Cherry .v1640-b b{font-size:10px}#v1640Cherry .v1640-b{padding:5px 6px}#v1640Cherry .v1640-grid{gap:4px}}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1648css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1648css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* 🧁 오늘의 디저트 식감 뽑기 */
+  const DRAW = [
+    { t: '파삭 — 부서지는 머랭롤 파', d: '한 조각 자르면 겉이 와르르. 상자에 조각이 남아도 맛은 그대로예요.', r: '🧁🧁🧁🧁' },
+    { t: '꾸덕 — 고체 밀크티 파', d: '숟가락이 서는 정도로 꾸덕한 고체 밀크티. 오늘은 마시지 말고 떠먹어요.', r: '🥄🥄🥄' },
+    { t: '쫀득 — 木薯 파', d: '말랑한데 오도독. 카사바가 들어간 하루예요.', r: '🍠🍠🍠🍠' },
+    { t: '사르르 — 생크림 파', d: '입에서 사르르. 오늘은 크림이 진한 쪽이 당겨요.', r: '🍰🍰🍰' },
+    { t: '오도독 — 카다이프 파', d: '피스타치오 크림에 카다이프까지. 씹는 소리가 포인트예요.', r: '🟢🟢🟢' },
+    { t: '솔드아웃 — 오픈런 파', d: '오늘은 이미 售罄. 내일 10시 30분 첫 판매를 노려 보세요.', r: '🈳🈳' },
+    { t: '겉바속촉 — 반반 파', d: '겉은 바삭 속은 촉촉. 머랭롤의 정석이에요.', r: '🧁🥄🍰' },
+  ];
+  function draw() {
+    const st = load();
+    const i = Math.floor(Math.random() * DRAW.length);
+    st.draw = DRAW[i].t;
+    store(st);
+    return DRAW[i];
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1648Meringue', '🧁 蛋白霜卷 · 挖着吃甜品屋', '성수 눈밭 겨울 팝업 · 2026.12.16 · 머랭롤 & 떠먹는 디저트');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1648-wrap">' +
+      '<div class="v1648-hero"><b>🧁 蛋白霜卷 · 挖着吃甜品屋 · 겨울 한정 디저트 팝업</b>' +
+      '<i>파스텔 크림 어닝 부스, 유리 쇼케이스에 머랭롤 3종과 떠먹는 딸기 밀크푸딩·카사바 컵 — 숟가락으로 떠먹는 디저트의 계절</i>' +
+      '<s>12/4 신세계 강남 300개 2시간 완판 · CU 12/17 4,900원 · 茶百道 720만 잔</s></div>' +
+      '<div class="v1648-stamp">🧁 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '디저트 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1648-grid">' + MENU.map((it) =>
+        '<button class="v1648-b' + (s.got[it.id] ? ' done' : '') + '" data-v1648="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1648-out" id="v1648Out"></div>' +
+      '<div class="v1648-tk"><button class="v1648-tkb" id="v1648Dr">🧁 오늘의 디저트 식감 뽑기</button><span class="v1648-tkt" id="v1648Drt">' + (s.draw ? '지난 식감 ' + s.draw : '파삭·꾸덕·쫀득 — 오늘은 어느 쪽?') + '</span></div>' +
+      '<div class="v1648-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 스탬프 5개에 +10G · 음식 표현은 에너지 회복.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1648Out');
+    body.querySelectorAll('[data-v1648]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter(x => x.id === b.getAttribute('data-v1648'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#8a6a62">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#a8481f">+' + r.gold + ' G' + (r.bonus ? ' (디저트 세트 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#2f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '성수마들' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🧁 蛋白霜卷', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1648-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1648]').forEach((bb) => {
+            if (st2.got[bb.getAttribute('data-v1648')]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1648-stamp');
+        if (stamp) stamp.textContent = '🧁 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '디저트 세트 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    const dr = body.querySelector('#v1648Dr');
+    const drt = body.querySelector('#v1648Drt');
+    if (dr) dr.onclick = () => {
+      const d = draw();
+      if (drt) drt.textContent = '🧁 ' + d.t;
+      if (out) {
+        out.style.display = 'block';
+        out.innerHTML = '<b>🧁 오늘의 디저트 식감</b>' +
+          '<b style="color:#a8481f">' + d.t + ' ' + d.r + '</b>' + d.d +
+          '<br><span style="color:#8a6a62">캡처해서 공유해 보세요. 보상은 없어요.</span>';
+      }
+      try { speak('蛋白霜卷', null, { who: '성수마들' }); } catch (e) {}
+    };
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1648:meringue'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    try { build(); } catch (e) { E('boot:' + e.message); }
+  }
+  setTimeout(boot, 5900);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2900);
+
+  M.info = function () {
+    const s = load();
+    let clear = null, nearest = '';
+    try {
+      const sc = (window.Academy || {}).scene;
+      if (sc && B.group) {
+        const me = new THREE.Box3().setFromObject(B.group);
+        let best = 99;
+        const MINE = { '성수마들': 1, '디저트하윤': 1 };
+        sc.traverse(function (o) {
+          if (!o.isMesh || !o.geometry) return;
+          let p = o, skip = false, nm = '';
+          while (p) {
+            if (p === B.group || MINE[p.name] || (B.npcs && B.npcs.indexOf(p) >= 0)) { skip = true; break; }
+            if (!nm && p.name) nm = p.name;
+            p = p.parent;
+          }
+          if (skip) return;
+          let b; try { b = new THREE.Box3().setFromObject(o); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const bx = b.max.x - b.min.x, bz = b.max.z - b.min.z, by = b.max.y - b.min.y;
+          if (bx > 20 || bz > 20 || b.max.y < 0.12) return;
+          if (by < 1.95 && bx < 0.95 && bz < 0.95) return;   /* 사람 제외 */
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          const d = Math.sqrt(dx * dx + dz * dz);
+          if (d < best) { best = d; nearest = nm || o.geometry.type; }
+        });
+        clear = Math.round(best * 100) / 100;
+      }
+    } catch (e) { E('clear:' + e.message); }
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, draw: s.draw,
+      pos: [PX, PZ], clear: clear, nearest: nearest, cleared: M.cleared || 0,
+      height: 3.98, errors: M.errors.slice(0, 6) };
   };
   M.open = open; M.menu = MENU; M.build = build; M.draw = draw;
   M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };

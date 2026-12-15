@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-15T04:40:00+09:00",
-  "updatedLabel": "2026-12-15 04:40",
-  "source": "中新网 (2026-12-14 확인 기사 8건)",
-  "count": 8,
-  "news": [
-    {
-      "id": 1,
-      "tag": "中新网 航天",
-      "date": "12-14 19:06",
-      "title": "中国成功发射卫星互联网低轨31组卫星",
-      "hz": "12月14日15时25分，中国在海南商业航天发射场用长征十二号运载火箭，把卫星互联网低轨31组卫星送入预定轨道。",
-      "py": "shí’èr yuè shísì rì shíwǔ shí èrshíwǔ fēn, Zhōngguó zài Hǎinán shāngyè hángtiān fāshèchǎng yòng Chángzhēng shí’èr hào yùnzài huǒjiàn, bǎ wèixīng hùliánwǎng dīguǐ sānshíyī zǔ wèixīng sòng rù yùdìng guǐdào.",
-      "ko": "12월 14일 15시 25분, 중국이 하이난 상업우주 발사장에서 창정 12호 운반로켓으로 위성 인터넷 저궤도 31조 위성을 예정 궤도에 올렸습니다. 창정 12호의 11번째, 창정 계열 686번째 발사입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-14/10748480.shtml"
-    },
-    {
-      "id": 2,
-      "tag": "中新网 科技",
-      "date": "12-14 17:27",
-      "title": "上海“人造太阳”刷新世界纪录 核聚变工程化验证再进一步",
-      "hz": "上海临港的“洪荒70”装置实现连续19835秒等离子体稳态运行，打破保持23年的世界纪录。",
-      "py": "Shànghǎi Língǎng de “Hónghuāng qīshí” zhuāngzhì shíxiàn liánxù yí wàn jiǔqiān bābǎi sānshíwǔ miǎo děnglízǐtǐ wěntài yùnxíng, dǎpò bǎochí èrshísān nián de shìjiè jìlù.",
-      "ko": "상하이 린강의 ‘훙황70’이 19,835초(약 5시간 30분) 플라스마 정상상태 운전에 성공해 23년 된 세계 기록을 깼습니다. 2003년 일본 TRIAM-1M의 18,974초를 넘어섰고, 국산화율은 96%가 넘습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-14/10748415.shtml"
-    },
-    {
-      "id": 3,
-      "tag": "中新网 财经",
-      "date": "12-14 17:00",
-      "title": "从养老到享老，银发经济越来越潮",
-      "hz": "河北邢台的中医疗愈、上海南京东路的智能吉他、四川成都温江的适老化改造，都成了银发消费的新增长点。",
-      "py": "Héběi Xíngtái de zhōngyī liáoyù, Shànghǎi Nánjīng dōnglù de zhìnéng jítā, Sìchuān Chéngdū Wēnjiāng de shìlǎohuà gǎizào, dōu chéng le yínfà xiāofèi de xīn zēngzhǎngdiǎn.",
-      "ko": "허베이 싱타이의 중의 요양, 상하이 난징둥루의 스마트 기타, 쓰촨 청두 원장의 고령자 맞춤 개조가 모두 실버 소비의 새 성장점이 됐습니다. 82세 유 씨는 2,000위안대 스마트 기타를 사서 5분 만에 연주를 익혔고, 매장은 한 달에 스무 대 넘게 팔립니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-14/10748369.shtml"
-    },
-    {
-      "id": 4,
-      "tag": "中新网 社会",
-      "date": "12-14 17:08",
-      "title": "冰雪消费升温 开辟文旅产业新的增长空间",
-      "hz": "吉林义务教育阶段学生分批迎来“冰雪假期”，免费滑雪从1次提高到3次，39家滑雪场、171家景区参与。",
-      "py": "Jílín yìwù jiàoyù jiēduàn xuésheng fēnpī yínglái “bīngxuě jiàqī”, miǎnfèi huáxuě cóng yí cì tígāo dào sān cì, sānshíjiǔ jiā huáxuěchǎng, yìbǎi qīshíyī jiā jǐngqū cānyǔ.",
-      "ko": "지린성 의무교육 단계 학생들이 지역별로 나눠 ‘빙설 방학’을 맞았습니다. 창춘 남관구는 12/12~16, 차오양구는 12/16~20이고, 무료 스키·스케이트가 지난해 1회에서 3회로 늘었습니다. 39개 스키장과 171개 관광지가 참여합니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-14/10748361.shtml"
-    },
-    {
-      "id": 5,
-      "tag": "中新网 科技",
-      "date": "12-14 18:03",
-      "title": "中国科学家在二氧化碳合成液化石油气领域获重大突破",
-      "hz": "安徽工业大学团队用超临界二氧化碳技术做出双功能催化剂，首次实现以二氧化碳和氢气直接合成液化石油气。",
-      "py": "Ānhuī Gōngyè Dàxué tuánduì yòng chāolínjiè èryǎnghuàtàn jìshù zuò chū shuāng gōngnéng cuīhuàjì, shǒucì shíxiàn yǐ èryǎnghuàtàn hé qīngqì zhíjiē héchéng yèhuà shíyóuqì.",
-      "ko": "안후이공업대학 연구팀이 초임계 이산화탄소 기술로 이중기능 촉매를 만들어, 처음으로 이산화탄소와 수소에서 액화석유가스(LPG)를 직접 합성했습니다. 성과는 《사이언스 어드밴시스》에 실렸습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-14/10748439.shtml"
-    },
-    {
-      "id": 6,
-      "tag": "中新网 财经",
-      "date": "12-14 13:12",
-      "title": "数览中国脉动丨“潮”起县域 激活消费新蓝海",
-      "hz": "前三季度县乡消费品零售额占全国39.1%，“村咖”、乡村露营让“奔县游”越来越热。",
-      "py": "qián sān jìdù xiànxiāng xiāofèipǐn língshòu’é zhàn quánguó bǎi fēn zhī sānshíjiǔ diǎn yī, “cūnkā”, xiāngcūn lùyíng ràng “bēn xiàn yóu” yuè lái yuè rè.",
-      "ko": "올해 1~3분기 현·향 소비재 판매액이 전국의 39.1%를 차지했습니다. 마을 카페와 농촌 캠핑이 ‘현 단위 여행(奔县游)’을 끌어올렸고, 상반기 현 지역 타지 소비는 14.1% 늘었습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-14/10748203.shtml"
-    },
-    {
-      "id": 7,
-      "tag": "中新网 体育",
-      "date": "12-14 11:17",
-      "title": "速度滑冰世界杯挪威斯塔万格站：中国队共获3金1银2铜",
-      "hz": "速度滑冰世界杯斯塔万格站，中国队拿下3金1银2铜，宁忠岩一人夺三金并两破赛道纪录。",
-      "py": "sùdù huábīng shìjièbēi Sītǎwàngé zhàn, Zhōngguó duì ná xià sān jīn yì yín liǎng tóng, Níng Zhōngyán yì rén duó sān jīn bìng liǎng pò sàidào jìlù.",
-      "ko": "스피드스케이팅 월드컵 스타방에르 대회에서 중국이 금 3·은 1·동 2를 땄습니다. 닝중옌은 1000m(1분07초92)·1500m(1분44초66)·단거리 단체추월에서 3관왕이며 두 종목 코스 기록을 새로 썼습니다.",
-      "link": "https://www.chinanews.com.cn/ty/2026/12-14/10748185.shtml"
-    },
-    {
-      "id": 8,
-      "tag": "中新网 国际",
-      "date": "12-14 18:19",
-      "title": "G20迈阿密峰会举行在即 全球舆论关注核心看点",
-      "hz": "G20领导人第二十一次峰会14日在美国迈阿密举行，议程精简为经济增长、能源供应链和人工智能三大方向。",
-      "py": "G20 lǐngdǎorén dì èrshíyī cì fēnghuì shísì rì zài Měiguó Mài’āmì jǔxíng, yìchéng jīngjiǎn wéi jīngjì zēngzhǎng, néngyuán gōngyìngliàn hé réngōng zhìnéng sān dà fāngxiàng.",
-      "ko": "G20 제21차 정상회의가 14일 미국 플로리다 마이애미에서 열립니다. 미국은 의제를 경제 성장·에너지 공급망·AI 혁신 세 가지로 줄였고, 중미 정상회담과 우크라이나·중동 정세, AI 규제가 핵심 쟁점으로 꼽힙니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-14/10748455.shtml"
-    }
-  ]
+ "updated": "2026-12-16T04:35:00+09:00",
+ "updatedLabel": "2026-12-16 04:35",
+ "source": "中新网 (2026-12-15 확인 기사 8건)",
+ "count": 8,
+ "news": [
+  {
+   "id": 1,
+   "tag": "中新网 财经",
+   "date": "12-15 12:39",
+   "title": "海南自贸港中欧班列首发 海口—莫斯科全程约9500公里",
+   "hz": "海南自贸港中欧班列（海口—莫斯科）15日在海口首发，首列搭载41个集装箱柜，货值约1021万元人民币，经阿拉山口出境，全程约9500公里，计划28天抵达。",
+   "py": "Hǎinán zìyòugǎng zhōng’ōu bānliè (Hǎikǒu—Mòsīkē) shíwǔ rì zài Hǎikǒu shǒufā, shǒuliè dāzài sìshíyī ge jízhuāngxiāng guì, huòzhí yuē yīqiān líng èrshíyī wàn yuán rénmínbì, jīng Ālāshānkǒu chūjìng, quánchéng yuē jiǔqiān wǔbǎi gōnglǐ, jìhuà èrshíbā tiān dǐdá.",
+   "ko": "12월 15일 하이난 자유무역항 중유럽 화물열차(하이커우—모스크바)가 첫 출발했습니다. 41개 컨테이너, 화물 가치 약 1,021만 위안, 전장 약 9,500km를 28일 만에 달립니다. 기존 해운 60일에서 절반 이하로 줄어 하이난-유라시아 철도 물류 통로가 열렸습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10748888.shtml"
+  },
+  {
+   "id": 2,
+   "tag": "中新网 社会",
+   "date": "12-15 12:24",
+   "title": "湖北遭遇雨雪冰冻天气 大部分地区大雪到暴雪",
+   "hz": "湖北雨雪冰冻天气14日晚至15日进入最强时段，大部分地区出现大雪到暴雪、局地大暴雪。武汉15日7时将低温雨雪冰冻灾害应急响应由四级提升至三级，全市幼儿园、小学、初中停课一天。",
+   "py": "Húběi yǔxuě bīngdòng tiānqì shísì rì wǎn zhì shíwǔ rì jìnrù zuìqiáng shíduàn, dàbùfèn dìqū chūxiàn dàxuě dào bàoxuě, júdì dàbàoxuě. Wǔhàn shíwǔ rì qī shí jiāng dīwēn yǔxuě bīngdòng zāihài yìngjí xiǎngyìng yóu sì jí tíshēng zhì sān jí, quánshì yòu’éryuán, xiǎoxué, chūzhōng tíngkè yì tiān.",
+   "ko": "후베이의 눈·비·결빙이 14일 밤부터 15일 사이 최고조에 달해 대부분 지역에大雪~暴雪, 국지적으로 大暴雪이 내렸습니다. 우한은 15일 7시 저온 폭설 결빙 재해 대응을 4급에서 3급으로 올리고 유치원·초·중학교를 하루 휴교했고, 성간선·교량·역 주변에 제설제와 미끄럼 방지 매트를 깔았습니다.",
+   "link": "https://www.chinanews.com.cn/sh/2026/12-15/10748881.shtml"
+  },
+  {
+   "id": 3,
+   "tag": "中新网 财经",
+   "date": "12-15 17:44",
+   "title": "冰冻、暴雪持续 交通运输部调度重点地区做好动态管控",
+   "hz": "中央气象台15日6时、10时继续发布冰冻和暴雪黄色预警，交通运输部维持低温雨雪冰冻二级防御响应，调度湖北、河南、湖南、贵州、安徽等省，要求应停尽停、应关尽关、应撤尽撤。",
+   "py": "Zhōngyāng qìxiàngtái shíwǔ rì liù shí, shí shí jìxù fābù bīngdòng hé bàoxuě huángsè yùjǐng, jiāotōng yùnshūbù wéichí dīwēn yǔxuě bīngdòng èr jí fángyù xiǎngyìng, diàodù Húběi, Hénán, Húnán, Guìzhōu, Ānhuī děng shěng, yāoqiú yìng tíng jìn tíng, yìng guān jìn guān, yìng chè jìn chè.",
+   "ko": "중앙기상대는 15일 오전 6시와 10시 계속 결빙·폭설 황색 경보를 발령했고, 교통운수부는 저온 폭설 결빙 2급 방어 대응을 유지하며 후베이·허난·후난·구이저우·안후이 등 성을 화상으로 조율했습니다. 눈이 그치면 바로 밀고, 얼면 바로 제거하는 방식으로 출행 자제를 안내하고 있습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10749115.shtml"
+  },
+  {
+   "id": 4,
+   "tag": "中新网 国际",
+   "date": "12-15 18:44",
+   "title": "沙特推进美制F-35战机采购 或成中东第二个引进国",
+   "hz": "沙特阿拉伯已同美国就采购至多48架F-35战斗机达成一致，军售金额或达243亿美元。若交易完成，沙特将成为继以色列之后中东地区第二个引进国。",
+   "py": "Shātè Ālābó yǐ tóng Měiguó jiù cǎigòu zhìduō sìshíbā jià F-35 zhàndòujī dáchéng yízhì, jūnshòu jīn’é huò dá èrbǎi sìshísān yì měiyuán. Ruò jiāoyì wánchéng, Shātè jiāng chéngwéi jì Yǐsèliè zhīhòu Zhōngdōng dìqū dì èr ge yǐnjìn guó.",
+   "ko": "사우디아라비아가 미국과 F-35 전투기 최대 48대 구매에 합의했고, 무기 판매액은 243억 달러에 이를 수 있다고 사우디 《오카즈》가 15일 보도했습니다. 전투기·엔진 73억 달러, 장비·훈련·후속지원 170억 달러로, 성사되면 이스라엘에 이어 중동 두 번째 도입국이 됩니다.",
+   "link": "https://www.chinanews.com.cn/gj/2026/12-15/10749120.shtml"
+  },
+  {
+   "id": 5,
+   "tag": "中新网 国内",
+   "date": "12-15 15:25",
+   "title": "外交部：关于中美元首互动会适时发布消息",
+   "hz": "外交部发言人郭嘉昆15日在例行记者会上表示，关于中美元首互动“我们会适时发布消息，请你保持关注”。中方愿同美方共同构建基于尊重、公平、对等的建设性战略稳定关系。",
+   "py": "Wàijiāobù fāyánrén Guō Jiākūn shíwǔ rì zài lìxíng jìzhěhuì shàng biǎoshì, guānyú Zhōngměi yuánshǒu hùdòng “wǒmen huì shìshí fābù xiāoxi, qǐng nǐ bǎochí guānzhù”.",
+   "ko": "중국 외교부 대변인 궈자쿤은 15일 정례 브리핑에서 중미 정상 간 소통에 대해 “적절한 시기에 발표하겠으니 관심을 유지해 달라”고 말했습니다. 중측은 상호 존중·공평·대등에 기반한 건설적 전략 안정 관계를 함께 만들 용의가 있다고 밝혔습니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-15/10748962.shtml"
+  },
+  {
+   "id": 6,
+   "tag": "中新网 财经",
+   "date": "12-15 09:39",
+   "title": "12月15日央行开展1815亿元隔夜逆回购操作",
+   "hz": "2026年12月15日，中国人民银行以固定利率、数量招标方式开展了1815亿元隔夜逆回购操作，全额满足了一级交易商需求。",
+   "py": "èr líng èr liù nián shí’èr yuè shíwǔ rì, Zhōngguó Rénmín Yínháng yǐ gùdìng lìlǜ, shùliàng zhāobiāo fāngshì kāizhǎn le yīqiān bābǎi yīshíwǔ yì yuán géyè nìhuígòu cāozuò, quán’é mǎnzú le yījí jiāoyìshāng xūqiú.",
+   "ko": "중국인민은행이 12월 15일 고정금리·수량 입찰 방식으로 1,815억 위안 규모의 익일물 역RP(역환매조건부)를 실시해 1차 거래상 수요를 전액 충족했습니다. 연말 자금 시장 유동성을 관리하려는 조치로 풀이됩니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10748748.shtml"
+  },
+  {
+   "id": 7,
+   "tag": "中新网 浙江",
+   "date": "12-15 07:20",
+   "title": "12月15日一句话看世界：深海勇士号完成第1000次下潜",
+   "hz": "我国载人深潜取得新突破，“深海勇士”号完成第1000次下潜；11月末社会融资规模存量470.67万亿元，同比增长7%。",
+   "py": "wǒguó zàirén shēnqián qǔdé xīn tūpò, “Shēnhǎi Yǒngshì” hào wánchéng dì yīqiān cì xiàqiǎn; shíyī yuè mò shèhuì róngzī guīmó cúnliàng sìbǎi qīshí diǎn liùqī wàn yì yuán, tóngbǐ zēngzhǎng bǎi fēn zhī qī.",
+   "ko": "중국 유인 심해잠수 기술이 새 이정표를 세웠습니다. ‘선하이융스’호가 1,000번째 잠수를 완료했고, 11월 말 사회융자 규모 잔액은 470.67조 위안으로 전년 대비 7% 늘었습니다. 같은 날 中共中央宣传部·中央军委国防动员部는 《신시대 전민국방교육대강》을 발표했습니다.",
+   "link": "https://www.zj.chinanews.com.cn/jzkzj/2026-12-15/detail-ihfnzazi8146848.shtml"
+  },
+  {
+   "id": 8,
+   "tag": "中新网 贵州",
+   "date": "12-15 06:30",
+   "title": "12月15日新闻早餐：千公里空芯光纤双向64Tbps·黄金储备7894万盎司",
+   "hz": "我国完成全球首个千公里空芯光纤双向实时传输验证，在1007.48公里线路上双向各64太比特/秒，单程只需3.43毫秒；11月末黄金储备7894万盎司，较10月增加64万盎司。",
+   "py": "wǒguó wánchéng quánqiú shǒu ge qiān gōnglǐ kōngxīn guāngxiān shuāngxiàng shíshí chuánshū yànzhèng, zài yīqiān líng qī diǎn sìbā gōnglǐ xiànlù shàng shuāngxiàng gè liùshísì tàibǐtè měi miǎo, dānchéng zhǐ xū sān diǎn sìsān háomiǎo; shíyī yuè mò huángjīn chǔbèi qīqiān bābǎi jiǔshísì wàn àngsī, jiào shí yuè zēngjiā liùshísì wàn àngsī.",
+   "ko": "중국이 세계 최초로 1,000km급 공심(空芯) 광섬유 양방향 실시간 전송 검증에 성공했습니다. 1,007.48km 구간에서 양방향 각 64Tbps, 편도 지연 3.43ms로 공심 광섬유 실시간 전송 거리 신기록입니다. 11월 말 금 보유량은 7,894만 온스로 10월보다 64만 온스 늘었고, 일본의 2026년 올해의 한자는 ‘岚(난)’이 뽑혔습니다.",
+   "link": "https://www.gz.chinanews.com.cn/qt/2026-12-15/doc-ihfnzazi8146547.shtml"
+  }
+ ]
 }
