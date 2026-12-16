@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-16-v16.48-meringue" />
+<meta name="app-build" content="2026-12-17-v16.49-mochi" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49749,6 +49749,15 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🈳', hz: '售罄', py: 'shòuqìng', ko: '완판 — 12월 디저트 팝업은 하루 물량이 정해져 오전에 동이 나요. “맛있다”보다 자주 보이는 두 글자.' },
     { ic: '🫧', hz: '口感经济', py: 'kǒugǎn jīngjì', ko: '식감 경제 — 겉바속촉·쫀득·오도독. 두바이 쫀득쿠키→버터떡→과일찹쌀떡→머랭롤로 이어진 2026 디저트 흐름.' },
     { ic: '🥣', hz: '固体杨枝甘露', py: 'gùtǐ yángzhī gānlù', ko: '고체 양즈간루 — 숟가락으로 떠먹는 디저트형 밀크티. 茶百道 복귀 18일 720만 잔, 더우인 40억 재생.' },
+    /* v16.49 — 2026-12-16 기준 모찌 치즈케이크·충전 발열 어그·몽글 아우터·해상 일전쌍성 */
+    { ic: '🧀', hz: '麻薯芝士蛋糕', py: 'máshǔ zhīshi dàngāo', ko: '모찌 치즈케이크 — 밀가루 없이 만든 치즈케이크를 얇은 모찌로 감싼 디저트. 도레도레 성수 팝업이 2027.2.28까지, 한 조각 15,900~19,800원.' },
+    { ic: '🧸', hz: '暖fufu', py: 'nuǎn fufu', ko: '따끈보들 아우터 — 양털·기모·인조퍼·테디를 묶은 말. 12/15 전후 샤오홍슈 밀집, 보온은 중량과 防风夹层이 결정.' },
+    { ic: '🥾', hz: '充电雪地靴', py: 'chōngdiàn xuědìxuē', ko: '충전식 발열 어그부츠 — 타이저우 상니촌 120여 공장·연 5,000만 켤레. 35/45/55℃ 3단·최장 8시간·라이브 188~199위안.' },
+    { ic: '💙', hz: '蓝色圣诞', py: 'lánsè shèngdàn', ko: '블루 크리스마스 — 피더린 성수 도레미약국 12/18~24, 혼약국 12/25~29. 파란 미니 붕어빵·블루 산타 게임·폴라로이드.' },
+    { ic: '🚀', hz: '一箭双星', py: 'yí jiàn shuāng xīng', ko: '한 발에 두 별 — 12/16 11:21 산둥 르자오 해역, 力箭一号 요16이 저경사 궤도에 2기 발사. 올해 7회 전부 성공.' },
+    { ic: '🌊', hz: '海牛Ⅲ号', py: 'Hǎiniú sān hào', ko: '하이뉴3호 — 세계 최초 전해심 해저 시추선. 최대 작업 수심 7,742.5m, 7,733m에서 해양지각 경암 시료 첫 채취.' },
+    { ic: '🏙️', hz: '数据商务区', py: 'shùjù shāngwùqū', ko: '데이터비즈니스구(DBD) — 베이징 차오양이 세계 최초로 조성. 2027년부터 전 분야 적용 사례 개방, 3분기까지 매출 4,617억 위안.' },
+    { ic: '🌬️', hz: '防风夹层', py: 'fángfēng jiácéng', ko: '방풍 사이층 — 같은 羊羔绒이라도 우단 공기층 복합 제품이 두 배 가격. 중량(克重)과 함께 실제 보온을 가르는 기준.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49771,6 +49780,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-14': ['初雪苹果糖', '苹果糖', '初雪火锅', '咬文嚼字十大流行语', '手搓', '一人公司', '夯爆了', '不烧心'],
     '2026-12-15': ['网红大雪人', '冰与火之歌', '坏回暖', '冰雪假期', '洪荒70', '上海初雪', 'OOTS', '纯过日子'],
     '2026-12-16': ['蛋白霜卷', '木薯', '固体杨枝甘露', '口感经济', '售罄', '帕夫洛娃卷蛋糕', '固体草莓奶冻', '挖着吃'],
+    '2026-12-17': ['麻薯芝士蛋糕', '暖fufu', '充电雪地靴', '蓝色圣诞', '一箭双星', '海牛Ⅲ号', '数据商务区', '防风夹层'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -50512,6 +50522,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '海南的中欧班列首发了，海口到莫斯科九千五百公里，二十八天到。', py: 'Hǎinán de zhōng’ōu bānliè shǒufā le, Hǎikǒu dào Mòsīkē jiǔqiān wǔbǎi gōnglǐ, èrshíbā tiān dào.', ko: '하이난 중유럽 화물열차가 첫 출발했어요. 하이커우에서 모스크바까지 9,500km, 28일 걸린대요.' },
         { hz: '湖北大雪，武汉的中小学昨天停课一天，高速上还在撒融雪剂。', py: 'Húběi dàxuě, Wǔhàn de zhōngxiǎoxué zuótiān tíngkè yì tiān, gāosù shàng hái zài sǎ róngxuějì.', ko: '후베이에 폭설이라 우한 초·중·고가 어제 하루 휴교했고, 고속도로엔 아직 제설제를 뿌리고 있어요.' },
         { hz: '载人深潜的“深海勇士”号完成第一千次下潜了。', py: 'zàirén shēnqián de “Shēnhǎi Yǒngshì” hào wánchéng dì yīqiān cì xiàqiǎn le.', ko: '유인 심해잠수정 “선하이융스”호가 1,000번째 잠수를 마쳤어요.' },
+      ],
+    },
+    '2026-12-17': {
+      student: [
+        { hz: '这周末打算去圣水，上午吃麻薯芝士蛋糕，下午逛蓝色圣诞快闪。', py: 'zhè zhōumò dǎsuàn qù Shèngshuǐ, shàngwǔ chī máshǔ zhīshi dàngāo, xiàwǔ guàng lánsè shèngdàn kuàishǎn.', ko: '이번 주말엔 성수에 가서 오전에 모찌 치즈케이크를 먹고, 오후엔 파란 크리스마스 팝업을 구경할 거예요.' },
+        { hz: '那双充电雪地靴我看了三遍直播，最后还是没下单——出门前还得先给鞋充电。', py: 'nà shuāng chōngdiàn xuědìxuē wǒ kàn le sān biàn zhíbō, zuìhòu háishì méi xiàdān — chūmén qián hái děi xiān gěi xié chōngdiàn.', ko: '그 충전식 어그부츠 라이브를 세 번이나 봤는데 결국 안 샀어요. 나가기 전에 신발부터 충전해야 하니까요.' },
+        { hz: '老师，今天新闻里力箭一号一次送了两颗卫星，这就是“一箭双星”吧？', py: 'lǎoshī, jīntiān xīnwén lǐ Lìjiàn yī hào yí cì sòng le liǎng kē wèixīng, zhè jiùshì “yí jiàn shuāng xīng” ba?', ko: '선생님, 오늘 뉴스에서 리젠1호가 위성 두 개를 한 번에 올렸는데, 이게 “한 발에 두 별”이죠?' },
+      ],
+      seongsu: [
+        { hz: '我们这条街这周全是蓝色，连鲷鱼烧都变成蓝胖子了。', py: 'wǒmen zhè tiáo jiē zhè zhōu quán shì lánsè, lián diāoyúshāo dōu biàn chéng lán pàngzi le.', ko: '우리 이 거리는 이번 주가 온통 파란색이라, 붕어빵까지 파란 뚱보가 됐어요.' },
+        { hz: '麻薯蛋糕十二点开卖，十一点五十门口就排上了。', py: 'máshǔ dàngāo shí’èr diǎn kāi mài, shíyī diǎn wǔshí ménkǒu jiù pái shàng le.', ko: '모찌 케이크는 12시에 판매를 시작하는데, 11시 50분이면 문 앞에 줄이 서요.' },
+        { hz: '十八号还有布蕾牛奶的快闪，三层露台上那棵三点六米的树已经立好了。', py: 'shíbā hào hái yǒu bùlěi niúnǎi de kuàishǎn, sān céng lùtái shàng nà kē sān diǎn liù mǐ de shù yǐjīng lì hǎo le.', ko: '18일엔 브륄레 밀크 팝업도 있는데, 3층 테라스에 3.6m 트리가 벌써 세워졌어요.' },
+      ],
+      gangnam: [
+        { hz: '百货店的甜品柜今天换了麻薯芝士，切开里面是一整颗草莓。', py: 'bǎihuòdiàn de tiándiǎn guì jīntiān huàn le máshǔ zhīshi, qiē kāi lǐmiàn shì yì zhěng kē cǎoméi.', ko: '백화점 디저트 매대가 오늘 모찌 치즈로 바뀌었는데, 잘라 보니 딸기가 통째로 들어 있어요.' },
+        { hz: '一件暖fufu外套比羽绒服便宜，可风一吹就知道差在哪儿了。', py: 'yí jiàn nuǎn fufu wàitào bǐ yǔróngfú piányi, kě fēng yì chuī jiù zhīdào chà zài nǎr le.', ko: '몽글 아우터는 패딩보다 싼데, 바람이 불면 차이가 바로 느껴져요.' },
+        { hz: '年末聚餐太多，我现在只想买一件软乎乎的羊羔绒。', py: 'niánmò jùcān tài duō, wǒ xiànzài zhǐ xiǎng mǎi yí jiàn ruǎn hūhū de yánggāoróng.', ko: '연말 회식이 너무 많아서, 지금은 그냥 보들보들한 양털 아우터 하나 사고 싶어요.' },
+      ],
+      teacher: [
+        { hz: '“一箭双星”不是成语，是航天说法；说“一举两得”才是做一件事得两个好处。', py: '“yí jiàn shuāng xīng” bú shì chéngyǔ, shì hángtiān shuōfǎ; shuō “yì jǔ liǎng dé” cái shì zuò yí jiàn shì dé liǎng ge hǎochù.', ko: '“一箭双星”은 사자성어가 아니라 우주항공 용어예요. 한 가지 일로 두 이득을 보는 건 “一举两得”이라고 해요.' },
+        { hz: '“暖fufu”里的fufu是语气词，念的时候声音要放软，别念成“夫夫”。', py: '“nuǎn fufu” lǐ de fufu shì yǔqìcí, niàn de shíhou shēngyīn yào fàng ruǎn, bié niàn chéng “fūfū”.', ko: '“暖fufu”의 fufu는 감각을 살린 말이라, 읽을 때 목소리를 부드럽게 해야 해요. “푸푸”처럼 또박또박 읽지 않아요.' },
+        { hz: '“麻薯”是台湾说法，大陆常说“麻糍”，两种大家都能听懂。', py: '“máshǔ” shì Táiwān shuōfǎ, dàlù cháng shuō “mácí”, liǎng zhǒng dàjiā dōu néng tīng dǒng.', ko: '“麻薯”는 대만식 표현이고, 대륙에서는 보통 “麻糍”라고 해요. 둘 다 통해요.' },
+      ],
+      cafe: [
+        { hz: '今天的套餐是麻薯芝士加一杯热美式，客人拍完照才舍得切。', py: 'jīntiān de tàocān shì máshǔ zhīshi jiā yì bēi rè měishì, kèrén pāi wán zhào cái shěde qiē.', ko: '오늘 세트는 모찌 치즈에 뜨거운 아메리카노인데, 손님들이 사진 다 찍고 나서야 자르더라고요.' },
+        { hz: '布蕾牛奶那层焦糖要现烤，放久了就不脆了。', py: 'bùlěi niúnǎi nà céng jiāotáng yào xiàn kǎo, fàng jiǔ le jiù bú cuì le.', ko: '브륄레 밀크의 캐러멜 층은 바로 구워야 해요. 시간이 지나면 바삭함이 없어져요.' },
+        { hz: '外面零下五度，暖fufu外套一进门就得脱，不然马上出汗。', py: 'wàimiàn líng xià wǔ dù, nuǎn fufu wàitào yí jìn mén jiù děi tuō, bùrán mǎshàng chūhàn.', ko: '밖이 영하 5도라, 몽글 아우터는 문만 들어서도 벗어야 해요. 안 그러면 금방 땀이 나요.' },
+      ],
+      yeouido: [
+        { hz: '海牛三号把深海钻探推到七千七百四十二点五米，还第一次钻到洋壳硬岩。', py: 'Hǎiniú sān hào bǎ shēnhǎi zuàntàn tuī dào qīqiān qībǎi sìshí’èr diǎn wǔ mǐ, hái dì yī cì zuàn dào yángké yìngyán.', ko: '하이뉴3호가 심해 시추 최대 수심을 7,742.5m로 늘리고, 처음으로 해양지각 경암 시료를 뚫었어요.' },
+        { hz: '北京朝阳在做全球第一个数据商务区，二〇二七年开始全域开放场景。', py: 'Běijīng Cháoyáng zài zuò quánqiú dì yī ge shùjù shāngwùqū, èr líng èr qī nián kāishǐ quányù kāifàng chǎngjǐng.', ko: '베이징 차오양이 세계 첫 데이터비즈니스구를 만들고 있는데, 2027년부터 전 분야에 적용 사례를 열어요.' },
+        { hz: '力箭一号今年七次发射全部成功，一条脉动产线一年能做三十发。', py: 'Lìjiàn yī hào jīnnián qī cì fāshè quánbù chénggōng, yì tiáo màidòng chǎnxiàn yì nián néng zuò sānshí fā.', ko: '리젠1호는 올해 7번 발사가 모두 성공했고, 펄스식 생산라인 하나로 1년에 30발을 만들 수 있어요.' },
       ],
     },
   };
@@ -61335,7 +61377,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.48';
+    return '16.49';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -72870,6 +72912,734 @@ window.G14 = (function () {
     return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, draw: s.draw,
       pos: [PX, PZ], clear: clear, nearest: nearest, cleared: M.cleared || 0,
       height: 3.98, errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build; M.draw = draw;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<script id="v1649mochi">
+/* =====================================================================
+   v16.49 🧀 「麻薯芝士 · 暖fufu 冬日快闪」 — 모찌 치즈케이크 & 몽글 겨울 방한 팝업
+   ---------------------------------------------------------------------
+   · 현실 근거(2026-12-14~16 확인)
+     - 「모찌 치즈케이크」 = 麻薯芝士蛋糕. 도레도레(DORÉ DORÉ) 서울모찌치즈케이크
+       성수 팝업 2026.11.18~2027.02.28 (테이크아웃 성수이로7가길 19 / 카페 파벤
+       성수이로 65). 밀가루 없이 만든 치즈케이크를 얇은 모찌 한 겹으로 감싼
+       디저트로, 한 조각 15,900~19,800원(딸기두바이 19,800원), 예약 없이 현장
+       판매·하루 한정 수량이라 조기 품절. “비버 케이크”로 화제.
+     - 「브륄레 밀크」 — 오하요유업 焦糖布丁 아이스크림. 7/22 국내 출시 열흘 만에
+       20만 개, 전국 세븐일레븐 판매. 성수 틸테이블(아차산로 120) 팝업
+       '브륄레 밀크 사르르 크리스마스' 12/18~20 12:00~20:00 · 3.6m 트리 ·
+       스탬프 랠리 4미션 → 캡슐 뽑기(브륄레 밀크·티스푼·핫팩) · 엽서 우체통.
+     - 「充电雪地靴」 — 저장성 타이저우 루차오구 뤄양가도 상니촌(浙江台州路桥区
+       螺洋街道上倪村) 120여 개 공장·연 5,000만 켤레(전국 약 1/3). 내장
+       발열칩·35/45/55℃ 3단·최장 8시간, 라이브 특가 188~199위안. 12/15~16
+       더우인·샤오홍슈 밈 「当我拥有充电雪地靴时belike」, 인기 댓글 “不小心漏电了,
+       还以为你在跳舞”.
+     - 「暖fufu外套」 — 12/5 한파 뒤 12/15 전후 샤오홍슈·웨이보에 밀집한
+       “软乎乎 보온 아우터” 총칭(에코 양털·기모·인조퍼·테디). 대부분 100%
+       폴리에스터라 이름은 감촉이고, 실제 보온은 크게 중량(克重)과 방풍
+       复合 안감이 결정. “上蓬下紧” 스타일링.
+     - 「블루 붕어빵」 — 피더린(PYDERIN) The Blue Christmas. 12/18~24 성수
+       도레미약국(성수이로 75) 10:00~22:00, 12/25~29 혼약국(연무장길 60).
+       파란 미니 붕어빵·블루 산타 미니게임(14~16시·18~20시)·폴라로이드.
+     - 「一箭双星」 — 12/16 11:21 산둥 르자오 해역, 力箭一号 요16이 中国移动03星·
+       泰景六号(SAR)을 저경사 궤도에 첫 발사. 연간 7회 전부 성공, 12/1 양장에
+       이은 2번째 해상 기동 발사, 18번째 비행·누적 124기.
+   · 자리: 성수 팝업 마당 남쪽 눈밭 — 월드 (-163.5, -30.5), 앞면 +z(마당 쪽).
+     0.5m 그리드 + 메시 단위 실측: v16.48 머랭롤 부스 중심과 11.5m, 가장 가까운
+     메시(v14in:popup 건물 벽) 3.82m·v1648 부스 부속 4.37m — 브리프의 “v16.48과
+     5m 이상·기존 부스/도로와 3m 이상”을 만족한다(실측치는 notes.md).
+     v16.48 부스 서쪽에 나란히 세워 남쪽 눈밭 팝업 줄을 만든다.
+   · 구성(저폴리·경량): 크림×블루×골드 겨울 홀리데이 부스 + 양면 간판
+     (🧀 麻薯芝士 · 暖fufu快闪) + 유리 쇼케이스(모찌 치즈케이크 3·브륄레 밀크컵 2·
+     블루 붕어빵 2) + 스탠딩 메뉴판 + 포토 입간판 + 몽글 어그부츠·플리스 옷걸이·
+     충전 케이블 소품 + 겨울 전구 + 원형 테이블·스툴 + 눈 치운 길·울타리·
+     겨울 가로수·가로등 + 눈더미 + 스태프·손님 NPC
+   · 표현 7개: 麻薯芝士蛋糕 · 焦糖布丁 · 充电雪地靴 · 暖fufu · 蓝胖子鲷鱼烧 ·
+              一箭双星 · 防风夹层
+   · 보상: 표현마다 하루 1회 +3G · 5개 +10G(1회) · 음식 항목 V166.feed()
+   · 재치: 「🧣 오늘의 한파 방한 레벨 뽑기」 7종 — 보상 없음·마지막 결과 저장
+   · 저장 키 rtb_v1649_mochi_v1 · 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1649M) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1649M = window.V1649M || { errors: [], version: '16.49', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1649_mochi_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; o.draw = o.draw || ''; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0, draw: '' };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-14~16 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'mochi', ic: '🧀', name: '麻薯芝士蛋糕 · 모찌 치즈케이크',
+      hz: '圣水这家快闪的麻薯芝士蛋糕，外面是一层软糯的麻薯，里面是芝士和整颗草莓。',
+      py: 'Shèngshuǐ zhè jiā kuàishǎn de máshǔ zhīshi dàngāo, wàimiàn shì yì céng ruǎnnuò de máshǔ, lǐmiàn shì zhīshi hé zhěng kē cǎoméi.',
+      ko: '성수 이 팝업의 모찌 치즈케이크는 겉이 쫀득한 모찌 한 겹, 속은 치즈케이크에 딸기 통째로 들어 있어요.',
+      tip: '麻薯(máshǔ)는 찹쌀 모찌, 芝士(zhīshi)는 치즈예요. 도레도레 서울모찌치즈케이크 성수 팝업(2026.11.18~2027.02.28)은 밀가루 없이 만든 치즈케이크를 얇은 모찌로 감싼 디저트로, 한 조각 15,900~19,800원이에요. 딸기두바이 19,800원, 홍시·포도요거트 15,900원. 예약 없이 현장 판매라 하루 물량이 떨어지면 조기 마감이에요.',
+      energy: 8 },
+    { id: 'brulee', ic: '🍮', name: '焦糖布丁 · 크렘 브륄레',
+      hz: '盖子一撕开，焦糖层“咔”地裂开，下面的牛奶冰淇淋又软又滑。',
+      py: 'gàizi yì sī kāi, jiāotáng céng “kā” de liè kāi, xiàmiàn de niúnǎi bīngqílín yòu ruǎn yòu huá.',
+      ko: '뚜껑을 열면 캐러멜 층이 “바삭” 갈라지고, 아래 우유 아이스크림은 부드럽고 매끈해요.',
+      tip: '焦糖(jiāotáng)은 캐러멜, 布丁(bùdīng)은 푸딩이에요. 오하요 브륄레 밀크는 밀크 아이스크림 표면에 캐러멜층을 올린 제품으로 7/22 출시 열흘 만에 20만 개가 팔렸고 전국 세븐일레븐에서 팔아요. 성수 틸테이블 팝업(12/18~20, 12:00~20:00)에서는 3.6m 트리와 스탬프 랠리 4미션, 캡슐 뽑기가 있어요.',
+      energy: 8 },
+    { id: 'boots', ic: '🥾', name: '充电雪地靴 · 충전식 발열 부츠',
+      hz: '这双雪地靴真的能充电，35、45、55度三档，出门前先给它插上电。',
+      py: 'zhè shuāng xuědìxuē zhēn de néng chōngdiàn, sānshíwǔ, sìshíwǔ, wǔshíwǔ dù sān dàng, chūmén qián xiān gěi tā chā shàng diàn.',
+      ko: '이 어그부츠는 진짜 충전이 돼요. 35·45·55도 3단이라, 나가기 전에 먼저 충전부터 해요.',
+      tip: '充电(chōngdiàn)=충전, 雪地靴(xuědìxuē)=어그부츠. 저장성 타이저우 상니춘은 120여 개 공장이 연 5,000만 켤레(전국 약 1/3)를 만드는 마을인데, 내장 발열칩을 넣은 이 제품이 라이브 특가 188~199위안에 팔려요. 밈 「当我拥有充电雪地靴时belike」의 인기 댓글은 “不小心漏电了, 还以为你在跳舞”예요. 다만 발열은 보온의 상한만 올려요 — 방수·防風이 먼저예요.',
+      energy: 6 },
+    { id: 'fufu', ic: '🧸', name: '暖fufu · 몽글몽글 보온 아우터',
+      hz: '这件暖fufu外套像被小羊抱住一样，帽子大得快能把脸埋进去。',
+      py: 'zhè jiàn nuǎn fufu wàitào xiàng bèi xiǎo yáng bàozhù yíyàng, màozi dà de kuài néng bǎ liǎn mái jìnqù.',
+      ko: '이 몽글몽글 아우터는 새끼양에게 안긴 것 같아요. 모자가 커서 얼굴이 다 파묻힐 정도예요.',
+      tip: '暖fufu(nuǎn fufu)는 “따끈보들”이라는 감촉을 흉내 낸 말로, 양털·기모·인조퍼·테디 아우터를 한데 묶어 불러요. 12/5 한파 뒤 12/15 전후 샤오홍슈·웨이보에 노트가 밀집했어요. 대부분 100% 폴리에스터라 이름은 감촉이고, 실제 보온은 크게 중량(克重)과 방풍 안감이 결정해요. 스타일은 “上蓬下紧” — 위는 퐁실, 아래는 슬림.',
+      energy: 5 },
+    { id: 'blue', ic: '🐟', name: '蓝胖子鲷鱼烧 · 파란 붕어빵',
+      hz: '圣水这周的圣诞快闪是蓝色的，连붕어빵都做成了蓝色的。',
+      py: 'Shèngshuǐ zhè zhōu de shèngdàn kuàishǎn shì lánsè de, lián bèngyúbǐng dōu zuò chéng le lánsè de.',
+      ko: '성수 이번 주 크리스마스 팝업은 온통 파란색이라, 붕어빵까지 파랗게 나왔어요.',
+      tip: '鲷鱼烧(diāoyúshāo)는 붕어빵, 蓝胖子(lán pàngzi)는 “파란 뚱보”라는 뜻의 도라에몽 중국 별명이에요. 피더린 The Blue Christmas는 12/18~24 성수 도레미약국(10:00~22:00), 12/25~29 혼약국에서 열고, 방문객에게 파란 미니 붕어빵과 타포린백을 줘요. 블루 산타 미니게임은 14~16시·18~20시.',
+      energy: 8 },
+    { id: 'rocket', ic: '🚀', name: '一箭双星 · 한 발에 두 별',
+      hz: '力箭一号在日照附近的海上发射，一次把两颗卫星送进低倾角轨道。',
+      py: 'Lìjiàn yī hào zài Rìzhào fùjìn de hǎishàng fāshè, yí cì bǎ liǎng kē wèixīng sòng jìn dī qīngjiǎo guǐdào.',
+      ko: '리젠1호가 르자오 인근 해상에서 발사돼, 한 번에 두 위성을 저경사 궤도에 올렸어요.',
+      tip: '一箭双星(yí jiàn shuāng xīng)은 “한 화살에 두 별”. 12/16 11:21 산둥 르자오 해역에서 力箭一号 요16이 中国移动03星과 泰景六号(SAR 위성)을 쏘아 올렸어요. 저경사 궤도 발사는 연료를 아끼고 궤도 조정 연료도 줄여요. 올해 7번 모두 성공, 12/1 양장에 이은 두 번째 해상 기동 발사, 누적 124기.',
+      energy: 0 },
+    { id: 'wind', ic: '🌬️', name: '防风夹层 · 방풍 안감',
+      hz: '同样叫羊羔绒，有防风夹层的那件贵一倍，风一吹就知道差在哪儿。',
+      py: 'tóngyàng jiào yánggāoróng, yǒu fángfēng jiácéng de nà jiàn guì yí bèi, fēng yì chuī jiù zhīdào chà zài nǎr.',
+      ko: '똑같이 양털이라도 방풍 안감이 있는 쪽이 두 배 비싸요. 바람이 불면 차이가 바로 느껴져요.',
+      tip: '防风(fángfēng)=방풍, 夹层(jiácéng)=사이층. 같은 羊羔绒이라도 밑감에 복합 우단(麂皮) 공기층을 넣은 제품이 거의 두 배 가격이에요. 업계 광고 문구 “390g 고밀도 + 麂皮绒 안감”처럼 중량과 복합 구조가 실제 보온을 좌우해요. 사기 전에 水洗标(세탁표)로 성분부터 확인하는 게 요즘 중국 SNS의 팁이에요.',
+      energy: 0 },
+  ];
+
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D : 麻薯芝士 · 暖fufu 冬日快闪 ---------------- */
+  const PX = -163.5, PZ = -30.5, PROT = 0;   /* 앞면(+z)이 성수 팝업 마당 쪽 */
+  const B = { built: false, group: null };
+
+  function build() {
+    if (B.built) return;
+    const w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      const root = new THREE.Group();
+      root.name = 'v1649mochi';
+      root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
+      w.add(root);
+      B.group = root;
+      M.group = root;
+
+      const cream = 0xfdf7ec, creamD = 0xf2e6cf, blue = 0xa8c9e8, blueD = 0x3f6796,
+        navy = 0x2b3f63, gold = 0xd9ae52, cocoa = 0x8a6a4e, milk = 0xfaf1e0,
+        caramel = 0xb9793a, berryR = 0xc9294a, mintB = 0xdff0fb, wood = 0xc9a97f,
+        woodD = 0x8f7350, wool = 0xf3e7d6;
+      const SM = (c, r, m) => std(c, { roughness: r === undefined ? 0.9 : r, metalness: m || 0 });
+      const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, emissive: c, emissiveIntensity: i });
+      const snow = std(0xf7fbff, { roughness: 0.96, emissive: 0xbcd6ea, emissiveIntensity: 0.10 });
+      const glass = new THREE.MeshStandardMaterial({ color: mintB, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.04, side: THREE.DoubleSide, depthWrite: false });
+
+      /* ---- 눈밭 받침 + 눈더미 ---- */
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.9, 0.08, 22), snow);
+      pad.scale.set(1.05, 1, 0.82);
+      pad.position.y = 0.03;
+      root.add(pad);
+      [[-2.05, 1.25, 0.24], [2.1, -1.15, 0.20], [-1.5, -1.5, 0.17], [2.2, 1.35, 0.15], [0.3, -1.8, 0.13]].forEach(function (p) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 9, 7), snow);
+        s.scale.set(1.35, 0.32, 1.05);
+        s.position.set(p[0], p[2] * 0.22, p[1]);
+        root.add(s);
+      });
+
+      /* ---- 부스 본체 ---- */
+      (function () {
+        const W = 3.5, D = 2.3;
+        root.add(box(W + 0.4, 0.12, D + 0.5, SM(creamD, 0.95), 0, 0.06, 0));
+        /* 뒤·옆 벽 */
+        root.add(box(W, 2.5, 0.10, SM(cream, 0.92), 0, 1.32, -D / 2));
+        root.add(box(0.10, 2.5, D, SM(cream, 0.92), -W / 2, 1.32, 0));
+        root.add(box(0.10, 2.5, D, SM(cream, 0.92), W / 2, 1.32, 0));
+        /* 벽 하단 블루 띠 + 금선 */
+        root.add(box(W, 0.34, 0.06, SM(blueD, 0.9), 0, 0.55, -D / 2 + 0.07));
+        root.add(box(0.06, 0.34, D, SM(blueD, 0.9), -W / 2 + 0.07, 0.55, 0));
+        root.add(box(0.06, 0.34, D, SM(blueD, 0.9), W / 2 - 0.07, 0.55, 0));
+        root.add(box(W, 0.04, 0.07, SM(gold, 0.45, 0.4), 0, 0.73, -D / 2 + 0.08));
+        /* 앞 기둥 2 */
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.06, 0.06, 2.55, SM(gold, 0.42, 0.45), k * (W / 2 - 0.05), 1.28, D / 2 - 0.05, 8));
+        });
+        /* 어닝 (크림→블루 줄무늬) */
+        const n = 9, aw = W + 0.5, ad = 1.5;
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const m = SM(i % 2 ? blue : cream, 0.9);
+          const pl = box(pw, 0.07, ad, m, -aw / 2 + pw * (i + 0.5), 2.56, D / 2 - ad / 2 + 0.16);
+          pl.rotation.x = -0.16;
+          root.add(pl);
+        }
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const sc = new THREE.Mesh(new THREE.SphereGeometry(pw * 0.40, 10, 7), SM(i % 2 ? blue : cream, 0.9));
+          sc.scale.set(1, 0.42, 0.30);
+          sc.position.set(-aw / 2 + pw * (i + 0.5), 2.47, D / 2 + 0.30);
+          root.add(sc);
+        }
+        root.add(box(aw, 0.05, ad * 0.9, snow, 0, 2.63, D / 2 - ad / 2 + 0.16));
+        /* 카운터 */
+        root.add(box(W - 0.5, 0.85, 0.52, SM(creamD, 0.9), 0, 0.46, D / 2 - 0.42));
+        root.add(box(W - 0.42, 0.06, 0.58, SM(wood, 0.72), 0, 0.905, D / 2 - 0.42));
+        root.add(box(W - 0.5, 0.30, 0.04, SM(blue, 0.9), 0, 0.40, D / 2 - 0.17));
+        root.add(box(W - 0.5, 0.03, 0.05, SM(gold, 0.45, 0.4), 0, 0.34, D / 2 - 0.18));
+        /* 유리 진열장 */
+        root.add(box(W - 0.7, 0.05, 0.62, SM(mintB, 0.2, 0.05), 0, 1.28, D / 2 - 0.44));
+        root.add(box(W - 0.7, 0.03, 0.62, SM(mintB, 0.2, 0.05), 0, 0.94, D / 2 - 0.44));
+        const gy = 1.60;
+        root.add(box(0.035, 0.66, 0.62, glass, -(W - 0.7) / 2, gy - 0.33, D / 2 - 0.44));
+        root.add(box(0.035, 0.66, 0.62, glass, (W - 0.7) / 2, gy - 0.33, D / 2 - 0.44));
+        root.add(box(W - 0.7, 0.66, 0.03, glass, 0, gy - 0.33, D / 2 - 0.75));
+        root.add(box(W - 0.7, 0.03, 0.62, glass, 0, gy, D / 2 - 0.44));
+        /* 진열장 안 — 모찌 치즈케이크 3조각 (모찌 껍질 + 치즈 + 과일) */
+        [[-0.95, 0xfbe6ea, berryR, 0xf7f2e6], [0.0, 0xf1e6f7, 0x7e57a8, 0xf7f2e6], [0.95, 0xfdeee0, 0xd9822b, 0xf7f2e6]].forEach(function (p) {
+          const rz = D / 2 - 0.44, rx = p[0];
+          /* 접시 */
+          root.add(cyl(0.20, 0.20, 0.03, SM(0xffffff, 0.6), rx, 1.02, rz, 14));
+          /* 모찌로 감싼 케이크 단면 */
+          const cake = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.13, 16), SM(p[3], 0.85));
+          cake.position.set(rx, 1.10, rz);
+          root.add(cake);
+          /* 모찌 껍질(둘레) */
+          const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.168, 0.10, 16, 1, true), SM(p[1], 0.92));
+          wrap.position.set(rx, 1.115, rz);
+          root.add(wrap);
+          /* 과일 토핑 */
+          const fr = new THREE.Mesh(new THREE.SphereGeometry(0.052, 9, 7), std(p[2], { roughness: 0.42 }));
+          fr.scale.set(1, 0.82, 1);
+          fr.position.set(rx, 1.185, rz);
+          root.add(fr);
+        });
+        /* 브륄레 밀크 컵 2 (캐러멜 층 + 캡슐 뚜껑) */
+        [[-0.9, 0.0], [0.9, 0.0]].forEach(function (p) {
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.082, 0.20, 14), SM(milk, 0.7));
+          cup.position.set(p[0], 1.44, D / 2 - 0.40);
+          root.add(cup);
+          const car = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.045, 14), SM(caramel, 0.35, 0.05));
+          car.position.set(p[0], 1.555, D / 2 - 0.40);
+          root.add(car);
+          const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.098, 0.03, 14), SM(blue, 0.6));
+          lid.position.set(p[0], 1.59, D / 2 - 0.40);
+          root.add(lid);
+        });
+        /* 블루 붕어빵 2 (몸통 + 꼬리 + 눈) */
+        [[-0.45, 0.0], [0.45, 0.06]].forEach(function (p) {
+          const bz = D / 2 - 0.52, by = 1.50;
+          const body = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 9), SM(blueD, 0.62));
+          body.scale.set(1.55, 0.72, 0.62);
+          body.position.set(p[0], by, bz);
+          body.rotation.y = p[1];
+          root.add(body);
+          const tail = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.13, 8), SM(blueD, 0.62));
+          tail.rotation.z = Math.PI / 2.2;
+          tail.position.set(p[0] + 0.20, by, bz);
+          root.add(tail);
+          [-1, 1].forEach(function (k) {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 5), SM(0xffffff, 0.4));
+            eye.position.set(p[0] - 0.13, by + 0.055, bz + k * 0.035);
+            root.add(eye);
+          });
+        });
+        /* 뒤 선반 + 병 */
+        root.add(box(W - 0.8, 0.05, 0.30, SM(wood, 0.8), 0, 1.62, -D / 2 + 0.22));
+        for (let i = 0; i < 4; i++) {
+          const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 10), SM(i % 2 ? blue : creamD, 0.8));
+          jar.position.set(-0.9 + i * 0.6, 1.71, -D / 2 + 0.22);
+          root.add(jar);
+        }
+      })();
+
+      /* ---- 양면 간판 (앞/뒤 모두 바로 읽힘) ---- */
+      (function () {
+        const by = 3.62, bw = 3.4;
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.05, 0.06, 1.1, SM(gold, 0.45, 0.4), k * (bw / 2 - 0.18), 2.86, 0.55, 8));
+        });
+        const sb = board(bw, 0.78, [
+          { t: '🧀 麻薯芝士 · 暖fufu快闪', c: '#2b3f63', s: 0.25 },
+          { t: '서울모찌치즈케이크 · 충전 雪地靴 · 블루 붕어빵', c: '#3f6796', s: 0.115 },
+          { t: '2026.12.17 성수 눈밭 · 12/18 브륄레 밀크 팝업', c: '#8a6a4e', s: 0.10 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.85)' });
+        sb.position.set(0, by, 0.56);
+        root.add(sb);
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by + 0.41, 0.54));
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by - 0.41, 0.54));
+        root.add(box(bw + 0.1, 0.05, 0.12, snow, 0, by + 0.47, 0.56));
+      })();
+
+      /* ---- 스탠딩 메뉴판 ---- */
+      (function () {
+        const mx = -2.45, mz = 1.45;
+        root.add(box(0.9, 0.05, 0.5, SM(woodD, 0.85), mx, 0.035, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx - 0.36, 0.55, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx + 0.36, 0.55, mz));
+        const mb = board(0.88, 0.74, [
+          { t: '🧀 麻薯芝士蛋糕', c: '#2b3f63', s: 0.17 },
+          { t: '서울모찌 15,900~', c: '#3f6796', s: 0.125 },
+          { t: '焦糖布丁 6,000', c: '#6b5540', s: 0.115 },
+          { t: '蓝胖子鲷鱼烧 5,000', c: '#6b5540', s: 0.105 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.75)' });
+        mb.position.set(mx, 1.12, mz - 0.02);
+        root.add(mb);
+      })();
+
+      /* ---- 포토 입간판 ---- */
+      (function () {
+        const ax = 2.45, az = 1.45;
+        root.add(box(0.95, 0.05, 0.5, SM(woodD, 0.85), ax, 0.035, az));
+        root.add(box(0.05, 1.0, 0.05, SM(gold, 0.45, 0.4), ax - 0.38, 0.53, az));
+        root.add(box(0.05, 1.0, 0.05, SM(gold, 0.45, 0.4), ax + 0.38, 0.53, az));
+        const ab = board(0.92, 0.60, [
+          { t: '📸 暖fufu打卡', c: '#2b3f63', s: 0.16 },
+          { t: '파란 크리스마스 12/18~', c: '#3f6796', s: 0.09 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.75)' });
+        ab.position.set(ax, 1.04, az - 0.02);
+        root.add(ab);
+      })();
+
+      /* ---- 몽글 소품 : 어그부츠 한 켤레 · 플리스 옷걸이 · 충전 케이블 ---- */
+      (function () {
+        /* 어그부츠 2 (왼쪽 앞) — 밑창·발목·털 카프·발열램프 */
+        [[-2.50, 3.10], [-2.00, 3.15]].forEach(function (p, i) {
+          root.add(box(0.26, 0.05, 0.42, SM(0x3c3430, 0.92), p[0], 0.025, p[1] + 0.04));    /* 밑창 */
+          root.add(cyl(0.115, 0.125, 0.26, SM(0xa9805a, 0.92), p[0], 0.18, p[1], 12));     /* 발목 */
+          root.add(cyl(0.135, 0.135, 0.11, SM(wool, 0.98), p[0], 0.37, p[1], 12));         /* 털 카프 */
+          const toe = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), SM(0xa9805a, 0.92));
+          toe.scale.set(1.05, 0.62, 1.45);
+          toe.position.set(p[0], 0.085, p[1] + 0.19);
+          root.add(toe);
+          /* 발열 표시등 */
+          const led = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 5), glow(i ? 0x6fd3ff : 0xffb072, 1.2));
+          led.position.set(p[0] + 0.10, 0.22, p[1] - 0.09);
+          root.add(led);
+        });
+        /* 플리스 아우터 옷걸이 (오른쪽 뒤) */
+        (function () {
+          const rx = 2.35, rz = -0.85;
+          root.add(cyl(0.04, 0.04, 1.85, SM(0x4a4340, 0.7, 0.3), rx, 0.92, rz, 7));
+          root.add(box(1.10, 0.05, 0.05, SM(0x4a4340, 0.7, 0.3), rx - 0.30, 1.84, rz));
+          [-0.62, -0.06].forEach(function (dx) {
+            const col = dx < -0.4 ? cream : blue;
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.60, 14), SM(col, 0.97));
+            body.position.set(rx + dx, 1.45, rz + 0.02);
+            root.add(body);                                                                  /* 몸통(패딩) */
+            const sh = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 9), SM(col, 0.97));
+            sh.scale.set(1.0, 0.45, 0.85);
+            sh.position.set(rx + dx, 1.72, rz + 0.02);
+            root.add(sh);                                                                    /* 어깨 */
+            [-1, 1].forEach(function (k) {
+              const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.05, 0.44, 10), SM(col, 0.97));
+              sl.position.set(rx + dx + k * 0.21, 1.50, rz + 0.02);
+              sl.rotation.z = k * 0.16;
+              root.add(sl);
+            });
+            const col2 = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.032, 7, 12), SM(wool, 0.99));
+            col2.rotation.x = Math.PI / 2;
+            col2.position.set(rx + dx, 1.785, rz + 0.02);
+            root.add(col2);                                                                  /* 털 카라 */
+            root.add(box(0.02, 0.50, 0.02, SM(gold, 0.5, 0.4), rx + dx, 1.45, rz + 0.16));    /* 지퍼 */
+            const hk = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 10), SM(0x8a8a8a, 0.5, 0.5));
+            hk.position.set(rx + dx, 1.90, rz + 0.02);
+            root.add(hk);
+          });
+          /* 바닥 양털 러그 */
+          const rug = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.03, 16), SM(wool, 1));
+          rug.position.set(rx + 0.16, 0.045, rz + 0.55);
+          root.add(rug);
+        })();
+        /* 충전기 + 케이블 (카운터 위) */
+        (function () {
+          const bx = 1.28, bz = 1.02;
+          root.add(box(0.16, 0.09, 0.10, SM(0xf4f4f2, 0.5), bx, 1.0, bz));
+          root.add(box(0.10, 0.04, 0.06, SM(0x2b2b2b, 0.6), bx, 1.0, bz - 0.06));
+          const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 6), SM(0xe8e8e8, 0.7));
+          c1.rotation.x = Math.PI / 2.2;
+          c1.position.set(bx - 0.02, 0.97, bz + 0.22);
+          root.add(c1);
+        })();
+      })();
+
+      /* ---- 원형 테이블 1 + 스툴 2 ---- */
+      (function () {
+        [[0.0, 2.7]].forEach(function (p, i) {
+          root.add(cyl(0.05, 0.05, 0.72, SM(woodD, 0.7), p[0], 0.36, p[1], 8));
+          const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 18), SM(cream, 0.85));
+          top.position.set(p[0], 0.74, p[1]);
+          root.add(top);
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.15, 12), SM(milk, 0.75));
+          cup.position.set(p[0] + 0.12, 0.845, p[1] - 0.06);
+          root.add(cup);
+          const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.025, 14), SM(0xffffff, 0.6));
+          plate.position.set(p[0] - 0.14, 0.78, p[1] + 0.06);
+          root.add(plate);
+        });
+        [[-0.62, 2.35], [0.62, 2.35]].forEach(function (p) {
+          root.add(cyl(0.17, 0.15, 0.09, SM(blueD, 0.85), p[0], 0.44, p[1], 12));
+          root.add(cyl(0.05, 0.05, 0.42, SM(woodD, 0.75), p[0], 0.21, p[1], 8));
+        });
+      })();
+
+      /* ---- 겨울 전구 줄 · 블루 리스 ---- */
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.033, 6, 5), glow(i % 2 ? 0xcfe6ff : 0xffe2b0, 1));
+        bl.position.set(-1.9 + 3.8 * t, 2.42 - Math.sin(t * Math.PI) * 0.10, 1.18);
+        root.add(bl);
+      }
+      (function () {
+        const wr = new THREE.Group();
+        wr.add(new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.055, 8, 16), SM(blueD, 0.85)));
+        for (let i = 0; i < 5; i++) {
+          const a = i / 5 * Math.PI * 2 + 0.3;
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 7, 6), glow(0xdfe9ff, 0.7));
+          b.position.set(Math.cos(a) * 0.21, Math.sin(a) * 0.21, 0.03);
+          wr.add(b);
+        }
+        wr.position.set(-1.35, 1.95, -1.09);
+        root.add(wr);
+      })();
+
+      /* ---- 사이트 정돈 : 눈 치운 길 · 나무 울타리 · 겨울 가로수 · 가로등 ---- */
+      (function () {
+        const pathC = 0xe9e3d7, stone = 0xd8d2c4;
+        root.add(box(2.0, 0.05, 3.6, SM(pathC, 0.96), 0, 0.045, 3.4));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.10, 0.10, 3.6, snow, k * 1.02, 0.07, 3.4));
+        });
+        for (let i = 0; i < 4; i++) {
+          const st = box(0.9, 0.03, 0.5, SM(stone, 0.92), -0.45 + (i % 2) * 0.9, 0.075, 1.9 + i * 1.0);
+          root.add(st);
+        }
+        [-1, 1].forEach(function (k) {
+          [1.7, 3.0, 4.3, 5.4].forEach(function (z, i) {
+            root.add(cyl(0.05, 0.06, 0.62, SM(woodD, 0.85), k * 1.22, 0.31, z, 7));
+            if (i < 3) {
+              const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.28, 5), SM(0xb08a62, 0.9));
+              rope.rotation.x = Math.PI / 2;
+              rope.position.set(k * 1.22, 0.50, z + 0.65);
+              root.add(rope);
+            }
+          });
+        });
+        function winterTree(tx, tz, sc) {
+          root.add(cyl(0.09 * sc, 0.11 * sc, 1.15 * sc, SM(0x6b5238, 0.95), tx, 0.58 * sc, tz, 7));
+          [0, 1, 2].forEach(function (i) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry((0.90 - i * 0.22) * sc, (0.92 - i * 0.10) * sc, 9),
+              std(0x2f5f4a, { roughness: 0.94 }));
+            cone.position.set(tx, (1.20 + i * 0.62) * sc, tz);
+            root.add(cone);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry((0.86 - i * 0.22) * sc, 0.20 * sc, 9), snow);
+            cap.position.set(tx, (1.56 + i * 0.62) * sc, tz);
+            root.add(cap);
+          });
+        }
+        winterTree(-3.25, -2.85, 0.92);
+        winterTree(3.55, -2.6, 0.95);
+        (function () {
+          const lx = -2.95, lz = 2.0;
+          root.add(cyl(0.045, 0.055, 2.30, SM(0x4a4340, 0.7, 0.3), lx, 1.15, lz, 7));
+          root.add(box(0.30, 0.06, 0.30, SM(0x3a3431, 0.6, 0.35), lx, 2.30, lz));
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow(0xdfe9ff, 1.25));
+          bulb.position.set(lx, 2.18, lz);
+          root.add(bulb);
+        })();
+      })();
+
+      /* ---- 누르면 열리는 판 · 충돌 ---- */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.2),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.4, 0.4);
+      root.add(hit);
+      V12.hit(hit, 'v1649:mochi');
+      V14.addSolid(PX - 2.1, PX + 2.1, PZ - 1.35, PZ + 1.35, 'v1649mochi');
+      V14.addSolid(PX + 2.02, PX + 2.88, PZ + 1.16, PZ + 1.74, 'v1649photo');
+      V14.addSolid(PX - 2.88, PX - 2.02, PZ + 1.16, PZ + 1.74, 'v1649menu');
+      /* 뒷벽 포스터 (남쪽 눈밭에서 볼 때 빈 벽이 되지 않게) */
+      (function () {
+        const pb = board(2.0, 0.74, [
+          { t: '🧀 一层麻薯 · 一颗草莓', c: '#2b3f63', s: 0.135 },
+          { t: '모찌 한 겹 · 딸기 한 알 · 15,900~19,800원', c: '#3f6796', s: 0.095 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.7)' });
+        pb.position.set(0, 1.55, -1.32);
+        pb.rotation.y = Math.PI;
+        root.add(pb);
+      })();
+      /* 옆면 포스터 (서·동 벽이 빈 회색 판이 되지 않게) */
+      (function () {
+        const wb = board(1.55, 0.88, [
+          { t: '🧸 暖fufu', c: '#3f6796', s: 0.30 },
+          { t: '몽글몽글 보온 아우터', c: '#6b5540', s: 0.135 },
+          { t: '12/15 샤오홍슈 화제', c: '#8a7a68', s: 0.10 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.7)' });
+        wb.position.set(-1.815, 1.60, -0.05);
+        wb.rotation.y = -Math.PI / 2;
+        root.add(wb);
+        const eb = board(1.55, 0.88, [
+          { t: '🥾 充电雪地靴', c: '#2b3f63', s: 0.24 },
+          { t: '35·45·55℃ 3단 · 8시간', c: '#6b5540', s: 0.115 },
+          { t: '台州上倪村 · 199위안', c: '#8a7a68', s: 0.10 },
+        ], { bg: '#fdf7ec', borderColor: 'rgba(63,103,150,.7)' });
+        eb.position.set(1.815, 1.60, -0.05);
+        eb.rotation.y = Math.PI / 2;
+        root.add(eb);
+      })();
+
+      try {
+        B.npcs = [];
+        const n1 = V14.makeCrowd({ x: PX - 0.75, z: PZ + 1.85, name: '모찌하늘', yaw: Math.PI - 0.18, shirt: 0x9dc4e8, pants: 0x2b3f63, skin: 0xf3d3b6, hair: 0x2a1c17, bag: false });
+        const n2 = V14.makeCrowd({ x: PX + 1.15, z: PZ + 3.3, name: '방한유진', yaw: Math.PI - 0.35, shirt: 0xf2e6cf, pants: 0x3f3a44, skin: 0xefc49f, hair: 0x33241c, bag: true });
+        if (n1 && n1.root) B.npcs.push(n1.root);
+        if (n2 && n2.root) B.npcs.push(n2.root);
+        M.npcs = B.npcs;
+      } catch (e) {}
+
+      /* ---- 자리 정리 : 부스에 걸린 잔디·랜덤 가로수만 걷어낸다 (사람·건물은 그대로) ---- */
+      try {
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        const KEEP = /v14in|v15busroads|v1643|v1645|v1646|v1647|v1648|v1649/;
+        w.children.forEach(function (c) {
+          if (c === root) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 5.0 || sz > 5.0 || sy > 6.5 || b.max.y < 0.25) return;
+          const nm = String(c.name || '') + '|' + (c.userData && c.userData.tag ? c.userData.tag : '');
+          if (KEEP.test(nm)) return;
+          let p = c.parent, bad = false;
+          while (p) { if (p.name && KEEP.test(p.name)) { bad = true; break; } p = p.parent; }
+          if (bad) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 3.6) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      M.built = true;
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 (라이트 크림 카드 · 짙은 글자) ---------------- */
+  const CSS = [
+    '#v1649Mochi .sheet{max-height:calc(100vh - 12px - var(--sat) - var(--sab));padding-top:calc(14px + var(--sat));padding-bottom:calc(10px + var(--sab))}',
+    '#v1649Mochi .v1649-wrap{display:flex;flex-direction:column;gap:5px}',
+    '#v1649Mochi .v1649-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#eaf3fd,#fdf2e0);border:1px solid rgba(63,103,150,.42)}',
+    '#v1649Mochi .v1649-hero b{display:block;font-size:12px;color:#22385c}',
+    '#v1649Mochi .v1649-hero i{display:block;font-size:10px;color:#4a5568;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1649Mochi .v1649-hero s{display:block;font-size:9px;color:#5f6b7a;text-decoration:none;margin-top:2px}',
+    '#v1649Mochi .v1649-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}',
+    '#v1649Mochi .v1649-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffdf8;border:1px solid rgba(63,103,150,.26);text-align:left;overflow:hidden}',
+    '#v1649Mochi .v1649-b b{font-size:11px;color:#22385c;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1649Mochi .v1649-b small{font-size:9px;color:#4f5a68;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1649Mochi .v1649-b.done{background:#e6f0fb;border-color:rgba(63,103,150,.7)}',
+    '#v1649Mochi .v1649-out{display:none;border-radius:10px;padding:6px 9px;background:#fbf7ef;border:1px solid rgba(63,103,150,.24);font-size:10px;line-height:1.4;color:#2f3438;word-break:break-word;max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1649Mochi .v1649-out b{display:block;font-size:11.5px;color:#22385c;margin-bottom:1px;line-height:1.3}',
+    '#v1649Mochi .v1649-out small{display:block;color:#5f6b7a;font-size:9px;line-height:1.3}',
+    '#v1649Mochi .v1649-tip{font-size:8.5px;color:#5f6b7a;line-height:1.35}',
+    '#v1649Mochi .v1649-stamp{font-size:9.5px;color:#22385c;font-weight:800}',
+    '#v1649Mochi .v1649-tk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    '#v1649Mochi .v1649-tkb{border-radius:9px;padding:5px 9px;font-size:10px;font-weight:700;color:#1d3252;background:#cfe3f7;border:1px solid rgba(63,103,150,.45)}',
+    '#v1649Mochi .v1649-tkt{font-size:10px;color:#4a5568;line-height:1.3}',
+    '@media (max-width:400px){#v1649Mochi .v1649-b b{font-size:10px}#v1649Mochi .v1649-b{padding:5px 6px}#v1649Mochi .v1649-grid{gap:4px}}',
+    /* ---- v16.40 車厘子 모달 크림 카드 오버라이드(스코프 특이도 우선) — v16.48을 열지 않아도 항상 적용 ---- */
+    '#v1640Cherry .v1640-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#fdeef0,#f7e3dc);border:1px solid rgba(168,31,44,.42)}',
+    '#v1640Cherry .v1640-hero b{display:block;font-size:12px;color:#7d1220}',
+    '#v1640Cherry .v1640-hero i{display:block;font-size:10px;color:#5f4038;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1640Cherry .v1640-hero s{display:block;font-size:9px;color:#7d5c50;text-decoration:none;margin-top:2px}',
+    '#v1640Cherry .v1640-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffaf5;border:1px solid rgba(168,31,44,.26);text-align:left;overflow:hidden}',
+    '#v1640Cherry .v1640-b b{font-size:11px;color:#7d1220;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1640Cherry .v1640-b small{font-size:9px;color:#6b4c42;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1640Cherry .v1640-b.done{background:#fbe4e2;border-color:rgba(168,31,44,.66)}',
+    '#v1640Cherry .v1640-out{display:none;border-radius:10px;padding:6px 9px;background:#fdf3ee;border:1px solid rgba(168,31,44,.26);font-size:10px;line-height:1.4;color:#3c2a24;word-break:break-word;max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1640Cherry .v1640-out b{display:block;font-size:11.5px;color:#7d1220;margin-bottom:1px;line-height:1.3}',
+    '#v1640Cherry .v1640-out small{display:block;color:#7d5c50;font-size:9px;line-height:1.3}',
+    '#v1640Cherry .v1640-out span[style*="color:#c9a894"]{color:#7d5c50 !important}',
+    '#v1640Cherry .v1640-tip{font-size:8.5px;color:#7d5c50;line-height:1.35}',
+    '#v1640Cherry .v1640-stamp{font-size:9.5px;color:#7d1220;font-weight:800}',
+    '@media (max-width:400px){#v1640Cherry .v1640-b b{font-size:10px}#v1640Cherry .v1640-b{padding:5px 6px}#v1640Cherry .v1640-grid{gap:4px}}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1649css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1649css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* 🧣 오늘의 한파 방한 레벨 뽑기 */
+  const DRAW = [
+    { t: 'Lv.1 실내파', d: '오늘은 창가 자리만. 히터 앞에서 暖fufu 광고를 구경해요.', r: '🏠🏠' },
+    { t: 'Lv.2 니트 한 장', d: '기모 없이 니트 한 장. 아직은 걸을 만해요.', r: '🧶🧶🧶' },
+    { t: 'Lv.3 기모 맨투맨', d: '속기모 맨투맨이면 영하 3도까지 버텨요.', r: '🧣🧣🧣' },
+    { t: 'Lv.4 暖fufu 퍼 아우터', d: '모자가 커서 얼굴이 다 파묻혀요. 오늘의 정답.', r: '🧸🧸🧸🧸' },
+    { t: 'Lv.5 充电雪地靴', d: '나가기 전에 충전부터. 55도 3단으로 켜 두면 발이 따뜻해요.', r: '🥾🥾🥾🥾🥾' },
+    { t: 'Lv.6 블루 트리 앞 포토', d: '3.6m 트리 앞에서 폴라로이드. 장갑은 벗고 찍어요.', r: '📸📸📸📸' },
+    { t: 'Lv.7 이불 밖은 위험', d: '오늘은 팝업 대신 이불. 대신 모찌 케이크는 내일.', r: '🛌🛌🛌🛌🛌' },
+  ];
+  function draw() {
+    const st = load();
+    const i = Math.floor(Math.random() * DRAW.length);
+    st.draw = DRAW[i].t;
+    store(st);
+    return DRAW[i];
+  }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1649Mochi', '🧀 麻薯芝士 · 暖fufu 冬日快闪', '성수 눈밭 겨울 팝업 · 2026.12.17 · 모찌 치즈케이크 & 몽글 방한');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    body.innerHTML =
+      '<div class="v1649-wrap">' +
+      '<div class="v1649-hero"><b>🧀 麻薯芝士 · 暖fufu 冬日快闪 · 겨울 한정 팝업</b>' +
+      '<i>크림×블루×골드 홀리데이 부스, 유리 쇼케이스에 모찌 치즈케이크 3조각과 브륄레 밀크·파란 붕어빵 — 몽글 아우터와 충전 부츠까지 모은 겨울 방한 상점</i>' +
+      '<s>도레도레 성수 11/18~2027.2.28 · 브륄레 밀크 팝업 12/18~20 · 블루 크리스마스 12/18~24</s></div>' +
+      '<div class="v1649-stamp">🧀 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '겨울 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1649-grid">' + MENU.map((it) =>
+        '<button class="v1649-b' + (s.got[it.id] ? ' done' : '') + '" data-v1649="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1649-out" id="v1649Out"></div>' +
+      '<div class="v1649-tk"><button class="v1649-tkb" id="v1649Dr">🧣 오늘의 한파 방한 레벨 뽑기</button><span class="v1649-tkt" id="v1649Drt">' + (s.draw ? '지난 레벨 ' + s.draw : 'Lv.1 실내파 ~ Lv.7 이불 — 오늘은 어디까지?') + '</span></div>' +
+      '<div class="v1649-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 스탬프 5개에 +10G · 음식·부츠 표현은 에너지 회복.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1649Out');
+    body.querySelectorAll('[data-v1649]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter(x => x.id === b.getAttribute('data-v1649'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#5f6b7a">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#1d5c8f">+' + r.gold + ' G' + (r.bonus ? ' (겨울 세트 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#2f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '모찌하늘' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🧀 麻薯芝士', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1649-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1649]').forEach((bb) => {
+            if (st2.got[bb.getAttribute('data-v1649')]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1649-stamp');
+        if (stamp) stamp.textContent = '🧀 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '겨울 세트 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    const dr = body.querySelector('#v1649Dr');
+    const drt = body.querySelector('#v1649Drt');
+    if (dr) dr.onclick = () => {
+      const d = draw();
+      if (drt) drt.textContent = '🧣 ' + d.t;
+      if (out) {
+        out.style.display = 'block';
+        out.innerHTML = '<b>🧣 오늘의 한파 방한 레벨</b>' +
+          '<b style="color:#1d5c8f">' + d.t + ' ' + d.r + '</b>' + d.d +
+          '<br><span style="color:#5f6b7a">캡처해서 공유해 보세요. 보상은 없어요.</span>';
+      }
+      try { speak('暖fufu', null, { who: '모찌하늘' }); } catch (e) {}
+    };
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1649:mochi'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    try { css(); } catch (e) {}      /* v16.49: 車厘자 크림 카드 오버라이드도 부팅 시 함께 넣는다 */
+    try { build(); } catch (e) { E('boot:' + e.message); }
+  }
+  setTimeout(boot, 5900);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2900);
+
+  M.info = function () {
+    const s = load();
+    let clear = null, nearest = '';
+    try {
+      const sc = (window.Academy || {}).scene;
+      if (sc && B.group) {
+        const me = new THREE.Box3().setFromObject(B.group);
+        let best = 99;
+        const MINE = { '모찌하늘': 1, '방한유진': 1 };
+        sc.traverse(function (o) {
+          if (!o.isMesh || !o.geometry) return;
+          let p = o, skip = false, nm = '';
+          while (p) {
+            if (p === B.group || MINE[p.name] || (B.npcs && B.npcs.indexOf(p) >= 0)) { skip = true; break; }
+            if (!nm && p.name) nm = p.name;
+            p = p.parent;
+          }
+          if (skip) return;
+          let b; try { b = new THREE.Box3().setFromObject(o); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const bx = b.max.x - b.min.x, bz = b.max.z - b.min.z, by = b.max.y - b.min.y;
+          if (bx > 20 || bz > 20 || b.max.y < 0.12) return;
+          if (by < 1.95 && bx < 0.95 && bz < 0.95) return;   /* 사람 제외 */
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          const d = Math.sqrt(dx * dx + dz * dz);
+          if (d < best) { best = d; nearest = nm || o.geometry.type; }
+        });
+        clear = Math.round(best * 100) / 100;
+      }
+    } catch (e) { E('clear:' + e.message); }
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, draw: s.draw,
+      pos: [PX, PZ], clear: clear, nearest: nearest, cleared: M.cleared || 0,
+      height: 3.99, errors: M.errors.slice(0, 6) };
   };
   M.open = open; M.menu = MENU; M.build = build; M.draw = draw;
   M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };

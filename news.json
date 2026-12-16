@@ -1,88 +1,88 @@
 {
- "updated": "2026-12-16T04:35:00+09:00",
- "updatedLabel": "2026-12-16 04:35",
- "source": "中新网 (2026-12-15 확인 기사 8건)",
+ "updated": "2026-12-17T04:40:00+09:00",
+ "updatedLabel": "2026-12-17 04:40",
+ "source": "中新网 (2026-12-16 확인 기사 8건)",
  "count": 8,
  "news": [
   {
    "id": 1,
-   "tag": "中新网 财经",
-   "date": "12-15 12:39",
-   "title": "海南自贸港中欧班列首发 海口—莫斯科全程约9500公里",
-   "hz": "海南自贸港中欧班列（海口—莫斯科）15日在海口首发，首列搭载41个集装箱柜，货值约1021万元人民币，经阿拉山口出境，全程约9500公里，计划28天抵达。",
-   "py": "Hǎinán zìyòugǎng zhōng’ōu bānliè (Hǎikǒu—Mòsīkē) shíwǔ rì zài Hǎikǒu shǒufā, shǒuliè dāzài sìshíyī ge jízhuāngxiāng guì, huòzhí yuē yīqiān líng èrshíyī wàn yuán rénmínbì, jīng Ālāshānkǒu chūjìng, quánchéng yuē jiǔqiān wǔbǎi gōnglǐ, jìhuà èrshíbā tiān dǐdá.",
-   "ko": "12월 15일 하이난 자유무역항 중유럽 화물열차(하이커우—모스크바)가 첫 출발했습니다. 41개 컨테이너, 화물 가치 약 1,021만 위안, 전장 약 9,500km를 28일 만에 달립니다. 기존 해운 60일에서 절반 이하로 줄어 하이난-유라시아 철도 물류 통로가 열렸습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10748888.shtml"
+   "tag": "中新网 国内",
+   "date": "12-16 13:53",
+   "title": "海上一箭双星 力箭一号首次实施低倾角轨道发射",
+   "hz": "北京时间12月16日11时21分，力箭一号遥十六运载火箭在山东日照附近海域点火升空，以“一箭双星”方式将中国移动03星、泰景六号卫星送入预定轨道，这是该型火箭首次实施低倾角轨道发射。",
+   "py": "Běijīng shíjiān shí’èr yuè shíliù rì shíyī shí èrshíyī fēn, Lìjiàn yī hào yáoshíliù yùnzài huǒjiàn zài Shāndōng Rìzhào fùjìn hǎiyù diǎnhuǒ shēngkōng, yǐ “yí jiàn shuāng xīng” fāngshì jiāng Zhōngguó Yídòng líng sān xīng, Tàijǐng liù hào wèixīng sòng rù yùdìng guǐdào, zhè shì gāi xíng huǒjiàn shǒu cì shíshī dī qīngjiǎo guǐdào fāshè.",
+   "ko": "12월 16일 11시 21분(베이징 시간), 리젠1호 야오16 운반로켓이 산둥 르자오 인근 해상에서 발사돼 中国移动03星과 泰景六号 위성을 예정 궤도에 올렸습니다. 이 로켓의 저경사 궤도 발사는 처음으로, 연료를 아끼고 궤도 조정 연료도 줄여 위성 배치 속도를 높입니다. 연간 7번 발사가 모두 성공했고, 12/1 양장에 이은 두 번째 해상 기동 발사이며 18번째 비행·누적 124기입니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml"
   },
   {
    "id": 2,
-   "tag": "中新网 社会",
-   "date": "12-15 12:24",
-   "title": "湖北遭遇雨雪冰冻天气 大部分地区大雪到暴雪",
-   "hz": "湖北雨雪冰冻天气14日晚至15日进入最强时段，大部分地区出现大雪到暴雪、局地大暴雪。武汉15日7时将低温雨雪冰冻灾害应急响应由四级提升至三级，全市幼儿园、小学、初中停课一天。",
-   "py": "Húběi yǔxuě bīngdòng tiānqì shísì rì wǎn zhì shíwǔ rì jìnrù zuìqiáng shíduàn, dàbùfèn dìqū chūxiàn dàxuě dào bàoxuě, júdì dàbàoxuě. Wǔhàn shíwǔ rì qī shí jiāng dīwēn yǔxuě bīngdòng zāihài yìngjí xiǎngyìng yóu sì jí tíshēng zhì sān jí, quánshì yòu’éryuán, xiǎoxué, chūzhōng tíngkè yì tiān.",
-   "ko": "후베이의 눈·비·결빙이 14일 밤부터 15일 사이 최고조에 달해 대부분 지역에大雪~暴雪, 국지적으로 大暴雪이 내렸습니다. 우한은 15일 7시 저온 폭설 결빙 재해 대응을 4급에서 3급으로 올리고 유치원·초·중학교를 하루 휴교했고, 성간선·교량·역 주변에 제설제와 미끄럼 방지 매트를 깔았습니다.",
-   "link": "https://www.chinanews.com.cn/sh/2026/12-15/10748881.shtml"
+   "tag": "中新网 财经",
+   "date": "12-16 21:46",
+   "title": "北京朝阳打造全球首个数据商务区 面向全域业态开放场景供给",
+   "hz": "北京朝阳打造全球首个数据商务区(DBD)，2027年将以DBD为核心承载空间，联动世界数据组织、北京数据集团、北数所等平台，推动数据资源与高端商务场景精准对接，并面向全域业态开放场景供给。",
+   "py": "Běijīng Cháoyáng dǎzào quánqiú shǒu ge shùjù shāngwùqū (DBD), èr líng èr qī nián jiāng yǐ DBD wéi héxīn chéngzài kōngjiān, liándòng Shìjiè Shùjù Zǔzhī, Běijīng Shùjù Jítuán, Běishùsuǒ děng píngtái, tuīdòng shùjù zīyuán yǔ gāoduān shāngwù chǎngjǐng jīngzhǔn duìjiē, bìng miànxiàng quányù yètài kāifàng chǎngjǐng gōngjǐ.",
+   "ko": "베이징 차오양구가 세계 최초 데이터비즈니스구(DBD)를 조성합니다. 《DBD 건설 3개년 행동계획(2026~2028)》을 발표하고, 2027년에는 세계데이터조직(WDO)·베이징데이터그룹·북수소 등을 연계해 데이터와 첨단 비즈니스 장면을 잇습니다. 2026년 3분기까지 디지털경제 핵심산업 규모 이상 기업 2,395곳이 매출 4,617억 위안을 냈고, 데이터산업 기업 1,515곳이 새로 늘었습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750038.shtml"
   },
   {
    "id": 3,
    "tag": "中新网 财经",
-   "date": "12-15 17:44",
-   "title": "冰冻、暴雪持续 交通运输部调度重点地区做好动态管控",
-   "hz": "中央气象台15日6时、10时继续发布冰冻和暴雪黄色预警，交通运输部维持低温雨雪冰冻二级防御响应，调度湖北、河南、湖南、贵州、安徽等省，要求应停尽停、应关尽关、应撤尽撤。",
-   "py": "Zhōngyāng qìxiàngtái shíwǔ rì liù shí, shí shí jìxù fābù bīngdòng hé bàoxuě huángsè yùjǐng, jiāotōng yùnshūbù wéichí dīwēn yǔxuě bīngdòng èr jí fángyù xiǎngyìng, diàodù Húběi, Hénán, Húnán, Guìzhōu, Ānhuī děng shěng, yāoqiú yìng tíng jìn tíng, yìng guān jìn guān, yìng chè jìn chè.",
-   "ko": "중앙기상대는 15일 오전 6시와 10시 계속 결빙·폭설 황색 경보를 발령했고, 교통운수부는 저온 폭설 결빙 2급 방어 대응을 유지하며 후베이·허난·후난·구이저우·안후이 등 성을 화상으로 조율했습니다. 눈이 그치면 바로 밀고, 얼면 바로 제거하는 방식으로 출행 자제를 안내하고 있습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10749115.shtml"
+   "date": "12-16 07:09",
+   "title": "11月国民经济成绩单公布 “新”在哪里？“优”在何处？",
+   "hz": "11月份规模以上工业增加值同比增长4.6%，装备制造业增长10.2%；高技术制造业、数字产品制造业增加值分别增长18.3%和19.6%。11月新能源乘用车零售渗透率首次突破70%。",
+   "py": "shíyī yuèfèn guīmó yǐshàng gōngyè zēngjiāzhí tóngbǐ zēngzhǎng bǎi fēn zhī sì diǎn liù, zhuāngbèi zhìzàoyè zēngzhǎng bǎi fēn zhī shí diǎn èr; gāo jìshù zhìzàoyè, shùzì chǎnpǐn zhìzàoyè zēngjiāzhí fēnbié zēngzhǎng bǎi fēn zhī shíbā diǎn sān hé shíjiǔ diǎn liù. shíyī yuè xīnnéngyuán chéngyòngchē língshòu shèntòulǜ shǒu cì tūpò bǎi fēn zhī qīshí.",
+   "ko": "11월 규모 이상 공업 부가가치는 전년 대비 4.6%, 장비제조업은 10.2% 늘었습니다. 고기술 제조업 18.3%, 디지털제품 제조업 19.6%로 전체를 앞질렀고, 11월 신에너지 승용차 소매 침투율이 처음 70%를 넘었습니다. 1~11월 서비스 소매액은 4.9% 늘어 상품 소매(0.8%)를 크게 앞섰고, 즉시배송(即时零售) 거래액은 두 자릿수 증가를 이어갔습니다.",
+   "link": "http://www.chinanews.com.cn/cj/2026/12-16/10749411.shtml"
   },
   {
    "id": 4,
-   "tag": "中新网 国际",
-   "date": "12-15 18:44",
-   "title": "沙特推进美制F-35战机采购 或成中东第二个引进国",
-   "hz": "沙特阿拉伯已同美国就采购至多48架F-35战斗机达成一致，军售金额或达243亿美元。若交易完成，沙特将成为继以色列之后中东地区第二个引进国。",
-   "py": "Shātè Ālābó yǐ tóng Měiguó jiù cǎigòu zhìduō sìshíbā jià F-35 zhàndòujī dáchéng yízhì, jūnshòu jīn’é huò dá èrbǎi sìshísān yì měiyuán. Ruò jiāoyì wánchéng, Shātè jiāng chéngwéi jì Yǐsèliè zhīhòu Zhōngdōng dìqū dì èr ge yǐnjìn guó.",
-   "ko": "사우디아라비아가 미국과 F-35 전투기 최대 48대 구매에 합의했고, 무기 판매액은 243억 달러에 이를 수 있다고 사우디 《오카즈》가 15일 보도했습니다. 전투기·엔진 73억 달러, 장비·훈련·후속지원 170억 달러로, 성사되면 이스라엘에 이어 중동 두 번째 도입국이 됩니다.",
-   "link": "https://www.chinanews.com.cn/gj/2026/12-15/10749120.shtml"
+   "tag": "中新网 财经",
+   "date": "12-16 22:05",
+   "title": "解读中央经济工作会议：新动能“新”在哪",
+   "hz": "上海社会科学院经济研究所副所长詹宇波认为，新动能体现在发展逻辑从规模扩大转向质的有效提升，产业载体正从传统产业、重化工和劳动密集型加工制造，向人工智能、数字经济、新能源、低空经济、未来能源转化。",
+   "py": "Shànghǎi Shèhuì Kēxuéyuàn jīngjì yánjiūsuǒ fùsuǒzhǎng Zhān Yǔbō rènwéi, xīn dòngnéng tǐxiàn zài fāzhǎn luójí cóng guīmó kuòdà zhuǎnxiàng zhì de yǒuxiào tíshēng, chǎnyè zàitǐ zhèng cóng chuántǒng chǎnyè, zhònghuàgōng hé láodòng mìjíxíng jiāgōng zhìzào, xiàng réngōng zhìnéng, shùzì jīngjì, xīnnéngyuán, dīkōng jīngjì, wèilái néngyuán zhuǎnhuà.",
+   "ko": "상하이사회과학원 경제연구소 잔위보 부소장은 중앙경제공작회의(12/9~10)의 '신동력'을 두고 발전 논리가 규모 확대에서 질적 향상으로 바뀌었다고 해석했습니다. 산업 기반이 전통·중화학·노동집약 가공에서 인공지능·디지털경제·신에너지·저고도경제·미래에너지로 옮겨가지만, 신동력은 성장이 빨라도 기반이 아직 작아 '잠재력'을 '추진력'으로 바꾸는 게 관건이라고 짚었습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750028.shtml"
   },
   {
    "id": 5,
    "tag": "中新网 国内",
-   "date": "12-15 15:25",
-   "title": "外交部：关于中美元首互动会适时发布消息",
-   "hz": "外交部发言人郭嘉昆15日在例行记者会上表示，关于中美元首互动“我们会适时发布消息，请你保持关注”。中方愿同美方共同构建基于尊重、公平、对等的建设性战略稳定关系。",
-   "py": "Wàijiāobù fāyánrén Guō Jiākūn shíwǔ rì zài lìxíng jìzhěhuì shàng biǎoshì, guānyú Zhōngměi yuánshǒu hùdòng “wǒmen huì shìshí fābù xiāoxi, qǐng nǐ bǎochí guānzhù”.",
-   "ko": "중국 외교부 대변인 궈자쿤은 15일 정례 브리핑에서 중미 정상 간 소통에 대해 “적절한 시기에 발표하겠으니 관심을 유지해 달라”고 말했습니다. 중측은 상호 존중·공평·대등에 기반한 건설적 전략 안정 관계를 함께 만들 용의가 있다고 밝혔습니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-15/10748962.shtml"
+   "date": "12-16 08:02",
+   "title": "习言道｜人工智能不能成为“富国和富人的游戏”",
+   "hz": "当地时间12月15日，国家主席习近平在二十国集团领导人迈阿密峰会第三阶段会议关于“创新”议题的讲话中指出，人工智能不能成为“富国和富人的游戏”。",
+   "py": "dāngdì shíjiān shí’èr yuè shíwǔ rì, guójiā zhǔxí Xí Jìnpíng zài èrshí guó jítuán lǐngdǎorén Mài’āmì fēnghuì dì sān jiēduàn huìyì guānyú “chuàngxīn” yìtí de jiǎnghuà zhōng zhǐchū, réngōng zhìnéng bù néng chéngwéi “fù guó hé fùrén de yóuxì”.",
+   "ko": "시진핑 국가주석이 12월 15일(현지시간) G20 마이애미 정상회의 3단계 회의 '혁신' 의제 연설에서 인공지능이 “부국과 부자의 게임”이 되어서는 안 된다고 지적했습니다. 중앙방송 계열 习言道 코너가 이 발언을 12/16 전했습니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-16/10749417.shtml"
   },
   {
    "id": 6,
    "tag": "中新网 财经",
-   "date": "12-15 09:39",
-   "title": "12月15日央行开展1815亿元隔夜逆回购操作",
-   "hz": "2026年12月15日，中国人民银行以固定利率、数量招标方式开展了1815亿元隔夜逆回购操作，全额满足了一级交易商需求。",
-   "py": "èr líng èr liù nián shí’èr yuè shíwǔ rì, Zhōngguó Rénmín Yínháng yǐ gùdìng lìlǜ, shùliàng zhāobiāo fāngshì kāizhǎn le yīqiān bābǎi yīshíwǔ yì yuán géyè nìhuígòu cāozuò, quán’é mǎnzú le yījí jiāoyìshāng xūqiú.",
-   "ko": "중국인민은행이 12월 15일 고정금리·수량 입찰 방식으로 1,815억 위안 규모의 익일물 역RP(역환매조건부)를 실시해 1차 거래상 수요를 전액 충족했습니다. 연말 자금 시장 유동성을 관리하려는 조치로 풀이됩니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-15/10748748.shtml"
+   "date": "12-16 21:49",
+   "title": "“十五五”开局之年，看中国经济向新向优向好答卷",
+   "hz": "2026年“十五五”开局，我国经济稳健前行，动能向新、结构向优态势更趋明显，新质生产力引领带动作用增强，改革开放不断深化，民生保障力度加大，实现了“十五五”良好开局。",
+   "py": "èr líng èr liù nián “shíwǔwǔ” kāijú, wǒguó jīngjì wěnjiàn qiánxíng, dòngnéng xiàng xīn, jiégòu xiàng yōu tàishì gèng qū míngxiǎn, xīnzhì shēngchǎnlì yǐnlǐng dàidòng zuòyòng zēngqiáng, gǎigé kāifàng búduàn shēnhuà, mínshēng bǎozhàng lìdù jiādà, shíxiàn le “shíwǔwǔ” liánghǎo kāijú.",
+   "ko": "신화사가 '15차 5개년 계획' 첫해인 2026년 중국 경제를 결산했습니다. 경제가 안정적으로 나아가며 동력은 새로워지고 구조는 좋아졌고, 신질생산력의 견인이 강해졌으며 개혁개방 심화·민생 보장 확대·안전 울타리 강화로 '15차 5개년'의 좋은 출발을 이뤘다고 정리했습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750049.shtml"
   },
   {
    "id": 7,
    "tag": "中新网 浙江",
-   "date": "12-15 07:20",
-   "title": "12月15日一句话看世界：深海勇士号完成第1000次下潜",
-   "hz": "我国载人深潜取得新突破，“深海勇士”号完成第1000次下潜；11月末社会融资规模存量470.67万亿元，同比增长7%。",
-   "py": "wǒguó zàirén shēnqián qǔdé xīn tūpò, “Shēnhǎi Yǒngshì” hào wánchéng dì yīqiān cì xiàqiǎn; shíyī yuè mò shèhuì róngzī guīmó cúnliàng sìbǎi qīshí diǎn liùqī wàn yì yuán, tóngbǐ zēngzhǎng bǎi fēn zhī qī.",
-   "ko": "중국 유인 심해잠수 기술이 새 이정표를 세웠습니다. ‘선하이융스’호가 1,000번째 잠수를 완료했고, 11월 말 사회융자 규모 잔액은 470.67조 위안으로 전년 대비 7% 늘었습니다. 같은 날 中共中央宣传部·中央军委国防动员部는 《신시대 전민국방교육대강》을 발표했습니다.",
-   "link": "https://www.zj.chinanews.com.cn/jzkzj/2026-12-15/detail-ihfnzazi8146848.shtml"
+   "date": "12-16 07:17",
+   "title": "12月16日一句话看世界：前11个月规上工业增加值增长5.2%",
+   "hz": "前11个月规模以上工业增加值同比增长5.2%，服务业生产指数增长4.6%，社会消费商品和服务零售总额增长2.5%。明年1月1日起第四次全国农业普查开始现场登记，泰国对入境外国游客收取每人450泰铢。",
+   "py": "qián shíyī ge yuè guīmó yǐshàng gōngyè zēngjiāzhí tóngbǐ zēngzhǎng bǎi fēn zhī wǔ diǎn èr, fúwùyè shēngchǎn zhǐshù zēngzhǎng bǎi fēn zhī sì diǎn liù, shèhuì xiāofèi shāngpǐn hé fúwù língshòu zǒng'é zēngzhǎng bǎi fēn zhī èr diǎn wǔ. míngnián yī yuè yī rì qǐ dì sì cì quánguó nóngyè pǔchá kāishǐ xiànchǎng dēngjì, Tàiguó duì rùjìng wàiguó yóukè shōuqǔ měi rén sìbǎi wǔshí tàizhū.",
+   "ko": "1~11월 규모 이상 공업 부가가치 5.2%, 서비스업 생산지수 4.6%, 사회소비품·서비스 소매총액 2.5% 증가로 연간 목표 달성 기반을 다졌습니다. 내년 1월 1일부터 10년마다 하는 제4차 전국농업조사 현장등록이 시작되고, 태국은 모든 경로로 입국하는 외국인 관광객에게 1인 450바트를 받습니다(30일 안에 다시 들어오면 1회만).",
+   "link": "http://www.zj.chinanews.com.cn/jzkzj/2026-12-16/detail-ihfnzazi8147957.shtml"
   },
   {
    "id": 8,
    "tag": "中新网 贵州",
-   "date": "12-15 06:30",
-   "title": "12月15日新闻早餐：千公里空芯光纤双向64Tbps·黄金储备7894万盎司",
-   "hz": "我国完成全球首个千公里空芯光纤双向实时传输验证，在1007.48公里线路上双向各64太比特/秒，单程只需3.43毫秒；11月末黄金储备7894万盎司，较10月增加64万盎司。",
-   "py": "wǒguó wánchéng quánqiú shǒu ge qiān gōnglǐ kōngxīn guāngxiān shuāngxiàng shíshí chuánshū yànzhèng, zài yīqiān líng qī diǎn sìbā gōnglǐ xiànlù shàng shuāngxiàng gè liùshísì tàibǐtè měi miǎo, dānchéng zhǐ xū sān diǎn sìsān háomiǎo; shíyī yuè mò huángjīn chǔbèi qīqiān bābǎi jiǔshísì wàn àngsī, jiào shí yuè zēngjiā liùshísì wàn àngsī.",
-   "ko": "중국이 세계 최초로 1,000km급 공심(空芯) 광섬유 양방향 실시간 전송 검증에 성공했습니다. 1,007.48km 구간에서 양방향 각 64Tbps, 편도 지연 3.43ms로 공심 광섬유 실시간 전송 거리 신기록입니다. 11월 말 금 보유량은 7,894만 온스로 10월보다 64만 온스 늘었고, 일본의 2026년 올해의 한자는 ‘岚(난)’이 뽑혔습니다.",
-   "link": "https://www.gz.chinanews.com.cn/qt/2026-12-15/doc-ihfnzazi8146547.shtml"
+   "date": "12-16 06:00",
+   "title": "12月16日新闻早餐：海牛Ⅲ号把深海钻探推到7742.5米",
+   "hz": "世界首套全海深海底取芯钻机系统“海牛Ⅲ号”实现超深水钻探重大突破，将世界深海地质钻探最大作业水深推进至7742.5米，并首次在水深7733米的大洋底钻获洋壳硬岩样品。",
+   "py": "shìjiè shǒutào quán hǎishēn hǎidǐ qǔxīn zuànjī xìtǒng “Hǎiniú sān hào” shíxiàn chāo shēnshuǐ zuàntàn zhòngdà tūpò, jiāng shìjiè shēnhǎi dìzhì zuàntàn zuìdà zuòyè shuǐshēn tuījìn zhì qīqiān qībǎi sìshí'èr diǎn wǔ mǐ, bìng shǒu cì zài shuǐshēn qīqiān qībǎi sānshísān mǐ de dàyáng dǐ zuàn huò yángké yìngyán yàngpǐn.",
+   "ko": "세계 최초 전해심 해저 코어 시추 시스템 '하이뉴3호'가 최대 작업 수심을 7,742.5m로 늘리고, 7,733m 해저에서 해양지각 경암 시료를 처음 채취했습니다. 같은 날 하이난 중유럽 화물열차(하이커우—모스크바) 첫 출발 소식과, G20 마이애미에서 중국 상무부·유엔무역개발회의가 《G20 글로벌 투자지침 원칙》 10년 회고 등 2개 보고서를 낸 내용도 함께 전했습니다.",
+   "link": "http://www.gz.chinanews.com.cn/qt/2026-12-16/doc-ihfnzazi8147135.shtml"
   }
  ]
 }
