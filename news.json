@@ -1,88 +1,88 @@
 {
- "updated": "2026-12-17T04:40:00+09:00",
- "updatedLabel": "2026-12-17 04:40",
- "source": "中新网 (2026-12-16 확인 기사 8건)",
+ "updated": "2026-12-18T04:35:00+09:00",
+ "updatedLabel": "2026-12-18 04:35",
+ "source": "中新网 (2026-12-17 확인 기사 8건)",
  "count": 8,
  "news": [
   {
    "id": 1,
-   "tag": "中新网 国内",
-   "date": "12-16 13:53",
-   "title": "海上一箭双星 力箭一号首次实施低倾角轨道发射",
-   "hz": "北京时间12月16日11时21分，力箭一号遥十六运载火箭在山东日照附近海域点火升空，以“一箭双星”方式将中国移动03星、泰景六号卫星送入预定轨道，这是该型火箭首次实施低倾角轨道发射。",
-   "py": "Běijīng shíjiān shí’èr yuè shíliù rì shíyī shí èrshíyī fēn, Lìjiàn yī hào yáoshíliù yùnzài huǒjiàn zài Shāndōng Rìzhào fùjìn hǎiyù diǎnhuǒ shēngkōng, yǐ “yí jiàn shuāng xīng” fāngshì jiāng Zhōngguó Yídòng líng sān xīng, Tàijǐng liù hào wèixīng sòng rù yùdìng guǐdào, zhè shì gāi xíng huǒjiàn shǒu cì shíshī dī qīngjiǎo guǐdào fāshè.",
-   "ko": "12월 16일 11시 21분(베이징 시간), 리젠1호 야오16 운반로켓이 산둥 르자오 인근 해상에서 발사돼 中国移动03星과 泰景六号 위성을 예정 궤도에 올렸습니다. 이 로켓의 저경사 궤도 발사는 처음으로, 연료를 아끼고 궤도 조정 연료도 줄여 위성 배치 속도를 높입니다. 연간 7번 발사가 모두 성공했고, 12/1 양장에 이은 두 번째 해상 기동 발사이며 18번째 비행·누적 124기입니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-16/10749634.shtml"
+   "tag": "中新网 财经",
+   "date": "12-17 20:39",
+   "title": "“铁旅融合·乐游中国”品牌在哈尔滨发布",
+   "hz": "12月17日，国铁集团会同文化和旅游部、商务部在哈尔滨发布“铁旅融合·乐游中国”品牌。今年以来全国铁路开行旅游列车3526列，同比增长23.8%，发送以旅游为目的的旅客14.4亿人次，占全国铁路客流的34.3%。",
+   "py": "shí’èr yuè shíqī rì, Guótiě Jítuán huìtóng Wénhuà hé Lǚyóu Bù, Shāngwù Bù zài Hā’ěrbīn fābù “tiělǚ rónghé · Lè yóu Zhōngguó” pǐnpái. Jīnnián yǐlái quánguó tiělù kāixíng lǚyóu lièchē sānqiān wǔbǎi èrshíliù liè, tóngbǐ zēngzhǎng bǎi fēn zhī èrshísān diǎn bā, fāsòng yǐ lǚyóu wéi mùdì de lǚkè shísì diǎn sì yì réncì, zhàn quánguó tiělù kèliú de bǎi fēn zhī sānshísì diǎn sān.",
+   "ko": "12월 17일 하얼빈에서 국철집단이 문화여유부·상무부와 함께 “철도·관광 융합·중국 즐기기” 브랜드를 발표했습니다. 핵심 문구는 “철길이 산해를 잇고, 즐겁게 중국을 여행한다(铁轨连山海，乐游在中国)”로, 열차를 풍경으로, 노선을 회랑으로, 역을 명소로 바꾸겠다는 구상입니다. 올해 관광열차는 3,526편(전년 대비 23.8%↑), 관광 목적 승객은 14.4억 명으로 전체 철도 객류(客流)의 34.3%를 차지했고, 1~11월 관광열차가 직접 이끈 소비는 88.9억 위안입니다. Y자두 관광 노선 173개, 관광 절차권 28종(349개 고속철역), 노후·편의 개조 92편도 함께 공개했습니다.",
+   "link": "https://www.chinanews.com.cn/cj/2026/12-17/10750632.shtml"
   },
   {
    "id": 2,
    "tag": "中新网 财经",
-   "date": "12-16 21:46",
-   "title": "北京朝阳打造全球首个数据商务区 面向全域业态开放场景供给",
-   "hz": "北京朝阳打造全球首个数据商务区(DBD)，2027年将以DBD为核心承载空间，联动世界数据组织、北京数据集团、北数所等平台，推动数据资源与高端商务场景精准对接，并面向全域业态开放场景供给。",
-   "py": "Běijīng Cháoyáng dǎzào quánqiú shǒu ge shùjù shāngwùqū (DBD), èr líng èr qī nián jiāng yǐ DBD wéi héxīn chéngzài kōngjiān, liándòng Shìjiè Shùjù Zǔzhī, Běijīng Shùjù Jítuán, Běishùsuǒ děng píngtái, tuīdòng shùjù zīyuán yǔ gāoduān shāngwù chǎngjǐng jīngzhǔn duìjiē, bìng miànxiàng quányù yètài kāifàng chǎngjǐng gōngjǐ.",
-   "ko": "베이징 차오양구가 세계 최초 데이터비즈니스구(DBD)를 조성합니다. 《DBD 건설 3개년 행동계획(2026~2028)》을 발표하고, 2027년에는 세계데이터조직(WDO)·베이징데이터그룹·북수소 등을 연계해 데이터와 첨단 비즈니스 장면을 잇습니다. 2026년 3분기까지 디지털경제 핵심산업 규모 이상 기업 2,395곳이 매출 4,617억 위안을 냈고, 데이터산업 기업 1,515곳이 새로 늘었습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750038.shtml"
+   "date": "12-17 16:57",
+   "title": "权威解读｜从11月份经济数据看中国经济增长点",
+   "hz": "11月份全国规模以上工业增加值同比增长4.6%，装备制造业增长10.2%，高技术制造业增长18.3%。1至11月份，社会消费商品和服务零售总额同比增长2.5%，其中服务零售额增长4.9%，商品零售额增长0.8%。",
+   "py": "shíyī yuèfèn quánguó guīmó yǐshàng gōngyè zēngjiāzhí tóngbǐ zēngzhǎng bǎi fēn zhī sì diǎn liù, zhuāngbèi zhìzàoyè zēngzhǎng bǎi fēn zhī shí diǎn èr, gāo jìshù zhìzàoyè zēngzhǎng bǎi fēn zhī shíbā diǎn sān. yī zhì shíyī yuèfèn, shèhuì xiāofèi shāngpǐn hé fúwù língshòu zǒng’é tóngbǐ zēngzhǎng bǎi fēn zhī èr diǎn wǔ, qízhōng fúwù língshòu’é zēngzhǎng bǎi fēn zhī sì diǎn jiǔ, shāngpǐn língshòu’é zēngzhǎng bǎi fēn zhī líng diǎn bā.",
+   "ko": "11월 규모 이상 공업 부가가치는 전년 대비 4.6%, 장비제조업 10.2%, 고기술 제조업 18.3%로 전체를 앞질렀습니다. 1~11월 사회소비품·서비스 소매 총액은 2.5% 늘었는데 서비스 소매가 4.9%, 상품 소매가 0.8%로 갈렸습니다. 전문가들은 “소비가 상품 구매에서 체험·서비스 구매로 옮겨가는 신호”라며, 공업로봇·리튬이온배터리·적층제조 장비 같은 신제품이 새 동력을 뒷받침한다고 해석했습니다.",
+   "link": "http://www.chinanews.com.cn/cj/2026/12-17/10750427.shtml"
   },
   {
    "id": 3,
-   "tag": "中新网 财经",
-   "date": "12-16 07:09",
-   "title": "11月国民经济成绩单公布 “新”在哪里？“优”在何处？",
-   "hz": "11月份规模以上工业增加值同比增长4.6%，装备制造业增长10.2%；高技术制造业、数字产品制造业增加值分别增长18.3%和19.6%。11月新能源乘用车零售渗透率首次突破70%。",
-   "py": "shíyī yuèfèn guīmó yǐshàng gōngyè zēngjiāzhí tóngbǐ zēngzhǎng bǎi fēn zhī sì diǎn liù, zhuāngbèi zhìzàoyè zēngzhǎng bǎi fēn zhī shí diǎn èr; gāo jìshù zhìzàoyè, shùzì chǎnpǐn zhìzàoyè zēngjiāzhí fēnbié zēngzhǎng bǎi fēn zhī shíbā diǎn sān hé shíjiǔ diǎn liù. shíyī yuè xīnnéngyuán chéngyòngchē língshòu shèntòulǜ shǒu cì tūpò bǎi fēn zhī qīshí.",
-   "ko": "11월 규모 이상 공업 부가가치는 전년 대비 4.6%, 장비제조업은 10.2% 늘었습니다. 고기술 제조업 18.3%, 디지털제품 제조업 19.6%로 전체를 앞질렀고, 11월 신에너지 승용차 소매 침투율이 처음 70%를 넘었습니다. 1~11월 서비스 소매액은 4.9% 늘어 상품 소매(0.8%)를 크게 앞섰고, 즉시배송(即时零售) 거래액은 두 자릿수 증가를 이어갔습니다.",
-   "link": "http://www.chinanews.com.cn/cj/2026/12-16/10749411.shtml"
+   "tag": "中新网 国内",
+   "date": "12-17 16:54",
+   "title": "中国新增20国公民免签入境海南",
+   "hz": "国家移民管理局12月17日发布公告，新增对摩尔多瓦、老挝等20个国家实施海南入境免签政策。调整后政策适用国家增至81个，叠加全国性免签政策，共108个国家公民可免签入境海南。",
+   "py": "Guójiā Yímín Guǎnlǐjú shí’èr yuè shíqī rì fābù gōnggào, xīnzēng duì Mó’ěrduōwǎ, Lǎowō děng èrshí ge guójiā shíshī Hǎinán rùjìng miǎnqiān zhèngcè. tiáozhěng hòu zhèngcè shìyòng guójiā zēng zhì bāshíyī ge, diéjiā quánguóxìng miǎnqiān zhèngcè, gòng yìbǎi líng bā ge guójiā gōngmín kě miǎnqiān rùjìng Hǎinán.",
+   "ko": "국가이민관리국이 12월 17일 몰도바·라오스 등 20개국을 하이난 무비자 대상에 추가했습니다. 이 가운데 4개 조치는 12월 18일부터 바로 시행되고(무비자·간편 통관·외국인 선원 하이난 승선 교대·의료 목적 체류 편의), 광저우 바이윈 공항 경유 중전과 출입경 증명서비스 코드 시범은 2027년 2월 1일부터입니다. 무비자 체류는 하이난성 안에서 최대 30일, 보아러청 국제의료구에서 치료·검진을 받으면 최대 180일까지 체류증명을 받을 수 있고 간병인 2명까지 동반할 수 있습니다.",
+   "link": "https://www.chinanews.com.cn/gn/2026/12-17/10750406.shtml"
   },
   {
    "id": 4,
-   "tag": "中新网 财经",
-   "date": "12-16 22:05",
-   "title": "解读中央经济工作会议：新动能“新”在哪",
-   "hz": "上海社会科学院经济研究所副所长詹宇波认为，新动能体现在发展逻辑从规模扩大转向质的有效提升，产业载体正从传统产业、重化工和劳动密集型加工制造，向人工智能、数字经济、新能源、低空经济、未来能源转化。",
-   "py": "Shànghǎi Shèhuì Kēxuéyuàn jīngjì yánjiūsuǒ fùsuǒzhǎng Zhān Yǔbō rènwéi, xīn dòngnéng tǐxiàn zài fāzhǎn luójí cóng guīmó kuòdà zhuǎnxiàng zhì de yǒuxiào tíshēng, chǎnyè zàitǐ zhèng cóng chuántǒng chǎnyè, zhònghuàgōng hé láodòng mìjíxíng jiāgōng zhìzào, xiàng réngōng zhìnéng, shùzì jīngjì, xīnnéngyuán, dīkōng jīngjì, wèilái néngyuán zhuǎnhuà.",
-   "ko": "상하이사회과학원 경제연구소 잔위보 부소장은 중앙경제공작회의(12/9~10)의 '신동력'을 두고 발전 논리가 규모 확대에서 질적 향상으로 바뀌었다고 해석했습니다. 산업 기반이 전통·중화학·노동집약 가공에서 인공지능·디지털경제·신에너지·저고도경제·미래에너지로 옮겨가지만, 신동력은 성장이 빨라도 기반이 아직 작아 '잠재력'을 '추진력'으로 바꾸는 게 관건이라고 짚었습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750028.shtml"
+   "tag": "中新网 文化",
+   "date": "12-17 12:44",
+   "title": "福建莆田湄洲妈祖起驾赴泰国巡安",
+   "hz": "12月17日9时36分，湄洲妈祖起驾仪式在福建省莆田市湄洲妈祖祖庙天后宫举行，“中泰一家亲·新金色50年”暨湄洲妈祖巡安泰国活动启幕，为期6天5夜。",
+   "py": "shí’èr yuè shíqī rì jiǔ shí sānshíliù fēn, Měizhōu Māzǔ qǐjià yíshì zài Fújiàn shěng Pútián shì Měizhōu Māzǔ zǔmiào Tiānhòu gōng jǔxíng, “Zhōng Tài yì jiā qīn · xīn jīnsè wǔshí nián” jì Měizhōu Māzǔ xún’ān Tàiguó huódòng qǐmù, wéiqī liù tiān wǔ yè.",
+   "ko": "12월 17일 오전 9시 36분 푸젠성 푸톈시 메이저우 마쭈 조묘 톈허우궁에서 마쭈 출발 의식이 열리고 “중태 일가친·새 금색 50년” 메이저우 마쭈 태국 순안 행사가 시작됐습니다. 6박 5일 일정으로 18일 오전 방콕으로 향하며, 태국 화교들이 2년 넘게 준비해 2019년 이후 7년 만의 방문입니다. 순안 기간에는 제사 대전·순유·문화 전시가 열립니다.",
+   "link": "http://www.chinanews.com.cn/cul/2026/12-17/10750227.shtml"
   },
   {
    "id": 5,
-   "tag": "中新网 国内",
-   "date": "12-16 08:02",
-   "title": "习言道｜人工智能不能成为“富国和富人的游戏”",
-   "hz": "当地时间12月15日，国家主席习近平在二十国集团领导人迈阿密峰会第三阶段会议关于“创新”议题的讲话中指出，人工智能不能成为“富国和富人的游戏”。",
-   "py": "dāngdì shíjiān shí’èr yuè shíwǔ rì, guójiā zhǔxí Xí Jìnpíng zài èrshí guó jítuán lǐngdǎorén Mài’āmì fēnghuì dì sān jiēduàn huìyì guānyú “chuàngxīn” yìtí de jiǎnghuà zhōng zhǐchū, réngōng zhìnéng bù néng chéngwéi “fù guó hé fùrén de yóuxì”.",
-   "ko": "시진핑 국가주석이 12월 15일(현지시간) G20 마이애미 정상회의 3단계 회의 '혁신' 의제 연설에서 인공지능이 “부국과 부자의 게임”이 되어서는 안 된다고 지적했습니다. 중앙방송 계열 习言道 코너가 이 발언을 12/16 전했습니다.",
-   "link": "https://www.chinanews.com.cn/gn/2026/12-16/10749417.shtml"
+   "tag": "中新网 评论",
+   "date": "12-17 09:46",
+   "title": "新华社评论员：加强民生保障，促进共同富裕",
+   "hz": "今年国家支持建设超10万个护理型养老床位，下达支持学前教育发展资金458亿元，前10个月全国城镇新增就业1140万人。中央经济工作会议把“加强民生保障和促进共同富裕”列为明年要把握好的六个重大问题之一。",
+   "py": "jīnnián guójiā zhīchí jiànshè chāo shí wàn ge hùlǐxíng yǎnglǎo chuángwèi, xiàdá zhīchí xuéqián jiàoyù fāzhǎn zījīn sìbǎi wǔshíbā yì yuán, qián shí ge yuè quánguó chéngzhèn xīnzēng jiùyè yìqiān yìbǎi sìshí wàn rén. Zhōngyāng Jīngjì Gōngzuò Huìyì bǎ “jiāqiáng mínshēng bǎozhàng hé cùjìn gòngtóng fùyù” liè wéi míngnián yào bǎwò hǎo de liù ge zhòngdà wèntí zhī yī.",
+   "ko": "신화사 논평은 중앙경제공작회의가 내년 여섯 가지 중대 과제 가운데 하나로 “민생 보장 강화와 공동부유 촉진”을 꼽았다고 전했습니다. 올해 간호형 요양침대 10만 장 이상, 학전교육 발전 지원금 458억 위안, 1~10월 도시 신규취업 1,140만 명 등 수치를 근거로, 취업 우선·소득과 사회보장 확대·교육과 의료 강화를 내년 과제로 제시했습니다.",
+   "link": "http://www.chinanews.com.cn/ll/2026/12-17/10750119.shtml"
   },
   {
    "id": 6,
    "tag": "中新网 财经",
-   "date": "12-16 21:49",
-   "title": "“十五五”开局之年，看中国经济向新向优向好答卷",
-   "hz": "2026年“十五五”开局，我国经济稳健前行，动能向新、结构向优态势更趋明显，新质生产力引领带动作用增强，改革开放不断深化，民生保障力度加大，实现了“十五五”良好开局。",
-   "py": "èr líng èr liù nián “shíwǔwǔ” kāijú, wǒguó jīngjì wěnjiàn qiánxíng, dòngnéng xiàng xīn, jiégòu xiàng yōu tàishì gèng qū míngxiǎn, xīnzhì shēngchǎnlì yǐnlǐng dàidòng zuòyòng zēngqiáng, gǎigé kāifàng búduàn shēnhuà, mínshēng bǎozhàng lìdù jiādà, shíxiàn le “shíwǔwǔ” liánghǎo kāijú.",
-   "ko": "신화사가 '15차 5개년 계획' 첫해인 2026년 중국 경제를 결산했습니다. 경제가 안정적으로 나아가며 동력은 새로워지고 구조는 좋아졌고, 신질생산력의 견인이 강해졌으며 개혁개방 심화·민생 보장 확대·안전 울타리 강화로 '15차 5개년'의 좋은 출발을 이뤘다고 정리했습니다.",
-   "link": "https://www.chinanews.com.cn/cj/2026/12-16/10750049.shtml"
+   "date": "12-17 21:42",
+   "title": "通江达海“链”全球，统一大市场奔涌向前",
+   "hz": "中央经济工作会议提出，出台实施全国统一大市场建设“一个条例、三张清单”。成渝中欧班列统一品牌以来，运输货值超7000亿元，已吸引200余个重大产业项目落地。",
+   "py": "Zhōngyāng Jīngjì Gōngzuò Huìyì tíchū, chūtái shíshī quánguó tǒngyī dà shìchǎng jiànshè “yí ge tiáolì, sān zhāng qīngdān”. Chéng Yú Zhōng Ōu bānliè tǒngyī pǐnpái yǐlái, yùnshū huòzhí chāo qīqiān yì yuán, yǐ xīyǐn èrbǎi yú ge zhòngdà chǎnyè xiàngmù luòdì.",
+   "ko": "중앙경제공작회의가 전국 통일 대시장 건설을 위한 “조례 1개·리스트 3장”을 내놓겠다고 밝혔습니다. 사례로 청두·충칭 중유럽 열차가 2021년 브랜드를 통일한 뒤 운송 화물가치 7,000억 위안을 넘고 200여 개 산업 프로젝트를 끌어들인 점, 난징~마안산 54.23km 통근철도가 카드 하나로 환승 없이 반값에 오가는 점, 핑루 운하가 내륙을 항구로 바꾼 점을 들었습니다.",
+   "link": "http://www.chinanews.com.cn/cj/2026/12-17/10750683.shtml"
   },
   {
    "id": 7,
-   "tag": "中新网 浙江",
-   "date": "12-16 07:17",
-   "title": "12月16日一句话看世界：前11个月规上工业增加值增长5.2%",
-   "hz": "前11个月规模以上工业增加值同比增长5.2%，服务业生产指数增长4.6%，社会消费商品和服务零售总额增长2.5%。明年1月1日起第四次全国农业普查开始现场登记，泰国对入境外国游客收取每人450泰铢。",
-   "py": "qián shíyī ge yuè guīmó yǐshàng gōngyè zēngjiāzhí tóngbǐ zēngzhǎng bǎi fēn zhī wǔ diǎn èr, fúwùyè shēngchǎn zhǐshù zēngzhǎng bǎi fēn zhī sì diǎn liù, shèhuì xiāofèi shāngpǐn hé fúwù língshòu zǒng'é zēngzhǎng bǎi fēn zhī èr diǎn wǔ. míngnián yī yuè yī rì qǐ dì sì cì quánguó nóngyè pǔchá kāishǐ xiànchǎng dēngjì, Tàiguó duì rùjìng wàiguó yóukè shōuqǔ měi rén sìbǎi wǔshí tàizhū.",
-   "ko": "1~11월 규모 이상 공업 부가가치 5.2%, 서비스업 생산지수 4.6%, 사회소비품·서비스 소매총액 2.5% 증가로 연간 목표 달성 기반을 다졌습니다. 내년 1월 1일부터 10년마다 하는 제4차 전국농업조사 현장등록이 시작되고, 태국은 모든 경로로 입국하는 외국인 관광객에게 1인 450바트를 받습니다(30일 안에 다시 들어오면 1회만).",
-   "link": "http://www.zj.chinanews.com.cn/jzkzj/2026-12-16/detail-ihfnzazi8147957.shtml"
+   "tag": "中新网 东盟",
+   "date": "12-17 21:53",
+   "title": "平陆运河赋能 广西多地加速拓展东盟市场",
+   "hz": "平陆运河通航以来，广西武宣港建成4个码头、16个3000吨级泊位，成为大藤峡库区第一个深水港。今年前三季度，全县进出口额同比增长32.7%。",
+   "py": "Pínglù Yùnhé tōngháng yǐlái, Guǎngxī Wǔxuān gǎng jiànchéng sì ge mǎtóu, shíliù ge sānqiān dūn jí bóiwèi, chéngwéi Dàténgxiá kùqū dì yī ge shēnshuǐ gǎng. jīnnián qián sān jìdù, quánxiàn jìnchūkǒu’é tóngbǐ zēngzhǎng bǎi fēn zhī sānshí’èr diǎn qī.",
+   "ko": "서부 육해 신통로의 핵심 공정인 핑루 운하(5,000톤급 강해 직항 선박 통행)가 개통한 뒤 광시 우쉬안은 “동쪽 융합+남쪽 진출”의 양방향 물류 거점이 됐습니다. 우쉬안항은 부두 4개·3,000톤급 정박지 16개를 갖춘 다텅샤 저수지 첫 심수항이 됐고, 광저우 난사·선전 다찬완 직항 노선이 열렸습니다. 올해 1~3분기 수출입액은 32.7% 늘었고, 칼슘 신소재는 연 5,000만 톤 넘게 동남아로 나갑니다.",
+   "link": "https://www.chinanews.com.cn/aseaninfo/2026/12-17/10750703.shtml"
   },
   {
    "id": 8,
-   "tag": "中新网 贵州",
-   "date": "12-16 06:00",
-   "title": "12月16日新闻早餐：海牛Ⅲ号把深海钻探推到7742.5米",
-   "hz": "世界首套全海深海底取芯钻机系统“海牛Ⅲ号”实现超深水钻探重大突破，将世界深海地质钻探最大作业水深推进至7742.5米，并首次在水深7733米的大洋底钻获洋壳硬岩样品。",
-   "py": "shìjiè shǒutào quán hǎishēn hǎidǐ qǔxīn zuànjī xìtǒng “Hǎiniú sān hào” shíxiàn chāo shēnshuǐ zuàntàn zhòngdà tūpò, jiāng shìjiè shēnhǎi dìzhì zuàntàn zuìdà zuòyè shuǐshēn tuījìn zhì qīqiān qībǎi sìshí'èr diǎn wǔ mǐ, bìng shǒu cì zài shuǐshēn qīqiān qībǎi sānshísān mǐ de dàyáng dǐ zuàn huò yángké yìngyán yàngpǐn.",
-   "ko": "세계 최초 전해심 해저 코어 시추 시스템 '하이뉴3호'가 최대 작업 수심을 7,742.5m로 늘리고, 7,733m 해저에서 해양지각 경암 시료를 처음 채취했습니다. 같은 날 하이난 중유럽 화물열차(하이커우—모스크바) 첫 출발 소식과, G20 마이애미에서 중국 상무부·유엔무역개발회의가 《G20 글로벌 투자지침 원칙》 10년 회고 등 2개 보고서를 낸 내용도 함께 전했습니다.",
-   "link": "http://www.gz.chinanews.com.cn/qt/2026-12-16/doc-ihfnzazi8147135.shtml"
+   "tag": "中新网 评论",
+   "date": "12-17 16:39",
+   "title": "从“向新向优向好”读懂中国经济前行方向",
+   "hz": "今年前三季度，内需对经济增长的贡献率超七成，新动能对经济增长的贡献率超过40%，高技术制造业占规模以上工业增加值比重升至18.3%；前11个月出口同比增长18.1%，进口增长24.6%。",
+   "py": "jīnnián qián sān jìdù, nèixū duì jīngjì zēngzhǎng de gòngxiànlǜ chāo qī chéng, xīn dòngnéng duì jīngjì zēngzhǎng de gòngxiànlǜ chāoguò bǎi fēn zhī sìshí, gāo jìshù zhìzàoyè zhàn guīmó yǐshàng gōngyè zēngjiāzhí bǐzhòng shēng zhì bǎi fēn zhī shíbā diǎn sān; qián shíyī ge yuè chūkǒu tóngbǐ zēngzhǎng bǎi fēn zhī shíbā diǎn yī, jìnkǒu zēngzhǎng bǎi fēn zhī èrshísì diǎn liù.",
+   "ko": "신화사 ‘학습진행시’는 시진핑 주석의 “향신·향우·향호(向新向优向好)” 발언을 축으로 올해 경제를 정리했습니다. 1~3분기 GDP는 4.6% 늘어 주요 경제권 가운데 앞줄이고, 내수 기여율은 70%를 넘었습니다. 신동력 기여율 40% 초과, 고기술 제조업 비중 18.3%, 서비스업 기여율 66.3%, 1~11월 수출 18.1%·수입 24.6% 증가가 제시됐습니다.",
+   "link": "http://www.chinanews.com.cn/gn/2026/12-17/10750347.shtml"
   }
  ]
 }
