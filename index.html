@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-19-v16.51-mulled" />
+<meta name="app-build" content="2026-12-20-v16.52-dongzhi" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49776,6 +49776,15 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '🎭', hz: '景区NPC', py: 'jǐngqū NPC', ko: '관광지 NPC — 王勃·李白 대시, 婺女洲 石膏人, 雪饼猴, 王婆. 12/18 半月谈 “从看景到入戏”, 望仙谷 연 300만 명.' },
     { ic: '🕯️', hz: '一个人过节', py: 'yí ge rén guòjié', ko: '혼자 보내는 연말 — 뱅쇼 한 냄비, 옛 영화 한 편, 내년의 나에게 쓰는 엽서. “一个人的圣诞” 居家SPA·一个人的火锅.' },
     { ic: '✈️', hz: 'LIN MO', py: 'Lín Mò', ko: '마쭈(林默)의 탑승권 — 12/18 샤먼항공 MF853편으로 방콕 순안, 탑승권에 “LIN MO”. 누리꾼 “妈祖实名制出差”, 分灵 53개국.' },
+    /* v16.52 — 2026-12-19~20 기준 冬至·饺子vs汤圆·老己·2026年度报告 */
+    { ic: '🥟', hz: '冬至', py: 'dōngzhì', ko: '동지 — 2026년 12월 22일. “冬至大如年”, “数九寒天”의 시작. 북방은 饺子, 남방은 汤圆, 四川은 羊肉汤.' },
+    { ic: '🍡', hz: '饺子vs汤圆', py: 'jiǎozi vs tāngyuán', ko: '만두냐 탕위안이냐 — 매년 동지 더우인·웨이보를 달구는 南北 논쟁. “冬至之歌是时候出场了” 챌린지 급상승.' },
+    { ic: '🫶', hz: '老己', py: 'lǎojǐ', ko: '“自己(자신)”를 오랜 친구처럼 다정하게 부르는 2026년 밈. “老己，辛苦了” “恭喜老己”.' },
+    { ic: '🏆', hz: '恭喜老己拿到大奖状', py: 'gōngxǐ lǎojǐ nádào dà jiǎngzhuàng', ko: '“노지, 큰 상장 받았어요” — 연말에 스스로에게 상장을 만들어 주는 밈. 12/19 더우인 실검 41위.' },
+    { ic: '📊', hz: '2026年度报告', py: 'èr líng èr liù niándù bàogào', ko: '2026 연말 결산 보고서 — 12월이면 网易云音乐·支付宝·美团 등이 띄우는 “年度报告请查收”.' },
+    { ic: '📚', hz: '考研上岸', py: 'kǎoyán shàng’àn', ko: '대학원 입시 합격 — 12/19~20 2027년 시험(347만 명). “上岸”은 “물에서 올라오다”에서 “합격”으로.' },
+    { ic: '📅', hz: '立春除夕连一块', py: 'lìchūn chúxī lián yíkuài', ko: '2027년 입춘(2/4)·섣달그믐(2/5)·춘절(2/6)이 사흘 연속 — 음력 섣달이 29일까지라 大年三十이 없음. 다음은 2084년.' },
+    { ic: '❄️', hz: '西湖初雪', py: 'Xīhú chūxuě', ko: '시후 첫눈 — 12/19 더우인 핫트렌드 2위. 断桥·西湖雪景 사진이 쏟아짐.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49801,6 +49810,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-17': ['麻薯芝士蛋糕', '暖fufu', '充电雪地靴', '蓝色圣诞', '一箭双星', '海牛Ⅲ号', '数据商务区', '防风夹层'],
     '2026-12-18': ['奶油苹果糖', '初雪苹果糖', '丑毛衣', '圣诞抽象穿搭', '短外套还是长外套', '铁旅融合', '草莓糖', '请选择你的跨年穿搭'],
     '2026-12-19': ['热红酒', '圣诞邮筒', '毛巾卷', '一叉十几块', '充电宝新规', '景区NPC', '一个人过节', 'LIN MO'],
+    '2026-12-20': ['冬至', '饺子vs汤圆', '老己', '恭喜老己拿到大奖状', '2026年度报告', '考研上岸', '立春除夕连一块', '西湖初雪'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -50638,6 +50648,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '民航局在征求意见：明年起充电宝登机要符合新国标，每人最多带两个。', py: 'Mínhángjú zài zhēngqiú yìjiàn: míngnián qǐ chōngdiànbǎo dēngjī yào fúhé xīnguóbiāo, měi rén zuìduō dài liǎng ge.', ko: '민항국이 의견을 수렴 중인데, 내년부터 보조배터리는 기내 반입에 새 국가표준을 맞춰야 하고 1인당 최대 2개까지예요.' },
         { hz: '妈祖今早坐厦航MF853飞曼谷，登机牌上写着“LIN MO”，网友说她实名出差。', py: 'Māzǔ jīnzǎo zuò Xiàháng MF853 fēi Màngǔ, dēngjīpái shàng xiě zhe “LIN MO”, wǎngyǒu shuō tā shímíng chūchāi.', ko: '마쭈가 오늘 아침 샤먼항공 MF853편으로 방콕에 가는데, 탑승권에 “LIN MO”라고 적혀 있어서 누리꾼들이 “실명 출장”이라고 해요.' },
         { hz: '今年国内游戏市场实际销售收入三千七百一十四亿元，用户六点八七亿。', py: 'jīnnián guónèi yóuxì shìchǎng shíjì xiāoshòu shōurù sānqiān qībǎi yīshísì yì yuán, yònghù liù diǎn bāqī yì.', ko: '올해 중국 국내 게임시장 실제 매출이 3,714억 위안, 이용자는 6.87억 명이래요.' },
+      ],
+    },
+    '2026-12-20': {
+      student: [
+        { hz: '冬至那天我们宿舍说好了：北方的同学包饺子，南方的同学煮汤圆。', py: 'Dōngzhì nà tiān wǒmen sùshè shuōhǎo le: běifāng de tóngxué bāo jiǎozi, nánfāng de tóngxué zhǔ tāngyuán.', ko: '동지 날 우리 기숙사는 약속했어요. 북방 친구는 만두를 빚고 남방 친구는 탕위안을 삶기로요.' },
+        { hz: '考研第一天考完了，图书馆里背了一年的学长说政治还行，明天才是硬仗。', py: 'Kǎoyán dì yī tiān kǎo wán le, túshūguǎn lǐ bèi le yì nián de xuézhǎng shuō zhèngzhì hái xíng, míngtiān cái shì yìngzhàng.', ko: '대학원 입시 첫날이 끝났어요. 도서관에서 1년 내내 외운 선배는 정치가 괜찮았다고, 내일이 진짜 승부라고 하더라고요.' },
+        { hz: '我在朋友圈给老己颁了个奖：2026年度最努力奖。', py: 'Wǒ zài péngyouquān gěi lǎojǐ bān le ge jiǎng: èr líng èr liù niándù zuì nǔlì jiǎng.', ko: '저는 위챗 모멘트에서 노지에게 상을 하나 줬어요. 2026년 올해의 최고 노력상이요.' },
+      ],
+      seongsu: [
+        { hz: '圣水北边雪地里新开了一家冬至暖屋，饺子还是汤圆，你站哪边？', py: 'Shèngshuǐ běibiān xuědì lǐ xīn kāi le yì jiā dōngzhì nuǎnwū, jiǎozi háishì tāngyuán, nǐ zhàn nǎ biān?', ko: '성수 북쪽 눈밭에 동지 온실 포차가 새로 문을 열었는데, 만두냐 탕위안이냐, 어느 편이에요?' },
+        { hz: '今天好多快闪都是最后一天，AI快闪和布蕾牛奶都到二十号。', py: 'Jīntiān hǎo duō kuàishǎn dōu shì zuìhòu yì tiān, AI kuàishǎn hé bùlěi niúnǎi dōu dào èrshí hào.', ko: '오늘 많은 팝업이 마지막 날인데, AI 팝업이랑 브륄레 밀크 둘 다 20일까지예요.' },
+        { hz: '“恭喜老己”的牌子前排了好多人，大家都在给自己拍照领奖。', py: '“Gōngxǐ lǎojǐ” de páizi qián pái le hǎo duō rén, dàjiā dōu zài gěi zìjǐ pāizhào lǐngjiǎng.', ko: '“恭喜老己” 표지판 앞에 사람들이 많이 줄 섰어요. 다들 자기 자신에게 사진으로 상을 주고 있네요.' },
+      ],
+      gangnam: [
+        { hz: '百货店冬至汤圆礼盒已经开始预售了，黑芝麻馅的最抢手。', py: 'Bǎihuòdiàn dōngzhì tāngyuán lǐhé yǐjīng kāishǐ yùshòu le, hēi zhīma xiàn de zuì qiǎngshǒu.', ko: '백화점 동지 탕위안 선물세트가 벌써 예약 판매를 시작했는데, 검은깨 소가 제일 인기예요.' },
+        { hz: '加班到十点，楼下的饺子馆排了二十分钟，说是提前过冬至。', py: 'Jiābān dào shí diǎn, lóuxià de jiǎoziguǎn pái le èrshí fēnzhōng, shuō shì tíqián guò dōngzhì.', ko: '10시까지 야근했는데, 아래층 만두집이 20분 줄서 있더라고요. 동지를 앞당겨 챙긴대요.' },
+        { hz: '同事把“2026年度报告”的封面设成了手机壁纸，说看见数字就有动力。', py: 'Tóngshì bǎ “èr líng èr liù niándù bàogào” de fēngmiàn shè chéng le shǒujī bìzhǐ, shuō kànjiàn shùzì jiù yǒu dònglì.', ko: '동료는 “2026年度报告” 표지를 휴대폰 배경으로 해 뒀어요. 숫자를 보면 의욕이 난다고요.' },
+      ],
+      teacher: [
+        { hz: '“冬至”的“至”有“到达极点”的意思，这一天北半球白天最短、夜晚最长。', py: '“Dōngzhì” de “zhì” yǒu “dàodá jídiǎn” de yìsi, zhè yì tiān běibànqiú báitiān zuì duǎn, yèwǎn zuì cháng.', ko: '“冬至”의 “至”에는 “극점에 이르다”는 뜻이 있어요. 이날 북반구는 낮이 가장 짧고 밤이 가장 길어요.' },
+        { hz: '“考研上岸”的“上岸”本来是从水里爬上岸，现在比喻考上了理想的学校。', py: '“Kǎoyán shàng’àn” de “shàng’àn” běnlái shì cóng shuǐ lǐ pá shàng àn, xiànzài bǐyù kǎo shàng le lǐxiǎng de xuéxiào.', ko: '“考研上岸”의 “上岸”은 원래 물에서 뭍으로 올라오다라는 뜻인데, 지금은 이상적인 학교에 합격하는 걸 비유해요.' },
+        { hz: '“老己”就是“自己”，把“自”换成“老”，听起来就像叫一位老朋友。', py: '“Lǎojǐ” jiùshì “zìjǐ”, bǎ “zì” huàn chéng “lǎo”, tīng qǐlái jiù xiàng jiào yí wèi lǎo péngyou.', ko: '“老己”는 “自己(자신)”인데, “自”를 “老”로 바꾸면 오랜 친구를 부르는 것처럼 들려요.' },
+      ],
+      cafe: [
+        { hz: '今天煮了两大锅汤圆，黑芝麻和白芝麻各一锅，客人说冬至还没到就先吃上了。', py: 'Jīntiān zhǔ le liǎng dà guō tāngyuán, hēi zhīma hé bái zhīma gè yì guō, kèrén shuō dōngzhì hái méi dào jiù xiān chī shàng le.', ko: '오늘 탕위안을 큰 솥으로 두 개 삶았어요. 검은깨와 흰깨 각각 한 솥씩요. 손님이 동지도 안 됐는데 먼저 먹는다고 하더라고요.' },
+        { hz: '隔壁桌两个女生在互相发奖状，说“恭喜老己”，还点了一块蛋糕庆祝。', py: 'Gébì zhuō liǎng ge nǚshēng zài hùxiāng fā jiǎngzhuàng, shuō “gōngxǐ lǎojǐ”, hái diǎn le yí kuài dàngāo qìngzhù.', ko: '옆 테이블 두 여성이 서로 상장을 주며 “恭喜老己”라고 하고, 케이크까지 시켜 축하하더라고요.' },
+        { hz: '冬至套餐配的是热姜茶，饺子和汤圆可以双拼，一个人也能吃得很热闹。', py: 'Dōngzhì tàocān pèi de shì rè jiāngchá, jiǎozi hé tāngyuán kěyǐ shuāngpīn, yí ge rén yě néng chī de hěn rènao.', ko: '동지 세트엔 따뜻한 생강차가 나오고 만두와 탕위안을 반반 섞을 수 있어요. 혼자 먹어도 시끌벅적해요.' },
+      ],
+      yeouido: [
+        { hz: '考研今天开考，今年有三百四十七万人报名，考场外面的家长比考生还紧张。', py: 'Kǎoyán jīntiān kāikǎo, jīnnián yǒu sānbǎi sìshíqī wàn rén bàomíng, kǎochǎng wàimiàn de jiāzhǎng bǐ kǎoshēng hái jǐnzhāng.', ko: '대학원 입시가 오늘 시작됐는데 올해 347만 명이 지원했대요. 시험장 밖 학부모가 수험생보다 더 긴장한 표정이에요.' },
+        { hz: '西湖昨天下了今年第一场雪，断桥上全是举着手机拍照的人。', py: 'Xīhú zuótiān xià le jīnnián dì yī chǎng xuě, duànqiáo shàng quán shì jǔ zhe shǒujī pāizhào de rén.', ko: '시후에 어제 올해 첫눈이 내렸는데, 돌다리 위가 휴대폰 들고 사진 찍는 사람으로 가득해요.' },
+        { hz: '日历上2027年立春是腊月二十八，除夕和春节紧挨着，专家说这种排法要等到2084年。', py: 'Rìlì shàng èr líng èr qī nián lìchūn shì làyuè èrshíbā, chúxī hé chūnjié jǐn āi zhe, zhuānjiā shuō zhè zhǒng páifǎ yào děng dào èr líng bā sì nián.', ko: '달력에서 2027년 입춘은 섣달 28일이고 섣달그믐과 춘절이 붙어 있어요. 전문가는 이런 배열이 2084년에나 다시 온다고 해요.' },
       ],
     },
   };
@@ -61461,7 +61503,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.51';
+    return '16.52';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -75304,6 +75346,835 @@ window.G14 = (function () {
       height: 4.05, errors: M.errors.slice(0, 6) };
   };
   M.open = open; M.menu = MENU; M.build = build; M.ep = EP; M.epDraw = epDraw;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<script id="v1652dongzhi">
+/* =====================================================================
+   v16.52 🥟 「冬至暖屋 · 饺子vs汤圆」 — 동지 D-2 포차 & 2026 老己 대상장
+   ---------------------------------------------------------------------
+   · 현실 근거(2026-12-19~20 확인)
+     - 동지(冬至, 2026-12-22) D-2: 더우인 챌린지 「冬至之歌是时候出场了」
+       급상승, 매년 화제인 북방 饺子(물만두) vs 남방 汤圆(찹쌀경단) 논쟁.
+     - 12/19 더우인 핫트렌드: 「2027考研开考」(1위, 347만 명 첫날) ·
+       「西湖初雪」(2위) · 「恭喜老己拿到大奖状了」(41위, ‘老己’=나 자신) ·
+       「2026年度报告请查收」 · 「2027立春除夕春节连一块了」.
+     - 2027년은 음력 腊月이 29일까지라 大年三十이 없고, 立春(2/4, 腊月二十八) ·
+       除夕(2/5) · 春节(2/6)이 사흘 연속. 12/19 中新网 — 다음 같은 배열은 2084년.
+     - 성수 현장: 오늘(12/20) 챗GPT ‘닷생본부’·오하요 ‘브륄레 밀크’ 마지막 날.
+   · 자리: 성수 북쪽 눈밭 — 월드 (-182.5, 20.0), 앞면(로컬 +z)이 월드 -z
+     (v16.51 부스 뒤쪽·성수역 광장 쪽). 0.5m 그리드·메시 단위 스캔으로
+     외부 메시와 3.5m 이상, v16.51 부스 중심(-182.5,7.5)과 12.5m,
+     충돌상자끼리 10m, 앞 통로가 트인 빈 눈밭.
+   · 구성(저폴리·경량): 따뜻한 우드×버밀리온/크림 동지 찜기 포차 부스 +
+     양면 간판(🥟 冬至暖屋 · 饺子vs汤圆) + 대나무 대형 찜기(만두 6개·김) +
+     탕위안 그릇(白/黑芝麻) + 만두 빚기 도마 + 메뉴 입간판
+     (北方吃饺子 · 南方吃汤圆) + 🏆 恭喜老己 연말 대상장 포토 보드 +
+     찜기 탑·홍등 2·겨울 전구·스툴·눈 치운 길 + 스태프 `동지하린`·손님 `만두도윤`
+   · 표현 7개: 冬至 · 饺子还是汤圆 · 老己 · 恭喜老己拿到大奖状 ·
+              2026年度报告 · 考研上岸 · 立春除夕连一块
+   · 보상: 표현마다 하루 1회 +3G · 5개 +10G(1회) · 음식 항목 V166.feed()
+   · 재치: 「🏆 2026 恭喜老己 연말 대상장 뽑기」 8종 — 보상 없음·캡처용
+   · 저장 키 rtb_v1652_dongzhi_v1 · 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1652D) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1652D = window.V1652D || { errors: [], version: '16.52', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1652_dongzhi_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; o.aw = o.aw || ''; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0, aw: '' };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-19~20 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'dongzhi', ic: '🥟', name: '冬至 · 동지',
+      hz: '冬至大如年，人间小团圆。北方吃饺子，南方吃汤圆。',
+      py: 'Dōngzhì dà rú nián, rénjiān xiǎo tuányuán. Běifāng chī jiǎozi, nánfāng chī tāngyuán.',
+      ko: '동지는 설만큼 큰 명절, 세상의 작은 단란. 북방은 만두를 먹고 남방은 탕위안을 먹어요.',
+      tip: '冬至(dōngzhì)=동지, 2026년은 12월 22일이에요. “冬至大如年”은 “동지는 설만큼 중요하다”는 말이고, 동지부터 9일씩 세어 81일 추위를 세는 “数九寒天”이 바로 이날 시작돼요. 이날 북방은 귀가 얼지 말라고 饺子(만두)를, 남방은 团团圆圆(둥글게 모임)을 빌어 汤圆(찹쌀 경단)을 먹어요. 四川은 羊肉汤, 苏州는 冬酿酒, 江南은 赤豆糯米饭을 먹기도 해요.',
+      energy: 0 },
+    { id: 'jiaozi', ic: '🍡', name: '饺子还是汤圆 · 만두냐 탕위안이냐',
+      hz: '每到冬至，网上就开始吵：饺子还是汤圆？今年你站哪边？',
+      py: 'Měi dào dōngzhì, wǎngshàng jiù kāishǐ chǎo: jiǎozi háishì tāngyuán? Jīnnián nǐ zhàn nǎ biān?',
+      ko: '동지가 올 때마다 인터넷은 “만두냐 탕위안이냐”로 시끌벅적해요. 올해는 어느 쪽이에요?',
+      tip: '饺子还是汤圆(jiǎozi háishì tāngyuán)=만두냐 탕위안이냐. 매년 동지 때 더우인·웨이보에 오르는 “南北大战” 주제예요. 饺子는 밀가루 껍질에 고기·배추 소, 汤圆은 찹쌀가루 반죽에 黑芝麻·白芝麻·花生 소를 넣어요. “还是”는 선택 의문이라 답할 때 한쪽을 골라야 해요. “小孩子才做选择，我都要”라는 밈도 있죠.',
+      energy: 8 },
+    { id: 'laoji', ic: '🫶', name: '老己 · 나 자신(다정한 별칭)',
+      hz: '今年辛苦了，老己。年底记得对自己说一声谢谢。',
+      py: 'Jīnnián xīnkǔ le, lǎojǐ. Niándǐ jìde duì zìjǐ shuō yì shēng xièxie.',
+      ko: '올해 수고했어, 노지. 연말엔 나에게 고맙다고 한마디 해 줘요.',
+      tip: '老己(lǎojǐ)=“自己(자신)”를 오랜 친구 부르듯 다정하게 부르는 2026년 밈이에요. “老己，辛苦了”“老己，你真棒”처럼 써요. 12/19 더우인 실검 “恭喜老己拿到大奖状了”이 오르며 연말 인사로 자리 잡았어요. 老는 친근함을 더하는 접두사예요(老铁·老王처럼).',
+      energy: 0 },
+    { id: 'jiangzhuang', ic: '🏆', name: '恭喜老己拿到大奖状 · 노지, 상장 받았어요',
+      hz: '恭喜老己拿到大奖状！今年能坚持下来，就是最大的奖。',
+      py: 'Gōngxǐ lǎojǐ nádào dà jiǎngzhuàng! Jīnnián néng jiānchí xiàlái, jiùshì zuì dà de jiǎng.',
+      ko: '노지, 큰 상장 받은 걸 축하해! 올해 버텨낸 것만으로도 최고의 상이야.',
+      tip: '恭喜老己拿到大奖状(gōngxǐ lǎojǐ nádào dà jiǎngzhuàng)=“노지, 큰 상장 받은 걸 축하해”. 12/19 더우인 실검 41위. 연말에 스스로에게 상장을 만들어 주는 밈으로, “最佳坚持奖(최고 인내상)” “年度最勇敢奖(올해 최고 용기상)” 같은 제목을 붙여요. 奖状(jiǎngzhuàng)=상장, 恭喜(gōngxǐ)=축하해요.',
+      energy: 0 },
+    { id: 'baogao', ic: '📊', name: '2026年度报告 · 2026 연말 결산',
+      hz: '你的2026年度报告请查收：今年听了多少歌、走了多少路、点了多少次外卖。',
+      py: 'Nǐ de èr líng èr liù niándù bàogào qǐng cháshōu: jīnnián tīng le duōshao gē, zǒu le duōshao lù, diǎn le duōshao cì wàimài.',
+      ko: '당신의 2026 연말 보고서를 확인하세요. 올해 노래를 얼마나 들었는지, 얼마나 걸었는지, 배달을 몇 번 시켰는지요.',
+      tip: '2026年度报告(èr líng èr liù niándù bàogào)=2026년 연말 결산 보고서. 12월이면 网易云音乐·支付宝·美团·小红书 같은 앱이 “年度报告请查收”를 띄워요. 请查收(qǐng cháshōu)=“확인해 주세요”라는 안내 문구예요. 查收=확인해서 받다.',
+      energy: 0 },
+    { id: 'kaoyan', ic: '📚', name: '考研上岸 · 대학원 시험 합격',
+      hz: '2027年考研今天开考，三百四十七万人上考场。祝大家都能上岸！',
+      py: 'Èr líng èr qī nián kǎoyán jīntiān kāikǎo, sānbǎi sìshíqī wàn rén shàng kǎochǎng. Zhù dàjiā dōu néng shàng’àn!',
+      ko: '2027년 대학원 입시가 오늘 시작됐어요. 347만 명이 시험장에 들어갑니다. 다들 무사히 합격하길!',
+      tip: '考研(kǎoyán)=硕士研究生招生考试의 줄임말, 上岸(shàng’àn)=“물에서 올라오다”에서 “합격하다”라는 뜻이 된 말이에요. 12/19~20 이틀간 2027년 시험이 치러지고, 12/19 더우인 실검 1위에 “2027考研开考”가 올랐어요. 开考(kāikǎo)=시험이 시작되다, 考场(kǎochǎng)=시험장.',
+      energy: 0 },
+    { id: 'lichun', ic: '📅', name: '立春除夕连一块 · 입춘·섣달그믐·춘절 붙어 있다',
+      hz: '2027年立春、除夕、春节连在一起了，专家说这并不罕见，下次要等2084年。',
+      py: 'Èr líng èr qī nián lìchūn, chúxī, chūnjié lián zài yìqǐ le, zhuānjiā shuō zhè bìng bù hǎnjiàn, xià cì yào děng èr líng bā sì nián.',
+      ko: '2027년에는 입춘·섣달그믐·춘절이 사흘 연달아 붙어 있어요. 전문가는 드문 일이 아니고, 다음은 2084년이라고 해요.',
+      tip: '2027년은 음력 섣달(腊月)이 29일까지라 大年三十이 없고, 立春이 腊月二十八(양력 2월 4일), 除夕이 腊月二十九(2월 5일), 春节이 正月初一(2월 6일)로 사흘 연속 이어져요. 12/19 中新网 기사에서 전문가는 “正常的历法现象，不算特别罕见”, 같은 배열은 2084년에 다시 온다고 했어요. 2027년은 “无春年(입춘이 끼지 않은 해)”이기도 해요.',
+      energy: 0 },
+  ];
+
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D : 冬至暖屋 · 饺子vs汤圆 (성수 북쪽 눈밭 · v16.51 뒤쪽) ---------------- */
+  const PX = -182.5, PZ = 20.0, PROT = Math.PI;   /* 앞면(로컬 +z)이 월드 -z = v16.51·성수역 광장 쪽 */
+  const B = { built: false, group: null };
+
+  function build() {
+    if (B.built) return;
+    const w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      const root = new THREE.Group();
+      root.name = 'v1652dongzhi';
+      root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
+      w.add(root);
+      B.group = root;
+      M.group = root;
+
+      const cream = 0xfff3df, creamD = 0xf3e2c4, verm = 0xb63428, vermD = 0x8c2318,
+        gold = 0xe0b45a, goldL = 0xf6de9c, wood = 0xc79a63, woodD = 0x8a6238, woodL = 0xdcb98a,
+        bamboo = 0xd9bd85, bambooD = 0xa9823f, dough = 0xf7ead2, sesame = 0x2a2422,
+        soup = 0xfdf6e6, red = 0xd8342b, greenOn = 0x7fae5a, steel = 0x565b63, snowWhite = 0xffffff,
+        lantern = 0xd8342b;
+      const SM = (c, r, m) => std(c, { roughness: r === undefined ? 0.9 : r, metalness: m || 0 });
+      const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, emissive: c, emissiveIntensity: i });
+      const snow = std(0xf7fbff, { roughness: 0.96, emissive: 0xbcd6ea, emissiveIntensity: 0.10 });
+
+      /* ---- 따뜻한 우드 데크 + 버밀리온 테두리 + 눈더미 ---- */
+      root.add(box(4.4, 0.09, 3.5, SM(woodL, 0.94), 0, 0.045, 0));
+      root.add(box(4.5, 0.05, 0.10, SM(verm, 0.8), 0, 0.075, 1.75));
+      root.add(box(4.5, 0.05, 0.10, SM(verm, 0.8), 0, 0.075, -1.75));
+      root.add(box(0.10, 0.05, 3.5, SM(verm, 0.8), -2.2, 0.075, 0));
+      root.add(box(0.10, 0.05, 3.5, SM(verm, 0.8), 2.2, 0.075, 0));
+      [[-2.1, 1.35, 0.22], [2.15, -1.25, 0.20], [-1.5, -1.65, 0.17], [2.2, 1.45, 0.15], [0.42, -1.95, 0.13]].forEach(function (p) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 9, 7), snow);
+        s.scale.set(1.35, 0.32, 1.05);
+        s.position.set(p[0], p[2] * 0.22, p[1]);
+        root.add(s);
+      });
+
+      /* ---- 부스 본체 (우드 × 버밀리온 × 크림) ---- */
+      (function () {
+        const W = 3.5, D = 2.3;
+        root.add(box(W + 0.4, 0.12, D + 0.5, SM(woodL, 0.95), 0, 0.12, 0));
+        /* 뒤·옆 벽 (따뜻한 우드) */
+        root.add(box(W, 2.5, 0.10, SM(wood, 0.95), 0, 1.32, -D / 2));
+        root.add(box(0.10, 2.5, D, SM(wood, 0.95), -W / 2, 1.32, 0));
+        root.add(box(0.10, 2.5, D, SM(wood, 0.95), W / 2, 1.32, 0));
+        /* 벽 하단 버밀리온 띠 + 금선 */
+        root.add(box(W, 0.34, 0.06, SM(verm, 0.82), 0, 0.55, -D / 2 + 0.07));
+        root.add(box(0.06, 0.34, D, SM(verm, 0.82), -W / 2 + 0.07, 0.55, 0));
+        root.add(box(0.06, 0.34, D, SM(verm, 0.82), W / 2 - 0.07, 0.55, 0));
+        root.add(box(W, 0.04, 0.07, SM(goldL, 0.4, 0.4), 0, 0.74, -D / 2 + 0.08));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.07, 0.10, D - 0.1, SM(gold, 0.45, 0.4), k * (W / 2 - 0.03), 2.36, 0));
+        });
+        root.add(box(W - 0.1, 0.10, 0.07, SM(gold, 0.45, 0.4), 0, 2.36, -D / 2 + 0.03));
+        /* 앞 기둥 2 (버밀리온 락커 + 금 캡) */
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.065, 0.065, 2.55, SM(vermD, 0.7), k * (W / 2 - 0.05), 1.28, D / 2 - 0.05, 8));
+          root.add(cyl(0.075, 0.075, 0.07, SM(gold, 0.42, 0.45), k * (W / 2 - 0.05), 2.56, D / 2 - 0.05, 8));
+        });
+        /* 어닝 (크림 ↔ 버밀리온 줄무늬) */
+        const n = 9, aw = W + 0.5, ad = 1.5;
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const pl = box(pw, 0.07, ad, SM(i % 2 ? cream : verm, 0.92), -aw / 2 + pw * (i + 0.5), 2.56, D / 2 - ad / 2 + 0.16);
+          pl.rotation.x = -0.16;
+          root.add(pl);
+        }
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const sc = new THREE.Mesh(new THREE.SphereGeometry(pw * 0.40, 10, 7), SM(i % 2 ? cream : verm, 0.92));
+          sc.scale.set(1, 0.42, 0.30);
+          sc.position.set(-aw / 2 + pw * (i + 0.5), 2.47, D / 2 + 0.30);
+          root.add(sc);
+        }
+        root.add(box(aw, 0.05, ad * 0.9, snow, 0, 2.63, D / 2 - ad / 2 + 0.16));
+        /* 카운터 (우드 상판 + 크림 앞판 + 버밀리온 띠) */
+        root.add(box(W - 0.5, 0.85, 0.52, SM(creamD, 0.9), 0, 0.46, D / 2 - 0.42));
+        root.add(box(W - 0.42, 0.06, 0.58, SM(wood, 0.72), 0, 0.905, D / 2 - 0.42));
+        root.add(box(W - 0.5, 0.30, 0.04, SM(verm, 0.82), 0, 0.42, D / 2 - 0.17));
+        root.add(box(W - 0.5, 0.03, 0.05, SM(gold, 0.45, 0.4), 0, 0.575, D / 2 - 0.18));
+        root.add(box(W - 0.5, 0.03, 0.05, SM(gold, 0.45, 0.4), 0, 0.265, D / 2 - 0.18));
+        /* 카운터 앞 작은 판 */
+        (function () {
+          const cb = board(1.5, 0.26, [{ t: '🥟 冬至暖屋 · 12.22 冬至 D-2', c: '#ffe9c2', s: 0.46 }],
+            { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.85)' });
+          cb.position.set(0, 0.42, D / 2 - 0.145);
+          root.add(cb);
+        })();
+
+        /* 진열장 배경판 (따뜻한 크림 + 버밀리온 금선) — 조명에 씻기지 않게 emissive 미세 보강 */
+        (function () {
+          const pm = new THREE.MeshStandardMaterial({ color: creamD, roughness: 0.9, emissive: 0xd9b98a, emissiveIntensity: 0.28 });
+          root.add(box(W - 0.72, 0.62, 0.035, pm, 0, 1.22, D / 2 - 0.79));
+          root.add(box(W - 0.72, 0.035, 0.045, SM(gold, 0.45, 0.4), 0, 1.53, D / 2 - 0.79));
+          root.add(box(W - 0.72, 0.035, 0.045, SM(gold, 0.45, 0.4), 0, 0.91, D / 2 - 0.79));
+        })();
+
+        /* ---- 카운터 위 : 대나무 대형 찜기 (만두 6개 + 김) ---- */
+        (function () {
+          const px = -0.95, pz = D / 2 - 0.42, py = 0.935;
+          /* 2단 찜기 */
+          [0, 1].forEach(function (k) {
+            const st = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.33, 0.17, 20), SM(bamboo, 0.9));
+            st.position.set(px, py + 0.085 + k * 0.175, pz);
+            root.add(st);
+            const band = new THREE.Mesh(new THREE.TorusGeometry(0.335, 0.016, 6, 22), SM(bambooD, 0.85));
+            band.rotation.x = Math.PI / 2;
+            band.position.set(px, py + 0.17 + k * 0.175, pz);
+            root.add(band);
+            const inr = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.015, 18), SM(0xeedcb4, 0.9));
+            inr.position.set(px, py + 0.165 + k * 0.175, pz);
+            root.add(inr);
+          });
+          /* 만두 6개 (가운데 1 + 가장자리 5) */
+          const dz = py + 0.185 + 0.175;   /* 윗단 표면 */
+          const spots = [[0, 0]];
+          for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + 0.3; spots.push([Math.cos(a) * 0.17, Math.sin(a) * 0.17]); }
+          spots.forEach(function (q, i) {
+            const dj = new THREE.Mesh(new THREE.SphereGeometry(0.062, 9, 7), SM(dough, 0.8));
+            dj.scale.set(1.18, 0.62, 0.82);
+            dj.position.set(px + q[0], dz + 0.026, pz + q[1]);
+            dj.rotation.y = i * 0.9;
+            root.add(dj);
+            /* 주름 능선 */
+            const rdg = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.010, 5, 8, Math.PI), SM(0xfbf2df, 0.75));
+            rdg.position.set(px + q[0], dz + 0.050, pz + q[1]);
+            rdg.rotation.y = i * 0.9;
+            root.add(rdg);
+          });
+          /* 살짝 열린 뚜껑 */
+          const lid = new THREE.Group();
+          const lc = new THREE.Mesh(new THREE.CylinderGeometry(0.345, 0.30, 0.055, 18), SM(bamboo, 0.9));
+          lid.add(lc);
+          const kn = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), SM(bambooD, 0.8));
+          kn.position.y = 0.05; lid.add(kn);
+          lid.position.set(px + 0.16, py + 0.50, pz - 0.06);
+          lid.rotation.z = -0.45;
+          root.add(lid);
+          /* 김 (반투명 구 3) */
+          const steamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false });
+          [[px - 0.05, py + 0.60, pz, 0.06, 0.28], [px + 0.06, py + 0.78, pz + 0.02, 0.075, 0.34], [px - 0.02, py + 0.98, pz - 0.02, 0.055, 0.30]].forEach(function (q) {
+            const sm = new THREE.Mesh(new THREE.SphereGeometry(q[3], 7, 6), steamM);
+            sm.scale.set(1, q[4] / (q[3] * 2), 1);
+            sm.position.set(q[0], q[1], q[2]);
+            root.add(sm);
+          });
+        })();
+
+        /* ---- 탕위안 그릇 2 (흰깨·검은깨) ---- */
+        function tangyuanBowl(bx, bz, r, nb, hasBlack) {
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.56, 0.11, 16), SM(cream, 0.7));
+          body.position.set(bx, 0.935 + 0.055, bz);
+          root.add(body);
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 18), SM(verm, 0.6));
+          rim.rotation.x = Math.PI / 2;
+          rim.position.set(bx, 0.935 + 0.11, bz);
+          root.add(rim);
+          const su = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.86, r * 0.86, 0.02, 16), new THREE.MeshStandardMaterial({ color: soup, roughness: 0.35, emissive: 0xf3e2c0, emissiveIntensity: 0.22 }));
+          su.position.set(bx, 0.935 + 0.098, bz);
+          root.add(su);
+          const br = r * 0.235;
+          for (let i = 0; i < nb; i++) {
+            const a = i / Math.max(1, nb - 1) * Math.PI * 2 + 0.4;
+            const rd = i === 0 ? 0 : r * 0.42;
+            const bl = new THREE.Mesh(new THREE.SphereGeometry(br, 9, 7), SM(0xfffcf5, 0.55));
+            bl.position.set(bx + Math.cos(a) * rd, 0.935 + 0.098 + br * 0.62, bz + Math.sin(a) * rd);
+            root.add(bl);
+            if (hasBlack && i === 0) {
+              /* 검은깨 소가 보이는 단면 */
+              const dot = new THREE.Mesh(new THREE.CylinderGeometry(br * 0.50, br * 0.50, 0.008, 10), SM(sesame, 0.6));
+              dot.position.set(bx, 0.935 + 0.098 + br * 1.18, bz);
+              root.add(dot);
+            }
+          }
+          /* 숟가락 */
+          const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, r * 1.9, 6), SM(snowWhite, 0.5));
+          hd.position.set(bx + r * 0.55, 0.935 + 0.17, bz + r * 0.28);
+          hd.rotation.z = 0.55;
+          root.add(hd);
+          /* 김 */
+          const steamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.20, depthWrite: false });
+          const sm = new THREE.Mesh(new THREE.SphereGeometry(0.05, 7, 6), steamM);
+          sm.scale.set(1, 0.30 / 0.10, 1);
+          sm.position.set(bx, 0.935 + 0.26, bz);
+          root.add(sm);
+        }
+        tangyuanBowl(0.04, 0.68, 0.155, 5, true);
+        tangyuanBowl(0.32, 0.80, 0.115, 3, false);
+
+        /* ---- 만두 빚기 도마 ---- */
+        (function () {
+          const bx = 1.08, bz = D / 2 - 0.42, by = 0.935;
+          root.add(box(0.54, 0.035, 0.36, SM(woodL, 0.85), bx, by + 0.018, bz));
+          /* 밀가루 반죽 껍질 3장 */
+          [[-0.14, -0.07], [-0.02, 0.08], [-0.17, 0.10]].forEach(function (q) {
+            const wr = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.06, 0.012, 14), SM(dough, 0.8));
+            wr.position.set(bx + q[0], by + 0.043, bz + q[1]);
+            root.add(wr);
+          });
+          /* 빚은 만두 2 */
+          [[0.07, -0.08], [0.17, 0.06]].forEach(function (q, i) {
+            const dj = new THREE.Mesh(new THREE.SphereGeometry(0.058, 9, 7), SM(dough, 0.78));
+            dj.scale.set(1.2, 0.68, 0.86);
+            dj.position.set(bx + q[0], by + 0.068, bz + q[1]);
+            dj.rotation.y = i * 1.2;
+            root.add(dj);
+          });
+          /* 소 고기볼 그릇 */
+          const fb = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.05, 12), SM(0x6b4a36, 0.8));
+          fb.position.set(bx - 0.21, by + 0.06, bz - 0.02);
+          root.add(fb);
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), SM(0x9a6b4a, 0.85));
+          fl.scale.set(1, 0.5, 1);
+          fl.position.set(bx - 0.21, by + 0.09, bz - 0.02);
+          root.add(fl);
+          /* 밀대 */
+          const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.26, 8), SM(woodD, 0.8));
+          pin.rotation.z = Math.PI / 2;
+          pin.position.set(bx + 0.05, by + 0.055, bz + 0.13);
+          root.add(pin);
+          /* 밀가루 가루 */
+          const flr = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 5), snowWhite);
+          flr.scale.set(1.6, 0.10, 1.1);
+          flr.position.set(bx - 0.09, by + 0.040, bz - 0.01);
+          root.add(flr);
+        })();
+
+        /* ---- 뒤 선반 + 식초·고추기름·찜기·밀가루 ---- */
+        root.add(box(W - 0.8, 0.05, 0.30, SM(wood, 0.8), 0, 1.62, -D / 2 + 0.22));
+        (function () {
+          const sz = -D / 2 + 0.22;
+          /* 식초 병 */
+          root.add(cyl(0.055, 0.055, 0.20, SM(0x3d2a22, 0.5, 0.1), -1.05, 1.75, sz, 10));
+          root.add(cyl(0.02, 0.024, 0.09, SM(0x3d2a22, 0.5, 0.1), -1.05, 1.89, sz, 8));
+          root.add(box(0.085, 0.10, 0.012, SM(verm, 0.6), -1.05, 1.73, sz + 0.05));
+          /* 고추기름 단지 */
+          root.add(cyl(0.075, 0.075, 0.15, SM(0xb84a2e, 0.6), -0.62, 1.72, sz, 12));
+          root.add(cyl(0.08, 0.08, 0.03, SM(gold, 0.5, 0.4), -0.62, 1.80, sz, 12));
+          /* 작은 찜기 3단 */
+          [0, 1, 2].forEach(function (k) {
+            const st = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.075, 14), SM(bamboo, 0.9));
+            st.position.set(-0.10, 1.70 + k * 0.078, sz);
+            root.add(st);
+          });
+          const lc = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.09, 14), SM(bamboo, 0.9));
+          lc.position.set(-0.10, 1.90, sz);
+          root.add(lc);
+          /* 밀가루 자루 */
+          root.add(box(0.28, 0.30, 0.18, SM(cream, 0.92), 0.55, 1.80, sz));
+          root.add(box(0.29, 0.045, 0.19, SM(verm, 0.8), 0.55, 1.90, sz));
+          /* 그릇 더미 */
+          [0, 1].forEach(function (k) {
+            const bw = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.07, 0.055, 14), SM(cream, 0.7));
+            bw.position.set(1.05, 1.68 + k * 0.045, sz);
+            root.add(bw);
+          });
+        })();
+        /* 어닝 아래 매다는 판 */
+        (function () {
+          const hb = board(1.5, 0.46, [
+            { t: '🥟 饺子 8 · 🍡 汤圆 10', c: '#ffe9c2', s: 0.25 },
+            { t: '冬至大如年 · 人间小团圆', c: '#f4d9a6', s: 0.155 },
+          ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.85)' });
+          hb.position.set(0, 2.10, -1.03);
+          root.add(hb);
+        })();
+        /* 카운터 위 가랜드 (금방울 · 만두 모양) */
+        for (let i = 0; i < 11; i++) {
+          const ax = -1.45 + i * 0.29;
+          const bl = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 6), SM(i % 3 === 0 ? gold : verm, 0.55));
+          bl.position.set(ax, 0.965 - Math.abs(Math.sin(i * 0.7)) * 0.03, D / 2 - 0.14);
+          root.add(bl);
+        }
+        /* 뒤 벽 '冬至' 크림 판 */
+        (function () {
+          const wb = board(0.56, 0.56, [{ t: '冬至', c: '#8c2318', s: 0.62 }],
+            { bg: '#fdf3dd', borderColor: 'rgba(163,38,28,.8)' });
+          wb.position.set(-1.22, 1.97, -1.09);
+          root.add(wb);
+        })();
+      })();
+
+      /* ---- 양면 간판 (앞/뒤 모두 바로 읽힘) ---- */
+      (function () {
+        const by = 3.62, bw = 3.4;
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.05, 0.06, 1.1, SM(woodD, 0.85), k * (bw / 2 - 0.18), 2.86, 0.55, 8));
+          root.add(cyl(0.06, 0.06, 0.05, SM(gold, 0.42, 0.45), k * (bw / 2 - 0.18), 3.22, 0.55, 8));
+        });
+        const sb = board(bw, 0.78, [
+          { t: '🥟 冬至暖屋 · 饺子vs汤圆', c: '#ffe9c2', s: 0.24 },
+          { t: '冬至大如年 · 人间小团圆 · 北方饺子 南方汤圆', c: '#f4d9a6', s: 0.10 },
+          { t: '2026.12.20 성수 · 동지 D-2 포차 & 2026 老己 대상장', c: '#d8be8c', s: 0.088 },
+        ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.85)' });
+        sb.position.set(0, by, 0.56);
+        root.add(sb);
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by + 0.41, 0.54));
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by - 0.41, 0.54));
+        root.add(box(bw + 0.1, 0.05, 0.12, snow, 0, by + 0.47, 0.56));
+      })();
+
+      /* ---- 스탠딩 메뉴판 (왼쪽) ---- */
+      (function () {
+        const mx = -2.45, mz = 1.45;
+        root.add(box(0.9, 0.05, 0.5, SM(woodD, 0.85), mx, 0.035, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx - 0.36, 0.55, mz));
+        root.add(box(0.05, 1.05, 0.05, SM(wood, 0.85), mx + 0.36, 0.55, mz));
+        const mb = board(0.88, 0.78, [
+          { t: '北方吃饺子 · 南方吃汤圆', c: '#ffe9c2', s: 0.135 },
+          { t: '🥟 饺子 8 · 🍡 汤圆 10', c: '#f4d9a6', s: 0.135 },
+          { t: '冬至 12.22 · 数九开始', c: '#e3c58f', s: 0.105 },
+          { t: '考研的同学们 上岸！', c: '#e3c58f', s: 0.10 },
+        ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.8)' });
+        mb.position.set(mx, 1.12, mz - 0.02);
+        root.add(mb);
+      })();
+
+      /* ---- 🏆 恭喜老己 연말 대상장 포토 보드 (오른쪽) ---- */
+      (function () {
+        const ax = 2.45, az = 1.45;
+        root.add(box(0.95, 0.05, 0.5, SM(woodD, 0.85), ax, 0.035, az));
+        root.add(box(0.05, 1.95, 0.05, SM(gold, 0.45, 0.4), ax - 0.40, 0.98, az));
+        root.add(box(0.05, 1.95, 0.05, SM(gold, 0.45, 0.4), ax + 0.40, 0.98, az));
+        const ab = board(0.94, 0.98, [
+          { t: '🏆 恭喜老己', c: '#8c2318', s: 0.24 },
+          { t: '2026 年度大奖状', c: '#a5472c', s: 0.125 },
+          { t: '今年也辛苦了', c: '#8a5a34', s: 0.095 },
+          { t: '老己，你真棒！', c: '#8a5a34', s: 0.095 },
+        ], { bg: '#fdf3dd', borderColor: 'rgba(163,38,28,.8)' });
+        ab.position.set(ax, 1.52, az - 0.02);
+        root.add(ab);
+        /* 금색 별 장식 */
+        const star = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), glow(0xf6de9c, 0.9));
+        star.position.set(ax, 2.05, az - 0.02);
+        root.add(star);
+        root.add(box(0.5, 0.05, 0.06, SM(gold, 0.42, 0.4), ax, 2.10, az - 0.02));
+      })();
+
+      /* ---- 찜기 탑 (오른쪽 뒤 · 랜드마크) + 김 ---- */
+      (function () {
+        const tx = 3.30, tz = -1.00;
+        root.add(box(0.76, 0.36, 0.76, SM(woodD, 0.9), tx, 0.18, tz));
+        root.add(box(0.80, 0.05, 0.80, SM(gold, 0.5, 0.35), tx, 0.37, tz));
+        for (let k = 0; k < 5; k++) {
+          const r = 0.43 - k * 0.022;
+          const st = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.27, 18), SM(bamboo, 0.9));
+          st.position.set(tx, 0.53 + k * 0.275, tz);
+          root.add(st);
+          const bd = new THREE.Mesh(new THREE.TorusGeometry(r, 0.018, 6, 20), SM(bambooD, 0.85));
+          bd.rotation.x = Math.PI / 2;
+          bd.position.set(tx, 0.53 + k * 0.275 + 0.12, tz);
+          root.add(bd);
+        }
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.22, 16), SM(bamboo, 0.9));
+        cap.position.set(tx, 2.02, tz);
+        root.add(cap);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), SM(verm, 0.7));
+        knob.position.set(tx, 2.16, tz);
+        root.add(knob);
+        /* 매단 가랜드 '冬至暖屋' */
+        const tb = board(0.62, 0.26, [{ t: '🥟 冬至暖屋', c: '#ffe9c2', s: 0.40 }],
+          { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.85)' });
+        tb.position.set(tx, 1.58, tz - 0.47);
+        root.add(tb);
+        /* 김 */
+        const steamM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.20, depthWrite: false });
+        [[tx - 0.05, 2.40, tz, 0.10, 0.42], [tx + 0.06, 2.66, tz + 0.03, 0.12, 0.50], [tx - 0.02, 2.94, tz - 0.02, 0.08, 0.42]].forEach(function (q) {
+          const sm = new THREE.Mesh(new THREE.SphereGeometry(q[3], 7, 6), steamM);
+          sm.scale.set(1, q[4] / (q[3] * 2), 1);
+          sm.position.set(q[0], q[1], q[2]);
+          root.add(sm);
+        });
+      })();
+
+      /* ---- 홍등 2 (어닝 앞 모서리) ---- */
+      [-1, 1].forEach(function (k) {
+        const lx = k * 1.62, lz = 1.18, ly = 2.22;
+        root.add(cyl(0.012, 0.012, 0.22, SM(woodD, 0.8), lx, 2.50, lz, 6));
+        const bal = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 9), glow(lantern, 0.85));
+        bal.scale.set(1, 0.85, 1);
+        bal.position.set(lx, ly, lz);
+        root.add(bal);
+        root.add(cyl(0.055, 0.055, 0.035, SM(gold, 0.45, 0.4), lx, ly + 0.145, lz, 10));
+        root.add(cyl(0.055, 0.055, 0.035, SM(gold, 0.45, 0.4), lx, ly - 0.145, lz, 10));
+        root.add(cyl(0.014, 0.014, 0.18, SM(0xf6de9c, 0.7), lx, ly - 0.25, lz, 6));
+      });
+
+      /* ---- 원형 테이블 1 + 스툴 2 (앞마당) ---- */
+      (function () {
+        const p = [0.0, 2.75];
+        root.add(cyl(0.05, 0.05, 0.72, SM(woodD, 0.7), p[0], 0.36, p[1], 8));
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 18), SM(woodL, 0.85));
+        top.position.set(p[0], 0.74, p[1]);
+        root.add(top);
+        /* 테이블 위 : 작은 찜기 + 탕위안 그릇 */
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 14), SM(bamboo, 0.9));
+        st.position.set(p[0] - 0.15, 0.81, p[1] + 0.05);
+        root.add(st);
+        const bw = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.07, 0.06, 14), SM(cream, 0.7));
+        bw.position.set(p[0] + 0.16, 0.80, p[1] - 0.08);
+        root.add(bw);
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), SM(0xfffcf5, 0.55));
+        bl.position.set(p[0] + 0.16, 0.84, p[1] - 0.08);
+        root.add(bl);
+        [[-0.62, 2.40], [0.62, 2.40]].forEach(function (q) {
+          root.add(cyl(0.17, 0.15, 0.09, SM(vermD, 0.85), q[0], 0.44, q[1], 12));
+          root.add(cyl(0.05, 0.05, 0.42, SM(woodD, 0.75), q[0], 0.21, q[1], 8));
+        });
+      })();
+
+      /* ---- 겨울 전구 줄 ---- */
+      for (let i = 0; i < 11; i++) {
+        const t = i / 10;
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.034, 6, 5), glow(i % 2 ? 0xffe0a6 : 0xf6de9c, 1));
+        bl.position.set(-2.0 + 4.0 * t, 2.42 - Math.sin(t * Math.PI) * 0.10, 1.18);
+        root.add(bl);
+      }
+
+      /* ---- 사이트 정돈 : 눈 치운 길 · 나무 울타리 · 겨울 가로수 · 가로등 ---- */
+      (function () {
+        const pathC = 0xe9e3d7, stone = 0xd8d2c4;
+        root.add(box(2.0, 0.05, 3.6, SM(pathC, 0.96), 0, 0.045, 3.4));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.10, 0.10, 3.6, snow, k * 1.02, 0.07, 3.4));
+        });
+        for (let i = 0; i < 4; i++) {
+          const st = box(0.9, 0.03, 0.5, SM(stone, 0.92), -0.45 + (i % 2) * 0.9, 0.075, 1.9 + i * 1.0);
+          root.add(st);
+        }
+        [-1, 1].forEach(function (k) {
+          [1.7, 3.0, 4.3, 5.4].forEach(function (z, i) {
+            root.add(cyl(0.05, 0.06, 0.62, SM(woodD, 0.85), k * 1.22, 0.31, z, 7));
+            if (i < 3) {
+              const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.28, 5), SM(0xb08a62, 0.9));
+              rope.rotation.x = Math.PI / 2;
+              rope.position.set(k * 1.22, 0.50, z + 0.65);
+              root.add(rope);
+            }
+          });
+        });
+        function winterTree(tx, tz, sc) {
+          root.add(cyl(0.09 * sc, 0.11 * sc, 1.15 * sc, SM(0x6b5238, 0.95), tx, 0.58 * sc, tz, 7));
+          [0, 1, 2].forEach(function (i) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry((0.90 - i * 0.22) * sc, (0.92 - i * 0.10) * sc, 9),
+              std(0x2f5f4a, { roughness: 0.94 }));
+            cone.position.set(tx, (1.20 + i * 0.62) * sc, tz);
+            root.add(cone);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry((0.86 - i * 0.22) * sc, 0.20 * sc, 9), snow);
+            cap.position.set(tx, (1.56 + i * 0.62) * sc, tz);
+            root.add(cap);
+          });
+        }
+        winterTree(-3.05, -2.60, 0.92);
+        function lamp(lx, lz) {
+          root.add(cyl(0.045, 0.055, 2.30, SM(0x4a4340, 0.7, 0.3), lx, 1.15, lz, 7));
+          root.add(box(0.30, 0.06, 0.30, SM(0x3a3431, 0.6, 0.35), lx, 2.30, lz));
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow(0xffe6c0, 1.25));
+          bulb.position.set(lx, 2.18, lz);
+          root.add(bulb);
+        }
+        lamp(3.30, 2.60);
+      })();
+
+      /* ---- 누르면 열리는 판 · 충돌 ---- */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.2),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.4, 0.4);
+      root.add(hit);
+      V12.hit(hit, 'v1652:dongzhi');
+      /* 로컬 (x,z) → 월드 (PX − x, PZ − z)  ※ rotation.y = 180° */
+      V14.addSolid(PX - 1.9, PX + 1.9, PZ - 1.30, PZ + 1.25, 'v1652dongzhi');    /* 부스 본체 (x -184.4..-180.6, z 18.75..21.30) */
+      V14.addSolid(PX - 2.9, PX - 2.0, PZ - 1.74, PZ - 1.16, 'v1652photo');     /* 恭喜老己 포토 보드 (x -185.4..-184.5, z 18.26..18.84) */
+      V14.addSolid(PX + 2.0, PX + 2.9, PZ - 1.74, PZ - 1.16, 'v1652menu');      /* 메뉴판 (x -180.5..-179.6, z 18.26..18.84) */
+      V14.addSolid(PX - 3.8, PX - 2.8, PZ + 0.50, PZ + 1.50, 'v1652tower');     /* 찜기 탑 (x -186.3..-185.3, z 20.5..21.5) */
+
+      /* 뒷벽 포스터 (월드 -z 쪽 = v16.51 뒤에서 볼 때 빈 벽이 되지 않게) */
+      (function () {
+        const pb = board(2.9, 1.0, [
+          { t: '🥟 冬至暖屋 · 饺子vs汤圆', c: '#ffe9c2', s: 0.115 },
+          { t: '冬至大如年 · 人间小团圆 · 北方饺子 南方汤圆', c: '#f4d9a6', s: 0.075 },
+          { t: '🏆 恭喜老己 · 2026 年度大奖状', c: '#d8be8c', s: 0.070 },
+        ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.8)' });
+        pb.position.set(0, 1.62, -1.32);
+        pb.rotation.y = Math.PI;
+        root.add(pb);
+      })();
+      /* 옆면 포스터 (양 옆 벽이 빈 판이 되지 않게) */
+      (function () {
+        const wb = board(1.55, 0.88, [
+          { t: '🥟 饺子 8 · 🍡 汤圆 10', c: '#ffe9c2', s: 0.165 },
+          { t: '黑芝麻 · 白芝麻 · 花生', c: '#f4d9a6', s: 0.105 },
+          { t: '冬至 12.22 · 数九开始', c: '#d8be8c', s: 0.09 },
+        ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.8)' });
+        wb.position.set(-1.815, 1.60, -0.05);
+        wb.rotation.y = -Math.PI / 2;
+        root.add(wb);
+        const eb = board(1.55, 0.88, [
+          { t: '🏆 恭喜老己', c: '#ffe9c2', s: 0.18 },
+          { t: '2026 年度大奖状', c: '#f4d9a6', s: 0.115 },
+          { t: '今年也辛苦了 · 老己，你真棒', c: '#d8be8c', s: 0.075 },
+        ], { bg: '#7a1f16', borderColor: 'rgba(224,180,90,.8)' });
+        eb.position.set(1.815, 1.60, -0.05);
+        eb.rotation.y = Math.PI / 2;
+        root.add(eb);
+      })();
+
+      try {
+        B.npcs = [];
+        /* 로컬 (x,z) → 월드 (PX − x, PZ − z) */
+        const n1 = V14.makeCrowd({ x: PX + 1.55, z: PZ - 2.55, name: '동지하린', yaw: Math.PI / 2 + 0.26, shirt: 0xf3e2c4, pants: 0x8c2318, skin: 0xf3d3b6, hair: 0x2a1c17, bag: false });
+        const n2 = V14.makeCrowd({ x: PX - 1.55, z: PZ - 3.30, name: '만두도윤', yaw: Math.PI / 2 - 0.40, shirt: 0xb63428, pants: 0x3a3a3f, skin: 0xefc49f, hair: 0x33241c, bag: true });
+        if (n1 && n1.root) B.npcs.push(n1.root);
+        if (n2 && n2.root) B.npcs.push(n2.root);
+        M.npcs = B.npcs;
+      } catch (e) {}
+
+      /* ---- 자리 정리 : 부스에 걸린 잔디·랜덤 가로수만 걷어낸다 (사람·건물은 그대로) ---- */
+      try {
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        const KEEP = /v14in|v15busroads|v15door|v1643|v1645|v1646|v1647|v1648|v1649|v1650|v1651|v1652/;
+        w.children.forEach(function (c) {
+          if (c === root) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 5.0 || sz > 5.0 || sy > 6.5 || b.max.y < 0.25) return;
+          const nm = String(c.name || '') + '|' + (c.userData && c.userData.tag ? c.userData.tag : '');
+          if (KEEP.test(nm)) return;
+          let p = c.parent, bad = false;
+          while (p) { if (p.name && KEEP.test(p.name)) { bad = true; break; } p = p.parent; }
+          if (bad) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 3.6) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      M.built = true;
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 (라이트 크림 카드 · 버밀리온/우드 글자) ---------------- */
+  const CSS = [
+    '#v1652Dongzhi .sheet{max-height:calc(100vh - 12px - var(--sat) - var(--sab));padding-top:calc(14px + var(--sat));padding-bottom:calc(10px + var(--sab))}',
+    '#v1652Dongzhi .v1652-wrap{display:flex;flex-direction:column;gap:5px}',
+    '#v1652Dongzhi .v1652-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#fdf1e0,#fff8ec);border:1px solid rgba(163,38,28,.40)}',
+    '#v1652Dongzhi .v1652-hero b{display:block;font-size:12px;color:#8c2318}',
+    '#v1652Dongzhi .v1652-hero i{display:block;font-size:10px;color:#4a3a2a;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1652Dongzhi .v1652-hero s{display:block;font-size:9px;color:#7a6248;text-decoration:none;margin-top:2px}',
+    '#v1652Dongzhi .v1652-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}',
+    '#v1652Dongzhi .v1652-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffaf3;border:1px solid rgba(163,38,28,.26);text-align:left;overflow:hidden}',
+    '#v1652Dongzhi .v1652-b b{font-size:11px;color:#8c2318;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1652Dongzhi .v1652-b small{font-size:9px;color:#5c4632;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1652Dongzhi .v1652-b.done{background:#fbe9d6;border-color:rgba(163,38,28,.66)}',
+    '#v1652Dongzhi .v1652-out{display:none;border-radius:10px;padding:6px 9px;background:#fbf6ec;border:1px solid rgba(163,38,28,.26);font-size:10px;line-height:1.4;color:#33281e;word-break:break-word;max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1652Dongzhi .v1652-out b{display:block;font-size:11.5px;color:#8c2318;margin-bottom:1px;line-height:1.3}',
+    '#v1652Dongzhi .v1652-out small{display:block;color:#7a6248;font-size:9px;line-height:1.3}',
+    '#v1652Dongzhi .v1652-tip{font-size:8.5px;color:#7a6248;line-height:1.35}',
+    '#v1652Dongzhi .v1652-stamp{font-size:9.5px;color:#8c2318;font-weight:800}',
+    '#v1652Dongzhi .v1652-tk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    '#v1652Dongzhi .v1652-tkb{border-radius:9px;padding:5px 9px;font-size:10px;font-weight:700;color:#5a3412;background:#f7e3b8;border:1px solid rgba(190,130,50,.55)}',
+    '#v1652Dongzhi .v1652-tkt{font-size:10px;color:#5c4632;line-height:1.3}',
+    '@media (max-width:400px){#v1652Dongzhi .v1652-b b{font-size:10px}#v1652Dongzhi .v1652-b{padding:5px 6px}#v1652Dongzhi .v1652-grid{gap:4px}}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1652css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1652css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* 🏆 2026 恭喜老己 연말 대상장 뽑기 (8종 · 보상 없음 · 캡처용) */
+  const AW = [
+    { ic: '🏅', ko: '올해도 꿋꿋이 버텨낸 상', hz: '今年也稳稳撑过来了，最佳坚持奖', py: 'Jīnnián yě wěnwěn chēng guòlái le, zuìjiā jiānchí jiǎng', note: '버티는 것도 재능이에요. 내년도 그대로 가요.' },
+    { ic: '📖', ko: '중국어 한 마디 더 외운 상', hz: '多背了一句中文，语言小进步奖', py: 'Duō bèi le yí jù Zhōngwén, yǔyán xiǎo jìnbù jiǎng', note: '하루 한 문장이면 1년에 365문장이에요.' },
+    { ic: '🥟', ko: '만두를 제일 그럴듯하게 빚은 상', hz: '饺子包得最像样，巧手奖', py: 'Jiǎozi bāo de zuì xiàngyàng, qiǎoshǒu jiǎng', note: '동지엔 귀가 얼지 않게 만두 한 접시.' },
+    { ic: '🌙', ko: '깊은 밤 육아 최고 용기상', hz: '深夜带娃不喊累，年度最勇奖', py: 'Shēnyè dài wá bù hǎn lèi, niándù zuì yǒng jiǎng', note: '새벽 3시의 당신은 진짜 용사였어요.' },
+    { ic: '🧾', ko: '한 해 가계부를 가장 솔직하게 쓴 상', hz: '年度账本写得最诚实，精打细算奖', py: 'Niándù zhàngběn xiě de zuì chéngshí, jīngdǎ xìsuàn jiǎng', note: '숫자는 거짓말을 안 해요. 내년엔 더 늘려요.' },
+    { ic: '🎬', ko: '꾸준히 업로드한 올해의 창작상', hz: '坚持更新不容易，年度创作奖', py: 'Jiānchí gēngxīn bù róngyì, niándù chuàngzuò jiǎng', note: '조회수보다 꾸준함이 더 어려운 일이에요.' },
+    { ic: '🍲', ko: '제때 밥 잘 챙겨 먹은 상', hz: '按时吃饭，好好生活奖', py: 'Ànshí chīfàn, hǎohǎo shēnghuó jiǎng', note: '밥 잘 먹는 게 제일 중요해요.' },
+    { ic: '🏆', ko: '恭喜老己 · 2026 올해의 특별 대상', hz: '恭喜老己，2026 年度特别大奖', py: 'Gōngxǐ lǎojǐ, èr líng èr liù niándù tèbié dà jiǎng', note: '노지, 올해도 정말 수고했어요.' },
+  ];
+  function awDraw() {
+    const st = load();
+    const i = Math.floor(Math.random() * AW.length);
+    st.aw = AW[i].hz;
+    store(st);
+    return AW[i];
+  }
+  function awFind(hz) { return AW.filter(function (x) { return x.hz === hz; })[0] || null; }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1652Dongzhi', '🥟 冬至暖屋 · 饺子vs汤圆', '성수 북쪽 눈밭 · 2026.12.20 · 동지 D-2 포차 & 2026 老己 대상장');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    const lastAw = awFind(s.aw);
+    body.innerHTML =
+      '<div class="v1652-wrap">' +
+      '<div class="v1652-hero"><b>🥟 冬至暖屋 · 饺子vs汤圆 · 동지 D-2 포차</b>' +
+      '<i>따뜻한 우드×버밀리온 동지 찜기 포차 — 대나무 대형 찜기(만두 6개와 김), 탕위안 그릇(흰깨·검은깨), 만두 빚기 도마, 🏆 恭喜老己 연말 대상장 포토 보드, 홍등 2</i>' +
+      '<s>冬至 12.22 대비 D-2 · 北方饺子 vs 南方汤圆 · 12/19 2027考研开考 347만 명 · 恭喜老己拿到大奖状 · 2027立春除夕春节 연달아</s></div>' +
+      '<div class="v1652-stamp">🥟 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '冬至 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1652-grid">' + MENU.map((it) =>
+        '<button class="v1652-b' + (s.got[it.id] ? ' done' : '') + '" data-v1652="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1652-out" id="v1652Out"></div>' +
+      '<div class="v1652-tk"><button class="v1652-tkb" id="v1652Aw">🏆 2026 恭喜老己 연말 대상장 뽑기</button><span class="v1652-tkt" id="v1652Awt">' + (lastAw ? '지난 상장 · ' + lastAw.hz : '버튼을 누르면 오늘의 상장이 나와요') + '</span></div>' +
+      '<div class="v1652-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 스탬프 5개에 +10G · 음식 표현은 에너지 회복.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1652Out');
+    body.querySelectorAll('[data-v1652]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter(x => x.id === b.getAttribute('data-v1652'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#7a6248">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#a01d2c">+' + r.gold + ' G' + (r.bonus ? ' (冬至 세트 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#1e4b3a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '동지하린' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🥟 冬至暖屋', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1652-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1652]').forEach((bb) => {
+            if (st2.got[bb.getAttribute('data-v1652')]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1652-stamp');
+        if (stamp) stamp.textContent = '🥟 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '冬至 세트 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    const awb = body.querySelector('#v1652Aw');
+    const awt = body.querySelector('#v1652Awt');
+    if (awb) awb.onclick = () => {
+      const d = awDraw();
+      if (awt) awt.textContent = '🏆 ' + d.hz;
+      if (out) {
+        out.style.display = 'block';
+        out.innerHTML = '<b>🏆 2026 恭喜老己 연말 대상장</b>' +
+          '<b style="color:#8c2318">' + d.ic + ' ' + d.hz + '</b><small>' + d.py + '</small>' + d.ko +
+          '<br><span style="color:#7a6248">' + d.note + ' · 캡처해서 공유해 보세요. 보상은 없어요.</span>';
+      }
+      try { speak(d.hz, null, { who: '동지하린' }); } catch (e) {}
+    };
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1652:dongzhi'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    try { css(); } catch (e) {}
+    try { build(); } catch (e) { E('boot:' + e.message); }
+  }
+  setTimeout(boot, 6100);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2900);
+
+  M.info = function () {
+    const s = load();
+    let clear = null, nearest = '';
+    try {
+      const sc = (window.Academy || {}).scene;
+      if (sc && B.group) {
+        const me = new THREE.Box3().setFromObject(B.group);
+        let best = 99;
+        const MINE = { '동지하린': 1, '만두도윤': 1 };
+        sc.traverse(function (o) {
+          if (!o.isMesh || !o.geometry) return;
+          let p = o, skip = false, nm = '';
+          while (p) {
+            if (p === B.group || MINE[p.name] || (B.npcs && B.npcs.indexOf(p) >= 0)) { skip = true; break; }
+            if (!nm && p.name) nm = p.name;
+            p = p.parent;
+          }
+          if (skip) return;
+          let b; try { b = new THREE.Box3().setFromObject(o); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const bx = b.max.x - b.min.x, bz = b.max.z - b.min.z, by = b.max.y - b.min.y;
+          if (bx > 20 || bz > 20 || b.max.y < 0.12) return;
+          if (by < 1.95 && bx < 0.95 && bz < 0.95) return;   /* 사람 제외 */
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          const d = Math.sqrt(dx * dx + dz * dz);
+          if (d < best) { best = d; nearest = nm || o.geometry.type; }
+        });
+        clear = Math.round(best * 100) / 100;
+      }
+    } catch (e) { E('clear:' + e.message); }
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, aw: s.aw,
+      pos: [PX, PZ], prot: PROT, clear: clear, nearest: nearest, cleared: M.cleared || 0,
+      height: 4.05, errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build; M.aw = AW; M.awDraw = awDraw;
   M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
 })();
 </script>
