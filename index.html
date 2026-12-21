@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-21-v16.53-mudchoco" />
+<meta name="app-build" content="2026-12-22-v16.54-tarot" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49794,6 +49794,15 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     { ic: '⏳', hz: '圣诞倒计时', py: 'shèngdàn dàojìshí', ko: '크리스마스 카운트다운 D-4 — 12/25 圣诞节, 전날 12/24는 平安夜. 성수 팝업 대부분이 이번 주에 끝나요.' },
     { ic: '🍫', hz: '泥泥圣诞', py: 'Níní shèngdàn', ko: '순천시 캐릭터 루미·뚱이 「메리 머드 크리스마스」 — 성수 연무장길 106, 12/19~25. 겨울 정원·머드 초콜릿 팩토리·스탬프 랠리 복권.' },
     { ic: '🥟', hz: '冬至大如年', py: 'dōngzhì dà rú nián', ko: '“동지는 설만큼 크다” — 2026년 동지 12/22(화) D-1. 북방 饺子·남방 汤圆, 이날부터 数九寒天 시작.' },
+    /* v16.54 — 2026-12-21~22 기준 汉语盘点2026·智和人·羊年生肖金饰·49克AI眼镜·圣诞抽象穿搭·严肃品鉴·幸福者退让·等一场十二月的奇迹 */
+    { ic: '📖', hz: '汉语盘点2026', py: 'Hànyǔ pándiǎn èr líng èr liù', ko: '“한어반점 2026” — 12/21 발표. 국내자 智 · 국내어 词元(token) · 국제자 人 · 국제어 人工智能治理.' },
+    { ic: '🧠', hz: '智和人', py: 'zhì hé rén', ko: '2026 국내자 “智”·국제자 “人” — AI가 일상으로 들어온 해, 그래도 사람이 중심. 12/21 中新网.' },
+    { ic: '🐑', hz: '羊年生肖金饰', py: 'yángnián shēngxiào jīnshì', ko: '금값 하락에 羊年生肖 금장식 인기 — 2027 丁未年. 老凤祥 足金 1713→1100元/g, 羊年挂件 판매 20~30%↑. 12/21 中新网.' },
+    { ic: '👓', hz: '49克AI眼镜', py: 'sìshíjiǔ kè AI yǎnjìng', ko: '“49g AI 안경” — Rokid, 2026 상반기 글로벌 디스플레이 AI 안경 점유율 41% 1위, 174개국·1330개 도시. 12/21 中新网.' },
+    { ic: '🎄', hz: '圣诞抽象穿搭', py: 'shèngdàn chōuxiàng chuāndā', ko: '“크리스마스 엉뚱 코디” — 전체는 평범하게, 한 가지 소품만 과감하게. “可是我觉得很神圣啊”. 12/9~11 더우인 핫.' },
+    { ic: '🥄', hz: '严肃品鉴', py: 'yánsù pǐnjiàn', ko: '“已严肃品鉴，不烧心” — 일상사에 진지한 평가를 붙이는 严肃XX 밈. 《语言文字周报》 2026 10대 유행어.' },
+    { ic: '🕊️', hz: '幸福者退让', py: 'xìngfúzhě tuìràng', ko: '“행복한 사람이 한 걸음 물러난다” — 시비에 대가가 다른 사람은 피하라는 처세술, 논란도 함께. 10대 유행어.' },
+    { ic: '✨', hz: '等一场十二月的奇迹', py: 'děng yì chǎng shí’èryuè de qíjì', ko: '“12월의 기적을 기다리다” — 12/1 더우인 열도 1,109만 6위. 2026년 마지막 한 달의 위로 문구.' },
   ];
   /* v16.7 — 오늘의 화제는 그날의 최신 밈에서 먼저 고른다 */
   const HOT_TREND = {
@@ -49821,6 +49830,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     '2026-12-19': ['热红酒', '圣诞邮筒', '毛巾卷', '一叉十几块', '充电宝新规', '景区NPC', '一个人过节', 'LIN MO'],
     '2026-12-20': ['冬至', '饺子vs汤圆', '老己', '恭喜老己拿到大奖状', '2026年度报告', '考研上岸', '立春除夕连一块', '西湖初雪'],
     '2026-12-21': ['糯叽叽', '跨年烟花去哪看', '手搓', '冷帽戴法', '新年战袍', '圣诞倒计时', '冬至大如年', '泥泥圣诞'],
+    '2026-12-22': ['汉语盘点2026', '智和人', '严肃品鉴', '幸福者退让', '等一场十二月的奇迹', '圣诞抽象穿搭', '羊年生肖金饰', '49克AI眼镜'],
   };
   function todayTrend(offset) {
     const t = today();
@@ -50722,6 +50732,38 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
         { hz: '财经频道都在盘点“新年战袍”经济，红色单品销量涨得最快。', py: 'Cáijīng píndào dōu zài pándiǎn “xīnnián zhànpáo” jīngjì, hóngsè dānpǐn xiāoliàng zhǎng de zuì kuài.', ko: '경제 채널들이 “새해 전투복” 경제를 짚는데, 빨간 아이템 판매가 제일 빨리 늘었대요.' },
         { hz: '今年跨年烟花去哪看，各地文旅局已经开始发攻略了。', py: 'Jīnnián kuànián yānhuā qù nǎ kàn, gèdì wénlǚjú yǐjīng kāishǐ fā gōnglüè le.', ko: '올해 새해 불꽃놀이 어디서 보냐, 각 지방 문화관광국이 벌써 가이드를 올렸어요.' },
         { hz: '冬至前一天，气象台说明天全国大部的低温还要再降一档。', py: 'Dōngzhì qián yì tiān, qìxiàngtái shuō míngtiān quánguó dàbù de dīwēn hái yào zài jiàng yì dǎng.', ko: '동지 하루 전인데 기상대가 내일 전국 대부분의 기온이 한 단계 더 내려간다고 했어요.' },
+      ],
+    },
+    '2026-12-22': {
+      student: [
+        { hz: '今天是冬至，食堂的饺子和汤圆窗口都排起了长队。', py: 'Jīntiān shì dōngzhì, shítáng de jiǎozi hé tāngyuán chuāngkǒu dōu pái qǐ le chángduì.', ko: '오늘이 동지라서 식당 만두 창구랑 탕위안 창구에 둘 다 긴 줄이 섰어요.' },
+        { hz: '“汉语盘点2026”出炉了，我们老师上课第一句话就是“智”和“人”。', py: '“Hànyǔ pándiǎn èr líng èr liù” chūlú le, wǒmen lǎoshī shàngkè dì yī jù huà jiùshì “zhì” hé “rén”.', ko: '“한어반점 2026”이 나왔는데 우리 선생님 첫 수업 말씀이 “지”와 “인”이었어요.' },
+        { hz: '宿舍在比谁的圣诞抽象穿搭更离谱，我已经准备了红毛衣和鹿角。', py: 'Sùshè zài bǐ shuí de shèngdàn chōuxiàng chuāndā gèng lípǔ, wǒ yǐjīng zhǔnbèi le hóng máoyī hé lùjiǎo.', ko: '기숙사에서 크리스마스 엉뚱 코디 대결 중인데 저는 벌써 빨간 니트랑 사슴뿔을 준비했어요.' },
+      ],
+      seongsu: [
+        { hz: '圣水北边又开了一家塔罗可可屋，塔罗牌配焦糖坚果派，热巧克力还冒着热气。', py: 'Shèngshuǐ běibiān yòu kāi le yì jiā tǎluó kěkě wū, tǎluó pái pèi jiāotáng jiānguǒ pài, rè qiǎokèlì hái màozhe rèqì.', ko: '성수 북쪽에 또 “타로 코코아” 집이 열었어요. 타로카드에 카라멜 피칸 파이, 핫초코는 아직 김이 모락모락 나요.' },
+        { hz: '客人在塔罗屋抽到“羊年大吉”都拍照发小红书，门口排到了雪地边。', py: 'Kèrén zài tǎluó wū chōudào “yángnián dàjí” dōu pāizhào fā Xiǎohóngshū, ménkǒu pái dào le xuědì biān.', ko: '타로집에서 “양년 대길” 카드를 뽑은 손님들이 다 사진 찍어 샤오홍슈에 올리느라, 입구 줄이 눈밭까지 이어져요.' },
+        { hz: '延武场街的巧克力店和热巧克力吧都开着，圣诞倒计时只剩三天了。', py: 'Yánwǔchǎng jiē de qiǎokèlì diàn hé rè qiǎokèlì ba dōu kāizhe, shèngdàn dàojìshí zhǐ shèng sān tiān le.', ko: '연무장길 초콜릿 가게랑 핫초코 바 둘 다 열려 있어요. 크리스마스 카운트다운 이제 사흘 남았어요.' },
+      ],
+      gangnam: [
+        { hz: '百货店羊年生肖金饰柜台挤满了人，金价一回落大家都来“添金”。', py: 'Bǎihuòdiàn yángnián shēngxiào jīnshì guìtái jǐ mǎn le rén, jīnjià yì huíluò dàjiā dōu lái “tiānjīn”.', ko: '백화점 양띠 금장식 매대에 사람이 가득해요. 금값이 내리자 다들 “금 더하기”하러 나온 거예요.' },
+        { hz: '今天冬至，楼下汤圆店和饺子店都在门口贴了“冬至大如年”。', py: 'Jīntiān dōngzhì, lóuxià tāngyuán diàn hé jiǎozi diàn dōu zài ménkǒu tiē le “dōngzhì dà rú nián”.', ko: '오늘 동지라서 아래층 탕위안집이랑 만두집이 둘 다 문 앞에 “동지는 설만큼 크다”를 붙여 놨어요.' },
+        { hz: '地铁上有人试戴那副49克AI眼镜，镜片上是实时翻译字幕。', py: 'Dìtiě shàng yǒurén shìdài nà fù sìshíjiǔ kè AI yǎnjìng, jìngpiàn shàng shì shíshí fānyì zìmù.', ko: '지하철에서 누가 그 49g AI 안경을 써 보는데 렌즈 위에 실시간 번역 자막이 떠요.' },
+      ],
+      teacher: [
+        { hz: '“汉语盘点2026”的国内字是“智”，上面是“知”下面是“日”，知道得像太阳一样亮。', py: '“Hànyǔ pándiǎn èr líng èr liù” de guónèi zì shì “zhì”, shàngmiàn shì “zhī” xiàmiàn shì “rì”, zhīdào de xiàng tàiyáng yíyàng liàng.', ko: '“한어반점 2026”의 국내자는 “智”로, 위는 知(알 지), 아래는 日(날 일) — 아는 것이 해처럼 밝다는 뜻이에요.' },
+        { hz: '“人”只有两笔，做起来却是一辈子的事：先学会做人，再学会做事。', py: '“Rén” zhǐyǒu liǎng bǐ, zuò qǐlái què shì yí bèizi de shì: xiān xuéhuì zuòrén, zài xuéhuì zuòshì.', ko: '“人”은 두 획뿐인데 평생 해야 하는 일이에요. 먼저 사람 됨됨이를 배우고, 그다음에 일을 배운다고 하죠.' },
+        { hz: '“圣诞抽象穿搭”的“抽象”不是课本里的抽象意思，现在是“好笑又离谱”。', py: '“Shèngdàn chōuxiàng chuāndā” de “chōuxiàng” bú shì kèběn lǐ de chōuxiàng yìsi, xiànzài shì “hǎoxiào yòu lípǔ”.', ko: '“크리스마스 추상 코디”의 “추상”은 교과서의 추상이 아니라 요즘 “웃기고 엉뚱하다”는 뜻이에요.' },
+      ],
+      cafe: [
+        { hz: '今天冬至照常营业，热巧克力里多加一勺棉花糖，客人说“已严肃品鉴”。', py: 'Jīntiān dōngzhì zhàocháng yíngyè, rè qiǎokèlì lǐ duō jiā yì sháo miánhuātáng, kèrén shuō “yǐ yánsù pǐnjiàn”.', ko: '오늘 동지에도 정상 영업이에요. 핫초코에 마시멜로 한 숟갈 더 넣었더니 손님이 “진지한 시식평을 마쳤다”고 하네요.' },
+        { hz: '客人在我们店点了焦糖坚果派，边吃边抽塔罗，说2027年要来投资我们店。', py: 'Kèrén zài wǒmen diàn diǎn le jiāotáng jiānguǒ pài, biān chī biān chōu tǎluó, shuō èr líng èr qī nián yào lái tóuzī wǒmen diàn.', ko: '손님이 우리 가게에서 카라멜 피칸 파이를 시켜 놓고 먹으면서 타로를 뽑더니, 2027년에 우리 가게에 투자하겠대요.' },
+        { hz: '圣诞倒计时三天，姜饼和热巧克力卖得特别快。', py: 'Shèngdàn dàojìshí sān tiān, jiāngbǐng hé rè qiǎokèlì mài de tèbié kuài.', ko: '크리스마스 카운트다운 사흘, 진저브레드랑 핫초코가 특히 빨리 팔려요.' },
+      ],
+      yeouido: [
+        { hz: '财经频道说世界银行把2026年中国经济增速预期上调到了4.5%。', py: 'Cáijīng píndào shuō Shìjiè Yínháng bǎ èr líng èr liù nián Zhōngguó jīngjì zēngsù yùqī shàngtiáo dào le bǎi fēn zhī sì diǎn wǔ.', ko: '경제 채널에서 세계은행이 2026년 중국 경제 성장률 전망을 4.5%로 올렸대요.' },
+        { hz: '金价回落，羊年生肖金饰的订单比上月多了两三成。', py: 'Jīnjià huíluò, yángnián shēngxiào jīnshì de dìngdān bǐ shàngyuè duō le liǎng sān chéng.', ko: '금값이 내리면서 양띠 금장식 주문이 지난달보다 20~30% 늘었대요.' },
+        { hz: '今年跨国远程会议多，翻译软件和AI眼镜这类产品成了出口新亮点。', py: 'Jīnnián kuàguó yuǎnchéng huìyì duō, fānyì ruǎnjiàn hé AI yǎnjìng zhè lèi chǎnpǐn chéng le chūkǒu xīn liàngdiǎn.', ko: '올해 국제 화상회의가 많아지면서 번역 소프트웨어와 AI 안경 같은 제품이 수출의 새 하이라이트가 됐어요.' },
       ],
     },
   };
@@ -61545,7 +61587,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.53';
+    return '16.54';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -77036,6 +77078,844 @@ window.G14 = (function () {
       height: 4.05, errors: M.errors.slice(0, 6) };
   };
   M.open = open; M.menu = MENU; M.build = build; M.aw = AW; M.awDraw = awDraw;
+  M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<script id="v1654tarot">
+/* =====================================================================
+   v16.54 🃏 「塔罗可可 · 2027新年运势屋」 — 타로 코코아 · 2027 신년 타로 & 홀리데이 카라멜 피칸 파이 하우스
+   ---------------------------------------------------------------------
+   · 현실 근거(2026-12-22 확인)
+     - 성수·국내: 알랭 뒤카스 쇼콜라 파리 부티크 성수(더 하우스 오브 테라로사 서울 안,
+       12/17 오픈 · 서울 1호점 · 봉봉 쇼콜라·타블렛·심플 플레저 · 12/21 공식 온라인몰 개설),
+       쿠에른 더 빌리지 홀리데이 팝업(12/1~2027/1/17 · 카페씨떼 핫초콜릿 바 — 마시멜로·진저브레드 쿠키),
+       겨울 신상 솔티드 카라멜 피칸 파이 · 타로카드 새해 운세 이벤트.
+     - 중국 12/21 최신: ‘汉语盘点2026’ 발표(12/21) — 국내자 智 · 국내어 词元(token) ·
+       국제자 人 · 국제어 人工智能治理. 12/21 中新网 — 一副49克AI眼镜(Rokid, 174개국·1330개 도시),
+       金价回落 羊年生肖金饰 인기(2027 丁未年 · 老凤祥 足金 1g 1713→1100元), 世界银行 2026년 중국 성장률 4.5% 상향.
+     - 샤오홍슈·더우인: 圣诞抽象穿搭 · 严肃品鉴(“已严肃品鉴，不烧心”) · 幸福者退让 · 等一场十二月的奇迹.
+     - 오늘(2026-12-22) 冬至 당일 · 圣诞倒计时 D-3(12/25).
+   · 자리: 성수 북쪽 눈밭 — 월드 (-182.5, 45.4), 앞면(로컬 +z)이 월드 -z
+     → rotation.y = Math.PI. v16.53 泥泥圣诞 뒤쪽·성수역 광장 쪽. 0.5m 그리드 스캔으로
+     v16.53 과 중심 12.5m·충돌상자 9.2m 이상, 랜덤 숲 가로수를 4.3m 안에서만 걷어내고
+     외부 메시 이격 3.5m+ 확보. 앞 통로(월드 z 40.2~43.8) walkable·고체 없음 실측.
+   · 구성(저폴리·경량): 딥버건디×골드×크림 타로 코코아 하우스 부스 +
+     양면 간판(🃏 塔罗可可 · 2027新年运势屋) + 홀리데이 핫초콜릿 바(마시멜로 머그컵 3·진저브레드 쿠키·코코아 포트) +
+     카라멜 피칸 파이 트레이 + 거대 타로 카드 3장 디스플레이 + 汉语盘点2026: 智 · 人 배너 +
+     황금 양 오너먼트 미니 트리 + 황금 양 조각상 + 원형 테이블·스툴 2 + 겨울 전구 + 스태프 `타로지우`·손님 `코코민준`
+   · 표현 7개: 塔罗运势 · 汉语盘点 · 智和人 · 圣诞抽象穿搭 · 严肃品鉴 · 幸福者退让 · 等一场十二月的奇迹
+   · 보상: 표현마다 하루 1회 +3G · 5개 +10G(1회) · 디저트 焦糖坚果派 V166.feed(0, 8)
+   · 재치: 「🃏 2027 내 운명 타로 카드 1장 뽑기」 8종 — 보상 없음·캡처용·마지막 결과 저장
+   · 저장 키 rtb_v1654_tarot_v1 · 0원 · 기기 저장
+   ===================================================================== */
+(function () {
+  if (window.V1654M) return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15;
+  if (!V14 || !V12) return;
+  const M = (window.V1654M = window.V1654M || { errors: [], version: '16.54', built: false });
+  const E = (m) => { try { if (M.errors.length < 120) M.errors.push(String(m).slice(0, 180)); } catch (e) {} };
+  const KEY = 'rtb_v1654_tarot_v1';
+
+  function dkey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.d === dkey()) { o.got = o.got || {}; o.fed = o.fed || {}; o.tk = o.tk || ''; return o; }
+    } catch (e) {}
+    return { d: dkey(), got: {}, fed: {}, bonus: 0, visits: 0, tk: '' };
+  }
+  function store(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------------- 표현 카드 (2026-12-22 화요일 실제 화제) ---------------- */
+  const MENU = [
+    { id: 'tarot', ic: '🔮', name: '塔罗运势 · 타로 운세',
+      hz: '岁末抽一张塔罗运势，给2027年的自己许个愿。',
+      py: 'Suìmò chōu yì zhāng tǎluó yùnshì, gěi èr líng èr qī nián de zìjǐ xǔ ge yuàn.',
+      ko: '연말에 타로 운세 한 장 뽑아 2027년의 나에게 소원을 빌어 보세요.',
+      tip: '塔罗(tǎluó)=타로, 运势(yùnshì)=운세, 抽一张(chōu yì zhāng)=한 장 뽑다. 타로카드는 중국어로 塔罗牌(tǎluópái). 성수 카페·팝업들이 연말·새해를 앞두고 “타로카드 새해 운세 이벤트”를 열고 있어요. 이 표현을 누르면 오늘의 焦糖坚果派(카라멜 피칸 파이) 한 조각이 같이 나와요.',
+      energy: 8, energyName: '焦糖坚果派' },
+    { id: 'hanyu', ic: '📖', name: '汉语盘点 · 한어반점',
+      hz: '“汉语盘点2026”今天揭晓了年度字词。',
+      py: '“Hànyǔ pándiǎn èr líng èr liù” jīntiān jiēxiǎo le niándù zìcí.',
+      ko: '“한어반점 2026”이 오늘 올해의 글자와 단어를 발표했어요.',
+      tip: '汉语盘点(Hànyǔ pándiǎn)=국가언어자원모니터링연구중심과 상무인서관이 매년 12월 “한 글자, 한 단어로 올해의 중국과 세계를 담다”로 뽑는 행사예요. 揭晓(jiēxiǎo)=발표하다, 年度字词(niándù zìcí)=올해의 글자와 단어. 2026년은 12/21 발표로 국내자 智, 국내어 词元(token), 국제자 人, 국제어 人工智能治理가 뽑혔어요.',
+      energy: 0 },
+    { id: 'zhiren', ic: '🧠', name: '智和人 · 지와 인',
+      hz: '2026国内字是“智”，国际字是“人”——科技再聪明，最后还是要回到人。',
+      py: 'Èr líng èr liù guónèi zì shì “zhì”, guójì zì shì “rén” — kējì zài cōngmíng, zuìhòu háishì yào huídào rén.',
+      ko: '2026년 국내자는 “智(지)”, 국제자는 “人(인)” — 기술이 아무리 똑똑해도 결국은 사람으로 돌아온다는 뜻이에요.',
+      tip: '智(zhì)=지혜 지, 人(rén)=사람 인. 国内字(guónèi zì)=중국 국내 올해의 글자, 国际字(guójì zì)=국제 올해의 글자. “智”는 AI가 일상으로 들어온 해(智能体·AI助教·人形机器人·自动驾驶), “人”은 AI 시대일수록 사람이 중심이라는 뜻으로 풀이됐어요. 国内词는 词元(token), 国际词는 人工智能治理예요.',
+      energy: 0 },
+    { id: 'chouxiang', ic: '🎄', name: '圣诞抽象穿搭 · 크리스마스 엉뚱 코디',
+      hz: '今年的圣诞抽象穿搭：红毛衣配圣诞帽，其他交给离谱。',
+      py: 'Jīnnián de shèngdàn chōuxiàng chuāndā: hóng máoyī pèi shèngdànmào, qítā jiāogěi lípǔ.',
+      ko: '올해 크리스마스 추상 코디는 빨간 니트에 산타 모자, 나머지는 엉뚱함에 맡겨요.',
+      tip: '抽象(chōuxiàng)=원래 “추상적”이지만 요즘 젊은이들은 “엉뚱하다·병맛·유쾌하게 이상하다”는 뜻으로 써요. 圣诞抽象穿搭=크리스마스에 일부러 웃긴 포인트 한 가지를 넣는 코디. 핵심은 “전체는 평범하게, 한 가지 소품만 과감하게”, 그리고 “可是我觉得很神圣啊(그런데 저는 이게 참 신성해 보여요)”라는 자기 확신이에요. 12/9~11 더우인 핫토픽.',
+      energy: 0 },
+    { id: 'yansu', ic: '🥄', name: '严肃品鉴 · 진지한 시식평',
+      hz: '这杯热巧克力已严肃品鉴：很暖，不烧心。',
+      py: 'Zhè bēi rè qiǎokèlì yǐ yánsù pǐnjiàn: hěn nuǎn, bù shāoxīn.',
+      ko: '이 핫초코는 이미 “진지한 시식평”을 마쳤습니다. 따뜻하고, 속이 편해요.',
+      tip: '严肃(yánsù)=진지하다·엄숙하다, 品鉴(pǐnjiàn)=시식하고 감별하다. “已严肃品鉴，不烧心(이미 진지하게 시식했습니다. 속이 쓰리지 않아요)”라는 누리꾼의 식사 평에서 시작해 严肃学习·严肃出片·严肃干饭처럼 무엇이든 진지하게 평가하는 밈이 됐어요. 烧心(shāoxīn)=속쓰림. 《语言文字周报》 2026 10대 유행어.',
+      energy: 0 },
+    { id: 'rangbu', ic: '🕊️', name: '幸福者退让 · 행복한 사람의 양보',
+      hz: '幸福者退让不是怂，是知道什么比自己这口气更重要。',
+      py: 'Xìngfúzhě tuìràng bú shì sǒng, shì zhīdào shénme bǐ zìjǐ zhè kǒu qì gèng zhòngyào.',
+      ko: '“행복한 사람의 양보”는 겁쟁이인 게 아니라, 자기 한풀이보다 더 중요한 게 뭔지 아는 거예요.',
+      tip: '幸福者退让(xìngfúzhě tuìràng)=“행복한 사람이 한 걸음 물러난다”. 가정이 안정된 사람이 밖에서 시비가 붙으면 서로 치를 대가가 다르니 싸우지 말고 피하라는 처세술이에요. 怂(sǒng)=겁쟁이·쫄보, 这口气(zhè kǒu qì)=이 한풀이. 《语言文字周报》 2026 10대 유행어에 올랐지만 “피해자에게 책임을 전가한다”는 논란도 함께 있어요.',
+      energy: 0 },
+    { id: 'qiji', ic: '✨', name: '等一场十二月的奇迹 · 12월의 기적을 기다리다',
+      hz: '2026年只剩十天了，一起等一场十二月的奇迹吧。',
+      py: 'Èr líng èr liù nián zhǐ shèng shí tiān le, yìqǐ děng yì chǎng shí’èryuè de qíjì ba.',
+      ko: '2026년도 이제 열흘밖에 안 남았어요. 같이 12월의 기적을 기다려 봐요.',
+      tip: '等(děng)=기다리다, 一场(yì chǎng)=한 번의·한 판의, 奇迹(qíjì)=기적. 12월 1일 더우인 열도 1,109만으로 6위에 오른 연말 위로 문구예요. “2026年最后一个月来了”와 세트로 쓰여요. 오늘 12/22는 冬至 당일, 크리스마스까지 D-3 — 12월도 이제 열흘이에요.',
+      energy: 0 },
+  ];
+
+  function award(it) {
+    const st = load();
+    let gold = 0, bonus = 0, fed = null;
+    if (!st.got[it.id]) { st.got[it.id] = 1; gold = 3; }
+    const cnt = Object.keys(st.got).length;
+    if (cnt >= 5 && !st.bonus) { st.bonus = 1; bonus = 10; }
+    if (it.energy && !st.fed[it.id]) {
+      st.fed[it.id] = 1;
+      try { if (window.V166 && V166.feed) fed = V166.feed(0, it.energy); } catch (e) { E('feed:' + e.message); }
+    }
+    store(st);
+    if (gold) { try { Gold.add(gold); } catch (e) {} try { Level.add(10, 'shop'); } catch (e) {} }
+    if (bonus) { try { Gold.add(bonus); } catch (e) {} }
+    return { gold: gold + bonus, bonus: bonus, fed: fed, cnt: cnt };
+  }
+
+  /* ---------------- 3D : 塔罗可可 · 2027新年运势屋 (성수 북쪽 눈밭 · v16.53 뒤쪽) ---------------- */
+  const PX = -182.5, PZ = 45.4, PROT = Math.PI;   /* 앞면(로컬 +z)이 월드 -z = v16.53·성수역 광장 쪽 */
+  const B = { built: false, group: null };
+
+  function build() {
+    if (B.built) return;
+    const w = V15 && V15.world && V15.world.group;
+    if (!w) return;
+    B.built = true;
+    try {
+      const { std, box, cyl, board } = V14;
+      const root = new THREE.Group();
+      root.name = 'v1654tarot';
+      root.position.set(PX, 0, PZ);
+      root.rotation.y = PROT;
+      w.add(root);
+      B.group = root;
+      M.group = root;
+
+      const cream = 0xfff1da, creamD = 0xf3e2c4, burg = 0x5a1226, burgD = 0x3b0b18, burgL = 0x7a1b34,
+        wine = 0x8c1d36, gold = 0xd4a64a, goldL = 0xf3d68b, goldD = 0xa87a2a,
+        wood = 0xc79a63, woodD = 0x8a6238, woodL = 0xdcb98a,
+        cocoa = 0x6b4226, cocoaD = 0x452a19, cocoaL = 0x9a6a44, milk = 0xc9936a,
+        crust = 0xc98a4a, pieFill = 0x8a5a2a, pecan = 0x9a6a3a, ginger = 0xb07a3e,
+        marsh = 0xfffaf0, snowWhite = 0xffffff, deepRed = 0xb02a3a;
+      const SM = (c, r, m) => std(c, { roughness: r === undefined ? 0.9 : r, metalness: m || 0 });
+      const glow = (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5, emissive: c, emissiveIntensity: i });
+      const snow = std(0xf7fbff, { roughness: 0.96, emissive: 0xbcd6ea, emissiveIntensity: 0.10 });
+
+      /* ---- 크림 데크 + 버건디 테두리 + 눈더미 ---- */
+      root.add(box(4.4, 0.09, 3.5, SM(creamD, 0.94), 0, 0.045, 0));
+      root.add(box(4.5, 0.05, 0.10, SM(burg, 0.8), 0, 0.075, 1.75));
+      root.add(box(4.5, 0.05, 0.10, SM(burg, 0.8), 0, 0.075, -1.75));
+      root.add(box(0.10, 0.05, 3.5, SM(burg, 0.8), -2.2, 0.075, 0));
+      root.add(box(0.10, 0.05, 3.5, SM(burg, 0.8), 2.2, 0.075, 0));
+      [[-2.1, 1.35, 0.22], [2.15, -1.25, 0.20], [-1.5, -1.65, 0.17], [2.2, 1.45, 0.15], [0.42, -1.95, 0.13]].forEach(function (p) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(p[2], 9, 7), snow);
+        s.scale.set(1.35, 0.32, 1.05);
+        s.position.set(p[0], p[2] * 0.22, p[1]);
+        root.add(s);
+      });
+
+      /* ---- 부스 본체 (딥버건디 × 골드 × 크림) ---- */
+      (function () {
+        const W = 3.5, D = 2.3;
+        root.add(box(W + 0.4, 0.12, D + 0.5, SM(woodL, 0.95), 0, 0.12, 0));
+        /* 뒤·옆 벽 (딥버건디) */
+        root.add(box(W, 2.5, 0.10, SM(burg, 0.95), 0, 1.32, -D / 2));
+        root.add(box(0.10, 2.5, D, SM(burg, 0.95), -W / 2, 1.32, 0));
+        root.add(box(0.10, 2.5, D, SM(burg, 0.95), W / 2, 1.32, 0));
+        /* 벽 하단 와인 띠 + 금선 */
+        root.add(box(W, 0.34, 0.06, SM(burgD, 0.82), 0, 0.55, -D / 2 + 0.07));
+        root.add(box(0.06, 0.34, D, SM(burgD, 0.82), -W / 2 + 0.07, 0.55, 0));
+        root.add(box(0.06, 0.34, D, SM(burgD, 0.82), W / 2 - 0.07, 0.55, 0));
+        root.add(box(W, 0.04, 0.07, SM(goldL, 0.4, 0.4), 0, 0.74, -D / 2 + 0.08));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.07, 0.10, D - 0.1, SM(gold, 0.45, 0.4), k * (W / 2 - 0.03), 2.36, 0));
+        });
+        root.add(box(W - 0.1, 0.10, 0.07, SM(gold, 0.45, 0.4), 0, 2.36, -D / 2 + 0.03));
+        /* 앞 기둥 2 (골드 + 버건디 캡) */
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.065, 0.065, 2.55, SM(gold, 0.5, 0.35), k * (W / 2 - 0.05), 1.28, D / 2 - 0.05, 8));
+          root.add(cyl(0.075, 0.075, 0.07, SM(burgD, 0.5, 0.2), k * (W / 2 - 0.05), 2.56, D / 2 - 0.05, 8));
+        });
+        /* 어닝 (버건디 ↔ 크림 줄무늬 + 금 테) */
+        const n = 9, aw = W + 0.5, ad = 1.5;
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const pl = box(pw, 0.07, ad, SM(i % 2 ? cream : burg, 0.92), -aw / 2 + pw * (i + 0.5), 2.56, D / 2 - ad / 2 + 0.16);
+          pl.rotation.x = -0.16;
+          root.add(pl);
+        }
+        for (let i = 0; i < n; i++) {
+          const pw = aw / n;
+          const sc = new THREE.Mesh(new THREE.SphereGeometry(pw * 0.40, 10, 7), SM(i % 2 ? cream : burg, 0.92));
+          sc.scale.set(1, 0.42, 0.30);
+          sc.position.set(-aw / 2 + pw * (i + 0.5), 2.47, D / 2 + 0.30);
+          root.add(sc);
+        }
+        root.add(box(aw, 0.05, ad * 0.9, snow, 0, 2.63, D / 2 - ad / 2 + 0.16));
+        /* 카운터 (우드 상판 + 크림 앞판 + 와인 띠) */
+        root.add(box(W - 0.5, 0.85, 0.52, SM(creamD, 0.9), 0, 0.46, D / 2 - 0.42));
+        root.add(box(W - 0.42, 0.06, 0.58, SM(woodD, 0.72), 0, 0.905, D / 2 - 0.42));
+        root.add(box(W - 0.5, 0.30, 0.04, SM(burgD, 0.82), 0, 0.42, D / 2 - 0.17));
+        root.add(box(W - 0.5, 0.03, 0.05, SM(gold, 0.45, 0.4), 0, 0.575, D / 2 - 0.18));
+        root.add(box(W - 0.5, 0.03, 0.05, SM(gold, 0.45, 0.4), 0, 0.265, D / 2 - 0.18));
+        /* 카운터 앞 작은 판 */
+        (function () {
+          const cb = board(1.5, 0.26, [{ t: '🃏 塔罗可可 · 圣诞 D-3', c: '#ffe9c2', s: 0.44 }],
+            { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+          cb.position.set(0, 0.42, D / 2 - 0.145);
+          root.add(cb);
+        })();
+
+        /* 진열장 배경판 (버건디 + 금선) — 조명에 씻기지 않게 emissive 미세 보강 */
+        (function () {
+          const pm = new THREE.MeshStandardMaterial({ color: 0x6a1830, roughness: 0.9, emissive: 0x7a1b34, emissiveIntensity: 0.30 });
+          root.add(box(W - 0.72, 0.62, 0.035, pm, 0, 1.22, D / 2 - 0.79));
+          root.add(box(W - 0.72, 0.035, 0.045, SM(gold, 0.45, 0.4), 0, 1.53, D / 2 - 0.79));
+          root.add(box(W - 0.72, 0.035, 0.045, SM(gold, 0.45, 0.4), 0, 0.91, D / 2 - 0.79));
+        })();
+
+        /* ---- 카운터 위 : 코코아 포트 (버건디 + 골드) ---- */
+        (function () {
+          const fx = -1.20, fz = D / 2 - 0.42, fy = 0.935;
+          root.add(cyl(0.115, 0.125, 0.20, SM(burgD, 0.5, 0.2), fx, fy + 0.10, fz, 14));
+          root.add(cyl(0.10, 0.12, 0.04, SM(gold, 0.42, 0.45), fx, fy + 0.22, fz, 14));
+          const kn = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), SM(goldL, 0.4, 0.4));
+          kn.position.set(fx, fy + 0.262, fz); root.add(kn);
+          const sp = cyl(0.028, 0.036, 0.14, SM(gold, 0.45, 0.4), fx + 0.135, fy + 0.155, fz, 8);
+          sp.rotation.z = -0.95; root.add(sp);
+          const hd = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.016, 6, 12), SM(gold, 0.45, 0.4));
+          hd.position.set(fx - 0.125, fy + 0.11, fz); root.add(hd);
+          const band = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.012, 5, 14), SM(gold, 0.45, 0.4));
+          band.rotation.x = Math.PI / 2; band.position.set(fx, fy + 0.15, fz); root.add(band);
+        })();
+
+        /* ---- 홀리데이 핫초콜릿 바 : 마시멜로 얹은 머그컵 3 ---- */
+        (function () {
+          const mz = D / 2 - 0.42 + 0.06, fy = 0.935;
+          [[-0.80, cream], [-0.54, wine], [-0.28, cream]].forEach(function (q, i) {
+            const mx = q[0], mc = q[1];
+            root.add(cyl(0.070, 0.058, 0.10, SM(mc, 0.6), mx, fy + 0.05, mz, 12));
+            root.add(cyl(0.056, 0.056, 0.012, SM(cocoa, 0.4), mx, fy + 0.104, mz, 12));
+            /* 마시멜로 3 + 휘핑 크림 */
+            [[-0.024, 0.012], [0.024, 0.014], [0.0, -0.016]].forEach(function (m, k) {
+              const mm = new THREE.Mesh(new THREE.SphereGeometry(0.024, 7, 5), SM(marsh, 0.8));
+              mm.position.set(mx + m[0], fy + 0.122 + (k === 2 ? 0.004 : 0), mz + m[1]);
+              root.add(mm);
+            });
+            const hd = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.009, 5, 9), SM(mc, 0.6));
+            hd.position.set(mx + 0.078, fy + 0.052, mz); root.add(hd);
+          });
+        })();
+
+        /* ---- 진저브레드 쿠키 (접시 + 쿠키 3 + 서 있는 쿠키맨) ---- */
+        (function () {
+          const gx = 0.14, gz = D / 2 - 0.42 + 0.02, fy = 0.935;
+          root.add(cyl(0.125, 0.105, 0.022, SM(cream, 0.6), gx, fy + 0.011, gz, 14));
+          [[-0.055, -0.025, 0.15], [0.035, -0.04, -0.2], [0.05, 0.045, 0.4]].forEach(function (q) {
+            const ck = cyl(0.048, 0.048, 0.022, SM(ginger, 0.7), gx + q[0], fy + 0.048, gz + q[1], 10);
+            ck.rotation.y = q[2]; root.add(ck);
+            [[-0.014, 0.006], [0.014, -0.006]].forEach(function (d) {
+              const ic = new THREE.Mesh(new THREE.SphereGeometry(0.008, 5, 4), SM(marsh, 0.8));
+              ic.position.set(gx + q[0] + d[0], fy + 0.061, gz + q[1] + d[1]); root.add(ic);
+            });
+          });
+          /* 서 있는 진저브레드 쿠키맨 */
+          root.add(box(0.055, 0.075, 0.020, SM(ginger, 0.7), gx - 0.115, fy + 0.085, gz - 0.085));
+          const gh = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), SM(ginger, 0.7));
+          gh.position.set(gx - 0.115, fy + 0.148, gz - 0.085); root.add(gh);
+          [[-0.011, 0.0], [0.011, 0.0]].forEach(function (e) {
+            const ey = new THREE.Mesh(new THREE.SphereGeometry(0.006, 4, 4), SM(marsh, 0.8));
+            ey.position.set(gx - 0.115 + e[0], fy + 0.154, gz - 0.068); root.add(ey);
+          });
+          [[-0.035, 0.10], [0.035, 0.10]].forEach(function (a) {
+            const arm = box(0.035, 0.018, 0.018, SM(ginger, 0.7), gx - 0.115 + a[0], fy + a[1], gz - 0.085);
+            root.add(arm);
+          });
+        })();
+
+        /* ---- 카라멜 피칸 파이 트레이 (🥧 焦糖坚果派 8) ---- */
+        (function () {
+          const bx = 0.84, bz = D / 2 - 0.42, fy = 0.935;
+          root.add(box(0.52, 0.035, 0.44, SM(woodL, 0.85), bx, fy + 0.018, bz));
+          /* 통 파이 1 */
+          root.add(cyl(0.150, 0.165, 0.055, SM(crust, 0.7), bx - 0.11, fy + 0.062, bz, 16));
+          root.add(cyl(0.132, 0.132, 0.012, SM(pieFill, 0.55), bx - 0.11, fy + 0.093, bz, 16));
+          for (let i = 0; i < 6; i++) {
+            const a = i / 6 * Math.PI * 2 + 0.3;
+            const pc = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 5), SM(pecan, 0.6));
+            pc.scale.set(1.25, 0.6, 0.85); pc.rotation.y = a;
+            pc.position.set(bx - 0.11 + Math.cos(a) * 0.078, fy + 0.104, bz + Math.sin(a) * 0.078);
+            root.add(pc);
+          }
+          /* 한 조각 자른 파이 2 */
+          root.add(cyl(0.10, 0.11, 0.05, SM(crust, 0.7), bx + 0.155, fy + 0.060, bz + 0.02, 14));
+          root.add(cyl(0.085, 0.085, 0.012, SM(pieFill, 0.55), bx + 0.155, fy + 0.089, bz + 0.02, 14));
+          [[-0.03, 0.01], [0.03, -0.01], [0.0, 0.035]].forEach(function (q) {
+            const pc = new THREE.Mesh(new THREE.SphereGeometry(0.020, 6, 5), SM(pecan, 0.6));
+            pc.scale.set(1.2, 0.6, 0.85);
+            pc.position.set(bx + 0.155 + q[0], fy + 0.100, bz + 0.02 + q[1]);
+            root.add(pc);
+          });
+          /* 가격 판 */
+          const pb = board(0.44, 0.15, [{ t: '🥧 焦糖坚果派 8', c: '#ffe9c2', s: 0.40 }],
+            { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+          pb.position.set(bx, fy + 0.085, bz + 0.228);
+          pb.rotation.x = -0.22;
+          root.add(pb);
+        })();
+
+        /* ---- 뒤 선반 + 타로 덱·코코아 통·수정구 ---- */
+        root.add(box(W - 0.8, 0.05, 0.30, SM(burgL, 0.8), 0, 1.62, -D / 2 + 0.22));
+        (function () {
+          const sz = -D / 2 + 0.22;
+          /* 타로 덱 3겹 */
+          [0, 1, 2].forEach(function (k) {
+            root.add(box(0.13, 0.045, 0.09, SM(k === 1 ? burgD : wine, 0.6), -1.05, 1.665 + k * 0.048, sz));
+            root.add(box(0.135, 0.012, 0.094, SM(gold, 0.45, 0.4), -1.05, 1.690 + k * 0.048, sz));
+          });
+          /* 코코아 통 */
+          root.add(cyl(0.075, 0.075, 0.20, SM(cocoaL, 0.8), -0.62, 1.745, sz, 12));
+          root.add(cyl(0.078, 0.078, 0.035, SM(gold, 0.45, 0.4), -0.62, 1.855, sz, 12));
+          root.add(box(0.10, 0.10, 0.012, SM(cream, 0.6), -0.62, 1.74, sz + 0.07));
+          /* 수정구 (골드 글로우) */
+          root.add(cyl(0.065, 0.085, 0.04, SM(goldD, 0.5, 0.4), -0.10, 1.665, sz, 12));
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 9), glow(0xf3d68b, 0.55));
+          orb.position.set(-0.10, 1.745, sz); root.add(orb);
+          /* 작은 액자 */
+          const fb2 = board(0.34, 0.26, [{ t: '2027', c: '#ffe9c2', s: 0.42 }, { t: '丁未 · 羊', c: '#f3d68b', s: 0.28 }],
+            { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+          fb2.position.set(0.52, 1.78, sz + 0.08);
+          fb2.rotation.y = -0.25;
+          root.add(fb2);
+          /* 골드 컵 2 */
+          [0.98, 1.14].forEach(function (x, i) {
+            root.add(cyl(0.05, 0.042, 0.085, SM(i ? gold : cream, 0.5, i ? 0.35 : 0), x, 1.69, sz, 10));
+          });
+        })();
+
+        /* 어닝 아래 매다는 판 : 汉语盘点2026: 智 · 人 */
+        (function () {
+          const hb = board(1.9, 0.48, [
+            { t: '汉语盘点2026: 智 · 人', c: '#ffe9c2', s: 0.27 },
+            { t: '国内字 智 · 国际字 人 · 词元(token) · 人工智能治理', c: '#f3d68b', s: 0.105 },
+          ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+          hb.position.set(0, 2.10, -1.03);
+          root.add(hb);
+        })();
+
+        /* 카운터 위 가랜드 (금방울 · 와인방울 · 크림방울) */
+        for (let i = 0; i < 11; i++) {
+          const ax = -1.45 + i * 0.29;
+          const bl = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 6), SM(i % 3 === 0 ? gold : (i % 3 === 1 ? wine : cream), 0.55));
+          bl.position.set(ax, 0.965 - Math.abs(Math.sin(i * 0.7)) * 0.03, D / 2 - 0.14);
+          root.add(bl);
+        }
+        /* 뒤 벽 '塔罗' 크림 판 */
+        (function () {
+          const wb = board(0.56, 0.56, [{ t: '塔罗', c: '#ffe9c2', s: 0.44 }],
+            { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+          wb.position.set(-1.22, 1.97, -1.09);
+          root.add(wb);
+        })();
+      })();
+
+      /* ---- 양면 간판 (앞/뒤 모두 바로 읽힘) ---- */
+      (function () {
+        const by = 3.62, bw = 3.4;
+        [-1, 1].forEach(function (k) {
+          root.add(cyl(0.05, 0.06, 1.1, SM(goldD, 0.7, 0.3), k * (bw / 2 - 0.18), 2.86, 0.55, 8));
+          root.add(cyl(0.06, 0.06, 0.05, SM(goldL, 0.42, 0.45), k * (bw / 2 - 0.18), 3.22, 0.55, 8));
+        });
+        const sb = board(bw, 0.78, [
+          { t: '🃏 塔罗可可 · 2027新年运势屋', c: '#ffe9c2', s: 0.215 },
+          { t: '타로 코코아 · 2027 신년 타로 & 카라멜 피칸 파이 하우스', c: '#f3d68b', s: 0.088 },
+          { t: '2026.12.22 성수 · 冬至 D-DAY · 圣诞 D-3 · 汉语盘点2026 智·人', c: '#ffe9c2', s: 0.078 },
+        ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+        sb.position.set(0, by, 0.56);
+        root.add(sb);
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by + 0.41, 0.54));
+        root.add(box(bw + 0.08, 0.05, 0.05, SM(gold, 0.4, 0.4), 0, by - 0.41, 0.54));
+        root.add(box(bw + 0.1, 0.05, 0.12, snow, 0, by + 0.47, 0.56));
+      })();
+
+      /* ---- 거대 타로 카드 3장 디스플레이 (왼쪽 · 2027 太阳·月亮·羊) ---- */
+      (function () {
+        const cx = -2.60, cz = 1.45;
+        root.add(box(1.5, 0.05, 0.5, SM(woodD, 0.85), cx, 0.035, cz));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.05, 1.75, 0.05, SM(goldD, 0.6, 0.3), cx + k * 0.68, 0.90, cz));
+        });
+        root.add(box(1.42, 0.05, 0.05, SM(gold, 0.45, 0.4), cx, 1.78, cz));
+        const CARD = [
+          { t: '☀️', n: '太阳', d: 'THE SUN' },
+          { t: '🌙', n: '月亮', d: 'THE MOON' },
+          { t: '🐑', n: '羊年', d: '丁未 2027' },
+        ];
+        CARD.forEach(function (cd, i) {
+          const bx = cx - 0.50 + i * 0.50;
+          const b = board(0.46, 0.70, [
+            { t: cd.t, c: '#f3d68b', s: 0.46 },
+            { t: cd.n, c: '#ffe9c2', s: 0.30 },
+            { t: cd.d, c: '#f3d68b', s: 0.13 },
+          ], { bg: '#4a0e20', borderColor: 'rgba(243,214,139,.9)' });
+          b.position.set(bx, 1.40, cz - 0.02);
+          root.add(b);
+        });
+        const hb = board(1.44, 0.24, [{ t: '🃏 2027 新年运势', c: '#ffe9c2', s: 0.46 }],
+          { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+        hb.position.set(cx, 1.94, cz - 0.02);
+        root.add(hb);
+      })();
+
+      /* ---- 운세 메뉴 입간판 (오른쪽) ---- */
+      (function () {
+        const ax = 2.50, az = 1.45;
+        root.add(box(0.92, 0.05, 0.5, SM(woodD, 0.85), ax, 0.035, az));
+        root.add(box(0.05, 1.05, 0.05, SM(goldD, 0.7, 0.3), ax - 0.38, 0.55, az));
+        root.add(box(0.05, 1.05, 0.05, SM(goldD, 0.7, 0.3), ax + 0.38, 0.55, az));
+        const mb = board(0.92, 0.82, [
+          { t: '🔮 今日运势', c: '#ffe9c2', s: 0.16 },
+          { t: '塔罗 1次 · 热巧克力 8', c: '#f3d68b', s: 0.10 },
+          { t: '焦糖坚果派 8 · 姜饼 6', c: '#ffe9c2', s: 0.10 },
+          { t: '圣诞 D-3 · 冬至 D-DAY', c: '#f3d68b', s: 0.10 },
+        ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+        mb.position.set(ax, 1.14, az - 0.02);
+        root.add(mb);
+      })();
+
+      /* ---- 황금 양 오너먼트 미니 트리 (오른쪽 뒤 · 랜드마크) ---- */
+      (function () {
+        const tx = 3.15, tz = -0.85;
+        root.add(box(0.72, 0.28, 0.72, SM(woodD, 0.9), tx, 0.14, tz));
+        root.add(box(0.76, 0.05, 0.76, SM(gold, 0.5, 0.35), tx, 0.31, tz));
+        root.add(cyl(0.07, 0.09, 0.34, SM(woodD, 0.9), tx, 0.49, tz, 7));
+        for (let i = 0; i < 4; i++) {
+          const r = 0.56 - i * 0.11;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(r, 0.62 - i * 0.05, 10), SM(i % 2 ? wine : burg, 0.88));
+          cone.position.set(tx, 0.86 + i * 0.42, tz);
+          root.add(cone);
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(r * 0.86, 0.16, 10), snow);
+          cap.position.set(tx, 0.86 + i * 0.42 + 0.26, tz);
+          root.add(cap);
+        }
+        /* 꼭대기 금별 + 골드 방울 6 */
+        const star = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), glow(0xf3d68b, 1.0));
+        star.position.set(tx, 2.42, tz);
+        root.add(star);
+        for (let i = 0; i < 6; i++) {
+          const a = i * 1.1 + 0.3, rr = 0.40 - (i % 3) * 0.09;
+          const ob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 7, 6), SM(i % 2 ? goldL : gold, 0.45, 0.45));
+          ob.position.set(tx + Math.cos(a) * rr, 0.96 + (i % 3) * 0.36, tz + Math.sin(a) * rr);
+          root.add(ob);
+        }
+        /* 트리 앞 황금 양 미니 오너먼트 */
+        (function () {
+          const gx = tx + 0.48, gz = tz + 0.36, gy = 0.40;
+          root.add(box(0.20, 0.06, 0.14, SM(goldD, 0.5, 0.4), gx, gy, gz));
+          const bd = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 7), SM(gold, 0.32, 0.55));
+          bd.scale.set(1.25, 0.85, 0.9); bd.position.set(gx, gy + 0.10, gz); root.add(bd);
+          const hd = new THREE.Mesh(new THREE.SphereGeometry(0.062, 9, 7), SM(gold, 0.32, 0.55));
+          hd.position.set(gx - 0.10, gy + 0.18, gz); root.add(hd);
+          [-1, 1].forEach(function (k) {
+            const hn = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.013, 5, 10), SM(goldL, 0.3, 0.5));
+            hn.position.set(gx - 0.11, gy + 0.215, gz + k * 0.045); hn.rotation.y = 0.5; root.add(hn);
+          });
+          /* 빨간 리본 */
+          root.add(box(0.035, 0.08, 0.02, SM(deepRed, 0.7), gx + 0.02, gy + 0.14, gz - 0.085));
+        })();
+        const tb = board(0.78, 0.28, [{ t: '🐑 羊年生肖金饰', c: '#ffe9c2', s: 0.36 }],
+          { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+        tb.position.set(tx, 1.62, tz + 0.50);
+        root.add(tb);
+      })();
+
+      /* ---- 황금 양 조각상 (왼쪽 뒤 · 2027 丁未年) ---- */
+      (function () {
+        const sx = -3.05, sz = -1.05;
+        root.add(cyl(0.30, 0.34, 0.48, SM(cream, 0.85), sx, 0.24, sz, 14));
+        root.add(cyl(0.34, 0.34, 0.05, SM(gold, 0.45, 0.4), sx, 0.50, sz, 14));
+        /* 몸통 (금) */
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.20, 12, 9), SM(gold, 0.32, 0.55));
+        body.scale.set(1.25, 0.85, 0.85); body.position.set(sx, 0.78, sz); root.add(body);
+        /* 머리 · 귀 · 뿔 */
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), SM(gold, 0.32, 0.55));
+        head.position.set(sx - 0.25, 0.90, sz); root.add(head);
+        [-1, 1].forEach(function (k) {
+          const horn = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.024, 6, 12), SM(goldL, 0.3, 0.5));
+          horn.position.set(sx - 0.27, 0.99, sz + k * 0.075);
+          horn.rotation.y = 0.4; horn.rotation.z = 0.2;
+          root.add(horn);
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 5), SM(gold, 0.35, 0.5));
+          ear.scale.set(0.6, 1, 1.3);
+          ear.position.set(sx - 0.19, 0.955, sz + k * 0.11); root.add(ear);
+        });
+        /* 다리 4 */
+        [[-0.14, -0.09], [-0.14, 0.09], [0.14, -0.09], [0.14, 0.09]].forEach(function (q) {
+          root.add(cyl(0.026, 0.03, 0.16, SM(gold, 0.35, 0.5), sx + q[0], 0.60, sz + q[1], 7));
+        });
+        /* 빨간 리본 */
+        const rb = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.018, 5, 12), SM(deepRed, 0.7));
+        rb.rotation.x = Math.PI / 2; rb.position.set(sx - 0.20, 0.82, sz); root.add(rb);
+        const lb = board(0.52, 0.18, [{ t: '2027 丁未 · 羊年', c: '#ffe9c2', s: 0.42 }],
+          { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.85)' });
+        lb.position.set(sx, 0.30, sz + 0.33);
+        root.add(lb);
+      })();
+
+      /* ---- 원형 테이블 1 + 스툴 2 (앞마당) ---- */
+      (function () {
+        const p = [0.0, 2.95];
+        root.add(cyl(0.05, 0.05, 0.72, SM(woodD, 0.7), p[0], 0.36, p[1], 8));
+        const cloth = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.035, 18), SM(wine, 0.85));
+        cloth.position.set(p[0], 0.725, p[1]); root.add(cloth);
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 18), SM(woodL, 0.85));
+        top.position.set(p[0], 0.74, p[1]);
+        root.add(top);
+        /* 테이블 위 : 타로 카드 3장 부채꼴 + 핫초코 머그 + 파이 한 조각 */
+        [[-0.15, -0.02, 0.4], [0.0, -0.06, 0.0], [0.15, -0.02, -0.4]].forEach(function (q, i) {
+          const cd = box(0.075, 0.010, 0.12, SM(i === 1 ? cream : 0x7a1b34, 0.7), p[0] + q[0], 0.775, p[1] + q[1]);
+          cd.rotation.y = q[2]; root.add(cd);
+          if (i === 1) {
+            const cg = box(0.05, 0.012, 0.02, SM(goldL, 0.5), p[0] + q[0], 0.781, p[1] + q[1]);
+            cg.rotation.y = q[2]; root.add(cg);
+          }
+        });
+        root.add(cyl(0.065, 0.055, 0.09, SM(cream, 0.6), p[0] + 0.24, 0.815, p[1] + 0.10, 10));
+        root.add(cyl(0.052, 0.052, 0.012, SM(cocoa, 0.4), p[0] + 0.24, 0.862, p[1] + 0.10, 10));
+        [[-0.022, 0.0], [0.022, 0.01], [0.0, -0.02]].forEach(function (m) {
+          const mm = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 5), SM(marsh, 0.8));
+          mm.position.set(p[0] + 0.24 + m[0], 0.878, p[1] + 0.10 + m[1]); root.add(mm);
+        });
+        root.add(cyl(0.085, 0.06, 0.03, SM(cream, 0.6), p[0] - 0.24, 0.775, p[1] + 0.12, 12));
+        root.add(cyl(0.06, 0.065, 0.035, SM(crust, 0.7), p[0] - 0.24, 0.80, p[1] + 0.12, 12));
+        root.add(cyl(0.045, 0.045, 0.010, SM(pieFill, 0.55), p[0] - 0.24, 0.82, p[1] + 0.12, 12));
+        [[-0.62, 2.62], [0.62, 2.62]].forEach(function (q) {
+          root.add(cyl(0.17, 0.15, 0.09, SM(burgL, 0.85), q[0], 0.44, q[1], 12));
+          root.add(cyl(0.045, 0.045, 0.42, SM(goldD, 0.6, 0.3), q[0], 0.21, q[1], 8));
+        });
+      })();
+
+      /* ---- 겨울 전구 줄 ---- */
+      for (let i = 0; i < 11; i++) {
+        const t = i / 10;
+        const bl = new THREE.Mesh(new THREE.SphereGeometry(0.034, 6, 5), glow(i % 2 ? 0xffe0a6 : 0xffc2d4, 1));
+        bl.position.set(-2.0 + 4.0 * t, 2.42 - Math.sin(t * Math.PI) * 0.10, 1.18);
+        root.add(bl);
+      }
+
+      /* ---- 사이트 정돈 : 눈 치운 길 · 나무 울타리 · 겨울 가로수 · 가로등 ---- */
+      (function () {
+        const pathC = 0xe9e3d7, stone = 0xd8d2c4;
+        root.add(box(2.0, 0.05, 3.2, SM(pathC, 0.96), 0, 0.045, 3.2));
+        [-1, 1].forEach(function (k) {
+          root.add(box(0.10, 0.10, 3.2, snow, k * 1.02, 0.07, 3.2));
+        });
+        for (let i = 0; i < 4; i++) {
+          const st = box(0.9, 0.03, 0.5, SM(stone, 0.92), -0.45 + (i % 2) * 0.9, 0.075, 1.9 + i * 0.86);
+          root.add(st);
+        }
+        [-1, 1].forEach(function (k) {
+          [1.7, 2.85, 3.95, 4.7].forEach(function (z, i) {
+            root.add(cyl(0.05, 0.06, 0.62, SM(goldD, 0.8, 0.2), k * 1.22, 0.31, z, 7));
+            if (i < 3) {
+              const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.12, 5), SM(0xc9a25a, 0.9));
+              rope.rotation.x = Math.PI / 2;
+              rope.position.set(k * 1.22, 0.50, z + 0.57);
+              root.add(rope);
+            }
+          });
+        });
+        function winterTree(tx, tz, sc) {
+          root.add(cyl(0.09 * sc, 0.11 * sc, 1.15 * sc, SM(0x6b5238, 0.95), tx, 0.58 * sc, tz, 7));
+          [0, 1, 2].forEach(function (i) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry((0.90 - i * 0.22) * sc, (0.92 - i * 0.10) * sc, 9),
+              std(0x2f5f4a, { roughness: 0.94 }));
+            cone.position.set(tx, (1.20 + i * 0.62) * sc, tz);
+            root.add(cone);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry((0.86 - i * 0.22) * sc, 0.20 * sc, 9), snow);
+            cap.position.set(tx, (1.56 + i * 0.62) * sc, tz);
+            root.add(cap);
+          });
+        }
+        winterTree(-3.45, -2.85, 0.92);
+        function lamp(lx, lz) {
+          root.add(cyl(0.045, 0.055, 2.30, SM(0x4a4340, 0.7, 0.3), lx, 1.15, lz, 7));
+          root.add(box(0.30, 0.06, 0.30, SM(0x3a3431, 0.6, 0.35), lx, 2.30, lz));
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow(0xffe6c0, 1.25));
+          bulb.position.set(lx, 2.18, lz);
+          root.add(bulb);
+        }
+        lamp(3.30, 2.60);
+      })();
+
+      /* ---- 누르면 열리는 판 · 충돌 ---- */
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 4.2),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.position.set(0, 1.4, 0.4);
+      root.add(hit);
+      V12.hit(hit, 'v1654:tarot');
+      /* 로컬 (x,z) → 월드 (PX − x, PZ − z)  ※ rotation.y = 180° */
+      V14.addSolid(PX - 1.9, PX + 1.9, PZ - 1.25, PZ + 1.30, 'v1654tarot');     /* 부스 본체 (x -184.4..-180.6, z 44.15..46.70) */
+      V14.addSolid(PX + 1.95, PX + 3.05, PZ - 1.76, PZ - 1.14, 'v1654cards');   /* 거대 타로 카드 3장 (x -180.55..-179.45, z 43.64..44.26) */
+      V14.addSolid(PX - 2.95, PX - 2.05, PZ - 1.76, PZ - 1.14, 'v1654menu');    /* 운세 메뉴판 (x -185.45..-184.55, z 43.64..44.26) */
+      V14.addSolid(PX - 3.60, PX - 2.80, PZ + 0.50, PZ + 1.30, 'v1654sheeptree'); /* 羊年生肖 미니 트리 (x -186.1..-185.3, z 45.9..46.7) */
+      V14.addSolid(PX + 2.65, PX + 3.45, PZ + 0.65, PZ + 1.45, 'v1654sheep');   /* 황금 양 조각상 (x -179.85..-179.05, z 46.05..46.85) */
+
+      /* 뒷벽 포스터 (월드 +z 쪽 = 북쪽 숲에서 볼 때 빈 벽이 되지 않게) */
+      (function () {
+        const pb = board(2.9, 1.0, [
+          { t: '🃏 塔罗可可 · 2027新年运势屋', c: '#ffe9c2', s: 0.13 },
+          { t: '타로 코코아 · 圣诞抽象穿搭 · 严肃品鉴 · 幸福者退让', c: '#f3d68b', s: 0.068 },
+          { t: '圣诞 D-3 · 冬至 D-DAY · 汉语盘点2026 智·人', c: '#ffe9c2', s: 0.075 },
+        ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.8)' });
+        pb.position.set(0, 1.62, -1.32);
+        pb.rotation.y = Math.PI;
+        root.add(pb);
+      })();
+      /* 옆면 포스터 (양 옆 벽이 빈 판이 되지 않게) */
+      (function () {
+        const wb = board(1.55, 0.88, [
+          { t: '🥧 焦糖坚果派 8 · 姜饼 6', c: '#ffe9c2', s: 0.115 },
+          { t: '热巧克力 · 棉花糖 · 塔罗牌', c: '#f3d68b', s: 0.105 },
+          { t: '圣诞 D-3 · 冬至 D-DAY', c: '#ffe9c2', s: 0.09 },
+        ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.8)' });
+        wb.position.set(-1.815, 1.60, -0.05);
+        wb.rotation.y = -Math.PI / 2;
+        root.add(wb);
+        const eb = board(1.55, 0.88, [
+          { t: '🔮 2027 新年运势', c: '#ffe9c2', s: 0.13 },
+          { t: '智 · 人 · 词元(token)', c: '#f3d68b', s: 0.11 },
+          { t: '严肃品鉴 · 幸福者退让 · 十二月奇迹', c: '#ffe9c2', s: 0.068 },
+        ], { bg: '#3b0b18', borderColor: 'rgba(243,214,139,.8)' });
+        eb.position.set(1.815, 1.60, -0.05);
+        eb.rotation.y = Math.PI / 2;
+        root.add(eb);
+      })();
+
+      try {
+        B.npcs = [];
+        /* 로컬 (x,z) → 월드 (PX − x, PZ − z) */
+        const n1 = V14.makeCrowd({ x: PX + 1.10, z: PZ - 2.55, name: '타로지우', yaw: Math.PI / 2 + 0.26, shirt: 0x7a1b34, pants: 0x2a1c2a, skin: 0xf3d3b6, hair: 0x2a1c17, bag: false });
+        const n2 = V14.makeCrowd({ x: PX - 0.88, z: PZ - 3.25, name: '코코민준', yaw: Math.PI / 2 - 0.40, shirt: 0xd4a64a, pants: 0x3a3a3f, skin: 0xefc49f, hair: 0x33241c, bag: true });
+        if (n1 && n1.root) B.npcs.push(n1.root);
+        if (n2 && n2.root) B.npcs.push(n2.root);
+        M.npcs = B.npcs;
+      } catch (e) {}
+
+      /* ---- 자리 정리 : 부스에 걸린 랜덤 숲 가로수·덤불만 걷어낸다 (사람·건물은 그대로) ---- */
+      try {
+        const me = new THREE.Box3().setFromObject(root);
+        const kill = [];
+        const KEEP = /v14in|v15busroads|v15door|v1643|v1645|v1646|v1647|v1648|v1649|v1650|v1651|v1652|v1653|v1654/;
+        w.children.forEach(function (c) {
+          if (c === root) return;
+          let b; try { b = new THREE.Box3().setFromObject(c); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const sx = b.max.x - b.min.x, sz = b.max.z - b.min.z, sy = b.max.y - b.min.y;
+          if (sx > 5.0 || sz > 5.0 || sy > 6.5 || b.max.y < 0.25) return;
+          const nm = String(c.name || '') + '|' + (c.userData && c.userData.tag ? c.userData.tag : '');
+          if (KEEP.test(nm)) return;
+          let p = c.parent, bad = false;
+          while (p) { if (p.name && KEEP.test(p.name)) { bad = true; break; } p = p.parent; }
+          if (bad) return;
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          if (Math.sqrt(dx * dx + dz * dz) < 4.3) kill.push(c);
+        });
+        kill.forEach(function (c) { try { w.remove(c); } catch (e) {} });
+        M.cleared = kill.length;
+      } catch (e) { E('clear:' + e.message); }
+      M.built = true;
+    } catch (e) { E('build:' + e.message); }
+  }
+
+  /* ---------------- 모달 (라이트 크림 카드 · 버건디/골드 글자) ---------------- */
+  const CSS = [
+    '#v1654Tarot .sheet{max-height:calc(100vh - 12px - var(--sat) - var(--sab));padding-top:calc(14px + var(--sat));padding-bottom:calc(10px + var(--sab))}',
+    '#v1654Tarot .v1654-wrap{display:flex;flex-direction:column;gap:5px}',
+    '#v1654Tarot .v1654-hero{border-radius:12px;padding:6px 9px;background:linear-gradient(150deg,#fdf3e2,#fff8ec);border:1px solid rgba(90,18,38,.42)}',
+    '#v1654Tarot .v1654-hero b{display:block;font-size:12px;color:#3b0b18}',
+    '#v1654Tarot .v1654-hero i{display:block;font-size:10px;color:#4a2a20;font-style:normal;line-height:1.35;margin-top:2px}',
+    '#v1654Tarot .v1654-hero s{display:block;font-size:9px;color:#6a4a3a;text-decoration:none;margin-top:2px}',
+    '#v1654Tarot .v1654-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}',
+    '#v1654Tarot .v1654-b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:5px 7px;border-radius:10px;background:#fffaf3;border:1px solid rgba(90,18,38,.28);text-align:left;overflow:hidden}',
+    '#v1654Tarot .v1654-b b{font-size:11px;color:#3b0b18;line-height:1.2;word-break:keep-all;overflow-wrap:normal;hyphens:none}',
+    '#v1654Tarot .v1654-b small{font-size:9px;color:#5c4032;line-height:1.25;word-break:keep-all;overflow-wrap:normal}',
+    '#v1654Tarot .v1654-b.done{background:#f7e6c8;border-color:rgba(168,122,42,.7)}',
+    '#v1654Tarot .v1654-out{display:none;border-radius:10px;padding:6px 9px;background:#fbf6ec;border:1px solid rgba(90,18,38,.26);font-size:10px;line-height:1.4;color:#33281e;word-break:break-word;max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch}',
+    '#v1654Tarot .v1654-out b{display:block;font-size:11.5px;color:#3b0b18;margin-bottom:1px;line-height:1.3}',
+    '#v1654Tarot .v1654-out small{display:block;color:#6a4a3a;font-size:9px;line-height:1.3}',
+    '#v1654Tarot .v1654-tip{font-size:8.5px;color:#6a4a3a;line-height:1.35}',
+    '#v1654Tarot .v1654-stamp{font-size:9.5px;color:#7a1b34;font-weight:800}',
+    '#v1654Tarot .v1654-tk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}',
+    '#v1654Tarot .v1654-tkb{border-radius:9px;padding:5px 9px;font-size:10px;font-weight:700;color:#3b0b18;background:#f3d68b;border:1px solid rgba(122,27,52,.55)}',
+    '#v1654Tarot .v1654-tkt{font-size:10px;color:#5c4032;line-height:1.3}',
+    '@media (max-width:400px){#v1654Tarot .v1654-b b{font-size:10px}#v1654Tarot .v1654-b{padding:5px 6px}#v1654Tarot .v1654-grid{gap:4px}}',
+  ].join('\n');
+
+  function css() {
+    if (document.getElementById('v1654css')) return;
+    const st = document.createElement('style');
+    st.id = 'v1654css';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* 🃏 2027 내 운명 타로 카드 1장 뽑기 (8종 · 보상 없음 · 캡처용) */
+  const DRAW = [
+    { ic: '☀️', name: '太阳 · THE SUN', hz: '太阳牌：2027年是你的主场，大胆站到光里。', py: 'Tàiyáng pái: èr líng èr qī nián shì nǐ de zhǔchǎng, dàdǎn zhàn dào guāng lǐ.', ko: '태양 카드 · 2027년은 당신의 홈그라운드예요. 과감히 빛 속으로 나오세요.', note: '그동안 미뤄 둔 발표·인사 한 번, 2027년이 기다리고 있어요.' },
+    { ic: '🌙', name: '月亮 · THE MOON', hz: '月亮牌：看不清也没关系，先睡个好觉。', py: 'Yuèliàng pái: kàn bù qīng yě méiguānxi, xiān shuì ge hǎo jiào.', ko: '달 카드 · 잘 안 보여도 괜찮아요. 우선 푹 자 두세요.', note: '새벽 수유 중에도, 모르는 건 잠시 덮어 두면 아침에 답이 보여요.' },
+    { ic: '⭐', name: '星星 · THE STAR', hz: '星星牌：许过的愿正在路上，别急着催它。', py: 'Xīngxing pái: xǔ guo de yuàn zhèngzài lùshang, bié jí zhe cuī tā.', ko: '별 카드 · 빌었던 소원이 오고 있어요. 재촉하지 않아도 돼요.', note: '올해 마지막 열흘, 작은 소원 하나 더 적어 보세요.' },
+    { ic: '🃏', name: '愚者 · THE FOOL', hz: '愚者牌：新一年先出门，路会自己出现。', py: 'Yúzhě pái: xīn yì nián xiān chūmén, lù huì zìjǐ chūxiàn.', ko: '바보 카드 · 새해엔 일단 문부터 나서세요. 길은 따라와요.', note: '가벼운 가방 하나로 떠날 수 있는 날이 곧 옵니다.' },
+    { ic: '🪄', name: '魔术师 · THE MAGICIAN', hz: '魔术师牌：你已经会的，比你以为的多。', py: 'Móshùshī pái: nǐ yǐjīng huì de, bǐ nǐ yǐwéi de duō.', ko: '마법사 카드 · 이미 아는 게 내 생각보다 많아요.', note: '작년에 해낸 일 하나만 적어도, 올해의 재료는 충분해요.' },
+    { ic: '🐑', name: '羊年大吉 · 丁未年', hz: '羊年大吉：温和一点，好事会自己找上门。', py: 'Yángnián dàjí: wēnhé yìdiǎn, hǎoshì huì zìjǐ zhǎoshàngmén.', ko: '양년 대길 · 부드럽게 굴면 좋은 일이 먼저 문을 두드려요.', note: '2027 丁未年은 양띠 해. 금장식 한 점이 행운을 부른다는 속설이 있죠.' },
+    { ic: '🔥', name: '力量 · STRENGTH', hz: '力量牌：慢慢来，但别停。', py: 'Lìliàng pái: mànmàn lái, dàn bié tíng.', ko: '힘 카드 · 천천히, 하지만 멈추지는 마세요.', note: '하루 다섯 분이라도 이어 가는 사람이 결국 이겨요.' },
+    { ic: '🍀', name: '命运之轮 · WHEEL OF FORTUNE', hz: '命运之轮：变化已经开始，2027会转个好方向。', py: 'Mìngyùn zhī lún: biànhuà yǐjīng kāishǐ, èr líng èr qī huì zhuàn ge hǎo fāngxiàng.', ko: '운명의 수레바퀴 · 변화는 이미 시작됐어요. 2027은 좋은 쪽으로 돌아가요.', note: '오늘 내린 결정 하나가 내년 이맘때 고마워질지도 몰라요.' },
+  ];
+  function drawCard() {
+    const st = load();
+    const i = Math.floor(Math.random() * DRAW.length);
+    st.tk = DRAW[i].hz;
+    store(st);
+    return DRAW[i];
+  }
+  function drawFind(hz) { return DRAW.filter(function (x) { return x.hz === hz; })[0] || null; }
+
+  function open() {
+    if (!window.V16 || !V16.modal) return;
+    css();
+    const el = V16.modal('v1654Tarot', '🃏 塔罗可可 · 2027新年运势屋', '성수 북쪽 눈밭 · 2026.12.22 冬至 · 타로 코코아 & 홀리데이 카라멜 피칸 파이 하우스');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    const s = load();
+    s.visits = (s.visits || 0) + 1;
+    store(s);
+    const cnt = Object.keys(s.got).length;
+    const lastTk = drawFind(s.tk);
+    body.innerHTML =
+      '<div class="v1654-wrap">' +
+      '<div class="v1654-hero"><b>🃏 塔罗可可 · 2027新年运势屋 · 타로 코코아 & 카라멜 피칸 파이</b>' +
+      '<i>딥버건디×골드×크림 타로 코코아 하우스 — 홀리데이 핫초콜릿 바(마시멜로 머그컵 3·진저브레드 쿠키·코코아 포트), 카라멜 피칸 파이 트레이, 거대 타로 카드 3장(太阳·月亮·羊年), 汉语盘点2026: 智 · 人 배너, 황금 양 오너먼트 미니 트리</i>' +
+      '<s>성수 알랭 뒤카스 쇼콜라 파리 부티크(12/17 오픈) · 쿠에른 더 빌리지 홀리데이 핫초콜릿 바(1/17까지) · 12/21 汉语盘点2026 国内字 智·国际字 人 · 冬至 D-DAY · 圣诞 D-3</s></div>' +
+      '<div class="v1654-stamp">🃏 스탬프 ' + cnt + '/7 · ' + (s.bonus ? '2027 행운 세트 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="v1654-grid">' + MENU.map((it) =>
+        '<button class="v1654-b' + (s.got[it.id] ? ' done' : '') + '" data-v1654="' + it.id + '"><b>' + it.ic + ' ' + it.name + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.ko + '</small></button>'
+      ).join('') + '</div>' +
+      '<div class="v1654-out" id="v1654Out"></div>' +
+      '<div class="v1654-tk"><button class="v1654-tkb" id="v1654Draw">🃏 2027 내 운명 타로 카드 1장 뽑기</button><span class="v1654-tkt" id="v1654DrawT">' + (lastTk ? '지난 카드 · ' + lastTk.ic + ' ' + lastTk.name : '버튼을 누르면 오늘의 카드가 나와요') + '</span></div>' +
+      '<div class="v1654-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 스탬프 5개에 +10G · 塔罗运势은 焦糖坚果派(카라멜 피칸 파이) 한 조각과 함께.</div>' +
+      '</div>';
+    const out = body.querySelector('#v1654Out');
+    body.querySelectorAll('[data-v1654]').forEach((b) => {
+      b.onclick = () => {
+        const it = MENU.filter(x => x.id === b.getAttribute('data-v1654'))[0];
+        if (!it) return;
+        const r = award(it);
+        if (out) {
+          out.style.display = 'block';
+          out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko +
+            '<br><span style="color:#6a4a3a">' + it.tip + '</span>' +
+            (r.gold ? '<br><b style="color:#7a1b34">+' + r.gold + ' G' + (r.bonus ? ' (2027 행운 세트 +10 포함)' : '') + '</b>' : '') +
+            (r.fed ? '<br><span style="color:#1e4b3a">⚡ 에너지 ' + r.fed.energy + (it.energyName ? ' · 🥧 ' + it.energyName : '') + '</span>' : '');
+        }
+        try { speak(it.hz, null, { who: '타로지우' }); } catch (e) { E('speak:' + e.message); }
+        try { if (V12.say) V12.say('🃏 塔罗可可', it.ko, 2800); } catch (e) {}
+        const st2 = load();
+        const grid = body.querySelector('.v1654-grid');
+        if (grid) {
+          grid.querySelectorAll('[data-v1654]').forEach((bb) => {
+            if (st2.got[bb.getAttribute('data-v1654')]) {
+              bb.classList.add('done');
+              const bb2 = bb.querySelector('b');
+              if (bb2 && bb2.textContent.indexOf('✅') < 0) bb2.textContent = bb2.textContent + ' ✅';
+            }
+          });
+        }
+        const stamp = body.querySelector('.v1654-stamp');
+        if (stamp) stamp.textContent = '🃏 스탬프 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '2027 행운 세트 완성 ✅' : '5개 모으면 +10G');
+      };
+    });
+    const tkb = body.querySelector('#v1654Draw');
+    const tkt = body.querySelector('#v1654DrawT');
+    if (tkb) tkb.onclick = () => {
+      const d = drawCard();
+      if (tkt) tkt.textContent = '🃏 ' + d.ic + ' ' + d.hz;
+      if (out) {
+        out.style.display = 'block';
+        out.innerHTML = '<b>🃏 2027 내 운명 타로 카드</b>' +
+          '<b style="color:#7a1b34">' + d.ic + ' ' + d.name + '</b><small>' + d.hz + '</small>' + d.py + '<br>' + d.ko +
+          '<br><span style="color:#6a4a3a">' + d.note + ' · 캡처해서 공유해 보세요. 보상은 없어요.</span>';
+      }
+      try { speak(d.hz, null, { who: '타로지우' }); } catch (e) {}
+    };
+    V16.open(el);
+  }
+
+  V12.tapHandlers['v1654:tarot'] = function () { try { open(); } catch (e) { E('open:' + e.message); } };
+
+  /* ---------------- 부팅 ---------------- */
+  function boot() {
+    try { css(); } catch (e) {}
+    try { build(); } catch (e) { E('boot:' + e.message); }
+  }
+  setTimeout(boot, 6300);
+  setInterval(function () { try { if (!B.built) build(); } catch (e) {} }, 2900);
+
+  M.info = function () {
+    const s = load();
+    let clear = null, nearest = '';
+    try {
+      const sc = (window.Academy || {}).scene;
+      if (sc && B.group) {
+        const me = new THREE.Box3().setFromObject(B.group);
+        let best = 99;
+        const MINE = { '타로지우': 1, '코코민준': 1 };
+        sc.traverse(function (o) {
+          if (!o.isMesh || !o.geometry) return;
+          let p = o, skip = false, nm = '';
+          while (p) {
+            if (p === B.group || MINE[p.name] || (B.npcs && B.npcs.indexOf(p) >= 0)) { skip = true; break; }
+            if (!nm && p.name) nm = p.name;
+            p = p.parent;
+          }
+          if (skip) return;
+          let b; try { b = new THREE.Box3().setFromObject(o); } catch (e) { return; }
+          if (!isFinite(b.min.x)) return;
+          const bx = b.max.x - b.min.x, bz = b.max.z - b.min.z, by = b.max.y - b.min.y;
+          if (bx > 20 || bz > 20 || b.max.y < 0.12) return;
+          if (by < 1.95 && bx < 0.95 && bz < 0.95) return;   /* 사람 제외 */
+          const dx = Math.max(b.min.x - me.max.x, me.min.x - b.max.x, 0);
+          const dz = Math.max(b.min.z - me.max.z, me.min.z - b.max.z, 0);
+          const d = Math.sqrt(dx * dx + dz * dz);
+          if (d < best) { best = d; nearest = nm || o.geometry.type; }
+        });
+        clear = Math.round(best * 100) / 100;
+      }
+    } catch (e) { E('clear:' + e.message); }
+    return { built: B.built, date: dkey(), got: s.got, bonus: s.bonus, visits: s.visits, tk: s.tk, draw: s.tk,
+      pos: [PX, PZ], prot: PROT, clear: clear, nearest: nearest, cleared: M.cleared || 0,
+      height: 4.15, errors: M.errors.slice(0, 6) };
+  };
+  M.open = open; M.menu = MENU; M.build = build; M.draw = DRAW; M.drawCard = drawCard;
   M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
 })();
 </script>
