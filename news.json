@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-23T04:45:00+09:00",
-  "updatedLabel": "2026-12-23 04:45",
-  "source": "中新网 (2026-12-22 확인 기사 8건)",
+  "updated": "2026-12-24T04:40:00+09:00",
+  "updatedLabel": "2026-12-24 04:40",
+  "source": "中新网 (2026-12-23 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 文化",
-      "date": "12-22 22:35",
-      "title": "“立春除夕春节三连下次在2084年”冲上热搜 专家回应",
-      "hz": "“2027立春除夕春节连一块了”登上热搜后，有网友发现：下一次立春、除夕、春节连续三天相连要等到2084年。专家回应称，从历法角度看这并不特殊，自汉武帝定下太初历以来，除夕和春节一直相连。",
-      "py": "“èr líng èr qī lìchūn chúxī chūnjié lián yíkuàir le” dēngshàng rè sōu hòu, yǒu wǎngyǒu fāxiàn: xià yí cì lìchūn, chúxī, chūnjié liánxù sān tiān xiānglián yào děngdào èr líng bā sì nián. zhuānjiā huíyìng chēng, cóng lìfǎ jiǎodù kàn zhè bìng bù tèshū, zì Hàn Wǔdì dìngxià Tàichūlì yǐlái, chúxī hé chūnjié yìzhí xiānglián.",
-      "ko": "12월 22일 “立春·除夕·春节이 사흘 연달아 오는 다음 해는 2084년”이라는 검색어가 실시간 검색어에 올랐습니다. 전문가는 역법상 특별한 일이 아니며, 한무제 때 태초력을 정한 이래 除夕과 春节은 늘 이어져 왔다고 설명했습니다. 2027년은 立春 2월 4일(음력 腊月二十八), 除夕 2월 5일, 春节 2월 6일이고, 2084년도 똑같은 배열입니다.",
-      "link": "https://www.chinanews.com.cn/cul/2026/12-22/10753199.shtml"
+      "tag": "中新网 社会",
+      "date": "12-23 23:58",
+      "title": "山西新绛一化工厂发生爆炸 救援正在进行中",
+      "hz": "记者从山西省运城市新绛县宣传部了解到，今晚(23日)22时06分许，新绛县德鑫化工有限公司发生爆炸。目前相关部门已经赶往现场进行救援。",
+      "py": "Jìzhě cóng Shānxī shěng Yùnchéng shì Xīnjiàng xiàn xuānchuánbù liǎojiě dào, jīnwǎn (èrshísān rì) èrshí'èr shí líng liù fēn xǔ, Xīnjiàng xiàn Déxīn huàgōng yǒuxiàn gōngsī fāshēng bàozhà. Mùqián xiāngguān bùmén yǐjīng gǎnwǎng xiànchǎng jìnxíng jiùyuán.",
+      "ko": "산시(山西)성 윈청시 신장현 선전부에 따르면 23일 오후 10시 6분쯤 신장현 더신화공유한공사에서 폭발이 발생했습니다. 관계 부처가 현장으로 가 구조에 나섰습니다. (중국중앙텔레비전)",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753842.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 经济",
-      "date": "12-22 18:05",
-      "title": "越“限”越买，“限定经济”还小众吗？",
-      "hz": "2026年的北京消费市场，“限定”两个字成了最有号召力的消费密码之一。人们愿意为一场只存在两周的快闪奔赴，为一款季节限定的菜品、饮品反复到店，为一份独家联名的周边跨城打卡。",
-      "py": "èr líng èr liù nián de Běijīng xiāofèi shìchǎng, “xiàdìng” liǎng ge zì chéng le zuì yǒu hàozhàolì de xiāofèi mìmǎ zhī yī. rénmen yuànyì wèi yì chǎng zhǐ cúnzài liǎng zhōu de kuàishǎn bēnfù, wèi yì kuǎn jìjié xiàdìng de càipǐn, yǐnpǐn fǎnfù dàodiàn, wèi yí fèn dújiā liánmíng de zhōubiān kuàchéng dǎkǎ.",
-      "ko": "2026년 베이징 소비시장에서 “한정(限定)”이 가장 강력한 소비 키워드 중 하나가 됐습니다. 2주만 열리는 팝업을 위해 달려가고, 계절 한정 음료를 위해 다시 가게를 찾고, 독점 콜라보 굿즈를 위해 다른 도시까지 가는 소비가 늘고 있다는 분석입니다. 성수 연말 팝업과 ‘限定’ 마케팅 열풍과 맞닿아 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-22/10752925.shtml"
+      "tag": "中新网 时政",
+      "date": "12-23 14:58",
+      "title": "明年1月、2月中国南方多省份低温雨雪冰冻灾害风险较高",
+      "hz": "中国应急管理部新闻发言人申展利23日表示，明年1、2月份，南方多个省份低温雨雪冰冻灾害风险较高，与春节、春运等重点时段重合，可能对交通运输、电力供应、城市运行和民生保障等造成影响。",
+      "py": "Zhōngguó Yìngjí Guǎnlǐbù xīnwén fāyánrén Shēn Zhǎnlì èrshísān rì biǎoshì, míngnián yī, èr yuèfèn, nánfāng duō gè shěngfèn dīwēn yǔxuě bīngdòng zāihài fēngxiǎn jiàogāo, yǔ Chūnjié, chūnyùn děng zhòngdiǎn shíduàn chónghé, kěnéng duì jiāotōng yùnshū, diànlì gōngyìng, chéngshì yùnxíng hé mínshēng bǎozhàng děng zàochéng yǐngxiǎng.",
+      "ko": "중국 응급관리부 대변인은 23일 내년 1~2월 남방 여러 성의 저온·우설·결빙 재해 위험이 높다고 밝혔습니다. 설·춘윈(춘절 이동) 시기와 겹쳐 교통·전력·도시 운영과 민생에 영향을 줄 수 있다고 합니다. 전국에 구조 인력 6.9만 명과 항공기 647대를 미리 배치했습니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-23/10753470.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 财经",
-      "date": "12-22 18:10",
-      "title": "中国人民银行定于12月25日发行2027年贺岁金银纪念币一套",
-      "hz": "中国人民银行定于12月25日发行2027年贺岁金银纪念币一套。1克圆形金质纪念币背面图案为“福”字、中国结，面额10元；8克菱形银质纪念币背面为“福”字、儿童舞英歌场景，面额3元。",
-      "py": "Zhōngguó Rénmín Yínháng dìngyú shí’èr yuè èrshíwǔ rì fāxíng èr líng èr qī nián hèsuì jīn yín jìniànbì yí tào. yī kè yuánxíng jīnzhì jìniànbì bèimiàn tú’àn wèi “fú” zì, Zhōngguójié, miàn’é shí yuán; bā kè língxíng yínzhì jìniànbì bèimiàn wèi “fú” zì, értóng wǔ Yīnggē chǎngjǐng, miàn’é sān yuán.",
-      "ko": "중국인민은행이 12월 25일 2027년 세수(贺岁) 기념 금·은화 세트를 발행합니다. 1g 원형 금화는 ‘복(福)’ 자와 중국 매듭, 앞면 10위안, 8g 마름모형 은화는 ‘복’ 자와 어린이 영가춤 장면, 앞면 3위안입니다. 금화 최대 발행량 15만 매, 은화 100만 매입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-22/10752975.shtml"
+      "tag": "中新网 经济",
+      "date": "12-23 14:51",
+      "title": "商务部：前11个月消费品以旧换新带动销售超2.2万亿元",
+      "hz": "商务部数据显示，1-11月，消费品以旧换新带动相关商品销售超2.2万亿元，惠及超2.8亿人次。新能源乘用车零售市场渗透率连续八个月突破60%，其中11月份达72.6%。",
+      "py": "Shāngwùbù shùjù xiǎnshì, yī zhì shíyī yuè, xiāofèipǐn yǐjiùhuànxīn dàidòng xiāngguān shāngpǐn xiāoshòu chāo liǎng diǎn èr wànyì yuán, huìjí chāo liǎng diǎn bā yì réncì. Xīnnéngyuán chéngyòngchē língshòu shìchǎng shèntòulǜ liánxù bā ge yuè tūpò liùshí bǎi fēnzhī, qízhōng shíyī yuèfèn dá qīshí'èr diǎn liù bǎi fēnzhī.",
+      "ko": "상무부 집계에 따르면 1~11월 소비재 이구환신(以旧换新)이 관련 상품 판매 2조 2천억 위안 이상을 끌어냈고 2억 8천만 명이 넘게 혜택을 봤습니다. 신에너지 승용차 소매 침투율은 8개월 연속 60%를 넘고 11월에는 72.6%에 달했습니다. 1~11월 사회소비품 소매총액은 46.1조 위안, 전년 대비 1.0% 늘었습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753291.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 财经",
-      "date": "12-22 18:05",
-      "title": "中国快递年业务量首次突破2000亿件",
-      "hz": "12月22日，中国快递年业务量首次突破2000亿件。第2000亿件快件从杭州新华三未来工厂出发，计划发往内蒙古乌兰察布的云智算中心，跨越近1700公里。",
-      "py": "shí’èr yuè èrshí’èr rì, Zhōngguó kuàidì nián yèwùliàng shǒucì tūpò liǎngqiān yì jiàn. dì liǎngqiān yì jiàn kuàijiàn cóng Hángzhōu Xīnhuásān wèilái gōngchǎng chūfā, jìhuà fāwǎng Nèiměnggǔ Wūlánchábù de yún zhìsuàn zhōngxīn, kuàyuè jìn yìqiān qībǎi gōnglǐ.",
-      "ko": "12월 22일 중국 택배 연간 물동량이 사상 처음 2,000억 건을 돌파했습니다. 2,000억 번째 소포는 항저우 신화싼 미래공장에서 출발해 내몽골 울란차부의 클라우드 컴퓨팅 센터로 가는 중으로, 거의 1,700km를 이동하며 23일 오전 도착 예정입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-22/10752796.shtml"
+      "tag": "中新网 科技",
+      "date": "12-23 21:59",
+      "title": "低空经济热潮涌动 业界呼吁“热产业”更需“冷思考”",
+      "hz": "2026低空产业科创发展大会23日在成都开幕。《中国低空经济发展研究报告(2026)》显示，2025年中国低空经济规模达7151.2亿元，同比增长16.8%。",
+      "py": "Èr líng èr liù dīkōng chǎnyè kēchuàng fāzhǎn dàhuì èrshísān rì zài Chéngdū kāimù. 《Zhōngguó Dīkōng Jīngjì Fāzhǎn Yánjiū Bàogào (èr líng èr liù)》 xiǎnshì, èr líng èr wǔ nián Zhōngguó dīkōng jīngjì guīmó dá qīqiānyībǎiyīdiǎn'èr yì yuán, tóngbǐ zēngzhǎng shíliù diǎn bā bǎi fēnzhī.",
+      "ko": "2026 저공(低空)산업 과창발전대회가 23일 청두에서 열렸습니다. 《중국 저공경제 발전 연구보고(2026)》에 따르면 2025년 중국 저공경제 규모는 7,151억 2천만 위안으로 전년 대비 16.8% 늘었습니다. 업계 대표들은 “뜨거운 산업일수록 냉정한 고민이 필요하다”며 고급 칩·고에너지밀도 배터리·비행제어 등 기술 과제를 짚었습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753779.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 航天",
-      "date": "12-22 13:20",
-      "title": "中国成功发射微厘空间低轨卫星系统07组01星、02星",
-      "hz": "北京时间12月22日2时37分，中国在酒泉卫星发射中心使用快舟一号甲运载火箭，将微厘空间低轨卫星系统07组01星、02星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。",
-      "py": "Běijīng shíjiān shí’èr yuè èrshí’èr rì èr shí sānshíqī fēn, Zhōngguó zài Jiǔquán wèixīng fāshè zhōngxīn shǐyòng Kuàizhōu yī hào jiǎ yùnzài huǒjiàn, jiāng Wēilí kōngjiān dīguǐ wèixīng xìtǒng líng qī zǔ líng yī xīng, líng èr xīng fāshè shēngkōng, wèixīng shùnlì jìnrù yùdìng guǐdào, fāshè rènwu qǔdé yuánmǎn chénggōng.",
-      "ko": "베이징시간 12월 22일 2시 37분, 중국이 주취안 위성발사센터에서 콰이저우 1호 갑 운반로켓으로 웨이리 공간 저궤도 위성시스템 07조 01호·02호 위성을 발사해 예정 궤도에 올렸습니다. 이번은 콰이저우 1호 갑의 31번째, 콰이저우 시리즈의 42번째 비행입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-22/10752742.shtml"
+      "tag": "中新网 教育",
+      "date": "12-23 14:41",
+      "title": "大学生做作业花费千余元买AI 专家提醒：应避免盲目跟风消费",
+      "hz": "为完成课程作业，一些大学生开始自费购买AI服务。有学生发现，一年来为此的开销已超过千元。对此，专家提醒，大学生应避免盲目跟风消费。",
+      "py": "Wèi wánchéng kèchéng zuòyè, yìxiē dàxuéshēng kāishǐ zìfèi gòumǎi AI fúwù. Yǒu xuésheng fāxiàn, yì nián lái wèicǐ de kāixiāo yǐ chāoguò qiān yuán. Duìcǐ, zhuānjiā tíxǐng, dàxuéshēng yīng bìmiǎn mángmù gēnfēng xiāofèi.",
+      "ko": "과제를 하려고 AI 유료 서비스를 사서 쓰는 대학생들이 늘었습니다. 한 학생은 1년 새 쓴 돈이 1,000위안을 넘었다고 했습니다. 전문가는 “AI가 편해도 모두가 돈을 써야 하는 건 아니다”라며 맹목적으로 유행을 따라 소비하지 말라고 조언했습니다. 과제의 핵심은 결국 학생 자신의 생각이라는 설명입니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753459.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 评论",
-      "date": "12-22 22:33",
-      "title": "中新网评：脆皮捏捏变解压神器，情绪消费还需理性“捏一捏”",
-      "hz": "电商平台上，脆皮捏捏的均价在几元到几十元不等。捏碎瞬间的脆响与触感，提供了零门槛、秒级反馈的感官刺激，“可控的破坏感”成了年轻人的解压新宠。",
-      "py": "diànshāng píngtái shàng, cuìpí niēnie de jūnjià zài jǐ yuán dào jǐshí yuán bùděng. niēsuì shùnjiān de cuìxiǎng yǔ chùgǎn, tígōng le líng ménkǎn, miǎojí fǎnkuì de gǎnguān cìjī, “kěkòng de pòhuài gǎn” chéng le niánqīngrén de jiěyā xīn chǒng.",
-      "ko": "중국 전자상거래에서 ‘脆皮捏捏’(바삭하게 부서지는 장난감)이 인기입니다. 값은 몇 위안에서 수십 위안까지이고, 으스러지는 순간의 소리와 촉감이 즉각적인 자극을 줍니다. “통제 가능한 파괴감”이 젊은이들의 새로운 스트레스 해소법이 됐지만, 중신망은 감정 소비는 한 번 ‘꾹꾹’ 눌러 보고 해야 한다고 짚었습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-22/10753197.shtml"
+      "tag": "中新网 文旅",
+      "date": "12-23 21:32",
+      "title": "哈尔滨太阳岛雪博会首次携手泡泡玛特 潮流IP将“化身”大型雪雕",
+      "hz": "第39届中国·哈尔滨太阳岛国际雪雕艺术博览会于23日试开园。园区与泡泡玛特旗下人气IP“Nyota(塔塔)”合作，其大型雪雕主体高约10米，用雪量约300立方米，12月30日落成。",
+      "py": "Dì sānshíjiǔ jiè Zhōngguó · Hā'ěrbīn Tàiyángdǎo Guójì Xuědiāo Yìshù Bólǎnhuì yú èrshísān rì shì kāiyuán. Yuánqū yǔ Pàopàomǎtè qíxià rénqì IP “Nyota (Tǎtǎ)” hézuò, qí dàxíng xuědiāo zhǔtǐ gāo yuē shí mǐ, yòng xuě liàng yuē sānbǎi lìfāngmǐ, shí'èr yuè sānshí rì luòchéng.",
+      "ko": "제39회 하얼빈 타이양다오 국제 설조예술박람회가 23일 시범 개장했습니다. 퐈오마오테(泡泡玛特) 인기 IP 'Nyota(塔塔)'와 협업한 대형 눈조각은 높이 약 10m, 눈 300㎥를 써서 12월 30일 완성됩니다. 개막일에는 《齐天大圣》《国粹·青花》 눈조각도 공개됐습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753696.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 天气",
-      "date": "12-22 10:18",
-      "title": "中央气象台：12月23日起将有寒潮影响我国",
-      "hz": "中央气象台预计，23日至26日受寒潮影响，新疆和中东部大部地区气温将普遍下降6~8℃，部分地区降温8~10℃，局地降温12℃以上。",
-      "py": "Zhōngyāng Qìxiàngtái yùjì, èrshísān rì zhì èrshíliù rì shòu háncháo yǐngxiǎng, Xīnjiāng hé zhōngdōngbù dàbù dìqū qìwēn jiāng pǔbiàn xiàjiàng liù dào bā shèshìdù, bùfèn dìqū jiàngwēn bā dào shí shèshìdù, júdì jiàngwēn shí’èr shèshìdù yǐshàng.",
-      "ko": "중앙기상대는 23일부터 26일 사이 한파가 중국을 덮쳐 신장과 중·동부 대부분 지역 기온이 6~8℃, 일부 지역 8~10℃, 국지적으로 12℃ 이상 떨어지겠다고 발표했습니다. 27일 아침 최저기온 0℃ 선은 구이저우 남부~화난 북부까지 내려옵니다. 한국도 연말 한파가 이어지는 시기입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-22/10752684.shtml"
+      "tag": "中新网 文旅",
+      "date": "12-23 22:16",
+      "title": "武汉以百余项文旅活动诚邀四海宾朋来汉跨年",
+      "hz": "2027年元旦期间，武汉将推出五大系列、百余项文旅活动。12月31日晚，长江汉江两江四岸将上演长江灯光秀跨年倒计时，木兰草原将燃放时长40分钟烟花迎接新年。",
+      "py": "Èr líng èr qī nián Yuándàn qījiān, Wǔhàn jiāng tuīchū wǔ dà xìliè, bǎi yú xiàng wénlǚ huódòng. Shí'èr yuè sānshíyī rì wǎn, Chángjiāng Hànjiāng liǎng jiāng sì àn jiāng shàngyǎn Chángjiāng dēngguāngxiù kuànián dàojìshí, Mùlán cǎoyuán jiāng ránfàng shícháng sìshí fēnzhōng yānhuā yíngjiē xīnnián.",
+      "ko": "우한(武汉)시는 2027년 새해 연휴에 5개 시리즈·100여 개 문화관광 행사를 엽니다. 12월 31일 밤 양쯔강·한수이강 네 강변의 경관 조명 카운트다운, 무란초원의 40분짜리 불꽃놀이가 대표 행사입니다. 주제는 “山海寻梦 江城追光”입니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753804.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 网信",
-      "date": "12-22 19:40",
-      "title": "网信部门从严整治短视频虚假人设乱象",
-      "hz": "网信部门从严整治短视频虚假人设乱象：滥用AI数字人“卖惨”带货、演绎“丑态”剧情贬损农村形象、虚构荒诞冲突挑动对立、摆拍“实名举报”等，相关账号已被依法依约处置。",
-      "py": "wǎngxìn bùmén cóngyán zhěngzhì duǎnshìpín xūjiǎ rénshè luànxiàng: lànyòng AI shùzìrén “màicǎn” dàihuò, yǎnyì “chǒutài” jùqíng biǎnsǔn nóngcūn xíngxiàng, xūgòu huāngdàn chōngtū tiǎodòng duìlì, bǎipāi “shímíng jǔbào” děng, xiāngguān zhànghào yǐ bèi yīfǎ yīyuē chǔzhì.",
-      "ko": "중국 국가인터넷정보판공실 등이 AI 디지털 휴먼으로 ‘불쌍한 척’ 하며 상품을 파는 숏폼, 농촌 이미지를 깎아내리는 연출, 갈등을 조장하는 허구 극본, ‘실명 고발’ 자작극, 아이 병원 이야기로 불안을 파는 콘텐츠 등을 집중 단속했습니다. 6만 4천여 개 계정이 처분됐습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-22/10752748.shtml"
+      "tag": "中新网 文化",
+      "date": "12-23 22:04",
+      "title": "粤剧拥抱AI 红线女代表作拍成短剧《焚香记》",
+      "hz": "广州粤剧院出品的首部广东粤剧AI融合短剧《焚香记》将于12月25日首播。这一天适逢粤剧宗师红线女诞辰101周年，全剧20集，每集5至8分钟。",
+      "py": "Guǎngzhōu Yuèjùyuàn chūpǐn de shǒubù Guǎngdōng Yuèjù AI rónghé duǎnjù 《Fénxiāngjì》 jiāng yú shí'èr yuè èrshíwǔ rì shǒubō. Zhè yì tiān shìféng Yuèjù zōngshī Hóngxiànnǚ dànchén yìbǎi líng yī zhōunián, quánjù èrshí jí, měi jí wǔ zhì bā fēnzhōng.",
+      "ko": "광저우 월극원이 만든 첫 광둥 월극 AI 융합 숏드라마 《焚香记》가 12월 25일 첫 방영됩니다. 월극 거장 홍선녀(红线女) 탄생 101주년에 맞춘 작품으로, 전 20부작, 한 편 5~8분입니다. '진짜 배우 촬영 + AI 확장' 방식으로 “월극의 뼈대는 지키고 기술은 표현을 넓힌다”는 방향을 택했습니다.",
+      "link": "https://www.chinanews.com.cn/cul/2026/12-23/10753808.shtml"
     }
   ]
 }
