@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-24T04:40:00+09:00",
-  "updatedLabel": "2026-12-24 04:40",
-  "source": "中新网 (2026-12-23 확인 기사 8건)",
+  "updated": "2026-12-25T05:15:00+09:00",
+  "updatedLabel": "2026-12-25 05:15",
+  "source": "中新网 (2026-12-24 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 社会",
-      "date": "12-23 23:58",
-      "title": "山西新绛一化工厂发生爆炸 救援正在进行中",
-      "hz": "记者从山西省运城市新绛县宣传部了解到，今晚(23日)22时06分许，新绛县德鑫化工有限公司发生爆炸。目前相关部门已经赶往现场进行救援。",
-      "py": "Jìzhě cóng Shānxī shěng Yùnchéng shì Xīnjiàng xiàn xuānchuánbù liǎojiě dào, jīnwǎn (èrshísān rì) èrshí'èr shí líng liù fēn xǔ, Xīnjiàng xiàn Déxīn huàgōng yǒuxiàn gōngsī fāshēng bàozhà. Mùqián xiāngguān bùmén yǐjīng gǎnwǎng xiànchǎng jìnxíng jiùyuán.",
-      "ko": "산시(山西)성 윈청시 신장현 선전부에 따르면 23일 오후 10시 6분쯤 신장현 더신화공유한공사에서 폭발이 발생했습니다. 관계 부처가 현장으로 가 구조에 나섰습니다. (중국중앙텔레비전)",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753842.shtml"
+      "tag": "中新网 经济",
+      "date": "12-24 20:16",
+      "title": "油价迎年内最后一次调整 加满一箱油预计省10.5元",
+      "hz": "据国家发改委消息，自12月24日24时起，国内汽、柴油价格每吨分别下调275元、270元。以油箱容量50升的普通私家车计算，车主加满一箱92号汽油将省约10.5元。本次调价系年内最后一次调整。",
+      "py": "Jù Guójiā Fāgǎiwěi xiāoxi, zì shí’èr yuè èrshísì rì èrshísì shí qǐ, guónèi qì, cháiyóu jiàgé měi dūn fēnbié xiàtiáo èrbǎiqīshíwǔ yuán, èrbǎiqīshí yuán. Yǐ yóuxiāng róngliàng wǔshí shēng de pǔtōng sījiāchē jìsuàn, chēzhǔ jiāmǎn yì xiāng jiǔshí’èr hào qìyóu jiāng shěng yuē shí diǎn wǔ yuán. Běn cì tiáojià xì niánnèi zuìhòu yí cì tiáozhěng.",
+      "ko": "국가발전개혁위원회에 따르면 24일 24시부터 중국 국내 휘발유·디젤 가격이 톤당 각각 275위안, 270위안 인하됩니다. 50리터 연료탱크 기준으로 92호 휘발유를 가득 채우면 약 10.5위안을 아낄 수 있습니다. 올해 마지막 유가 조정으로, 2026년은 ‘14번 오르고 8번 내리고 3번 동결’입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-24/10754138.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 时政",
-      "date": "12-23 14:58",
-      "title": "明年1月、2月中国南方多省份低温雨雪冰冻灾害风险较高",
-      "hz": "中国应急管理部新闻发言人申展利23日表示，明年1、2月份，南方多个省份低温雨雪冰冻灾害风险较高，与春节、春运等重点时段重合，可能对交通运输、电力供应、城市运行和民生保障等造成影响。",
-      "py": "Zhōngguó Yìngjí Guǎnlǐbù xīnwén fāyánrén Shēn Zhǎnlì èrshísān rì biǎoshì, míngnián yī, èr yuèfèn, nánfāng duō gè shěngfèn dīwēn yǔxuě bīngdòng zāihài fēngxiǎn jiàogāo, yǔ Chūnjié, chūnyùn děng zhòngdiǎn shíduàn chónghé, kěnéng duì jiāotōng yùnshū, diànlì gōngyìng, chéngshì yùnxíng hé mínshēng bǎozhàng děng zàochéng yǐngxiǎng.",
-      "ko": "중국 응급관리부 대변인은 23일 내년 1~2월 남방 여러 성의 저온·우설·결빙 재해 위험이 높다고 밝혔습니다. 설·춘윈(춘절 이동) 시기와 겹쳐 교통·전력·도시 운영과 민생에 영향을 줄 수 있다고 합니다. 전국에 구조 인력 6.9만 명과 항공기 647대를 미리 배치했습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-23/10753470.shtml"
+      "tag": "中新网 经济",
+      "date": "12-24 15:12",
+      "title": "A股收评：超2900只个股飘红，三大指数集体收涨",
+      "hz": "24日，A股三大指数开盘涨跌不一，随后沪指翻红，三大指数集体收涨。截至收盘，沪指涨0.14%，深证成指涨0.39%，创业板指涨0.48%。全市成交额1.21万亿元，超2900只个股上涨。",
+      "py": "Èrshísì rì, A gǔ sān dà zhǐshù kāipán zhǎngdiē bù yī, suíhòu Hùzhǐ fānhóng, sān dà zhǐshù jítǐ shōuzhǎng. Jiézhì shōupán, Hùzhǐ zhǎng líng diǎn yī sì bǎi fēnzhī, Shēnzhèng Chéngzhǐ zhǎng líng diǎn sān jiǔ bǎi fēnzhī, Chuàngyèbǎn Zhǐ zhǎng líng diǎn sì bā bǎi fēnzhī. Quánshì chéngjiāo’é yī diǎn èr yī wànyì yuán, chāo èrqiānjiǔbǎi zhī gè gǔ shàngzhǎng.",
+      "ko": "24일 중국 A주 세 대 지수가 혼조로 출발한 뒤 상하이종합지수가 상승 전환하며 모두 올랐습니다. 마감 기준 상하이종합 +0.14%, 선전성분 +0.39%, 창업판 +0.48%입니다. 전체 거래대금은 1조 2,100억 위안, 2,900여 종목이 상승했습니다. 반도체·귀금속·휴머노이드 로봇 테마가 강세였습니다.",
+      "link": "http://www.chinanews.com.cn/cj/2026/12-24/10754084.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 经济",
-      "date": "12-23 14:51",
-      "title": "商务部：前11个月消费品以旧换新带动销售超2.2万亿元",
-      "hz": "商务部数据显示，1-11月，消费品以旧换新带动相关商品销售超2.2万亿元，惠及超2.8亿人次。新能源乘用车零售市场渗透率连续八个月突破60%，其中11月份达72.6%。",
-      "py": "Shāngwùbù shùjù xiǎnshì, yī zhì shíyī yuè, xiāofèipǐn yǐjiùhuànxīn dàidòng xiāngguān shāngpǐn xiāoshòu chāo liǎng diǎn èr wànyì yuán, huìjí chāo liǎng diǎn bā yì réncì. Xīnnéngyuán chéngyòngchē língshòu shìchǎng shèntòulǜ liánxù bā ge yuè tūpò liùshí bǎi fēnzhī, qízhōng shíyī yuèfèn dá qīshí'èr diǎn liù bǎi fēnzhī.",
-      "ko": "상무부 집계에 따르면 1~11월 소비재 이구환신(以旧换新)이 관련 상품 판매 2조 2천억 위안 이상을 끌어냈고 2억 8천만 명이 넘게 혜택을 봤습니다. 신에너지 승용차 소매 침투율은 8개월 연속 60%를 넘고 11월에는 72.6%에 달했습니다. 1~11월 사회소비품 소매총액은 46.1조 위안, 전년 대비 1.0% 늘었습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753291.shtml"
+      "tag": "中新网 社会",
+      "date": "12-24 08:37",
+      "title": "寒潮发力！中东部气温将陆续降至低点 南方有大范围阴雨",
+      "hz": "今天(12月24日)至27日，寒潮将继续影响我国，中东部大部气温将普遍下降6至8℃，局地降温可达14℃以上。25日至27日，中东部气温将陆续降至低点。",
+      "py": "Jīntiān (shí’èr yuè èrshísì rì) zhì èrshíqī rì, háncháo jiāng jìxù yǐngxiǎng wǒguó, Zhōngdōngbù dàbù qìwēn jiāng pǔbiàn xiàjiàng liù zhì bā shèshìdù, júdì jiàngwēn kě dá shísì shèshìdù yǐshàng. Èrshíwǔ rì zhì èrshíqī rì, Zhōngdōngbù qìwēn jiāng lùxù jiàng zhì dīdiǎn.",
+      "ko": "24일부터 27일까지 한파가 중국을 계속 덮쳐 중동부 대부분 지역 기온이 6~8℃, 곳에 따라 14℃ 이상 떨어집니다. 25~27일 중동부 기온이 잇달아 올겨울 최저로 내려갑니다. 베이징·지난 최저기온이 -10℃ 안팎, 상하이도 빙점 아래로 내려갈 수 있습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-24/10753878.shtml"
     },
     {
       "id": 4,
       "tag": "中新网 科技",
-      "date": "12-23 21:59",
-      "title": "低空经济热潮涌动 业界呼吁“热产业”更需“冷思考”",
-      "hz": "2026低空产业科创发展大会23日在成都开幕。《中国低空经济发展研究报告(2026)》显示，2025年中国低空经济规模达7151.2亿元，同比增长16.8%。",
-      "py": "Èr líng èr liù dīkōng chǎnyè kēchuàng fāzhǎn dàhuì èrshísān rì zài Chéngdū kāimù. 《Zhōngguó Dīkōng Jīngjì Fāzhǎn Yánjiū Bàogào (èr líng èr liù)》 xiǎnshì, èr líng èr wǔ nián Zhōngguó dīkōng jīngjì guīmó dá qīqiānyībǎiyīdiǎn'èr yì yuán, tóngbǐ zēngzhǎng shíliù diǎn bā bǎi fēnzhī.",
-      "ko": "2026 저공(低空)산업 과창발전대회가 23일 청두에서 열렸습니다. 《중국 저공경제 발전 연구보고(2026)》에 따르면 2025년 중국 저공경제 규모는 7,151억 2천만 위안으로 전년 대비 16.8% 늘었습니다. 업계 대표들은 “뜨거운 산업일수록 냉정한 고민이 필요하다”며 고급 칩·고에너지밀도 배터리·비행제어 등 기술 과제를 짚었습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-23/10753779.shtml"
+      "date": "12-24 20:47",
+      "title": "2027年度中国载人航天飞行任务公布",
+      "hz": "中国载人航天工程办公室24日公布2027年度载人航天飞行任务。2027年，中国将开展神舟二十五号、神舟二十六号载人飞行任务，天舟十一号飞行任务，嫦娥七号飞行任务，以及梦舟一号、轻舟一号等飞行试验任务。",
+      "py": "Zhōngguó Zàirén Hángtiān Gōngchéng Bàngōngshì èrshísì rì gōngbù èr líng èr qī niándù zàirén hángtiān fēixíng rènwu. Èr líng èr qī nián, Zhōngguó jiāng kāizhǎn Shénzhōu èrshíwǔ hào, Shénzhōu èrshíliù hào zàirén fēixíng rènwu, Tiānzhōu shíyī hào fēixíng rènwu, Cháng’é qī hào fēixíng rènwu, yǐjí Mèngzhōu yī hào, Qīngzhōu yī hào děng fēixíng shìyàn rènwu.",
+      "ko": "중국 유인우주공정판공실이 24일 2027년도 유인 우주 비행 임무를 발표했습니다. 2027년에는 선저우 25·26호 유인 비행, 톈저우 11호, 창어 7호, 그리고 멍저우 1호·칭저우 1호 시험 비행 등을 진행합니다. 창어 7호는 달 남극을 탐사하고, 창정 10호는 1단 회수 시험을 합니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-24/10754331.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 教育",
-      "date": "12-23 14:41",
-      "title": "大学生做作业花费千余元买AI 专家提醒：应避免盲目跟风消费",
-      "hz": "为完成课程作业，一些大学生开始自费购买AI服务。有学生发现，一年来为此的开销已超过千元。对此，专家提醒，大学生应避免盲目跟风消费。",
-      "py": "Wèi wánchéng kèchéng zuòyè, yìxiē dàxuéshēng kāishǐ zìfèi gòumǎi AI fúwù. Yǒu xuésheng fāxiàn, yì nián lái wèicǐ de kāixiāo yǐ chāoguò qiān yuán. Duìcǐ, zhuānjiā tíxǐng, dàxuéshēng yīng bìmiǎn mángmù gēnfēng xiāofèi.",
-      "ko": "과제를 하려고 AI 유료 서비스를 사서 쓰는 대학생들이 늘었습니다. 한 학생은 1년 새 쓴 돈이 1,000위안을 넘었다고 했습니다. 전문가는 “AI가 편해도 모두가 돈을 써야 하는 건 아니다”라며 맹목적으로 유행을 따라 소비하지 말라고 조언했습니다. 과제의 핵심은 결국 학생 자신의 생각이라는 설명입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753459.shtml"
+      "tag": "中新网 科技",
+      "date": "12-24 23:07",
+      "title": "我国成功发射遥感五十一号01-03星",
+      "hz": "北京时间12月24日22时27分，我国在西昌卫星发射中心使用长征二号丙运载火箭，成功将遥感五十一号01-03星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。",
+      "py": "Běijīng shíjiān shí’èr yuè èrshísì rì èrshí’èr shí èrshíqī fēn, wǒguó zài Xīchāng wèixīng fāshè zhōngxīn shǐyòng Chángzhēng èr hào bǐng yùnzài huǒjiàn, chénggōng jiāng Yáogǎn wǔshíyī hào líng yī zhì líng sān xīng fāshè shēngkōng, wèixīng shùnlì jìnrù yùdìng guǐdào, fāshè rènwu qǔdé yuánmǎn chénggōng.",
+      "ko": "베이징시간 24일 22시 27분, 중국이 시창 위성발사센터에서 창정 2C 로켓으로 야오간 51호 01~03위성을 성공적으로 발사했습니다. 위성은 예정 궤도에 진입했고, 이번 임무는 창정 계열 로켓의 689번째 비행입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-24/10754461.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 文旅",
-      "date": "12-23 21:32",
-      "title": "哈尔滨太阳岛雪博会首次携手泡泡玛特 潮流IP将“化身”大型雪雕",
-      "hz": "第39届中国·哈尔滨太阳岛国际雪雕艺术博览会于23日试开园。园区与泡泡玛特旗下人气IP“Nyota(塔塔)”合作，其大型雪雕主体高约10米，用雪量约300立方米，12月30日落成。",
-      "py": "Dì sānshíjiǔ jiè Zhōngguó · Hā'ěrbīn Tàiyángdǎo Guójì Xuědiāo Yìshù Bólǎnhuì yú èrshísān rì shì kāiyuán. Yuánqū yǔ Pàopàomǎtè qíxià rénqì IP “Nyota (Tǎtǎ)” hézuò, qí dàxíng xuědiāo zhǔtǐ gāo yuē shí mǐ, yòng xuě liàng yuē sānbǎi lìfāngmǐ, shí'èr yuè sānshí rì luòchéng.",
-      "ko": "제39회 하얼빈 타이양다오 국제 설조예술박람회가 23일 시범 개장했습니다. 퐈오마오테(泡泡玛特) 인기 IP 'Nyota(塔塔)'와 협업한 대형 눈조각은 높이 약 10m, 눈 300㎥를 써서 12월 30일 완성됩니다. 개막일에는 《齐天大圣》《国粹·青花》 눈조각도 공개됐습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753696.shtml"
+      "tag": "中新网 国际",
+      "date": "12-24 14:21",
+      "title": "最新调查显示：超七成韩国赴华游客对中国旅游表示满意",
+      "hz": "中国驻首尔旅游办事处委托韩国盖洛普调查研究所开展的调查显示，在近三年曾赴华旅游的韩国受访者中，75%对最近一次赴华旅行感到满意，超过八成愿意在未来一年再次赴华旅游。",
+      "py": "Zhōngguó zhù Shǒu’ěr lǚyóu bànshìchù wěituō Hánguó Gàiluòpǔ diàochá yánjiūsuǒ kāizhǎn de diàochá xiǎnshì, zài jìn sān nián céng fù Huá lǚyóu de Hánguó shòufǎngzhě zhōng, bǎifēnzhī qīshíwǔ duì zuìjìn yí cì fù Huá lǚxíng gǎndào mǎnyì, chāoguò bā chéng yuànyì zài wèilái yì nián zàicì fù Huá lǚyóu.",
+      "ko": "중국 서울관광사무처가 한국 갤럽에 의뢰한 조사에서 최근 3년 내 중국을 다녀온 한국 응답자의 75%가 최근 여행에 만족했고, 80% 이상이 내년에 다시 중국 여행을 가겠다고 답했습니다. 상하이·베이징·장자제가 인기 목적지 1~3위입니다.",
+      "link": "https://www.chinanews.com.cn/gj/2026/12-24/10754058.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 文旅",
-      "date": "12-23 22:16",
-      "title": "武汉以百余项文旅活动诚邀四海宾朋来汉跨年",
-      "hz": "2027年元旦期间，武汉将推出五大系列、百余项文旅活动。12月31日晚，长江汉江两江四岸将上演长江灯光秀跨年倒计时，木兰草原将燃放时长40分钟烟花迎接新年。",
-      "py": "Èr líng èr qī nián Yuándàn qījiān, Wǔhàn jiāng tuīchū wǔ dà xìliè, bǎi yú xiàng wénlǚ huódòng. Shí'èr yuè sānshíyī rì wǎn, Chángjiāng Hànjiāng liǎng jiāng sì àn jiāng shàngyǎn Chángjiāng dēngguāngxiù kuànián dàojìshí, Mùlán cǎoyuán jiāng ránfàng shícháng sìshí fēnzhōng yānhuā yíngjiē xīnnián.",
-      "ko": "우한(武汉)시는 2027년 새해 연휴에 5개 시리즈·100여 개 문화관광 행사를 엽니다. 12월 31일 밤 양쯔강·한수이강 네 강변의 경관 조명 카운트다운, 무란초원의 40분짜리 불꽃놀이가 대표 행사입니다. 주제는 “山海寻梦 江城追光”입니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-23/10753804.shtml"
+      "tag": "中新网 社会",
+      "date": "12-24 14:09",
+      "title": "4291.3万人次！上海口岸出入境人员总量已超去年全年",
+      "hz": "记者从上海边检机关了解到，截至12月23日13时，今年以来上海口岸出入境人员总量达到4291.3万人次，提前8天超过2025年全年总量，同比增长2.2%。",
+      "py": "Jìzhě cóng Shànghǎi biānjiǎn jīguān liǎojiě dào, jiézhì shí’èr yuè èrshísān rì shísān shí, jīnnián yǐlái Shànghǎi kǒu’àn chūrùjìng rényuán zǒngliàng dádào sìqiān’èrbǎijiǔshíyī diǎn sān wàn réncì, tíqián bā tiān chāoguò èr líng èr wǔ nián quánnián zǒngliàng, tóngbǐ zēngzhǎng bǎi fēnzhī èr diǎn èr.",
+      "ko": "상하이 변경검사 당국에 따르면 23일 13시 기준 올해 상하이 항구 출입경 인원이 4,291만 3천 명을 기록해 지난해 연간 총량을 8일 앞서 넘어섰습니다. 전년 대비 2.2% 늘었고, 입국 외국인은 723만 1천 명(+19%)으로 그중 6할 이상이 무비자 입국입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-24/10754028.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 文化",
-      "date": "12-23 22:04",
-      "title": "粤剧拥抱AI 红线女代表作拍成短剧《焚香记》",
-      "hz": "广州粤剧院出品的首部广东粤剧AI融合短剧《焚香记》将于12月25日首播。这一天适逢粤剧宗师红线女诞辰101周年，全剧20集，每集5至8分钟。",
-      "py": "Guǎngzhōu Yuèjùyuàn chūpǐn de shǒubù Guǎngdōng Yuèjù AI rónghé duǎnjù 《Fénxiāngjì》 jiāng yú shí'èr yuè èrshíwǔ rì shǒubō. Zhè yì tiān shìféng Yuèjù zōngshī Hóngxiànnǚ dànchén yìbǎi líng yī zhōunián, quánjù èrshí jí, měi jí wǔ zhì bā fēnzhōng.",
-      "ko": "광저우 월극원이 만든 첫 광둥 월극 AI 융합 숏드라마 《焚香记》가 12월 25일 첫 방영됩니다. 월극 거장 홍선녀(红线女) 탄생 101주년에 맞춘 작품으로, 전 20부작, 한 편 5~8분입니다. '진짜 배우 촬영 + AI 확장' 방식으로 “월극의 뼈대는 지키고 기술은 표현을 넓힌다”는 방향을 택했습니다.",
-      "link": "https://www.chinanews.com.cn/cul/2026/12-23/10753808.shtml"
+      "tag": "中新网 社会",
+      "date": "12-24 15:58",
+      "title": "2026年版医保药品目录总数达到3331种",
+      "hz": "国家医保局24日介绍，2026年版国家医保药品目录新增107种药品，其中51个是一类创新药。新版医保药品目录总数达到3331种。",
+      "py": "Guójiā Yībǎojú èrshísì rì jièshào, èr líng èr liù niánbǎn Guójiā Yībǎo Yàopǐn Mùlù xīnzēng yìbǎilíngqī zhǒng yàopǐn, qízhōng wǔshíyī ge shì yīlèi chuàngxīnyào. Xīnbǎn yībǎo yàopǐn mùlù zǒngshù dádào sānqiānsānbǎi sānshíyī zhǒng.",
+      "ko": "국가의료보장국은 24일 2026년판 국가 의료보험 약품 목록에 107종이 새로 들어갔고 그중 51종이 1종 혁신신약이라고 밝혔습니다. 새 목록의 총 품목 수는 3,331종입니다. 백만 위안을 넘던 세포치료제도 처음으로 보험에 포함됩니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-24/10754117.shtml"
     }
   ]
 }
