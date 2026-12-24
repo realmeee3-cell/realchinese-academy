@@ -80283,11 +80283,11 @@ window.G14 = (function () {
         [-0.51, 0.51].forEach(function (dx) { root.add(box(0.07, 1.44, 0.07, SM(ice, 0.6), kx + dx, 1.01, kz)); });
         /* 보딩 패스 디자인 판 */
         const kb = board(0.94, 1.30, [
-          { t: '✈ BOARDING PASS', c: '#c2352f', s: 0.086 },
+          { t: 'BOARDING PASS', c: '#c2352f', s: 0.086 },
           { t: 'SEOUL → 2027', c: '#1c4767', s: 0.135 },
-          { t: '2026.12.25  GATE 2027  SEAT 1A', c: '#2b6d99', s: 0.052 },
+          { t: '2026.12.25  GATE 2027  SEAT 1A', c: '#2b6d99', s: 0.046 },
           { t: '登机牌打卡', c: '#c2352f', s: 0.135 },
-          { t: '快乐冬季 · 圣诞快乐', c: '#1c4767', s: 0.070 },
+          { t: '快乐冬季 · 圣诞快乐', c: '#1c4767', s: 0.066 },
         ], { bg: '#f7fbff', borderColor: 'rgba(28,71,103,.55)' });
         kb.position.set(kx, 1.01, kz + 0.02);
         root.add(kb);
