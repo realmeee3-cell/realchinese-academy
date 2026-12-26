@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-26T04:40:00+09:00",
-  "updatedLabel": "2026-12-26 04:40",
-  "source": "中新网 (2026-12-25 확인 기사 8건)",
+  "updated": "2026-12-27T04:40:00+09:00",
+  "updatedLabel": "2026-12-27 04:40",
+  "source": "中新网 (2026-12-26 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
       "tag": "中新网 经济",
-      "date": "12-25 15:19",
-      "title": "A股收评：震荡日，超4700只个股飘绿，三大指数集体收跌",
-      "hz": "25日，A股三大指数低开低走，截至收盘，沪指跌0.73%，深证成指跌1.60%，创业板指跌2.18%。全市成交额1.23万亿元，超4700只个股下跌。稀土概念全天爆发，保险、银行、券商等板块上涨；CPO概念股重挫，半导体、通信设备大跌。",
-      "py": "Èrshíwǔ rì, A gǔ sān dà zhǐshù dīkāi dīzǒu, jiézhì shōupán, Hùzhǐ diē líng diǎn qī sān bǎi fēnzhī, Shēnzhèng Chéngzhǐ diē yī diǎn liù líng bǎi fēnzhī, Chuàngyèbǎn Zhǐ diē èr diǎn yī bā bǎi fēnzhī. Quánshì chéngjiāo’é yī diǎn èr sān wànyì yuán, chāo sìqiānqībǎi zhī gè gǔ xiàdiē. Xītǔ gàiniàn quántiān bàofā, bǎoxiǎn, yínháng, quànshāng děng bǎnkuài shàngzhǎng; CPO gàiniàn gǔ zhòngcuò, bàndǎotǐ, tōngxìn shèbèi dàdiē.",
-      "ko": "25일 중국 A주 세 대 지수가 약세로 출발해 하루 종일 약세를 이어갔습니다. 마감 기준 상하이종합 -0.73%, 선전성분 -1.60%, 창업판 -2.18%입니다. 거래대금은 1조 2,300억 위안, 4,700여 종목이 하락했습니다. 희토류 테마가 하루 종일 강세였고 보험·은행·증권은 올랐으며, CPO(광모듈) 테마와 반도체·통신장비는 크게 떨어졌습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-25/10754754.shtml"
+      "date": "12-26 06:26",
+      "title": "各地陆续推出跨年迎新消费季活动 年终购物车有啥新变化",
+      "hz": "元旦、春节将近，各地陆续推出迎新消费季活动：北京点灯光秀、办跨年系列活动，重点商业企业开展打折满减；游客有的向北玩冰雪、有的向南避寒。今年前11个月，社会消费商品和服务零售总额同比增长2.5%。",
+      "py": "Yuándàn, Chūnjié jiāngjìn, gèdì lùxù tuīchū yíngxīn xiāofèijì huódòng: Běijīng diǎn dēngguāngxiù, bàn kuànián xìliè huódòng, zhòngdiǎn shāngyè qǐyè kāizhǎn dǎzhé mǎnjiǎn; yóukè yǒude xiàng běi wán bīngxuě, yǒude xiàng nán bìhán. Jīnnián qián shíyī ge yuè, shèhuì xiāofèi shāngpǐn hé fúwù língshòu zǒng'é tóngbǐ zēngzhǎng bǎi fēn zhī èr diǎn wǔ.",
+      "ko": "元旦·春节가 다가오며 각지에서 새해맞이 소비 시즌 행사가 이어집니다. 베이징은 야간 조명쇼와 연말 행사를 열고 주요 상가가 할인·사은 행사를 진행합니다. 여행객은 북쪽으로 눈·얼음 여행을, 남쪽으로 따뜻한 휴양을 떠납니다. 올해 1~11월 사회소비재·서비스 소매총액은 전년 대비 2.5% 늘었습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-26/10755115.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 社会",
-      "date": "12-25 12:12",
-      "title": "冷如三九四九！北方气温将大范围创新低 南方多地也将遭遇冰冻",
-      "hz": "年末寒潮最冷时段到来。25日北方最高气温将大范围刷新今年下半年来新低，多地寒冷程度堪比常年三九、四九；哈尔滨-19℃、北京-4℃。26日南方气温继续下跌，27日起寒潮影响趋于结束，全国大部气温陆续回升。",
-      "py": "Niánmò háncháo zuì lěng shíduàn dàolái. Èrshíwǔ rì běifāng zuìgāo qìwēn jiāng dà fànwéi shuāxīn jīnnián xiàbànnián lái xīndī, duōdì hánlěng chéngdù kānbǐ chángnián sānjiǔ, sìjiǔ; Hā’ěrbīn líng xià shíjiǔ shèshìdù, Běijīng líng xià sì shèshìdù. Èrshíliù rì nánfāng qìwēn jìxù xiàdiē, èrshíqī rì qǐ háncháo yǐngxiǎng qūyú jiéshù, quánguó dàbù qìwēn lùxù huíshēng.",
-      "ko": "연말 한파의 가장 추운 시기가 왔습니다. 25일 북방 최고기온이 올 하반기 최저를 크게 경신해, 곳에 따라 한겨울 복구(三九·四九)만큼 춥습니다. 하얼빈 -19℃, 베이징 -4℃입니다. 26일 남방 기온도 계속 내려가고, 27일부터 한파 영향이 풀리며 전국 대부분 기온이 차차 오릅니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-25/10754674.shtml"
+      "tag": "中新网 科技",
+      "date": "12-26 22:36",
+      "title": "中国智能穿戴消费升温 前11月AI眼镜网上零售额同比增83.3%",
+      "hz": "商务部大数据监测显示，今年1月至11月，重点监测平台智能穿戴产品网上零售额同比增长14.5%，其中智能手表增长18.7%、AI眼镜增长83.3%。智能手表、智能耳机、智能眼镜成为年轻消费者青睐的新“三件套”。",
+      "py": "Shāngwùbù dàshùjù jiāncè xiǎnshì, jīnnián yī yuè zhì shíyī yuè, zhòngdiǎn jiāncè píngtái zhìnéng chuāndài chǎnpǐn wǎngshàng língshòu'é tóngbǐ zēngzhǎng bǎi fēn zhī shísì diǎn wǔ, qízhōng zhìnéng shǒubiǎo zēngzhǎng bǎi fēn zhī shíbā diǎn qī, AI yǎnjìng zēngzhǎng bǎi fēn zhī bāshísān diǎn sān. Zhìnéng shǒubiǎo, zhìnéng ěrjī, zhìnéng yǎnjìng chéngwéi niánqīng xiāofèizhě qīnglài de xīn “sān jiàn tào”.",
+      "ko": "중국 상무부 빅데이터 집계에 따르면 올해 1~11월 주요 플랫폼의 스마트 웨어러블 온라인 판매액은 지난해 같은 기간보다 14.5% 늘었습니다. 스마트워치가 18.7%, AI 안경이 83.3% 증가했습니다. 스마트워치·무선이어폰·AI 안경이 젊은 소비층이 찾는 새 ‘3종 세트’로 자리 잡았습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-26/10755416.shtml"
     },
     {
       "id": 3,
       "tag": "中新网 科技",
-      "date": "12-25 16:18",
-      "title": "215天！朱杨柱刷新中国航天员连续在轨时长纪录",
-      "hz": "截至12月25日，航天员朱杨柱在太空连续驻留已达215天，刷新中国航天员连续在轨时长纪录，继续一年期在轨驻留试验。他今年5月24日搭乘神舟二十三号进入中国空间站，后加入神舟二十四号乘组。",
-      "py": "Jiézhì shí’èr yuè èrshíwǔ rì, hángtiānyuán Zhū Yángzhù zài tàikōng liánxù zhùliú yǐ dá èrbǎi yìshíwǔ tiān, shuāxīn Zhōngguó hángtiānyuán liánxù zàiguǐ shícháng jìlù, jìxù yì niánqī zàiguǐ zhùliú shìyàn. Tā jīnnián wǔ yuè èrshísì rì dāchéng Shénzhōu èrshísān hào jìnrù Zhōngguó kōngjiānzhàn, hòu jiārù Shénzhōu èrshísì hào chéngzǔ.",
-      "ko": "12월 25일 기준, 우주비행사 주양주(朱杨柱)가 우주에서 연속 체류 215일을 기록해 중국 우주비행사 연속 체류 최장 기록을 새로 썼습니다. 1년 체류 시험을 이어가고 있습니다. 그는 올해 5월 24일 선저우 23호로 중국 우주정거장에 들어갔고, 이후 선저우 24호 승무원에 합류했습니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-25/10754818.shtml"
+      "date": "12-26 21:12",
+      "title": "我国成功发射遥感五十六号04-09星",
+      "hz": "北京时间12月26日19时40分，我国在酒泉卫星发射中心使用长征四号乙运载火箭，成功将遥感五十六号04—09星发射升空，卫星顺利进入预定轨道。该卫星主要用于科学试验、国土资源普查、农产品估产和防灾减灾等领域。",
+      "py": "Běijīng shíjiān shí'èr yuè èrshíliù rì shíjiǔ shí sìshí fēn, wǒguó zài Jiǔquán wèixīng fāshè zhōngxīn shǐyòng Chángzhēng sì hào yǐ yùnzài huǒjiàn, chénggōng jiāng Yáogǎn wǔshíliù hào líng sì zhì líng jiǔ xīng fāshè shēngkōng, wèixīng shùnlì jìnrù yùdìng guǐdào. Gāi wèixīng zhǔyào yòngyú kēxué shìyàn, guótǔ zīyuán pǔchá, nóngchǎnpǐn gūchǎn hé fángzāi jiǎnzāi děng lǐngyù.",
+      "ko": "베이징 시간 12월 26일 19시 40분, 중국이 주취안(酒泉) 위성발사센터에서 창정(长征) 4호 을 운반로켓으로 야오간(遥感) 56호 04~09위성을 성공적으로 발사해 예정 궤도에 올렸습니다. 이 위성은 과학 실험, 국토 자원 조사, 농산물 작황 추정, 재해 예방·경감 등에 쓰입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-26/10755362.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 经济",
-      "date": "12-25 15:09",
-      "title": "中国迈入全球制造强国行列 制造强国发展指数位居全球第三",
-      "hz": "中国工程院25日发布《2026中国制造强国发展指数报告》。在2025年全球制造强国发展指数排名中，中国位居第三，成为继美国、德国、日本后第四个迈入全球制造强国行列的国家，也是前四强中唯一保持增长的国家。",
-      "py": "Zhōngguó Gōngchéngyuàn èrshíwǔ rì fābù 《èr líng èr liù Zhōngguó zhìzào qiángguó fāzhǎn zhǐshù bàogào》. Zài èr líng èr wǔ nián quánqiú zhìzào qiángguó fāzhǎn zhǐshù páimíng zhōng, Zhōngguó wèijū dì sān, chéngwéi jì Měiguó, Déguó, Rìběn hòu dì sì ge màirù quánqiú zhìzào qiángguó hángliè de guójiā, yě shì qián sì qiáng zhōng wéiyī bǎochí zēngzhǎng de guójiā.",
-      "ko": "중국공정원이 25일 《2026 중국 제조강국 발전지수 보고서》를 발표했습니다. 2025년 세계 제조강국 발전지수 순위에서 중국은 3위를 차지해, 미국·독일·일본에 이어 네 번째로 세계 제조강국 대열에 들어섰고 상위 4개국 중 유일하게 성장을 유지했습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-25/10754738.shtml"
+      "tag": "中新网 科技",
+      "date": "12-26 16:43",
+      "title": "2026年我国人形机器人出货量占全球九成以上",
+      "hz": "中国电子信息产业发展研究院报告显示，2026年上半年我国人形机器人整机产品已突破400款，产量超过4万台，预计全年产量突破10万台，出货量占全球九成以上。报告预测，2027年具身智能产业将进入“算经济账”的新阶段，2030年后人形机器人将迎来商业化爆发期。",
+      "py": "Zhōngguó Diànzǐ Xìnxī Chǎnyè Fāzhǎn Yánjiūyuàn bàogào xiǎnshì, èr líng èr liù nián shàngbànnián wǒguó rénxíng jīqìrén zhěngjī chǎnpǐn yǐ tūpò sìbǎi kuǎn, chǎnliàng chāoguò sì wàn tái, yùjì quánnián chǎnliàng tūpò shí wàn tái, chūhuòliàng zhàn quánqiú jiǔ chéng yǐshàng. Bàogào yùcè, èr líng èr qī nián jùshēn zhìnéng chǎnyè jiāng jìnrù “suàn jīngjì zhàng” de xīn jiēduàn, èr líng sān líng nián hòu rénxíng jīqìrén jiāng yínglái shāngyèhuà bàofāqī.",
+      "ko": "중국전자정보산업발전연구원 보고서에 따르면 올해 상반기 중국의 휴머노이드 로봇 완제품은 400종을 넘었고 생산량은 4만 대를 돌파했으며, 연간 생산량은 10만 대를 넘어 출하량이 전 세계의 90% 이상을 차지할 전망입니다. 보고서는 2027년부터 수익을 따지는 단계에 들어가 2030년 이후 상용화가 본격화될 것으로 내다봤습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-26/10755202.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 经济",
-      "date": "12-25 13:45",
-      "title": "一边热卖一边赶工：羊年文创带旺年货消费",
-      "hz": "距离2月6日的农历羊年春节还有一个多月，山西大同和高平的羊元素文创一边热卖、一边赶工。羊年毛绒玩具和羊元素台历最受欢迎，高平工厂正赶制装着艾草的吉祥羊香包。",
-      "py": "Jùlí èr yuè liù rì de nónglì yángnián chūnjié hái yǒu yí ge duō yuè, Shānxī Dàtóng hé Gāopíng de yáng yuánsù wénchuàng yìbiān rèmài, yìbiān gǎngōng. Yángnián máoróng wánjù hé yáng yuánsù táilì zuì shòu huānyíng, Gāopíng gōngchǎng zhèng gǎnzhì zhuāngzhe àicǎo de jíxiáng yáng xiāngbāo.",
-      "ko": "음력 양년 설날(2월 6일)이 한 달 남짓 남은 가운데, 산시성 다퉁·가오핑의 양(羊) 캐릭터 문창 상품이 잘 팔리며 공장이 분주합니다. 양년 봉제 인형과 양 캐릭터 탁상달력이 가장 인기이고, 가오핑 공장은 쑥을 채운 길상양 향주머니를 만들고 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-25/10754534.shtml"
+      "tag": "中新网 社会",
+      "date": "12-26 10:55",
+      "title": "寒潮蓝色预警继续 为何预警级别低，体感却如此寒冷？",
+      "hz": "中央气象台12月26日06时继续发布寒潮蓝色预警。25日到26日，我国中东部部分地区气温下降6到10℃，多地降幅可达10到12℃。气象预警分蓝、黄、橙、红四级，蓝色最低，但本轮冷空气势力强、推进快，很多人觉得体感格外寒冷。27日早晨，最低气温0℃线将继续南压。",
+      "py": "Zhōngyāng Qìxiàngtái shí'èr yuè èrshíliù rì língliù shí jìxù fābù háncháo lánsè yùjǐng. Èrshíwǔ rì dào èrshíliù rì, wǒguó zhōngdōngbù bùfen dìqū qìwēn xiàjiàng liù dào shí shèshìdù, duōdì jiàngfú kědá shí dào shí'èr shèshìdù. Qìxiàng yùjǐng fēn lán, huáng, chéng, hóng sì jí, lánsè zuìdī, dàn běnlún lěngkōngqì shìlì qiáng, tuījìn kuài, hěnduō rén juéde tǐgǎn géwài hánlěng. Èrshíqī rì zǎochen, zuìdī qìwēn líng shèshìdù xiàn jiāng jìxù nányā.",
+      "ko": "중앙기상대는 12월 26일 06시 한파 청색(가장 낮은 등급) 경보를 계속 발표했습니다. 25~26일 중국 중동부 일부 지역 기온이 6~10도, 곳에 따라 10~12도 내려갔습니다. 경보 등급은 낮지만 이번 찬 공기는 세력이 강하고 빠르게 밀려와 체감이 특히 춥습니다. 27일 아침 최저 0도선은 계속 남쪽으로 내려갑니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-26/10755138.shtml"
     },
     {
       "id": 6,
       "tag": "中新网 社会",
-      "date": "12-25 13:24",
-      "title": "元旦假期机票预订进入冲刺阶段 这些热门航线仍有“捡漏”机会",
-      "hz": "元旦假期机票预订进入冲刺阶段。元旦假期(1月1日—3日)国内航线机票预订量已超208万张，“元旦”“跨年”相关搜索量周环比增超3倍。哈尔滨机票预订量环比增长超130%，跨年出行高峰预计出现在12月31日。",
-      "py": "Yuándàn jiàqī jīpiào yùdìng jìnrù chōngcì jiēduàn. Yuándàn jiàqī (yī yuè yī rì zhì sān rì) guónèi hángxiàn jīpiào yùdìngliàng yǐ chāo èrbǎi líng bā wàn zhāng, “yuándàn” “kuànián” xiāngguān sōusuǒliàng zhōu huánbǐ zēng chāo sān bèi. Hā’ěrbīn jīpiào yùdìngliàng huánbǐ zēngzhǎng chāo bǎi fēn zhī yī bǎi sānshí, kuànián chūxíng gāofēng yùjì chūxiàn zài shí’èr yuè sānshíyī rì.",
-      "ko": "신정 연휴 항공권 예약이 막바지에 접어들었습니다. 1월 1~3일 국내선 항공권 예약량이 이미 208만 장을 넘었고, “元旦·跨年” 관련 검색량은 전주 대비 3배 이상 늘었습니다. 하얼빈행 예약은 전월 대비 130% 이상 증가했으며, 연말 여행 성수기는 12월 31일로 예상됩니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-25/10754630.shtml"
+      "date": "12-26 13:20",
+      "title": "“提笔不忘字”挑战走红 熟悉的字为何一提笔，大脑就像断了网？",
+      "hz": "近期“提笔不忘字”挑战在短视频平台吸引不少网友参与。专家指出，认字和写字在大脑中走的是不同的路：文字识别通路流畅，不代表能提笔写对。平时总用键盘和语音输入，会让字形记忆变弱，也会带来“话到嘴边却想不起来”的情况。",
+      "py": "Jìnqī “tí bǐ bú wàng zì” tiǎozhàn zài duǎnshìpín píngtái xīyǐn bùshǎo wǎngyǒu cānyǔ. Zhuānjiā zhǐchū, rèn zì hé xiě zì zài dànǎo zhōng zǒu de shì bùtóng de lù: wénzì shíbié tōnglù liúchàng, bù dàibiǎo néng tí bǐ xiě duì. Píngshí zǒng yòng jiànpán hé yǔyīn shūrù, huì ràng zìxíng jìyì biàn ruò, yě huì dàilái “huà dào zuǐbiān què xiǎng bu qǐlái” de qíngkuàng.",
+      "ko": "최근 숏폼 플랫폼에서 “펜을 들어도 글자를 잊지 않기” 챌린지가 인기를 끌고 있습니다. 전문가는 글자를 알아보는 경로와 손으로 쓰는 경로가 뇌에서 다르다며, 인식이 잘 된다고 해서 쓸 수 있는 것은 아니라고 설명했습니다. 평소 키보드·음성 입력에 의존하면 글자 모양 기억이 약해져 “말이 입에 맴돌다 안 나오는” 일도 생깁니다.",
+      "link": "https://www.chinanews.com.cn/life/2026/12-26/10755199.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 国际",
-      "date": "12-25 16:19",
-      "title": "特写丨在土耳其感受“中文热”升温",
-      "hz": "土耳其安卡拉艾兰哲安纳托利亚中学把中文与英语并列作为第一外语，2026年全校592名学生中有240名选修中文。土耳其贸易部官员表示，2026年前11个月土耳其对华出口额增长50%，达到44亿美元。",
-      "py": "Tǔ’ěrqí Ānkǎlā Àilánzhé Ānnàtuōlìyà zhōngxué bǎ zhōngwén yǔ yīngyǔ bìngliè zuòwéi dì yī wàiyǔ, èr líng èr liù nián quánxiào wǔbǎi jiǔshí’èr míng xuéshēng zhōng yǒu èrbǎi sìshí míng xuǎnxiū zhōngwén. Tǔ’ěrqí màoyìbù guānyuán biǎoshì, èr líng èr liù nián qián shíyī ge yuè Tǔ’ěrqí duì Huá chūkǒu’é zēngzhǎng bǎi fēn zhī wǔshí, dádào sìshí sì yì měiyuán.",
-      "ko": "튀르키예 앙카라의 한 중학교가 중국어를 영어와 함께 제1외국어로 가르칩니다. 2026년 전교생 592명 중 240명이 중국어를 선택했습니다. 튀르키예 통상부 관계자는 2026년 1~11월 대중국 수출이 50% 늘어 44억 달러에 달했다고 밝혔습니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-25/10754810.shtml"
+      "tag": "中新网 社会",
+      "date": "12-26 10:54",
+      "title": "北京地铁22号线开通试运营 燕郊37分钟可达北京CBD",
+      "hz": "12月26日首班车起，京冀首条跨省域城市轨道交通线路——北京地铁22号线（红庙—平谷）及14号线红庙站开通试运营。河北燕郊至北京城市副中心约11分钟，至朝阳CBD红庙站约37分钟，河北廊坊北三县和北京平谷区正式迈入首都“1小时交通圈”。",
+      "py": "Shí'èr yuè èrshíliù rì shǒubānchē qǐ, Jīng-Jì shǒu tiáo kuàshěngyù chéngshì guǐdào jiāotōng xiànlù —— Běijīng Dìtiě èrshí'èr hào xiàn (Hóngmiào—Pínggǔ) jí shísì hào xiàn Hóngmiào zhàn kāitōng shìyùnyíng. Héběi Yānjiāo zhì Běijīng chéngshì fùzhōngxīn yuē shíyī fēnzhōng, zhì Cháoyáng CBD Hóngmiào zhàn yuē sānshíqī fēnzhōng, Héběi Lángfáng běisānxiàn hé Běijīng Pínggǔ Qū zhèngshì màirù shǒudū “yī xiǎoshí jiāotōngquān”.",
+      "ko": "12월 26일 첫차부터 징진지(京冀) 첫 성(省) 간 도시철도인 베이징 지하철 22호선(훙먀오~핑구)과 14호선 훙먀오역이 시범 운행을 시작했습니다. 허베이 옌자오에서 베이징 부도심까지 약 11분, 차오양 CBD 훙먀오역까지 약 37분으로, 허베이 랑팡 북삼현과 핑구구가 수도 ‘1시간 교통권’에 들어섰습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-26/10755135.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 社会",
-      "date": "12-25 22:18",
-      "title": "哈尔滨松花江冰雪嘉年华迎客 首次推出NPC互动体验",
-      "hz": "第九届哈尔滨松花江冰雪嘉年华25日迎客，在松花江畔打造约140万平方米的江上冰雪乐园，首次推出“雪梦冰河”NPC沉浸式互动体验，设六位“雪使”和六大闯关点位，游客闯关可换冰雪“银票”。",
-      "py": "Dì jiǔ jiè Hā’ěrbīn Sōnghuājiāng bīngxuě jiāniánhuá èrshíwǔ rì yíngkè, zài Sōnghuājiāng pàn dǎzào yuē yìbǎi sìshí wàn píngfāng mǐ de jiāngshàng bīngxuě lèyuán, shǒucì tuīchū “Xuěmèng Bīnghé” NPC chénjìnshì hùdòng tǐyàn, shè liù wèi “xuěshǐ” hé liù dà chuǎngguān diǎnwèi, yóukè chuǎngguān kě huàn bīngxuě “yínpiào”.",
-      "ko": "제9회 하얼빈 송화강 빙설 카니발이 25일 개장했습니다. 송화강 변에 약 140만 ㎡ 규모의 강 위 빙설 놀이공원을 만들고, 처음으로 “설몽빙하” NPC 몰입형 체험을 선보였습니다. 여섯 명의 “설사(雪使)”와 여섯 관문이 있고, 관문을 통과하면 빙설 “은표”를 받아 슈퍼 아이스 슬라이드 등을 무료로 탈 수 있습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-25/10755072.shtml"
+      "tag": "中新网 文化",
+      "date": "12-26 14:06",
+      "title": "国宝合璧 子弹库战国帛书《四时令》回归祖国",
+      "hz": "国家文物局12月26日表示，流失美国80年的子弹库战国帛书第一卷《四时令》已回归祖国。至此，子弹库帛书三卷全部回归。帛书1942年出土于湖南长沙子弹库楚墓，是目前出土的唯一战国帛书，也是中国最早的帛书和首部具有典籍意义的古书。",
+      "py": "Guójiā Wénwùjú shí'èr yuè èrshíliù rì biǎoshì, liúshī Měiguó bāshí nián de Zǐdànkù Zhànguó bóshū dì yī juàn 《Sì Shí Lìng》 yǐ huíguī zǔguó. Zhìcǐ, Zǐdànkù bóshū sān juàn quánbù huíguī. Bóshū yī jiǔ sì èr nián chūtǔ yú Húnán Chángshā Zǐdànkù Chǔmù, shì mùqián chūtǔ de wéiyī Zhànguó bóshū, yě shì Zhōngguó zuìzǎo de bóshū hé shǒu bù jùyǒu diǎnjí yìyì de gǔshū.",
+      "ko": "중국 국가문물국은 12월 26일 미국에 80년간 유출됐던 전국시대 자탄고(子弹库) 초나라 비단 문서 제1권 《사시령(四时令)》이 돌아왔다고 밝혔습니다. 이로써 자탄고 백서 3권이 모두 귀환했습니다. 1942년 후난 창사 자탄고 초나라 무덤에서 출토된 이 문서는 유일한 전국시대 비단 문서이자 중국 최고(最古)의 백서입니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-26/10755120.shtml"
     }
   ]
 }
