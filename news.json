@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-29T04:45:00+09:00",
-  "updatedLabel": "2026-12-29 04:45",
-  "source": "中新网 (2026-12-28 확인 기사 8건)",
+  "updated": "2026-12-30T04:40:00+09:00",
+  "updatedLabel": "2026-12-30 04:40",
+  "source": "中新网 (2026-12-29 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 财经",
-      "date": "12-28 23:36",
-      "title": "我国冬季旅游市场南北两旺",
-      "hz": "央视网消息：这个冬天，北上追雪、南下避寒的游客，让我国冬季旅游市场呈现“南北两旺、双向奔赴”的特征。上一个冰雪季，全国居民冰雪运动参与人数达到3.08亿人。数据显示，飞往哈尔滨、呼和浩特、长春、乌鲁木齐等冰雪目的地的机票预订热度同比增长均超过68%，海南、广东、云南等避寒目的地的酒店及民宿预订热度同比增长超过47%。",
-      "py": "Yāngshìwǎng xiāoxi: zhège dōngtiān, běishàng zhuī xuě, nánxià bìhán de yóukè, ràng wǒguó dōngjì lǚyóu shìchǎng chéngxiàn “nánběi liǎngwàng, shuāngxiàng bēnfù” de tèzhēng. Shàng yí ge bīngxuě jì, quánguó jūmín bīngxuě yùndòng cānyù rénshù dádào sān diǎn líng bā yì rén. Shùjù xiǎnshì, fēi wǎng Hā’ěrbīn, Hūhéhàotè, Chángchūn, Wūlǔmùqí děng bīngxuě mùdìdì de jīpiào yùdìng rèdù tóngbǐ zēngzhǎng jūn chāoguò bǎi fēn zhī liùshíbā, Hǎinán, Guǎngdōng, Yúnnán děng bìhán mùdìdì de jiǔdiàn jí mínsù yùdìng rèdù tóngbǐ zēngzhǎng chāoguò bǎi fēn zhī sìshíqī.",
-      "ko": "CCTV 보도입니다. 이번 겨울 북쪽으로 눈을 보러 가고 남쪽으로 추위를 피하는 여행객 덕분에 중국 겨울 여행 시장이 ‘남북 모두 활황’을 보이고 있습니다. 지난 빙설 시즌 전국 빙설 운동 참여 인원은 3억 800만 명이었습니다. 하얼빈·후허하오터·창춘·우루무치행 항공권 예약 열기는 전년 대비 68% 이상, 하이난·광둥·윈난 등 피한지 호텔·민박 예약은 47% 이상 늘었습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-28/10756327.shtml"
+      "tag": "中新网 文化",
+      "date": "12-29 09:05",
+      "title": "一颗“小豆子”，凭啥硬控年轻人",
+      "hz": "一颗直径不足3毫米的塑料豆——拼豆，正成为消费新现象的代表。过去一年，北京、上海、广州等城市许多手作店腾出位置摆放拼豆长桌，一二线城市核心商圈甚至“一周新开20家门店”，相关话题视频播放量突破380亿次。从潮玩、盲盒到拼豆，年轻人买的不只是东西，也包括过程中的感受和分享交流。",
+      "py": "Yì kē zhíjìng bùzú sān háomǐ de sùliào dòu —— pīndòu, zhèng chéngwéi xiāofèi xīn xiànxiàng de dàibiǎo. Guòqù yì nián, Běijīng, Shànghǎi, Guǎngzhōu děng chéngshì xǔduō shǒuzuò diàn téng chū wèizhi bǎifàng pīndòu chángzhuō, yī-èr xiàn chéngshì héxīn shāngquān shènzhì “yì zhōu xīn kāi èrshí jiā méndiàn”, xiāngguān huàtí shìpín bōfàng liàng tūpò sān bǎi bāshí yì cì. Cóng cháowán, máng hé dào pīndòu, niánqīngrén mǎi de bùzhǐ shì dōngxi, yě bāokuò guòchéng zhōng de gǎnshòu hé fēnxiǎng jiāoliú.",
+      "ko": "지름 3mm도 안 되는 플라스틱 알갱이 ‘拼豆(펄러비즈)’가 새로운 소비 현상의 대표가 됐습니다. 지난 1년 베이징·상하이·광저우 등 많은 손작업 가게가 拼豆 긴 테이블을 놓았고, 1~2선 도시 핵심 상권에서는 “일주일에 20개 매장이 새로 열리기도” 했습니다. 관련 영상 조회수는 380억 회를 넘었습니다. 젊은이들이 사는 건 물건만이 아니라 과정의 느낌과 공유·교류예요.",
+      "link": "https://www.chinanews.com.cn/cul/2026/12-29/10756352.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 文旅",
-      "date": "12-28 21:44",
-      "title": "旅行平台年度清单揭示中国旅行消费新动向",
-      "hz": "中国在线旅游平台飞猪12月28日发布2026年度“酷旅行”清单。平台上“兴趣班式”旅行走红——到河内学做越式咖啡、到清迈学做泰菜、到贵州古寨学非遗蜡染；沉浸式“入戏”体验也成热点，NPC互动体验类商品预订规模同比增长近150%；携宠旅游相关搜索量同比增长约65%。",
-      "py": "Zhōngguó zàixiàn lǚyóu píngtái Fēizhū shí’èr yuè èrshíbā rì fābù èr líng èr liù niándù “kù lǚxíng” qīngdān. Píngtái shang “xìngqùbān shì” lǚxíng zǒuhóng — dào Hénèi xué zuò Yuènán kāfēi, dào Qīngmài xué zuò Tàicài, dào Guìzhōu gǔzhài xué fēiyí làrǎn; chénjìnshì “rùxì” tǐyàn yě chéng rèdiǎn, NPC hùdòng tǐyàn lèi shāngpǐn yùdìng guīmó tóngbǐ zēngzhǎng jìn bǎi fēn zhī yìbǎi wǔshí; xié chǒng lǚyóu xiāngguān sōusuǒ liàng tóngbǐ zēngzhǎng yuē bǎi fēn zhī liùshíwǔ.",
-      "ko": "중국 온라인 여행 플랫폼 페이주(飞猪)가 12월 28일 2026년 ‘쿨 여행’ 목록을 발표했습니다. 하노이에서 베트남 커피를 배우고, 치앙마이에서 태국 요리를 배우고, 구이저우 옛 마을에서 무형문화재 쪽염을 배우는 ‘취미반식’ 여행이 인기였습니다. NPC 체험 상품 예약 규모는 거의 150% 늘고, 반려동물 동반 여행 검색량도 약 65% 증가했습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-28/10756282.shtml"
+      "tag": "中新网 财经",
+      "date": "12-29 10:26",
+      "title": "明年1月1日起部分商品关税将调整 会给我们带来哪些实惠和便利？",
+      "hz": "国务院关税税则委员会发布2027年关税调整方案，明确自明年1月1日起对部分商品进口关税税率和税目进行调整。明年对936项商品实施低于最惠国税率的进口暂定税率：降低燃料电池用气体扩散层等关键零部件关税，继续对部分癌症、罕见病治疗药品及原料药实施零关税，高端人工晶状体关税由4%降至2%，并降低饲料用虾粉、柠檬油、粗甘油等原料进口关税。",
+      "py": "Guówùyuàn guānshuì shuìzé wěiyuánhuì fābù èr líng èr qī nián guānshuì tiáozhěng fāng’àn, míngquè zì míngnián yīyuè yī rì qǐ duì bùfen shāngpǐn jìnkǒu guānshuì shuìlǜ hé shuìmù jìnxíng tiáozhěng. Míngnián duì jiǔbǎi sānshíliù xiàng shāngpǐn shíshī dīyú zuìhuìguó shuìlǜ de jìnkǒu zàndìng shuìlǜ: jiàngdī ránliàodiànchí yòng qìtǐ kuòsàncéng děng guānjiàn língbùjiàn guānshuì, jìxù duì bùfen áizhèng, hǎnjiànbìng zhìliáo yàopǐn jí yuánliàoyào shíshī líng guānshuì, gāoduān réngōng jīngzhuàngtǐ guānshuì yóu bǎi fēn zhī sì jiàng zhì bǎi fēn zhī èr, bìng jiàngdī sìliào yòng xiāfěn, níngméngyóu, cū gānyóu děng yuánliào jìnkǒu guānshuì.",
+      "ko": "중국 국무원 관세세칙위원회가 2027년 관세 조정안을 발표해 내년 1월 1일부터 일부 상품의 수입 관세율과 세목을 조정합니다. 내년에는 936개 품목에 최혜국 세율보다 낮은 잠정세율을 적용합니다. 연료전지용 기체확산층 등 핵심 부품 관세를 낮추고, 일부 암·희귀병 치료약과 원료약은 계속 무관세, 고급 인공수정체 관세는 4%에서 2%로 인하하며, 사료용 새우분·레몬오일·조글리세린 등 원료의 수입 관세도 내립니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756350.shtml"
     },
     {
       "id": 3,
       "tag": "中新网 社会",
-      "date": "12-28 21:39",
-      "title": "呼和浩特至上海高铁列车首发 较此前最快列车省3小时21分",
-      "hz": "12月28日14时11分，首趟呼和浩特东至上海虹桥的G636次列车搭载500余名旅客开行。全程运行9小时27分，较此前最快列车省时3小时21分。这是内蒙古首趟途经京沪高铁的大站快车，只停靠省会、区域中心城市和重要交通枢纽。",
-      "py": "Shí’èr yuè èrshíbā rì shísì shí shíyī fēn, shǒu tàng Hūhéhàotè dōng zhì Shànghǎi Hóngqiáo de G liù sān liù cì lièchē dāzài wǔbǎi yú míng lǚkè kāixíng. Quánchéng yùnxíng jiǔ xiǎoshí èrshíqī fēn, jiào cǐqián zuìkuài lièchē shěngshí sān xiǎoshí èrshíyī fēn. Zhè shì Nèiměnggǔ shǒu tàng tújīng Jīnghù gāotiě de dàzhàn kuàichē, zhǐ tíngkào shěnghuì, qūyù zhōngxīn chéngshì hé zhòngyào jiāotōng shūniǔ.",
-      "ko": "12월 28일 오후 2시 11분, 후허하오터둥~상하이훙차오 G636 열차 첫 운행이 승객 500여 명을 태우고 출발했습니다. 전 구간 9시간 27분으로, 이전 최속 열차보다 3시간 21분 단축됐습니다. 내몽골 첫 징후 고속철 경유 대형 정차역 급행 열차로, 성도·지역 중심 도시·주요 교통 허브에만 정차합니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-28/10756239.shtml"
+      "date": "12-29 09:10",
+      "title": "未来两天全国大部天气晴好 31日起寒潮影响中东部大部地区",
+      "hz": "中央气象台消息：未来两天全国大部天气晴好，北方普遍回温2~4℃，南方回温4~6℃。12月31日至2027年1月2日，寒潮影响我国中东部大部，气温普遍下降6-8℃，部分地区下降8-10℃，局地降温10-12℃甚至14℃以上；3日早晨最低气温0℃线位于江南中部一带。",
+      "py": "Zhōngyāng qìxiàngtái xiāoxi: wèilái liǎng tiān quánguó dàbù tiānqì qínghǎo, běifāng pǔbiàn huíwēn liǎng dào sì shèshìdù, nánfāng huíwēn sì dào liù shèshìdù. Shí’èr yuè sānshíyī rì zhì èr líng èr qī nián yīyuè èr rì, háncháo yǐngxiǎng wǒguó zhōngdōngbù dàbù, qìwēn pǔbiàn xiàjiàng liù dào bā shèshìdù, bùfen dìqū xiàjiàng bā dào shí shèshìdù, júdì jiàngwēn shí dào shí’èr shèshìdù shènzhì shísì shèshìdù yǐshàng; sān rì zǎochén zuìdī qìwēn líng shèshìdù xiàn wèiyú Jiāngnán zhōngbù yídài.",
+      "ko": "중앙기상대에 따르면 앞으로 이틀 중국 대부분 지역은 날씨가 맑고, 북방은 2~4℃, 남방은 4~6℃ 올라갑니다. 12월 31일부터 2027년 1월 2일까지 한파가 중동부 대부분 지역에 영향을 주어 기온이 6~8℃, 일부는 8~10℃, 국지는 10~12℃에서 14℃ 이상 떨어집니다. 3일 아침 최저기온 0℃ 선은 장난 중부 일대에 위치합니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756357.shtml"
     },
     {
       "id": 4,
       "tag": "中新网 文旅",
-      "date": "12-28 17:18",
-      "title": "元旦假期临近 从灯会到非遗巡游 多地提前“热场”",
-      "hz": "元旦越来越近，各地文旅市场逐步升温。安徽合肥2027新春灯会将于元旦当晚在逍遥津公园亮相，共有40余组大型主题花灯、游览动线近3公里，自1月1日持续至2月28日；陕西渭南、贵州等地也推出游园、非遗巡游等活动，联动周边商户打造多元消费场景。",
-      "py": "Yuándàn yuèláiyuè jìn, gèdì wénlǚ shìchǎng zhúbù shēngwēn. Ānhuī Héféi èr líng èr qī xīnchūn dēnghuì jiāng yú Yuándàn dàngwǎn zài Xiāoyáojīn Gōngyuán liàngxiàng, gòng yǒu sìshí yú zǔ dàxíng zhǔtí huādēng, yóulǎn dòngxiàn jìn sān gōnglǐ, zì yīyuè yī rì chíxù zhì èryuè èrshíbā rì; Shǎnxī Wèinán, Guìzhōu děngdì yě tuīchū yóuyuán, fēiyí xúnyóu děng huódòng, liándòng zhōubiān shānghù dǎzào duōyuán xiāofèi chǎngjǐng.",
-      "ko": "설날 연휴(元旦)가 다가오며 각지 문화·관광 시장이 달아오르고 있습니다. 안후이 허페이 2027 신춘 등회가 1월 1일 밤 샤오야오진 공원에서 개막해 2월 28일까지 이어지고, 40여 조의 대형 등 조형물과 약 3km 관람 동선이 마련됩니다. 산시 웨이난·구이저우 등지도 원림 행사·무형문화재 행렬을 열고 주변 상가와 연계한 소비 장면을 만듭니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-28/10756100.shtml"
+      "date": "12-29 23:18",
+      "title": "元旦假期好天气 海南跨年度假热度攀升",
+      "hz": "元旦假期临近，海南“跨年+暖冬度假”提前升温。海南省气象部门预报，元旦假期海南天气总体平稳，大部分地区气温舒适。同程旅行数据显示，跨年当天飞往三亚的机票预订热度月环比增长282%，12月31日入住三亚酒店的预订热度环比增长约238%；美团平台上三亚、海口元旦亲子机票订单同比分别上涨46%、38%。",
+      "py": "Yuándàn jiàqī línjìn, Hǎinán “kuànián jiā nuǎndōng dùjià” tíqián shēngwēn. Hǎinán shěng qìxiàng bùmén yùbào, Yuándàn jiàqī Hǎinán tiānqì zǒngtǐ píngwěn, dàbùfen dìqū qìwēn shūshì. Tóngchéng lǚxíng shùjù xiǎnshì, kuànián dāngtiān fēi wǎng Sānyà de jīpiào yùdìng rèdù yuè huánbǐ zēngzhǎng èrbǎi bāshí’èr fēnzhī, shí’èr yuè sānshíyī rì rùzhù Sānyà jiǔdiàn de yùdìng rèdù huánbǐ zēngzhǎng yuē èrbǎi sānshíbā fēnzhī; Měituán píngtái shang Sānyà, Hǎikǒu Yuándàn qīnzǐ jīpiào dìngdān tóngbǐ fēnbié shàngzhǎng sìshíliù, sānshíbā fēnzhī.",
+      "ko": "위안단(신정) 연휴가 다가오며 하이난의 ‘연말+따뜻한 겨울 휴가’가 일찍 달아오르고 있습니다. 하이난 기상 당국은 연휴 기간 날씨가 대체로 안정적이고 기온이 쾌적할 것으로 예보했습니다. 퉁청 여행 데이터에 따르면 연말 당일 싼야행 항공권 예약 열기는 전월 대비 282%, 12월 31일 싼야 호텔 예약은 약 238% 늘었습니다. 메이툰에서 싼야·하이커우 신정 가족 항공권 주문은 지난해 같은 기간보다 각각 46%, 38% 증가했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756932.shtml"
     },
     {
       "id": 5,
       "tag": "中新网 财经",
-      "date": "12-28 17:06",
-      "title": "一片雪花撬动万亿产业 中国“冰雪经济”正热",
-      "hz": "入冬以来各地冰雪旅游持续升温。数据显示，2025年我国冰雪产业规模达到10053亿元；2025—2026冰雪季，全国居民冰雪运动参与人数达3.08亿。“十五五”规划明确提出“实施冰雪旅游提升计划”，南方地区也凭制冷技术掀起冰雪热潮。",
-      "py": "Rùdōng yǐlái gèdì bīngxuě lǚyóu chíxù shēngwēn. Shùjù xiǎnshì, èr líng èr wǔ nián wǒguó bīngxuě chǎnyè guīmó dádào yíwàn líng wǔshísān yì yuán; èr líng èr wǔ zhì èr líng èr liù bīngxuě jì, quánguó jūmín bīngxuě yùndòng cānyù rénshù dá sān diǎn líng bā yì. “Shíwǔwǔ” guīhuà míngquè tíchū “shíshī bīngxuě lǚyóu tíshēng jìhuà”, nánfāng dìqū yě píng zhìlěng jìshù xiānqǐ bīngxuě rècháo.",
-      "ko": "겨울에 들어서며 각지 빙설 관광이 계속 달아오르고 있습니다. 자료에 따르면 2025년 중국 빙설 산업 규모는 1조 53억 위안, 2025~2026 빙설 시즌 전국 빙설 운동 참여자는 3억 800만 명입니다. ‘15·5’ 계획은 ‘빙설 관광 향상 계획 실시’를 명시했고, 남방 지역도 냉동 기술로 빙설 붐을 일으키고 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-28/10756085.shtml"
+      "date": "12-29 08:35",
+      "title": "“过山车”行情放缓 机构看多2027年金价走势",
+      "hz": "2026年国际金价冲高后一路下行：年初1月29日现货黄金触及每盎司5594.82美元的历史新高后震荡下行，11月下旬一度下探至3426.35美元，最大回撤超38%，截至12月24日交投于3630美元附近，全年累计跌幅约16%，创2013年以来最差年度表现。多家机构认为，在主要央行购金热度未退、美联储紧缩周期步入尾声的预期下，2027年金价可能重拾升势。",
+      "py": "Èr líng èr liù nián guójì jīnjià chōnggāo hòu yílù xiàxíng: niánchū yīyuè èrshíjiǔ rì xiànhuò huángjīn chùjí měi àngsī wǔqiān wǔbǎi jiǔshísì diǎn bāshí’èr měiyuán de lìshǐ xīngāo hòu zhèndàng xiàxíng, shíyī yuè xiàxún yídù xiàtàn zhì sānqiān sìbǎi èrshíliù diǎn sānshíwǔ měiyuán, zuìdà huíchè chāoguò sānshíbā fēnzhī, jiézhì shí’èr yuè èrshísì rì jiāotóu yú sānqiān liùbǎi sānshí měiyuán fùjìn, quánnián lěijì diēfú yuē shíliù fēnzhī, chuàng èr líng yī sān nián yǐlái zuì chà niándù biǎoxiàn. Duō jiā jīgòu rènwéi, zài zhǔyào yāngháng gòujīn rèdù wèi tuì, Měiliánchǔ jǐnsuō zhōuqī bùrù wěishēng de yùqī xià, èr líng èr qī nián jīnjià kěnéng chóngshí shēngshì.",
+      "ko": "2026년 국제 금값은 연초 1월 29일 온스당 5,594.82달러로 사상 최고치를 찍은 뒤 하락세를 이어갔습니다. 11월 하순에는 한때 3,426.35달러까지 내려 최대 낙폭이 38%를 넘었고, 12월 24일 기준 3,630달러 부근에서 거래되며 연간 약 16% 하락, 2013년 이후 최악의 한 해가 됐습니다. 여러 기관은 주요 중앙은행의 금 매입 열기가 이어지고 연준 긴축 주기가 막바지에 접어들 것이란 기대 속에 2027년 금값이 다시 상승세를 탈 수 있다고 봤습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756358.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 国内",
-      "date": "12-28 12:18",
-      "title": "2027年起中国将公民出入境证件“全程网办”扩至102城（地区）",
-      "hz": "国家移民管理局12月28日发布公告，自2027年1月1日起扩大公民出入境证件“全程网办”实施范围：在普通护照、往来港澳通行证、往来台湾通行证换发补发基础上，新增过期失效后重新申办，以及办往来港澳通行证时可同时办团队旅游签注或个人旅游签注。试点在原有50城基础上新增52城（地区），共102个。",
-      "py": "Guójiā Yímín Guǎnlǐjú shí’èr yuè èrshíbā rì fābù gōnggào, zì èr líng èr qī nián yīyuè yī rì qǐ kuòdà gōngmín chūrùjìng zhèngjiàn “quánchéng wǎngbàn” shíshī fànwéi: zài pǔtōng hùzhào, wǎnglái Gǎng’ào tōngxíngzhèng, wǎnglái Táiwān tōngxíngzhèng huànfā bǔfā jīchǔ shang, xīnzēng guòqī shīxiào hòu chóngxīn shēnbàn, yǐjí bàn wǎnglái Gǎng’ào tōngxíngzhèng shí kě tóngshí bàn tuántǐ lǚyóu qiānzhù huò gèrén lǚyóu qiānzhù. Shìdiǎn zài yuányǒu wǔshí chéng jīchǔ shang xīnzēng wǔshí’èr chéng (dìqū), gòng yībǎi líng èr ge.",
-      "ko": "중국 국가이민관리국이 12월 28일 공고를 내고 2027년 1월 1일부터 출입국 증명서 ‘전 과정 온라인 신청’ 적용 지역을 확대한다고 밝혔습니다. 일반 여권·홍콩마카오 왕래통행증·대만 왕래통행증의 재발급·보완 발급에 더해, 기한 만료 후 재신청과 홍콩마카오 통행증 신청 시 단체·개인 관광 사증 동시 신청이 추가됩니다. 기존 50개 도시에 52개 도시(지역)를 더해 모두 102곳입니다.",
-      "link": "https://www.chinanews.com.cn/gn/2026/12-28/10755891.shtml"
+      "tag": "中新网 财经",
+      "date": "12-29 23:07",
+      "title": "消费品以旧换新政策突出精准化精细化",
+      "hz": "国家发展改革委、财政部12月29日公布《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》，2027年消费品以旧换新更加突出“精准”，支持3个类别：乘用车新能源替代（新购新能源乘用车、新能源皮卡补助车价6%，每辆不超过1.3万元）；家庭安全节能适老更新改造、家庭清洁机器人购置；北方地区清洁取暖“煤改气”壁挂炉换新。手机及空调等家电不再在“国补”范围内。",
+      "py": "Guójiā Fāzhǎn hé Gǎigé Wěiyuánhuì, Cáizhèngbù shí’èr yuè èrshíjiǔ rì gōngbù 《Guānyú èr líng èr qī nián shíshī dàguīmó shèbèi gēngxīn hé xiāofèipǐn yǐjiù huànxīn zhèngcè de tōngzhī》, èr líng èr qī nián xiāofèipǐn yǐjiù huànxīn gèngjiā tūchū “jīngzhǔn”, zhīchí sān ge lèibié: chéngyòngchē xīnnéngyuán tìdài (xīn gòu xīnnéngyuán chéngyòngchē, xīnnéngyuán píkǎ bǔzhù chējià liù fēnzhī, měi liàng bù chāoguò yī diǎn sān wàn yuán); jiātíng ānquán jié néng shì lǎo gēngxīn gǎizào, jiātíng qīngjié jīqìrén gòuzhì; běifāng dìqū qīngjié qǔnuǎn “méigǎiqì” bìguàlú huànxīn. Shǒujī jí kōngtiáo děng jiādiàn bú zài zài “guóbǔ” fànwéi nèi.",
+      "ko": "중국 국가발전개혁위원회와 재정부가 12월 29일 《2027년 대규모 설비 갱신 및 소비재 이구환신 정책 시행에 관한 통지》를 발표했습니다. 2027년 이구환신은 ‘정밀화’를 강조해 세 부문을 지원합니다. 승용차 신에너지 대체(신에너지 승용차·픽업 구매 시 차값의 6%, 대당 최대 1.3만 위안 보조), 가정 안전·에너지절약·고령친화 개조와 가정용 청소로봇 구입, 북부 지역 청정 난방 ‘석탄→가스’ 벽걸이보일러 교체입니다. 휴대폰·에어컨 등 가전은 ‘국가 보조’ 대상에서 빠졌습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756917.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 科技",
-      "date": "12-28 13:15",
-      "title": "机器人“卖爆了”，但为何进厂后还“干不了活”？",
-      "hz": "2026年被业内称为“机器人量产元年”。工信部数据显示，今年上半年我国人形机器人整机产量已超过4万台，全年有望突破10万台；另一方面，2025年至今已有近30家机器人企业破产、解散或停止运营。多名从业者坦言，从订单交付到真正应用落地仍有不小距离，一些机器人“进厂”后还“干不了活”。",
-      "py": "Èr líng èr liù nián bèi yènèi chēngwéi “jīqìrén liàngchǎn yuánnián”. Gōngxìnbù shùjù xiǎnshì, jīnnián shàngbànnián wǒguó rénxíng jīqìrén zhěngjī chǎnliàng yǐ chāoguò sì wàn tái, quánnián yǒuwàng tūpò shí wàn tái; lìng yì fāngmiàn, èr líng èr wǔ nián zhìjīn yǐ yǒu jìn sānshí jiā jīqìrén qǐyè pòchǎn, jiěsàn huò tíngzhǐ yùnyíng. Duō míng cóngyèzhě tǎnyán, cóng dìngdān jiāofù dào zhēnzhèng yìngyòng luòdì réng yǒu bù xiǎo jùlí, yìxiē jīqìrén “jìn chǎng” hòu hái “gàn bù liǎo huó”.",
-      "ko": "2026년은 업계에서 ‘로봇 양산 원년’이라 부릅니다. 공업정보화부 자료에 따르면 상반기 중국 휴머노이드 로봇 완성품 생산량은 4만 대를 넘었고 연간 10만 대 돌파가 기대됩니다. 반면 2025년 이후 지금까지 로봇 기업 약 30곳이 파산·해산·영업 중단에 이르렀습니다. 현장 관계자들은 주문 인도에서 실제 현장 적용까지 거리가 있으며, 일부 로봇은 공장에 들어가도 ‘일을 못 한다’고 말합니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-28/10755868.shtml"
+      "tag": "中新网 社会",
+      "date": "12-29 09:31",
+      "title": "“AI转型”不是随意辞退员工的借口",
+      "hz": "北京三中院日前判决一起因“AI转型”引发的违法解除劳动合同案。法院引用最高法第180号指导性案例的规则：企业可以因技术升级调整岗位，但不能把自主经营决策说成“客观情况发生变化”，绕开法定事由与协商程序单方解除合同。杭州、广州等地法院对同类争议也作出了违法解除的判决，提醒企业确需调岗时应优先培训、转岗和协商。",
+      "py": "Běijīng Sān Zhōngyuàn rìqián pànjué yì qǐ yīn “AI zhuǎnxíng” yǐnfā de wéifǎ jiěchú láodòng hétóng àn. Fǎyuàn yǐnyòng Zuìgāofǎ dì yībǎi bāshí hào zhǐdǎoxìng ànlì de guīzé: qǐyè kěyǐ yīn jìshù shēngjí tiáozhěng gǎngwèi, dàn bù néng bǎ zìzhǔ jīngyíng juécè shuō chéng “kèguān qíngkuàng fāshēng biànhuà”, ràokāi fǎdìng shìyóu yǔ xiéshāng chéngxù dānfāng jiěchú hétóng. Hángzhōu, Guǎngzhōu děng dì fǎyuàn duì tónglèi zhēngyì yě zuòchū le wéifǎ jiěchú de pànjué, tíxǐng qǐyè què xū diàogǎng shí yīng yōuxiān péixùn, zhuǎngǎng hé xiéshāng.",
+      "ko": "베이징 제3중급법원이 최근 ‘AI 전환’을 이유로 한 위법 해고 사건에서 위법 판결을 내렸습니다. 법원은 최고법원 제180호 지도성 사례의 규칙을 인용해, 기업이 기술 업그레이드로 직무를 조정할 수는 있지만 자체 경영 판단을 ‘객관적 상황 변화’라고 포장해 법정 사유와 협의 절차를 건너뛰고 일방적으로 계약을 해지할 수는 없다고 했습니다. 항저우·광저우 등 법원도 유사 분쟁에서 위법 해고로 판단했으며, 직무 조정이 필요하면 우선 교육·전환 배치·협의를 해야 한다고 강조했습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756381.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 教育",
-      "date": "12-28 07:53",
-      "title": "AI会取代老师吗？",
-      "hz": "智能辅导、智慧课堂、自适应学习……AI正与各阶段教育深度融合。中国科学院院士、北京大学教授梅宏表示，最新文件专门提出“稳慎推进人工智能应用”，这个基调很好。人类要保持独立学习、分析、判断和验证的能力，确保核心能力不退化、关键判断不外包，坚持人工智能的工具性。",
-      "py": "Zhìnéng fǔdǎo, zhìhuì kètáng, zìshìyìng xuéxí…… AI zhèng yǔ gè jiēduàn jiàoyù shēndù rónghé. Zhōngguó Kēxuéyuàn yuànshì, Běijīng Dàxué jiàoshòu Méi Hóng biǎoshì, zuìxīn wénjiàn zhuānmén tíchū “wěnshèn tuījìn réngōng zhìnéng yìngyòng”, zhège jīdiào hěn hǎo. Rénlèi yào bǎochí dúlì xuéxí, fēnxī, pànduàn hé yànzhèng de nénglì, quèbǎo héxīn nénglì bù tuìhuà, guānjiàn pànduàn bù wàibāo, jiānchí réngōng zhìnéng de gōngjùxìng.",
-      "ko": "스마트 과외, 스마트 교실, 적응형 학습… AI가 교육 전 단계와 깊이 융합되고 있습니다. 중국과학원 원사이자 베이징대 교수인 메이훙은 최신 문건이 ‘인공지능 응용의 신중한 추진’을 따로 명시한 것을 긍정적으로 평가했습니다. 인간은 독립적인 학습·분석·판단·검증 능력을 지켜 핵심 역량이 퇴화하지 않게 하고, 핵심 판단을 외주화하지 말아야 하며, AI의 도구성을 지켜야 한다고 말했습니다.",
-      "link": "https://www.chinanews.com.cn/edu/2026/12-28/10755735.shtml"
+      "tag": "中新网 科技",
+      "date": "12-29 15:36",
+      "title": "违规收集个人信息、窗口乱跳转……41款APP及SDK被通报",
+      "hz": "工业和信息化部信息通信管理局12月29日发布关于侵害用户权益行为的APP(SDK)通报。依据《个人信息保护法》等法律法规，工信部对APP、SDK违法违规收集使用个人信息等问题开展治理，近期经第三方检测机构抽查，共发现41款APP及SDK存在侵害用户权益行为。上批通报的34款中，经复测仍有8款存在问题，相关分发平台已予以下架。",
+      "py": "Gōngyè hé Xìnxīhuà Bù xìnxī tōngxìn guǎnlǐjú shí’èr yuè èrshíjiǔ rì fābù guānyú qīnhài yònghù quányì xíngwéi de APP (SDK) tōngbào. Yījù 《Gèrén xìnxī bǎohù fǎ》 děng fǎlǜ fǎguī, Gōngxìnbù duì APP, SDK wéifǎ wéiguī shōují shǐyòng gèrén xìnxī děng wèntí kāizhǎn zhìlǐ, jìnqī jīng dì sānfāng jiǎncè jīgòu chōuchá, gòng fāxiàn sìshíyī kuǎn APP jí SDK cúnzài qīnhài yònghù quányì xíngwéi. Shàng pī tōngbào de sānshísì kuǎn zhōng, jīng fùcè réng yǒu bā kuǎn cúnzài wèntí, xiāngguān fēnfā píngtái yǐ yǔyǐ xiàjià.",
+      "ko": "중국 공업정보화부 정보통신관리국이 12월 29일 사용자 권익을 침해하는 APP(SDK) 통보를 발표했습니다. 《개인정보보호법》 등 법규에 따라 APP·SDK의 불법 개인정보 수집·이용 문제를 정비해 온 가운데, 최근 제3자 검사기관 점검에서 41개 APP 및 SDK가 사용자 권익을 침해한 것으로 나타났습니다. 직전 통보된 34개 중 재검사에서도 8개가 문제가 있어 해당 배포 플랫폼이 이미 내렸습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756433.shtml"
     }
   ]
 }
