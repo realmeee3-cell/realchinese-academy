@@ -30,7 +30,7 @@
 </script>
 <link rel="preconnect" href="https://translate.google.com" crossorigin />
 <link rel="preconnect" href="https://translate.googleapis.com" crossorigin />
-<meta name="app-build" content="2026-12-29-v16.61-bead" />
+<meta name="app-build" content="2026-12-29-v16.62-menlian" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -58797,39 +58797,7 @@ window.V15_BASIC22 = [{"u":1,"title":"처음 만났을 때: 인사와 자기소�
     try {
       var W15 = window.V15, wmat = W15.mat, wemat = W15.emat, wbox = W15.box;
       if (W15 && wmat && wemat) {
-        var tx = 61.05, tz = 54.30;
-        var trunk = new T.Mesh(new T.CylinderGeometry(0.13, 0.17, 0.8, 8), wmat(0x5a3a1e, { roughness: .9 }));
-        trunk.position.set(tx, 0.4, tz); g.add(trunk);
-        var green = wmat(0x1f5a38, { roughness: .9 });
-        [[0.86, 1.05], [0.68, 0.95], [0.5, 0.9], [0.34, 0.8]].forEach(function (lv, i) {
-          var cone = new T.Mesh(new T.ConeGeometry(lv[0], lv[1], 10), green);
-          cone.position.set(tx, 0.95 + i * 0.42, tz); g.add(cone);
-        });
-        for (var li = 0; li < 28; li++) {
-          var yy = 1.02 + (li / 28) * 1.48;
-          var rad = 0.05 + 0.80 * (2.72 - yy) / 1.75;
-          var ang = li * 2.4;
-          var col = [0xffd27a, 0xff6b7a, 0x8fd8ff][li % 3];
-          var bulb = new T.Mesh(new T.SphereGeometry(0.042, 6, 5), wemat(col, col, 1.4));
-          bulb.position.set(tx + Math.cos(ang) * rad, yy, tz + Math.sin(ang) * rad); g.add(bulb);
-        }
-        var topStar = new T.Mesh(new T.OctahedronGeometry(0.15), wemat(0xffe9a8, 0xffd27a, 1.6));
-        topStar.position.set(tx, 2.7, tz); g.add(topStar);
-        try { if (typeof addObstacle === 'function') addObstacle(tx, tz, 0.85); } catch (e2) {}
-        /* 벽 가랜드 — 벽에 붙인 전선 + 전구 */
-        [-1, 1].forEach(function (sd) {
-          var wx2 = CX + sd * 7.62;
-          g.add(wbox(0.03, 0.03, 5.4, wmat(0x2a1a1a, { roughness: .9 }), wx2, 3.24, C.z0 + 4.3));
-          for (var gi = 0; gi < 10; gi++) {
-            var gz = C.z0 + 1.8 + gi * 0.58;
-            var gc = [0xffd27a, 0xff8fa0, 0x9fe0ff, 0xd8f0a0][(gi + (sd > 0 ? 1 : 0)) % 4];
-            var gb = new T.Mesh(new T.SphereGeometry(0.05, 6, 5), wemat(gc, gc, 1.2));
-            gb.position.set(wx2 - sd * 0.05, 3.10 + Math.sin(gi * 0.9) * 0.06, gz); g.add(gb);
-          }
-        });
-        /* 매표소 리스 */
-        var wreath = new T.Mesh(new T.TorusGeometry(0.5, 0.12, 8, 18), green);
-        wreath.position.set(63.6, 2.3, 54.74); wreath.rotation.y = Math.PI; g.add(wreath);
+        /* v16.62 — 영화관 로비 크리스마스트리·별·전구 가랜드·리스 철거 */
         /* 「冬季特辑」 현수막 */
         if (W15.sign) {
           var banner = W15.sign(3.6, 0.72, [
@@ -61881,7 +61849,7 @@ window.G14 = (function () {
       var mm = /v?(\d+\.\d+(?:\.\d+)?)/.exec(t);
       if (mm) return mm[1];
     } catch (e) {}
-    return '16.61';
+    return '16.62';
   })();
   var doc = document;
   var V15 = window.V15;
@@ -62396,6 +62364,8 @@ window.G14 = (function () {
   function build() {
     if (X.built) return;
     X.built = true;
+    X.santa = null;
+    return;      /* v16.62 — 크리스마스 트리·산타·리스·전구·배너 철거 (눈·사운드 메뉴는 유지) */
     try {
       /* 광장 — 큰 트리 · 눈사람 · 선물 */
       const tree = xmasTree(12.4, 70.5, 4.6);
@@ -62578,6 +62548,7 @@ window.G14 = (function () {
     document.head.appendChild(st);
   }
   function missionBanner(mode) {
+    return;      /* v16.62 — 「산타를 찾으세요」 입장 배너 제거 */
     ensureCss();
     let el = document.getElementById('xmas27ban');
     if (!el) {
@@ -68548,6 +68519,7 @@ window.G14 = (function () {
   })();
 
   function lights(g, a, b, sag, n, color, size) {
+    return null;   /* v16.62 철거 */
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1);
@@ -68569,6 +68541,7 @@ window.G14 = (function () {
   /* ---------------- 크리스마스 트리 ---------------- */
   const ORN = [0xd94b4b, 0xe8c15a, 0x4f7fd4, 0xf2efe2, 0xc0517f];
   function xmasTree(g, x, z, h, opt) {
+    return new THREE.Group();   /* v16.62 철거 */
     opt = opt || {};
     const t = new THREE.Group();
     t.position.set(x, 0, z);
@@ -68617,6 +68590,7 @@ window.G14 = (function () {
   }
 
   function gifts(g, x, z, s) {
+    return;   /* v16.62 철거 */
     s = s || 1;
     [[0, 0, 0.62, 0.5, 0.55, 0xb5443f, 0.3], [1.0, 0.5, 0.44, 0.36, 0.42, 0x3f7a55, 0.9], [-0.85, 0.55, 0.36, 0.30, 0.34, 0xd8b25a, -0.4]]
       .forEach((b) => {
@@ -68650,6 +68624,7 @@ window.G14 = (function () {
   }
 
   function wreath(g, x, y, z, ry, r) {
+    return new THREE.Group();   /* v16.62 철거 */
     r = r || 0.5;
     const t = new THREE.Group();
     t.position.set(x, y, z); t.rotation.y = ry || 0;
@@ -68687,112 +68662,7 @@ window.G14 = (function () {
   function zone(id, fn) { if (built[id]) return; built[id] = true; try { fn(); } catch (e) { E(id + ':' + e.message); } }
 
   /* 각 구역: 세계 좌표 */
-  const DECOR = {
-    gangnam: function (g) {
-      xmasTree(g, 200.4, 59.2, 5.2);
-      gifts(g, 202.6, 60.2, 1.0);
-      snowman(g, 198.2, 57.4, 0.4);
-      xmasTree(g, 184.4, 69.2, 3.4);
-      pole(g, 186.2, 60.6, 4.6); pole(g, 198.8, 60.6, 4.6);
-      lights(g, [186.2, 4.6, 60.6], [198.8, 4.6, 60.6], 0.7, 24, 0xffdfa0, 0.28);
-      banner(g, 200.4, 4.15, 62.4, 0, 5.4, 1.0, [{ t: '🎄 圣诞快乐 · 메리 크리스마스', c: '#fff3d2', s: .4 }, { t: '강남역 · 江南站', c: '#9fe0c0', s: .26 }]);
-    },
-    yeouido: function (g) {
-      xmasTree(g, 140.4, -167.0, 5.2);
-      gifts(g, 142.6, -165.8, 1.0);
-      snowman(g, 138.2, -169.4, -0.6);
-      xmasTree(g, 133.2, -154.6, 3.6);
-      xmasTree(g, 146.4, -158.0, 3.0);
-      pole(g, 136.4, -158.6, 4.6); pole(g, 144.4, -158.6, 4.6);
-      lights(g, [136.4, 4.6, -158.6], [144.4, 4.6, -158.6], 0.7, 22, 0xffdfa0, 0.28);
-      wreath(g, 118.8, 3.1, -153.0, 0, 0.46);
-      banner(g, 140.4, 4.1, -160.0, Math.PI, 5.4, 1.0, [{ t: '🎄 圣诞快乐 · 여의도', c: '#fff3d2', s: .4 }, { t: '汝矣岛 · YEOUIDO', c: '#9ff0ff', s: .26 }]);
-    },
-    hangang: function (g) {
-      xmasTree(g, 134.0, -184.0, 5.4);
-      gifts(g, 136.2, -185.4, 1.05);
-      snowman(g, 131.4, -182.6, 0.5);
-      xmasTree(g, 120.0, -188.0, 4.0);
-      lights(g, [108, 2.5, -196.4], [158, 2.5, -196.4], 0.9, 42, 0xffe2a6, 0.3);
-      lights(g, [108, 2.2, -194.6], [158, 2.2, -194.6], 0.7, 36, 0xbfe8ff, 0.26);
-      banner(g, 134.0, 4.6, -185.6, Math.PI, 3.2, 0.7, [{ t: '🎄 한강 성탄', c: '#fff3d2', s: .42 }]);
-    },
-    seongsu: function (g) {
-      xmasTree(g, -190.0, -13.0, 4.8);
-      gifts(g, -188.2, -11.8, 0.95);
-      snowman(g, -192.4, -11.0, 0.7);
-      xmasTree(g, -176.0, -23.0, 3.8);
-      pole(g, -187.0, -17.0, 4.4); pole(g, -178.0, -17.0, 4.4);
-      lights(g, [-187.0, 4.4, -17.0], [-178.0, 4.4, -17.0], 0.6, 20, 0xffdfa0, 0.28);
-      banner(g, -183.0, 4.2, -17.0, Math.PI, 5.0, 0.95, [{ t: '🎄 성수 크리스마스', c: '#fff3d2', s: .4 }, { t: '圣水洞 · SEONGSU', c: '#ffd9a0', s: .24 }]);
-    },
-    bukchon: function (g) {
-      xmasTree(g, 3.4, 116.4, 4.2);
-      gifts(g, 4.8, 117.6, 0.9);
-      lights(g, [-3.0, 3.6, 114.0], [3.0, 3.6, 114.0], 0.5, 16, 0xffd9a0, 0.26);
-      lights(g, [-3.0, 3.6, 122.0], [3.0, 3.6, 122.0], 0.5, 16, 0xffd9a0, 0.26);
-      wreath(g, 0, 2.6, 118.0, 0, 0.42);
-    },
-    airport: function (g) {
-      xmasTree(g, 284.0, 60.4, 4.6);
-      xmasTree(g, 296.0, 60.4, 4.6);
-      gifts(g, 285.6, 61.4, 0.85);
-      gifts(g, 294.4, 61.4, 0.85);
-      wreath(g, 278.0, 3.1, 58.6, 0, 0.5);
-      wreath(g, 302.0, 3.1, 58.6, 0, 0.5);
-      wreath(g, 290.0, 3.4, 112.0, Math.PI, 0.55);
-      banner(g, 290.0, 5.2, 59.6, 0, 6.4, 1.0, [{ t: '🎄 圣诞快乐 · 메리 크리스마스', c: '#fff3d2', s: .4 }, { t: 'INCHEON AIRPORT · 仁川机场', c: '#8fd0ff', s: .24 }]);
-      /* 야외 에이프런 */
-      xmasTree(g, 282.0, 48.0, 4.4);
-      xmasTree(g, 298.0, 48.0, 4.4);
-      snowman(g, 290.0, 47.4, 0.2);
-    },
-    shanghai: function (g) {
-      xmasTree(g, 279.0, -146.0, 6.0);
-      gifts(g, 281.6, -147.4, 1.1);
-      snowman(g, 276.6, -146.4, 0.6);
-      xmasTree(g, 291.6, -146.0, 4.2);
-      xmasTree(g, 289.0, -133.6, 4.6);
-      /* 황푸강 난간 전구 줄 */
-      lights(g, [242, 2.2, -117.9], [328, 2.2, -117.9], 0.55, 90, 0xffe0a0, 0.26);
-      lights(g, [242, 4.5, -121.2], [326, 4.5, -121.2], 0.7, 80, 0xbfe8ff, 0.24);
-      wreath(g, 285, 5.9, -167.6, Math.PI, 0.62);
-      banner(g, 285, 6.6, -167.6, Math.PI, 7.4, 1.05, [{ t: '🎄 圣诞快乐 · 상하이 와이탄', c: '#fff3d2', s: .36 }, { t: 'MERRY CHRISTMAS · 上海外滩', c: '#9ff0ff', s: .22 }]);
-    },
-    beijing: function (g) {
-      xmasTree(g, 409.0, -139.0, 4.4);
-      xmasTree(g, 397.0, -151.0, 3.8);
-      gifts(g, 410.8, -137.8, 0.95);
-      snowman(g, 396.0, -153.0, -0.4);
-      lights(g, [386, 5.7, -145], [424, 5.7, -145], 0.7, 40, 0xffd9a0, 0.28);
-      wreath(g, 405, 5.6, -146.6, Math.PI, 0.55);
-      banner(g, 405, 4.15, -143.0, 0, 5.6, 0.95, [{ t: '🎄 圣诞快乐 · 베이징 야시장', c: '#fff3d2', s: .38 }, { t: '北京夜市 · BEIJING', c: '#ffd9a0', s: .22 }]);
-    },
-    mala: function (g) {
-      xmasTree(g, -127.0, 92.0, 3.8);
-      gifts(g, -125.6, 93.2, 0.8);
-      wreath(g, -121.0, 2.6, 99.0, Math.PI, 0.45);
-    },
-    arcade: function (g) {
-      xmasTree(g, -143.0, 15.2, 3.6);
-      gifts(g, -141.6, 16.4, 0.8);
-    },
-    bank: function (g) {
-      xmasTree(g, 112.0, 65.0, 3.8);
-      gifts(g, 113.4, 66.2, 0.8);
-    },
-    seven: function (g) {
-      xmasTree(g, 49.0, 73.2, 3.4);
-      gifts(g, 50.4, 74.4, 0.8);
-    },
-    campus: function (g) {
-      xmasTree(g, -30.5, 78.0, 3.6);
-      xmasTree(g, 33.0, 60.0, 3.0);
-      pole(g, 24.0, 92.0, 4.8); pole(g, 40.0, 92.0, 4.8);
-      lights(g, [24.0, 4.8, 92.0], [40.0, 4.8, 92.0], 0.8, 26, 0xffdfa0, 0.28);
-      wreath(g, 18.0, 2.6, 95.0, 0, 0.46);
-    },
-  };
+  const DECOR = {};   /* v16.62 — 구역별 크리스마스 장식(트리·선물·리스·전구·배너) 목록 철거 */
   X.DECOR = DECOR;
 
   const GROUP = {};
@@ -68807,6 +68677,7 @@ window.G14 = (function () {
   function install(id) {
     if (built[id]) return;
     if (id === 'winter') { buildWinter(); return; }
+    built[id] = true; return;   /* v16.62 — 구역 크리스마스 장식(트리·선물·리스·전구·배너) 철거 */
     const fn = DECOR[id];
     if (!fn) { built[id] = true; return; }
     built[id] = true;
@@ -68829,20 +68700,20 @@ window.G14 = (function () {
   function storeV(o) { try { localStorage.setItem(KI, JSON.stringify(o)); } catch (e) {} }
 
   const MENU = [
-    { id: 'merry', ic: '🎄', hz: '圣诞快乐！', py: 'shèngdàn kuàilè!', ko: '메리 크리스마스!', energy: 0,
-      tip: '圣诞(shèngdàn)은 ‘성탄’, 快乐(kuàilè)는 ‘즐겁다’. 중국에서는 12월 24일 밤을 平安夜(píng’ānyè), 25일을 圣诞节라고 해요. 가게·카페 인사로도 그대로 씁니다.' },
-    { id: 'snowman', ic: '⛄', hz: '我们一起堆雪人吧。', py: 'wǒmen yìqǐ duī xuěrén ba.', ko: '우리 같이 눈사람 만들자.', energy: 6,
-      tip: '堆雪人(duī xuěrén)은 ‘눈사람을 쌓다’예요. 堆는 ‘쌓다’, 雪人은 ‘눈사람’. 아이에게 말 걸 때처럼 吧를 붙이면 부드러운 권유가 됩니다.' },
-    { id: 'tree', ic: '🌟', hz: '广场上立着一棵很大的圣诞树。', py: 'guǎngchǎng shàng lì zhe yì kē hěn dà de shèngdànshù.', ko: '광장에 아주 큰 크리스마스트리가 서 있어요.', energy: 8,
-      tip: '나무를 세는 단위는 棵(kē)예요 — 一棵树. 立着는 ‘서 있다’, 挂着는 ‘걸려 있다’. 圣诞树 앞에서 “今年第一张圣诞照”를 찍는 게 요즘 중국 SNS의 겨울 인사법입니다.' },
-    { id: 'gift', ic: '🎁', hz: '这是给你的圣诞礼物，拆开看看。', py: 'zhè shì gěi nǐ de shèngdàn lǐwù, chāi kāi kànkan.', ko: '이건 너 주는 크리스마스 선물이야, 열어 봐.', energy: 0,
-      tip: '礼物(lǐwù)는 ‘선물’, 拆开(chāi kāi)는 ‘(포장을) 뜯다’. 给你(gěi nǐ)는 ‘너에게’ — 我给你 줄 때 쓰는 기본형이에요.' },
-    { id: 'eve', ic: '🕯️', hz: '平安夜我们去喝热红酒吧。', py: 'Píng’ānyè wǒmen qù hē rèhóngjiǔ ba.', ko: '크리스마스 이브에 우리 뱅쇼 마시러 가자.', energy: 0,
-      tip: '热红酒(rèhóngjiǔ)는 계피·오렌지·정향을 넣고 데운 와인, 우리말로는 뱅쇼예요. 중국 카페·바에서는 圣诞热红酒로도 씁니다. 平安夜는 12월 24일 밤을 뜻해요.' },
-    { id: 'wish', ic: '✨', hz: '在圣诞树前许个愿吧。', py: 'zài shèngdànshù qián xǔ ge yuàn ba.', ko: '크리스마스트리 앞에서 소원 빌어 봐.', energy: 0,
-      tip: '许愿(xǔyuàn)은 ‘소원을 빌다’, 许个愿은 입말형이에요. 在~前은 ‘~앞에서’예요.' },
-    { id: 'snow', ic: '❄️', hz: '下雪了，路有点滑，小心点。', py: 'xià xuě le, lù yǒudiǎn huá, xiǎoxīn diǎn.', ko: '눈이 왔네, 길이 좀 미끄러우니까 조심해.', energy: 0,
-      tip: '下雪(xià xuě)는 ‘눈이 내리다’, 滑(huá)는 ‘미끄럽다’. 小心点은 ‘조심해’ — 겨울 길에서 자주 쓰는 말이에요.' },
+    { id: 'ny', ic: '🏮', hz: '新年快乐！', py: 'xīnnián kuàilè!', ko: '새해 복 많이 받으세요!', energy: 0,
+      tip: '新年(xīnnián)=새해, 快乐(kuàilè)=즐겁다. 2027년 새해 첫날 元旦(1월 1일)에 가장 많이 쓰는 인사예요.' },
+    { id: 'yingchun', ic: '🧧', hz: '迎春纳福', py: 'yíngchūn nàfú', ko: '봄을 맞아 복을 들이다', energy: 6,
+      tip: '迎(맞이하다)·春(봄)·纳(들이다)·福(복). 문 앞 横批와 门帘에 붙이는 새해 인사예요.' },
+    { id: 'wanshi', ic: '🍀', hz: '万事胜意', py: 'wànshì shèngyì', ko: '모든 일이 뜻대로 잘 되길', energy: 8,
+      tip: '万事(모든 일)·胜意(뜻한 바를 이김). 2027 새해 가장 많이 쓰는 덕담이에요.' },
+    { id: 'gongxi', ic: '💰', hz: '恭喜发财，红包拿来！', py: 'gōngxǐ fācái, hóngbāo ná lái!', ko: '새해 돈 많이 버세요, 세뱃돈 주세요!', energy: 0,
+      tip: '恭喜(축하합니다)·发财(돈을 벌다)·红包(세뱃돈)·拿来(가져와라). 명절 인사로 주고받는 말이에요.' },
+    { id: 'pingan', ic: '🍎', hz: '岁岁平安', py: 'suìsuì píng’ān', ko: '해마다 평안하세요', energy: 0,
+      tip: '岁岁(해마다)·平安(평안). 门帘 아래쪽에 자주 새기는 글자예요.' },
+    { id: 'lian', ic: '🚪', hz: '新年到了，门帘和春联都换新的吧。', py: 'xīnnián dào le, ménlián hé chūnlián dōu huàn xīn de ba.', ko: '새해가 됐으니 门帘과 春联을 새로 바꿔요.', energy: 0,
+      tip: '门帘(ménlián)=문렴·문발, 春联(chūnlián)=춘련, 换(huàn)=바꾸다. 새해에 문 앞을 새로 꾸미는 풍습이에요.' },
+    { id: 'xinxiang', ic: '✨', hz: '2027 新年新气象，心想事成！', py: 'èr líng èr qī xīnnián xīn qìxiàng, xīnxiǎng shìchéng!', ko: '2027 새해엔 기분도 새롭게, 바라는 일 모두 이루세요!', energy: 0,
+      tip: '新气象(xīn qìxiàng)=새로운 기상, 心想事成(xīnxiǎng shìchéng)=바라는 일이 모두 이루어지다. 새해 소원을 빌 때 쓰는 말이에요.' },
   ];
 
   function awardV(it) {
@@ -68906,17 +68777,16 @@ window.G14 = (function () {
 
       /* 입구 아치 */
       [VX - 4.6, VX + 4.6].forEach((x) => {
-        add(g, bx(0.34, 4.3, 0.34, M(0x2f4a38, { roughness: .8 }), x, 2.15, -233.5));
+        add(g, bx(0.34, 4.3, 0.34, M(0x9c1f1a, { roughness: .8 }), x, 2.15, -233.5));
         add(g, bx(0.5, 0.3, 0.5, M(0xd8b25a, { metalness: .5, roughness: .4 }), x, 0.15, -233.5));
         add(g, sph(0.16, EM(0xffe1a0, 1.4), x, 4.36, -233.5));
-        /* 리스 */
-        add(g, (function () { const w = new THREE.Group(); const r = new THREE.Mesh(GT, M(0x2a6a44)); r.scale.set(0.42, 0.42, 0.42); w.add(r); return w; })(), x, 3.4, -233.35);
+        /* v16.62 — 리스 제거 */
       });
-      add(g, bx(9.6, 0.3, 0.36, M(0x2f4a38), VX, 4.3, -233.5));
+      add(g, bx(9.6, 0.3, 0.36, M(0x9c1f1a), VX, 4.3, -233.5));
       banner(g, VX, 4.28, -233.3, Math.PI, 8.4, 1.15, [
-        { t: '🎄 크리스마스 윈터 빌리지', c: '#fff3d2', s: .4 },
-        { t: '圣诞冰雪小镇 · MERRY CHRISTMAS', c: '#ffd9a0', s: .24 },
-      ], { grad: [[0, '#123024'], [1, '#1d4a34']], borderColor: '#ffd98a' });
+        { t: '🏮 2027 새해 门帘街', c: '#ffe9a8', s: .4 },
+        { t: '2027 新年快乐 · 迎春纳福 · 门帘', c: '#ffd9a0', s: .24 },
+      ], { grad: [[0, '#7c1116'], [1, '#b01d27']], borderColor: '#f3cf6a' });
       lights(g, [VX - 4.5, 5.0, -233.3], [VX + 4.5, 5.0, -233.3], 0.55, 30, 0xffe2a2, 0.3);
 
       /* 큰 트리 */
@@ -68969,7 +68839,7 @@ window.G14 = (function () {
       g.add(st);
       banner(g, VX + 10.6, 3.15, VZ + 12.0, 0, 3.4, 0.9, [
         { t: '☕ 热可可 · 핫초코', c: '#fff3d2', s: .42 },
-        { t: '15元 · 姜饼饼干', c: '#ffd9a0', s: .24 },
+        { t: '15元 · 烤红薯', c: '#ffd9a0', s: .24 },
       ], { bg: '#5a1f18', borderColor: '#ffd98a' });
 
       /* 눈사람 · 포토 프레임 · 벤치 · 가로등 */
@@ -68985,7 +68855,7 @@ window.G14 = (function () {
         add(f, bx(3.6, 0.18, 0.18, M(0x6b4a32), 0, 0.2, 0));
         lights(f, [-1.7, 2.9, 0], [1.7, 2.9, 0], 0.18, 12, 0xffe2a2, 0.22);
         g.add(f);
-        banner(g, VX + 6.4, 2.4, VZ + 16.0, 0, 2.2, 0.55, [{ t: '📸 圣诞照片 · 포토존', c: '#fff3d2', s: .4 }], { bg: '#2a3a2c', borderColor: '#ffd98a' });
+        banner(g, VX + 6.4, 2.4, VZ + 16.0, 0, 2.2, 0.55, [{ t: '📸 2027 새해 · 포토존', c: '#ffe9a8', s: .4 }], { bg: '#8f1d18', borderColor: '#f3cf6a' });
       })();
       [[VX - 7.0, VZ + 14.0], [VX + 7.0, VZ + 14.0], [VX - 7.0, VZ - 6.0], [VX + 7.0, VZ - 6.0]].forEach(([x, z]) => {
         pole(g, x, z, 4.6);
@@ -68998,9 +68868,9 @@ window.G14 = (function () {
 
       /* 안내판 */
       banner(g, VX - 8.6, 2.1, -232.4, 0, 3.2, 0.9, [
-        { t: '🎄 圣诞冰雪小镇', c: '#fff3d2', s: .4 },
-        { t: '크리스마스 윈터 빌리지 · 2026 겨울', c: '#ffd9a0', s: .22 },
-      ], { bg: '#123024', borderColor: '#ffd98a' });
+        { t: '🏮 2027 새해 门帘街', c: '#ffe9a8', s: .4 },
+        { t: '2027 新年快乐 · 홍등롱 · 门帘', c: '#ffd9a0', s: .22 },
+      ], { bg: '#7c1116', borderColor: '#f3cf6a' });
 
       /* 인공눈 */
       try {
@@ -69086,24 +68956,24 @@ window.G14 = (function () {
   }
 
   function openVillage() {
-    if (!V16 || !V16.modal) { try { if (V12.say) V12.say('🎄 크리스마스 윈터 빌리지', '표현 카드를 준비하고 있어요', 2000); } catch (e) {} return; }
+    if (!V16 || !V16.modal) { try { if (V12.say) V12.say('🏮 2027 새해 门帘街', '표현 카드를 준비하고 있어요', 2000); } catch (e) {} return; }
     css();
-    const el = V16.modal('xw41Village', '🎄 크리스마스 윈터 빌리지', '圣诞冰雪小镇 · 2026 겨울 · 확장 구역');
+    const el = V16.modal('xw41Village', '🏮 2027 새해 门帘街', '2027 新年快乐 · 迎春纳福 · 새해 확장 구역');
     const body = V16.bodyOf(el);
     if (!body) return;
     const s = loadV(); s.visits = (s.visits || 0) + 1; storeV(s);
     const cnt = Object.keys(s.got).length;
     body.innerHTML =
       '<div class="xw41-wrap">' +
-      '<div class="xw41-hero"><b>🎄 圣诞冰雪小镇 · 크리스마스 윈터 빌리지</b>' +
-      '<i>눈 덮인 샬레 3동, 9m 대형 트리, 아이스링크, 热可可 포차, 포토 프레임 — 밤에는 전구 줄이 켜져요.</i>' +
-      '<s>새로 연 확장 구역 · 빠른 이동 🎄 크리스마스 마을</s></div>' +
-      '<div class="xw41-stamp">🎄 표현 카드 ' + cnt + '/7 · ' + (s.bonus ? '전부 완성 ✅' : '5개 모으면 +10G') + '</div>' +
+      '<div class="xw41-hero"><b>🏮 2027 새해 门帘街 · 新年快乐</b>' +
+      '<i>눈 덮인 샬레 3동 문마다 붉은 门帘과 홍등롱, 아이스링크, 热可可 포차, 2027 조형 — 입구 아치에 큰 门帘이 걸려 있어요.</i>' +
+      '<s>새로 단장한 확장 구역 · 빠른 이동 🏮 2027 새해 门帘街</s></div>' +
+      '<div class="xw41-stamp">🏮 표현 카드 ' + cnt + '/7 · ' + (s.bonus ? '전부 완성 ✅' : '5개 모으면 +10G') + '</div>' +
       '<div class="xw41-grid">' + MENU.map((it) =>
         '<button class="xw41-b' + (s.got[it.id] ? ' done' : '') + '" data-xw41="' + it.id + '"><b>' + it.ic + ' ' + it.hz + (s.got[it.id] ? ' ✅' : '') + '</b><small>' + it.py + ' · ' + it.ko + '</small></button>'
       ).join('') + '</div>' +
       '<div class="xw41-out" id="xw41Out"></div>' +
-      '<div class="xw41-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 5개 +10G · 눈사람 +6·트리 +8 에너지.</div>' +
+      '<div class="xw41-tip">누르면 중국어로 읽어 줘요 · 표현마다 하루 한 번 +3G · 5개 +10G · 迎春纳福 +6·万事胜意 +8 에너지.</div>' +
       '</div>';
     const out = body.querySelector('#xw41Out');
     body.querySelectorAll('[data-xw41]').forEach((b) => {
@@ -69119,7 +68989,7 @@ window.G14 = (function () {
             (r.fed ? '<br><span style="color:#2f6b4a">⚡ 에너지 ' + r.fed.energy + '</span>' : '');
         }
         try { speak(it.hz); } catch (e) {}
-        try { if (V12.say) V12.say('🎄 크리스마스 윈터 빌리지', it.ko, 2600); } catch (e) {}
+        try { if (V12.say) V12.say('🏮 2027 새해 门帘街', it.ko, 2600); } catch (e) {}
         const st2 = loadV();
         const grid = body.querySelector('.xw41-grid');
         if (grid) grid.querySelectorAll('[data-xw41]').forEach((bb) => {
@@ -69130,7 +69000,7 @@ window.G14 = (function () {
           }
         });
         const stamp = body.querySelector('.xw41-stamp');
-        if (stamp) stamp.textContent = '🎄 표현 카드 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '전부 완성 ✅' : '5개 모으면 +10G');
+        if (stamp) stamp.textContent = '🏮 표현 카드 ' + Object.keys(st2.got).length + '/7 · ' + (st2.bonus ? '전부 완성 ✅' : '5개 모으면 +10G');
       };
     });
     V16.open(el);
@@ -69139,10 +69009,10 @@ window.G14 = (function () {
 
   /* ---------------- 워프 · 구역 이름 ---------------- */
   try {
-    V14.addWarp({ id: 'winter', icon: '🎄', name: '크리스마스 마을', sub: '圣诞冰雪小镇 · 윈터 빌리지', x: VX, z: -229, yaw: Math.PI }, buildWinter);
+    V14.addWarp({ id: 'winter', icon: '🏮', name: '2027 새해 门帘街', sub: '2027 新年快乐 · 迎春纳福 · 门帘', x: VX, z: -229, yaw: Math.PI }, buildWinter);
   } catch (e) { E('warp:' + e.message); }
   try {
-    if (V16 && V16.addZone) V16.addZone({ x0: 477, x1: 523, z0: -276, z1: -218 }, '크리스마스 윈터 빌리지 · 圣诞冰雪小镇');
+    if (V16 && V16.addZone) V16.addZone({ x0: 477, x1: 523, z0: -276, z1: -218 }, '2027 새해 门帘街 · 2027 新年快乐');
   } catch (e) { E('zone:' + e.message); }
   try { V14.lazyBuild(buildWinter, VX, -228, 90); } catch (e) {}
 
@@ -69244,6 +69114,7 @@ window.G14 = (function () {
   })();
 
   function lights(g, a, b, sag, n, color, size) {
+    return null;   /* v16.62 철거 */
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const t = i / Math.max(1, n - 1);
@@ -69265,6 +69136,7 @@ window.G14 = (function () {
   /* ---------------- 크리스마스 트리 ---------------- */
   const ORN = [0xd94b4b, 0xe8c15a, 0x4f7fd4, 0xf2efe2, 0xc0517f];
   function tree(g, x, z, h, opt) {
+    return new THREE.Group();   /* v16.62 철거 */
     opt = opt || {};
     const t = new THREE.Group();
     t.position.set(x, opt.y || 0, z);
@@ -69309,6 +69181,7 @@ window.G14 = (function () {
   }
 
   function gifts(g, x, z, s) {
+    return;   /* v16.62 철거 */
     s = s || 1;
     [[0, 0, 0.62, 0.5, 0.55, 0xb5443f, 0.3], [1.0, 0.5, 0.44, 0.36, 0.42, 0x3f7a55, 0.9], [-0.85, 0.55, 0.36, 0.30, 0.34, 0xd8b25a, -0.4], [0.2, -0.75, 0.3, 0.26, 0.3, 0xf2efe2, 0.5]]
       .forEach((b) => {
@@ -69344,6 +69217,7 @@ window.G14 = (function () {
 
   /* 리스 + 빨간 리본 */
   function wreath(g, x, y, z, ry, r) {
+    return new THREE.Group();   /* v16.62 철거 */
     r = r || 0.5;
     const t = new THREE.Group();
     t.position.set(x, y, z); t.rotation.y = ry || 0;
@@ -69367,6 +69241,7 @@ window.G14 = (function () {
 
   /* 산타 · 썰매 · 루돌프 */
   function santaSleigh(g, x, z, ry, s) {
+    return new THREE.Group();   /* v16.62 철거 */
     s = s || 1;
     const t = new THREE.Group();
     t.position.set(x, 0, z); t.rotation.y = ry || 0; t.scale.setScalar(s);
@@ -69430,6 +69305,7 @@ window.G14 = (function () {
 
   /* 선물 더미 */
   function giftPile(g, x, z, s) {
+    return;   /* v16.62 철거 */
     s = s || 1;
     const cols = [0xb5443f, 0x2f6a4a, 0xd8b25a, 0x3f5f9a, 0xc0517f, 0xf2efe2];
     for (let i = 0; i < 7; i++) {
@@ -69445,6 +69321,7 @@ window.G14 = (function () {
 
   /* 포토 아치 (조명 기둥 + 리스 + 안내판) */
   function photoArch(g, x, z, ry, label) {
+    return new THREE.Group();   /* v16.62 철거 */
     const t = new THREE.Group();
     t.position.set(x, 0, z); t.rotation.y = ry || 0;
     [-1.85, 1.85].forEach((dx) => {
@@ -69733,6 +69610,7 @@ window.G14 = (function () {
 
   /* 실내 벽·천장 가랜드 (초록 줄 + 전구) */
   function garland(g, a, b, sag, n, color) {
+    return;   /* v16.62 철거 */
     try {
       const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - (sag || 0.4), (a[2] + b[2]) / 2];
       const len = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1;
@@ -69753,6 +69631,7 @@ window.G14 = (function () {
 
   /* 벽난로 대신 — 선물 상자·양말 */
   function stockings(g, x, y, z, ry) {
+    return new THREE.Group();   /* v16.62 철거 */
     const t = new THREE.Group();
     t.position.set(x, y, z); t.rotation.y = ry || 0;
     [[0, 0xb5443f], [0.42, 0x2f6a4a], [-0.42, 0xc0517f]].forEach((s) => {
@@ -69765,6 +69644,7 @@ window.G14 = (function () {
 
   /* 막대사탕 (캔디 케인) */
   function candyCane(g, x, y, z, h) {
+    return;   /* v16.62 철거 */
     h = h || 1.1;
     const red = M(0xc2382f, { roughness: .55 });
     add(g, bx(0.06, h, 0.06, red, x, y + h / 2, z));
@@ -69794,15 +69674,15 @@ window.G14 = (function () {
       garland(g, [-14.3, 3.86, 10.45], [14.3, 3.86, 10.45], 0.34, 46, 0xffe0a0);
       garland(g, [-2.15, 3.8, 10.4], [-2.15, 3.8, 2.2], 0.3, 20, 0xffd0b0);
       /* 천장 매다는 장식 */
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < 0; i++) {   /* v16.62 — 오너먼트 철거 */
         const x = -5.0 + i * 1.15, z = 8.6;
         add(g, bx(0.015, 0.5, 0.015, M(0x8a8070), x, 3.6, z));
         add(g, sp6(0.09, M([0xd94b4b, 0xd8b25a, 0x2f6a4a][i % 3], { metalness: .4, roughness: .35 }), x, 3.32, z));
       }
       /* 가운데 매다는 크리스마스 사인 */
       board(g, 0, 3.34, 2.35, 0, 2.7, 0.62, [
-        { t: '🎄 圣诞快乐 · MERRY CHRISTMAS', c: '#fff3d2', s: .38 },
-      ], { bg: '#5a1f18', borderColor: '#ffd98a' });
+        { t: '🏮 2027 新年快乐 · 迎春纳福', c: '#ffe9a8', s: .38 },
+      ], { bg: '#7c1116', borderColor: '#f3cf6a' });
       add(g, bx(0.02, 0.5, 0.02, M(0x8a8070), -1.2, 3.9, 2.35));
       add(g, bx(0.02, 0.5, 0.02, M(0x8a8070), 1.2, 3.9, 2.35));
       /* 칸막이 난간 가랜드 — 로비에서 가장 잘 보이는 장식 */
@@ -69812,15 +69692,7 @@ window.G14 = (function () {
       garland(g, [1.45, 1.34, -10.6], [1.45, 1.34, 0.6], 0.2, 34, 0xffd9b0);
       wreath(g, -1.4, 1.3, 1.35, 0, 0.3);
       wreath(g, 1.4, 1.3, 2.55, 0, 0.3);
-      /* 로비 → 강의실·자습실 통로 크리스마스 아치 */
-      add(g, bx(0.14, 2.62, 0.14, M(0x2f4a38, { roughness: .85 }), -1.32, 1.31, 2.95));
-      add(g, bx(0.14, 2.62, 0.14, M(0x2f4a38, { roughness: .85 }), 2.48, 1.31, 2.95));
-      garland(g, [-1.32, 2.6, 2.95], [2.48, 2.6, 2.95], 0.34, 22, 0xffe0a0);
-      for (let i = 0; i < 5; i++) {
-        add(g, bx(0.012, 0.24, 0.012, M(0x8a8070), -0.9 + i * 0.85, 2.34, 2.95));
-        add(g, sp6(0.075, M([0xd94b4b, 0xd8b25a, 0x2f6a4a, 0xd94b4b, 0xd8b25a][i], { metalness: .45, roughness: .35 }), -0.9 + i * 0.85, 2.18, 2.95));
-      }
-      wreath(g, 0.58, 2.52, 3.06, 0, 0.26);
+      /* v16.62 — 크리스마스 아치 철거 (그 자리에는 v1662가 2027 门帘을 단다) */
       /* 라운지 큰트리 — 입구에서 오른쪽으로 보인다 */
       tree(g, 3.35, 4.75, 2.35, { orn: 7 });
       gifts(g, 4.15, 5.15, 0.52);
@@ -69829,7 +69701,7 @@ window.G14 = (function () {
       gifts(g, -7.0, 8.0, 0.42);
       garland(g, [-7.4, 1.02, 7.98], [-3.6, 1.02, 7.98], 0.16, 16, 0xffe0a0);
       /* 포인세티아 */
-      [[1.75, 2.3], [-1.15, 2.1]].forEach((p) => {
+      [].forEach((p) => {   /* v16.62 — 포인세티아 철거 */
         const t = new THREE.Group();
         t.position.set(p[0], 0, p[1]);
         add(t, bx(0.3, 0.34, 0.3, M(0x9a5a3a, { roughness: .9 }), 0, 0.17, 0));
@@ -69912,8 +69784,7 @@ window.G14 = (function () {
     /* 장식 통과 방지 (나무·아치 기둥만, 좁은 통로는 그대로 비워 둠) */
     try {
       if (typeof addObstacle === 'function') {
-        [[-3.9, 9.75, 0.85], [3.35, 4.75, 0.6], [-13.5, 0.35, 0.6], [2.45, -9.85, 0.58],
-         [13.85, 10.1, 0.5], [-14.2, 5.0, 0.45], [-1.32, 2.95, 0.16], [2.48, 2.95, 0.16]]
+        [/* v16.62 철거 */]
           .forEach(function (o) { addObstacle(o[0], o[1], o[2]); });
       }
     } catch (e) {}
@@ -69933,9 +69804,9 @@ window.G14 = (function () {
       lights(g, [-15.35, 4.45, -11.3], [-15.35, 4.45, 11.3], 0.5, 40, 0xffe2a2, 0.24);
       /* 정문 위 대형 사인 */
       board(g, 0, 3.72, 11.35, Math.PI, 6.6, 1.15, [
-        { t: '🎄 圣诞快乐 · MERRY CHRISTMAS', c: '#fff3d2', s: .38 },
-        { t: '리얼통번역 중국어 학원 · 真实翻译 汉语学院', c: '#9fe0c0', s: .22 },
-      ], { bg: '#25603f', borderColor: '#ffd98a' });
+        { t: '🏮 2027 新年快乐 · 迎春纳福', c: '#ffe9a8', s: .38 },
+        { t: '리얼통번역 중국어 학원 · 真实翻译 汉语学院', c: '#ffd98a', s: .22 },
+      ], { bg: '#9c1f1a', borderColor: '#f3cf6a' });
       /* 정문 좌우 트리 */
       tree(g, -4.3, 12.6, 3.3, { orn: 8 });
       tree(g, 4.3, 12.6, 3.3, { orn: 8 });
@@ -69946,7 +69817,7 @@ window.G14 = (function () {
       lights(g, [-4.3, 3.4, 12.6], [4.3, 3.4, 12.6], 0.55, 26, 0xffdca0, 0.2);
       /* 산타 썰매 포토존 — 입구 앞 왼쪽 정원 */
       santaSleigh(g, -11.4, 14.2, 0.6, 1.35);
-      board(g, -11.4, 2.5, 14.2, 0.4, 3.0, 0.7, [{ t: '🎅 圣诞老人 · 산타 포토존', c: '#fff3d2', s: .34 }], { bg: '#5a1f18', borderColor: '#ffd98a' });
+      board(g, -11.4, 2.5, 14.2, 0.4, 3.0, 0.7, [{ t: '📸 2027 새해 · 포토존', c: '#ffe9a8', s: .34 }], { bg: '#7c1116', borderColor: '#f3cf6a' });
       /* 정원 정자 · 다리 */
       wreath(g, PAVx(), 2.55, PAVz(), 0, 0.42);
       lights(g, [PAVx() - 1.6, 2.85, PAVz() - 1.6], [PAVx() + 1.6, 2.85, PAVz() + 1.6], 0.35, 18, 0xffdfae, 0.2);
@@ -69975,25 +69846,26 @@ window.G14 = (function () {
      5) 다른 구역 랜드마크 (거리 컬링)
      ===================================================================== */
   const ZONES = {
-    gangnam: { t: [200.4, 59.2], a: [192.6, 68.4], label: '🎄 강남역 · 江南站' },
-    yeouido: { t: [140.4, -167.0], a: [131.2, -167.2], label: '🎄 여의도 · 汝矣岛' },
-    hangang: { t: [134.0, -184.0], a: [131.0, -188.5], label: '🎄 한강 · 汉江' },
-    seongsu: { t: [-190.0, -13.0], a: [-182.0, -15.0], label: '🎄 성수 · 圣水洞' },
-    bukchon: { t: [3.4, 116.4], a: [0, 120], label: '🎄 북촌 · 北村' },
-    airport: { t: [290.0, 60.4], a: [290.0, 63.5], label: '🎄 인천공항 · 仁川机场' },
-    shanghai: { t: [279.0, -146.0], a: [285.0, -140.0], label: '🎄 와이탄 · 外滩' },
-    beijing: { t: [409.0, -139.0], a: [405.0, -145.0], label: '🎄 베이징 · 北京' },
-    campus: { t: [21.0, 64.0], a: [21.0, 58.0], label: '🎄 캠퍼스 · 校园广场' },
-    mala: { t: [-127.0, 92.0], a: [-121.0, 96.4], label: '🎄 마라탕 · 麻辣烫' },
-    bank: { t: [112.0, 65.0], a: [118.0, 73.0], label: '🎄 증권 · 证券' },
-    seven: { t: [49.0, 73.2], a: [53.0, 83.2], label: '🎄 편의점 · 便利店' },
-    arcade: { t: [-143.0, 15.2], a: [-139.0, 23.2], label: '🎄 오락실 · 游戏厅' },
-    winter: { t: [500.0, -244.0], a: [500.0, -229.0], label: '🎄 윈터 빌리지' },
+    gangnam: { t: [200.4, 59.2], a: [192.6, 68.4], label: '🏮 강남역 · 江南站' },
+    yeouido: { t: [140.4, -167.0], a: [131.2, -167.2], label: '🏮 여의도 · 汝矣岛' },
+    hangang: { t: [134.0, -184.0], a: [131.0, -188.5], label: '🏮 한강 · 汉江' },
+    seongsu: { t: [-190.0, -13.0], a: [-182.0, -15.0], label: '🏮 성수 · 圣水洞' },
+    bukchon: { t: [3.4, 116.4], a: [0, 120], label: '🏮 북촌 · 北村' },
+    airport: { t: [290.0, 60.4], a: [290.0, 63.5], label: '🏮 인천공항 · 仁川机场' },
+    shanghai: { t: [279.0, -146.0], a: [285.0, -140.0], label: '🏮 와이탄 · 外滩' },
+    beijing: { t: [409.0, -139.0], a: [405.0, -145.0], label: '🏮 베이징 · 北京' },
+    campus: { t: [21.0, 64.0], a: [21.0, 58.0], label: '🏮 캠퍼스 · 校园广场' },
+    mala: { t: [-127.0, 92.0], a: [-121.0, 96.4], label: '🏮 마라탕 · 麻辣烫' },
+    bank: { t: [112.0, 65.0], a: [118.0, 73.0], label: '🏮 증권 · 证券' },
+    seven: { t: [49.0, 73.2], a: [53.0, 83.2], label: '🏮 편의점 · 便利店' },
+    arcade: { t: [-143.0, 15.2], a: [-139.0, 23.2], label: '🏮 오락실 · 游戏厅' },
+    winter: { t: [500.0, -244.0], a: [500.0, -229.0], label: '🏮 윈터 빌리지' },
   };
 
   function buildZone(id) {
     if (X.built['z:' + id]) return;
     X.built['z:' + id] = 1;
+    return;   /* v16.62 — 구역 크리스마스 랜드마크 철거 */
     const Z = ZONES[id];
     if (!Z) return;
     const g = grp('zone:' + id);
@@ -70106,6 +69978,7 @@ window.G14 = (function () {
    · 발음(TTS)·노래방·무전기 등 다른 소리가 나면 AudioGuard 규칙대로 캐롤을 즉시 낮춘다
    ===================================================================== */
 (function () {
+  return;   /* v16.62 — 크리스마스 캐롤 BGM 제거 */
   if (window.XCarols) return;
   let M = null;
   try { M = (typeof Music !== 'undefined') ? Music : window.Music; } catch (e) {}
@@ -84940,6 +84813,508 @@ window.G14 = (function () {
   };
   M.open = open; M.menu = MENU; M.build = build; M.draw = DRAW; M.drawCard = drawCard;
   M.reset = function () { try { localStorage.removeItem(KEY); } catch (e) {} };
+})();
+</script>
+<script id="v1662menlian">
+/* =====================================================================
+   v16.62 🏮 2027 새해 · 中国风 门帘(문렴) 전면 장식 + 红灯笼 · 2027 造景
+   ---------------------------------------------------------------------
+   · 크리스마스 장식(v16.27/16.41/16.42/16.42carol)은 앞선 블록에서 철거했다.
+   · 이 블록은 ① 학원 정문·뒷문·로비 통로 ② 18개 상가·카페·공항·영화관 문
+     ③ 강남/성수/여의도 입구 아치 ④ 2027 새해 门帘街(구 크리스마스 마을)
+     에 门帘(붉은 비단·금 테두리·술) + 春联/대련 + 横批 + 红灯笼 + 2027 조형을 단다.
+   · 텍스처는 글자·문구별로 한 장만 만들어 모든 문에서 공유한다(모바일 경량).
+   · 비용 0원 · 외부 파일 0 · 저장 키 없음(장식 전용)
+   ===================================================================== */
+(function () {
+  if (window.V1662M) return;
+  const M = (window.V1662M = { ver: '16.62', errors: [], built: {}, tex: 0, menlian: 0, lanterns: 0, boards: [] });
+  M.noXmas = true;
+  const E = (m) => { try { if (M.errors.length < 60) M.errors.push(String(m).slice(0, 170)); } catch (e) {} };
+  if (typeof THREE === 'undefined' || typeof scene === 'undefined') return;
+  const V14 = window.V14, V12 = window.V12, V15 = window.V15, V16 = window.V16;
+  if (!V14 || !V12) return;
+
+  /* 0) 뒤에 지어지는 간판(팝업 부스 등)에도 크리스마스 문구가 남지 않게 V14.board 를 감싼다 */
+  try {
+    if (typeof V14.board === 'function' && !V14.board.__v1662) {
+      const ob = V14.board;
+      const SAN = [
+        [/圣诞快乐/g, '新年快乐'], [/MERRY CHRISTMAS/g, 'HAPPY NEW YEAR 2027'], [/Merry Christmas/gi, 'Happy New Year'],
+        [/圣诞树/g, '许愿树'], [/圣诞老人/g, '新年福星'], [/平安夜/g, '跨年夜'], [/双旦/g, '跨年'],
+        [/Christmas/g, 'New Year'], [/christmas/g, 'New Year'], [/圣诞/g, '新年'], [/🎄/g, '🏮'], [/🎅/g, '🧧'], [/Xmas/g, '2027'], [/xmas/g, '2027'],
+      ];
+      const san = (t) => { let z = String(t); for (let i = 0; i < SAN.length; i++) z = z.replace(SAN[i][0], SAN[i][1]); return z; };
+      const wb = function (w, h, lines, opt) {
+        let nl = lines;
+        try {
+          if (Array.isArray(lines)) {
+            nl = lines.map((ln) => { const o2 = Object.assign({}, ln); if (o2.t !== undefined) o2.t = san(o2.t); return o2; });
+            nl.forEach((ln) => { if (M.boards.length < 240) M.boards.push(ln.t); });
+          } else if (typeof lines === 'string') nl = san(lines);
+        } catch (e) { nl = lines; }
+        return ob.call(V14, w, h, nl, opt);
+      };
+      wb.__v1662 = 1; V14.board = wb;
+    }
+  } catch (e) { E('san:' + e.message); }
+
+  /* ---------------- 공용 지오메트리 · 머티리얼 (전부 공유) ---------------- */
+  const G = {
+    box: new THREE.BoxGeometry(1, 1, 1),
+    cyl: new THREE.CylinderGeometry(1, 1, 1, 10),
+    sph: new THREE.SphereGeometry(1, 10, 8),
+    cone: new THREE.ConeGeometry(1, 1, 8),
+    plane: new THREE.PlaneGeometry(1, 1),
+  };
+  const MAT = {};
+  function mat(k, make) { return MAT[k] || (MAT[k] = make()); }
+  const gold = () => mat('gold', () => new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: .34, metalness: .62, emissive: 0x3a2400, emissiveIntensity: .22 }));
+  const redSilk = () => mat('red', () => new THREE.MeshStandardMaterial({ color: 0xb51e22, roughness: .6, emissive: 0x420607, emissiveIntensity: .28 }));
+  const redWood = () => mat('redW', () => new THREE.MeshStandardMaterial({ color: 0x8f1a1d, roughness: .72 }));
+
+  /* ---------------- 캔버스 텍스처 (글자·문구별 1장 · 공유) ---------------- */
+  const TEX = {};
+  const FONT = '"Noto Sans CJK KR","Noto Sans CJK SC","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  function texim(key, w, h, draw) {
+    if (TEX[key]) return TEX[key];
+    try {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); draw(x, w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
+      M.tex++; TEX[key] = t; return t;
+    } catch (e) { E('tex:' + key + ':' + e.message); return null; }
+  }
+  function silk(x, W, H) {
+    const g = x.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, '#6f0d12'); g.addColorStop(.14, '#b01d27'); g.addColorStop(.5, '#cf2b33'); g.addColorStop(.86, '#b01d27'); g.addColorStop(1, '#6f0d12');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 1; i < 6; i++) { x.fillStyle = 'rgba(55,3,7,' + (i % 2 ? .12 : .05) + ')'; x.fillRect(W * i / 6 - 1, 0, 2, H); }
+    const lw = Math.max(3, Math.round(Math.min(W, H) * 0.06));
+    x.strokeStyle = '#f3cf6a'; x.lineWidth = lw; x.strokeRect(lw / 2 + 0.5, lw / 2 + 0.5, W - lw - 1, H - lw - 1);
+    x.strokeStyle = 'rgba(243,207,106,.5)'; x.lineWidth = Math.max(1, lw * 0.3); x.strokeRect(lw * 2.4, lw * 2.4, W - lw * 4.8, H - lw * 4.8);
+  }
+  /* 门帘 한 폭 — 글자 하나 (福 무늬 + 금색 글자) */
+  function charTex(ch) {
+    return texim('ch:' + ch, 112, 112, (x, W, H) => {
+      silk(x, W, H);
+      x.fillStyle = '#ffe38f';
+      x.shadowColor = 'rgba(60,8,0,.6)'; x.shadowBlur = 3; x.shadowOffsetY = 2;
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '900 ' + Math.round(W * 0.66) + 'px ' + FONT;
+      x.fillText(ch, W / 2, H * 0.54, W * 0.86);
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+      /* 네 모서리 금박 점 */
+      x.fillStyle = '#f3cf6a';
+      [[0.16, 0.16], [0.84, 0.16], [0.16, 0.84], [0.84, 0.84]].forEach((p) => { x.beginPath(); x.arc(W * p[0], H * p[1], W * 0.035, 0, Math.PI * 2); x.fill(); });
+    });
+  }
+  /* 帘头(横批) — "2027 · 新年快乐" 등 */
+  function valTex(text) {
+    return texim('v:' + text, 384, 64, (x, W, H) => {
+      silk(x, W, H);
+      x.fillStyle = '#ffe38f'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.shadowColor = 'rgba(55,5,0,.55)'; x.shadowBlur = 3; x.shadowOffsetY = 1.5;
+      x.font = '900 ' + Math.round(H * 0.58) + 'px ' + FONT;
+      x.fillText(text, W / 2, H * 0.54, W * 0.9);
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    });
+  }
+  /* 春联/대련 — 세로 글씨 */
+  function coupletTex(text) {
+    return texim('c:' + text, 64, 256, (x, W, H) => {
+      silk(x, W, H);
+      x.fillStyle = '#ffe38f'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const arr = Array.from(text); const n = arr.length;
+      const fs = Math.min(W * 0.68, (H * 0.84) / n);
+      x.font = '900 ' + Math.round(fs) + 'px ' + FONT;
+      const top = H * 0.08, bot = H * 0.92;
+      for (let i = 0; i < n; i++) x.fillText(arr[i], W / 2, top + (bot - top) * (i + 0.5) / n);
+    });
+  }
+  function fuTex() {
+    return texim('fu', 96, 96, (x, W, H) => {
+      x.fillStyle = '#7d1016'; x.fillRect(0, 0, W, H);
+      x.beginPath(); x.arc(W / 2, H / 2, W * 0.45, 0, Math.PI * 2);
+      x.fillStyle = '#8f1218'; x.fill();
+      x.strokeStyle = '#f3cf6a'; x.lineWidth = 5; x.stroke();
+      x.fillStyle = '#ffe38f'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '900 ' + Math.round(W * 0.6) + 'px ' + FONT;
+      x.fillText('福', W / 2, H * 0.54);
+    });
+  }
+  function bannerTex(key, t1, t2) {
+    return texim('b:' + key, 448, 84, (x, W, H) => {
+      const g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#a51a20'); g.addColorStop(.5, '#c1242b'); g.addColorStop(1, '#7c1116');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = '#f3cf6a'; x.lineWidth = 4; x.strokeRect(4, 4, W - 8, H - 8);
+      x.strokeStyle = 'rgba(243,207,106,.45)'; x.lineWidth = 1.5; x.strokeRect(11, 11, W - 22, H - 22);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#ffe58f'; x.shadowColor = 'rgba(50,4,0,.5)'; x.shadowBlur = 3; x.shadowOffsetY = 1.5;
+      if (t2) {
+        x.font = '900 ' + Math.round(H * 0.42) + 'px ' + FONT; x.fillText(t1, W / 2, H * 0.36, W * 0.92);
+        x.fillStyle = '#ffd27a'; x.font = '700 ' + Math.round(H * 0.23) + 'px ' + FONT; x.fillText(t2, W / 2, H * 0.74, W * 0.92);
+      } else {
+        x.font = '900 ' + Math.round(H * 0.52) + 'px ' + FONT; x.fillText(t1, W / 2, H * 0.53, W * 0.92);
+      }
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    });
+  }
+  function bigTex(key, main, sub, w, h) {
+    return texim('big:' + key, w || 384, h || 156, (x, W, H) => {
+      const g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#b01d27'); g.addColorStop(.55, '#c8282f'); g.addColorStop(1, '#7c1116');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = '#f3cf6a'; x.lineWidth = 8; x.strokeRect(5, 5, W - 10, H - 10);
+      x.strokeStyle = 'rgba(243,207,106,.5)'; x.lineWidth = 3; x.strokeRect(16, 16, W - 32, H - 32);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#ffe58f'; x.shadowColor = 'rgba(50,4,0,.55)'; x.shadowBlur = 5; x.shadowOffsetY = 3;
+      x.font = '900 ' + Math.round(H * (sub ? 0.50 : 0.56)) + 'px ' + FONT;
+      x.fillText(main, W / 2, sub ? H * 0.42 : H * 0.54, W * 0.9);
+      if (sub) { x.fillStyle = '#ffd27a'; x.font = '800 ' + Math.round(H * 0.22) + 'px ' + FONT; x.fillText(sub, W / 2, H * 0.79, W * 0.9); }
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    });
+  }
+
+  /* 텍스처별 공유 머티리얼 (Basic — 조명과 무관하게 선명) */
+  function texMat(key) {
+    return mat('tm:' + key, () => new THREE.MeshBasicMaterial({ map: TEX[key], side: THREE.FrontSide, fog: true }));
+  }
+  /* 양면 글자판: 앞면 정방향 + 뒷면은 따로 세워 뒤에서도 좌우 반전 없이 읽힌다 */
+  function signQuad(key, w, h) {
+    const g = new THREE.Group();
+    const m1 = new THREE.Mesh(G.plane, texMat(key)); m1.scale.set(w, h, 1);
+    const m2 = new THREE.Mesh(G.plane, texMat(key)); m2.scale.set(w, h, 1); m2.rotation.y = Math.PI; m2.position.z = -0.014;
+    g.add(m1); g.add(m2);
+    return g;
+  }
+  function bxm(w, h, d, m, x, y, z, p) { const o = new THREE.Mesh(G.box, m); o.scale.set(w, h, d); o.position.set(x, y, z); if (p) p.add(o); return o; }
+
+  /* ---------------- 红灯笼 ---------------- */
+  function lantern(p, x, y, z, r) {
+    const g = new THREE.Group(); g.position.set(x, y, z);
+    const b = new THREE.Mesh(G.sph, redSilk()); b.scale.set(r, r * 0.86, r); g.add(b);
+    const ct = new THREE.Mesh(G.cyl, gold()); ct.scale.set(r * 0.42, r * 0.16, r * 0.42); ct.position.y = r * 0.9; g.add(ct);
+    const cb = new THREE.Mesh(G.cyl, gold()); cb.scale.set(r * 0.42, r * 0.16, r * 0.42); cb.position.y = -r * 0.9; g.add(cb);
+    const cord = new THREE.Mesh(G.cyl, gold()); cord.scale.set(0.012, r * 0.7, 0.012); cord.position.y = r * 1.3; g.add(cord);
+    const tas = new THREE.Mesh(G.cone, gold()); tas.scale.set(r * 0.22, r * 0.72, r * 0.22); tas.position.y = -r * 1.32; tas.rotation.x = Math.PI; g.add(tas);
+    const fmat = mat('fuM', () => new THREE.MeshBasicMaterial({ map: fuTex(), side: THREE.FrontSide }));
+    const f1 = new THREE.Mesh(G.plane, fmat); f1.scale.set(r * 1.02, r * 1.02, 1); f1.position.set(0, 0, r * 0.86); g.add(f1);
+    const f2 = new THREE.Mesh(G.plane, fmat); f2.scale.set(r * 1.02, r * 1.02, 1); f2.rotation.y = Math.PI; f2.position.set(0, 0, -r * 0.86); g.add(f2);
+    if (p) p.add(g);
+    M.lanterns++;
+    return g;
+  }
+
+  /* ---------------- 门帘 (帘头 + 1~4폭 글자 + 금술 + 대련 + 红灯笼) ---------------- */
+  function buildCurtain(px, pz, yaw, o) {
+    o = o || {};
+    const w = o.w || 2.0, top = o.top === undefined ? 2.44 : o.top, ph = o.ph || 0.78, vh = o.vh || 0.28;
+    const chars = o.chars || ['迎', '春', '纳', '福'];
+    const g = new THREE.Group();
+    g.name = 'v1662ml:' + (o.id || M.menlian);
+    g.position.set(px, 0, pz); g.rotation.y = yaw;
+    const zf = 0.05;
+    const rod = new THREE.Mesh(G.cyl, gold()); rod.scale.set(0.026, w + 0.36, 0.026); rod.rotation.z = Math.PI / 2; rod.position.set(0, top + 0.03, 0.06); g.add(rod);
+    [-1, 1].forEach((s) => { const c = new THREE.Mesh(G.sph, gold()); c.scale.setScalar(0.05); c.position.set(s * (w / 2 + 0.18), top + 0.03, 0.06); g.add(c); });
+    if (o.val) { valTex(o.val); const v = signQuad('v:' + o.val, w, vh); v.position.set(0, top - vh / 2, zf); g.add(v); }
+    const n = chars.length, gap = 0.035, pw = (w - gap * (n - 1)) / n;
+    const ptop = top - (o.val ? vh : 0);
+    chars.forEach((ch, i) => {
+      const x = -w / 2 + pw / 2 + i * (pw + gap);
+      charTex(ch);
+      const q = signQuad('ch:' + ch, pw, ph); q.position.set(x, ptop - ph / 2, zf + 0.012); g.add(q);
+      bxm(pw + 0.02, 0.03, 0.03, gold(), x, ptop - ph - 0.012, zf + 0.02, g);
+      [-1, 1].forEach((s) => {
+        const tx = x + s * (pw / 2 - Math.min(0.08, pw * 0.22));
+        const k = new THREE.Mesh(G.sph, gold()); k.scale.setScalar(0.028); k.position.set(tx, ptop - ph - 0.02, zf + 0.03); g.add(k);
+        const t = new THREE.Mesh(G.cone, gold()); t.scale.set(0.026, 0.15, 0.026); t.position.set(tx, ptop - ph - 0.11, zf + 0.03); t.rotation.x = Math.PI; g.add(t);
+      });
+    });
+    if (o.couplet) {
+      const ch = o.ch || 1.15, cw = o.cw || 0.19, cy = o.cy || (top - 0.2 - ch / 2 - 0.06);
+      const cx = o.cx || (w / 2 + 0.32);
+      [[-1, o.couplet[0]], [1, o.couplet[1]]].forEach((s2) => {
+        coupletTex(s2[1]);
+        const q = signQuad('c:' + s2[1], cw, ch); q.position.set(s2[0] * cx, cy, 0.04); g.add(q);
+      });
+    }
+    if (o.lantern !== false) {
+      const lr = o.lr || 0.13;
+      [-1, 1].forEach((s) => lantern(g, s * (w / 2 + 0.03), top - 0.34, 0.16, lr));
+    }
+    scene.add(g);
+    M.menlian++; M.built[g.name] = 1;
+    return g;
+  }
+
+  /* 대련 짝 · 门帘 글자 */
+  const CP = [
+    ['迎春迎喜迎富贵', '接财接福接平安'],
+    ['辞旧岁万事胜意', '迎新年心想事成'],
+    ['一帆风顺年年好', '万事如意步步高'],
+    ['门迎百福福星照', '户纳千祥祥云腾'],
+    ['新春大吉鸿运来', '佳年顺景财源广'],
+  ];
+  const FOUR = ['迎春纳福', '万事胜意', '岁岁平安', '恭喜发财', '心想事成', '新年快乐'];
+  const VALS = ['2027 · 新年快乐', '迎春纳福', '万事胜意', '2027 · 万事胜意'];
+
+  /* ---------------- 2027 造景 (포토 조형 + 새해 표현 모달 입구) ---------------- */
+  function monument(x, z, yaw, opts) {
+    opts = opts || {};
+    const g = new THREE.Group(); g.name = 'v1662:2027:' + (opts.id || 'x');
+    g.position.set(x, 0, z); g.rotation.y = yaw;
+    bxm(2.7, 0.46, 0.95, redWood(), 0, 0.23, 0, g);
+    bxm(2.82, 0.07, 1.05, gold(), 0, 0.49, 0, g);
+    [-1.2, 1.2].forEach((s) => bxm(0.13, 2.2, 0.13, gold(), s, 1.6, -0.06, g));
+    bxm(2.6, 0.13, 0.15, gold(), 0, 2.66, -0.06, g);
+    bigTex('2027', '2027', '新年快乐', 384, 156);
+    const s1 = signQuad('big:2027', 1.95, 0.80); s1.position.set(0, 1.98, 0.02); g.add(s1);
+    bigTex('yf', '迎春纳福 · 万事胜意', '', 384, 84);
+    const s2 = signQuad('big:yf', 1.95, 0.42); s2.position.set(0, 1.40, 0.02); g.add(s2);
+    lantern(g, -1.02, 2.26, 0.16, 0.19); lantern(g, 1.02, 2.26, 0.16, 0.19);
+    /* 탭 → 새해 인사 모달 */
+    try {
+      const hit = new THREE.Mesh(G.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      hit.scale.set(2.8, 2.7, 1.2); hit.position.set(0, 1.4, 0.1); g.add(hit);
+      V12.hit(hit, 'v1662:ny');
+      V12.tapHandlers['v1662:ny'] = function () { try { openNY(); } catch (e) {} };
+    } catch (e) {}
+    scene.add(g);
+    M.built[g.name] = 1;
+    return g;
+  }
+
+  /* ---------------- 2027 새해 표현 모달 ---------------- */
+  const NY = [
+    { ic: '🏮', hz: '新年快乐！', py: 'xīnnián kuàilè!', ko: '새해 복 많이 받으세요!', tip: '新年(xīnnián)=새해, 快乐(kuàilè)=즐겁다. 2027년 元旦(1월 1일) 인사로 가장 많이 쓰는 말이에요.' },
+    { ic: '🧧', hz: '迎春纳福', py: 'yíngchūn nàfú', ko: '봄을 맞아 복을 들이다', tip: '迎(맞이하다)·春(봄)·纳(들이다)·福(복). 문 앞 横批와 门帘에 붙이는 새해 인사예요.' },
+    { ic: '🍀', hz: '万事胜意', py: 'wànshì shèngyì', ko: '모든 일이 뜻대로 잘 되길', tip: '万事(모든 일)·胜意(뜻한 바를 이김). 2027 새해 가장 많이 쓰는 덕담이에요.' },
+    { ic: '💰', hz: '恭喜发财', py: 'gōngxǐ fācái', ko: '새해 돈 많이 버세요', tip: '恭喜(축하합니다)·发财(돈을 벌다). 명절 인사 “恭喜发财，红包拿来”로도 유명해요.' },
+    { ic: '🍎', hz: '岁岁平安', py: 'suìsuì píng’ān', ko: '해마다 평안하세요', tip: '岁岁(해마다)·平安(평안). 门帘 아래쪽에 자주 새기는 글자예요.' },
+    { ic: '🚪', hz: '新年新气象', py: 'xīnnián xīn qìxiàng', ko: '새해에는 새로운 기상', tip: '新年(새해)·新气象(새로운 기상). 门帘·春联을 새로 다는 이유를 설명하는 말이에요.' },
+  ];
+  function nyCss() {
+    if (document.getElementById('v1662css')) return;
+    const st = document.createElement('style'); st.id = 'v1662css';
+    st.textContent = [
+      '.v1662-wrap{display:flex;flex-direction:column;gap:7px;padding:2px 2px 10px}',
+      '.v1662-hero{border-radius:12px;padding:9px 11px;background:linear-gradient(150deg,#fff3e2,#ffe1cf);border:1px solid rgba(180,40,40,.35)}',
+      '.v1662-hero b{display:block;font-size:13px;color:#8f1a1d;margin-bottom:3px}',
+      '.v1662-hero i{display:block;font-style:normal;font-size:11px;color:#6a3d30;line-height:1.5}',
+      '.v1662-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}',
+      '.v1662-b{text-align:left;background:#fffaf2;border:1px solid rgba(190,150,110,.6);border-radius:11px;padding:8px 9px}',
+      '.v1662-b b{display:block;font-size:12.5px;color:#7a1518}',
+      '.v1662-b small{display:block;font-size:10.5px;color:#7a6a58;margin-top:2px}',
+      '.v1662-out{display:none;margin-top:8px;background:#fff4e4;border:1px solid rgba(190,120,80,.45);border-radius:11px;padding:9px 11px;font-size:11.5px;line-height:1.55;color:#4a3528}',
+      '.v1662-out b{display:block;font-size:14px;color:#8f1a1d}',
+      '.v1662-out small{display:block;color:#9a5b46;font-size:10.5px;margin-bottom:3px}',
+      '#v1662ny{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%) translateY(-12px);z-index:9800;display:flex;align-items:center;gap:9px;max-width:min(92vw,430px);padding:10px 11px 10px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(143,26,29,.97),rgba(176,45,38,.97));color:#fff3dd;box-shadow:0 14px 34px -16px rgba(0,0,0,.75);border:1px solid rgba(255,222,160,.6);opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;font-size:12.5px;line-height:1.35}',
+      '#v1662ny.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}',
+      '#v1662ny .t{font-weight:800;font-size:13.5px;letter-spacing:-.01em;display:block}',
+      '#v1662ny .s{display:block;font-size:10.5px;opacity:.9;margin-top:2px;font-weight:600}',
+      '#v1662ny .ic{font-size:17px}',
+      '#v1662ny button{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:0;background:rgba(255,255,255,.18);color:#fff2dd;font-size:13px;cursor:pointer;pointer-events:auto}',
+      '@media (max-width:430px){#v1662ny{top:calc(env(safe-area-inset-top,0px) + 52px);font-size:11.5px;padding:9px 10px 9px 11px}.v1662-grid{gap:5px}}',
+    ].join('');
+    document.head.appendChild(st);
+  }
+  function openNY() {
+    nyCss();
+    if (!V16 || !V16.modal) return;
+    const el = V16.modal('v1662nyModal', '🏮 2027 新年快乐 · 门帘', '새해 인사 표현 6 · 迎春纳福 · 万事胜意');
+    const body = V16.bodyOf(el);
+    if (!body) return;
+    body.innerHTML =
+      '<div class="v1662-wrap">' +
+      '<div class="v1662-hero"><b>🏮 2027 新年快乐 · 새해 门帘을 달았어요</b>' +
+      '<i>학원 정문·상가·성수·여의도·와이탄의 문마다 붉은 비단 门帘과 春联, 红灯笼을 달았어요. 문구를 누르면 중국어로 읽어 줘요.</i></div>' +
+      '<div class="v1662-grid">' + NY.map((it, i) =>
+        '<button class="v1662-b" type="button" data-v1662="' + i + '"><b>' + it.ic + ' ' + it.hz + '</b><small>' + it.py + ' · ' + it.ko + '</small></button>').join('') + '</div>' +
+      '<div class="v1662-out" id="v1662Out"></div></div>';
+    const out = body.querySelector('#v1662Out');
+    body.querySelectorAll('[data-v1662]').forEach((b) => {
+      b.onclick = () => {
+        const it = NY[+b.getAttribute('data-v1662')]; if (!it) return;
+        if (out) { out.style.display = 'block'; out.innerHTML = '<b>' + it.hz + '</b><small>' + it.py + '</small>' + it.ko + '<br>' + it.tip; }
+        try { speak(it.hz); } catch (e) {}
+      };
+    });
+    V16.open(el);
+  }
+  M.open = openNY;
+
+  /* ---------------- 새해 인사 토스트 (은은하게 하루 1회) ---------------- */
+  function hello() {
+    nyCss();
+    try {
+      const d = new Date(); const key = 'rtb_v1662_hello_v1'; const today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      if (localStorage.getItem(key) === today) return;
+      localStorage.setItem(key, today);
+    } catch (e) {}
+    let el = document.getElementById('v1662ny');
+    if (!el) { el = document.createElement('div'); el.id = 'v1662ny'; document.body.appendChild(el); }
+    el.innerHTML = '<span class="ic">🏮</span><span><span class="t">2027 新年快乐! 새해 복 많이 받으세요</span>' +
+      '<span class="s">迎春纳福 · 万事胜意 · 문마다 门帘을 달았어요</span></span><button type="button" aria-label="닫기">✕</button>';
+    el.querySelector('button').onclick = () => el.classList.remove('show');
+    requestAnimationFrame(() => { try { el.classList.add('show'); } catch (e) {} });
+    setTimeout(() => { try { el.classList.remove('show'); } catch (e) {} }, 9000);
+  }
+  M.hello = hello;
+
+  /* ---------------- 설치 ---------------- */
+  function lazy(fn, x, z, r) { try { V14.lazyBuild(fn, x, z, r || 75); } catch (e) { fn(); } }
+
+  /* ① 학원 정문 · 뒷문 · 로비 통로 */
+  function buildAcademy() {
+    if (M.built.academy) return; M.built.academy = 1;
+    try {
+      buildCurtain(0, 11.3, 0, { id: 'academy_front', w: 3.5, top: 2.86, vh: 0.30, ph: 0.95, chars: ['新', '年', '快', '乐'], val: '2027 · 新年快乐', couplet: CP[3], ch: 1.32, cw: 0.24, cx: 2.16, lr: 0.18 });
+      buildCurtain(0, -11.3, Math.PI, { id: 'academy_back', w: 3.5, top: 2.86, vh: 0.30, ph: 0.95, chars: ['心', '想', '事', '成'], val: '2027 · 新年快乐', couplet: CP[1], ch: 1.32, cw: 0.24, cx: 2.16, lr: 0.18 });
+      buildCurtain(0.58, 2.95, 0, { id: 'lobby_arch', w: 3.3, top: 2.58, vh: 0.28, ph: 0.74, chars: ['恭', '喜', '发', '财'], val: '2027 · 万事胜意', lantern: true, lr: 0.15 });
+    } catch (e) { E('academy:' + e.message); }
+  }
+  lazy(buildAcademy, 0, 11, 80);
+
+  /* ② 18개 출입문 (영화관·상가·명품관·카페·한옥집·은행·공항·성수 상점) */
+  function buildDoors() {
+    if (M.built.doors) return; M.built.doors = 1;
+    try {
+      const rooms = (V14.rooms || []).slice();
+      let i = 0;
+      rooms.forEach((r) => {
+        const d = r.__door; if (!d) return;
+        const side = r.side;
+        const nx = side === 'e' ? 1 : side === 'w' ? -1 : 0;
+        const nz = side === 'n' ? 1 : side === 's' ? -1 : 0;
+        const px = d.x - nx * 0.62, pz = d.z - nz * 0.62;
+        const yaw = Math.atan2(nx, nz);
+        const k = i++;
+        lazy(function () {
+          try {
+            buildCurtain(px, pz, yaw, { id: 'room_' + r.id, w: 2.0, top: 2.44, vh: 0.27, ph: 0.76, chars: FOUR[k % FOUR.length].split(''), val: VALS[k % VALS.length], couplet: CP[k % CP.length], lantern: true, lr: 0.12 });
+          } catch (e) { E('door:' + r.id + ':' + e.message); }
+        }, px, pz, 70);
+      });
+      M.doorCount = i;
+    } catch (e) { E('doors:' + e.message); }
+  }
+  /* 문 표식(V15.decorate)은 월드가 다 지어진 뒤에 생긴다 — 생길 때까지 천천히 다시 확인 */
+  let doorTries = 0;
+  function tryDoors() {
+    try {
+      const rooms = (V14.rooms || []);
+      const ok = rooms.some((r) => r && r.__door);
+      if (!ok) { if (++doorTries < 90) setTimeout(tryDoors, 500); return; }
+      M.built.doors = 0;
+      buildDoors();
+      M.built.doors = 1;
+    } catch (e) { E('tryDoors:' + e.message); }
+  }
+  tryDoors();
+
+  /* ③ 동네 입구 아치 (강남·성수·여의도) */
+  function buildGates(id) {
+    if (M.built['gate:' + id]) return; M.built['gate:' + id] = 1;
+    try {
+      if (id === 'gangnam') buildCurtain(120, 57.14, Math.PI, { id: 'gate_gangnam', w: 3.9, top: 3.14, vh: 0.30, ph: 0.98, chars: ['迎', '春', '纳', '福'], val: '2027 · 新年快乐 · 江南', lr: 0.17 });
+      if (id === 'seongsu') buildCurtain(-110, 9.14, 0, { id: 'gate_seongsu', w: 3.9, top: 3.14, vh: 0.30, ph: 0.98, chars: ['恭', '喜', '发', '财'], val: '2027 · 新年快乐 · 圣水', lr: 0.17 });
+      if (id === 'yeouido') buildCurtain(62.54, -100, Math.PI / 2, { id: 'gate_yeouido', w: 3.9, top: 3.14, vh: 0.30, ph: 0.98, chars: ['万', '事', '胜', '意'], val: '2027 · 新年快乐 · 汝矣岛', lr: 0.17 });
+    } catch (e) { E('gate:' + id + ':' + e.message); }
+  }
+  lazy(function () { buildGates('gangnam'); }, 120, 57, 85);
+  lazy(function () { buildGates('seongsu'); }, -110, 9, 85);
+  lazy(function () { buildGates('yeouido'); }, 62, -100, 85);
+
+  /* ④ 구역 새해 배너 (기존 크리스마스 배너 자리) */
+  const BANNERS = [
+    ['gangnam', 200.4, 4.15, 62.4, 0, 5.4, 1.0, '🏮 2027 新年快乐 · 江南站', '강남역 · 江南站 · 万事胜意'],
+    ['yeouido', 140.4, 4.1, -160.0, Math.PI, 5.4, 1.0, '🏮 2027 新年快乐 · 汝矣岛', '여의도역 · 汝矣岛 · 迎春纳福'],
+    ['hangang', 134.0, 4.6, -185.6, Math.PI, 3.4, 0.72, '🏮 2027 新年快乐 · 汉江', ''],
+    ['seongsu', -183.0, 4.2, -17.0, Math.PI, 5.0, 0.95, '🏮 2027 新年快乐 · 圣水洞', '성수동 · SEONGSU · 恭喜发财'],
+    ['bukchon', 0, 4.15, 118.2, Math.PI, 5.0, 0.95, '🏮 2027 新年快乐 · 北村', '북촌 한옥마을 · 迎春纳福'],
+    ['airport', 290.0, 5.2, 59.6, 0, 6.6, 1.02, '🏮 2027 新年快乐 · 仁川机场', 'INCHEON AIRPORT · 仁川机场'],
+    ['shanghai', 285, 6.6, -167.6, Math.PI, 7.4, 1.05, '🏮 2027 新年快乐 · 上海外滩', 'HAPPY NEW YEAR 2027 · 外滩'],
+    ['beijing', 405, 4.15, -143.0, 0, 5.6, 0.95, '🏮 2027 新年快乐 · 北京夜市', '北京夜市 · BEIJING NIGHT MARKET'],
+  ];
+  BANNERS.forEach((b) => {
+    const id = b[0], x = b[1], y = b[2], z = b[3], ry = b[4], w = b[5], h = b[6], t1 = b[7], t2 = b[8];
+    lazy(function () {
+      try {
+        if (M.built['bn:' + id]) return; M.built['bn:' + id] = 1;
+        bannerTex(id, t1, t2);
+        const g = new THREE.Group(); g.name = 'v1662bn:' + id; g.position.set(x, y, z); g.rotation.y = ry;
+        g.add(signQuad('b:' + id, w, h));
+        bxm(w + 0.12, 0.06, 0.08, gold(), 0, h / 2 + 0.02, 0, g);
+        bxm(w + 0.12, 0.06, 0.08, gold(), 0, -h / 2 - 0.02, 0, g);
+        bxm(0.06, h + 0.1, 0.08, gold(), -w / 2 - 0.03, 0, 0, g);
+        bxm(0.06, h + 0.1, 0.08, gold(), w / 2 + 0.03, 0, 0, g);
+        scene.add(g);
+      } catch (e) { E('bn:' + id + ':' + e.message); }
+    }, x, z, 90);
+  });
+
+  /* ⑤ 2027 새해 门帘街 (구 크리스마스 윈터 빌리지) — 입구 门帘 + 중심 2027 조형 + 샬레 문 门帘 */
+  const VX = 500, VZ = -250;
+  function buildVillage() {
+    if (M.built.village) return; M.built.village = 1;
+    try {
+      buildCurtain(VX, -233.35, 0, { id: 'village_gate', w: 5.4, top: 3.66, vh: 0.34, ph: 1.05, chars: ['新', '年', '快', '乐'], val: '2027 新年快乐 · 门帘街', lr: 0.24 });
+      const lg = new THREE.Group(); lg.name = 'v1662:vlant'; lg.position.set(VX, 0, -233.3);
+      const ga = new THREE.Group(); ga.position.set(-4.6, 3.55, 0.25); lantern(ga, 0, 0, 0, 0.30); lg.add(ga);
+      const gb = new THREE.Group(); gb.position.set(4.6, 3.55, 0.25); lantern(gb, 0, 0, 0, 0.30); lg.add(gb);
+      scene.add(lg);
+      monument(VX + 8.6, VZ - 6.0, -Math.PI / 2, { id: 'village' });
+      buildCurtain(VX - 14, VZ + 8 + 2.32, 0, { id: 'chalet1', w: 1.5, top: 2.32, vh: 0.22, ph: 0.62, chars: ['迎', '春', '纳', '福'], val: '2027 · 新年快乐', lantern: true, lr: 0.11 });
+      buildCurtain(VX + 14, VZ + 8 + 2.32, 0, { id: 'chalet2', w: 1.5, top: 2.32, vh: 0.22, ph: 0.62, chars: ['万', '事', '胜', '意'], val: '迎春纳福', lantern: true, lr: 0.11 });
+      buildCurtain(VX, VZ - 18 + 2.62, 0, { id: 'chalet3', w: 1.7, top: 2.32, vh: 0.22, ph: 0.62, chars: ['恭', '喜', '发', '财'], val: '2027 · 万事胜意', lantern: true, lr: 0.11 });
+    } catch (e) { E('village:' + e.message); }
+  }
+  lazy(buildVillage, VX, -232, 95);
+
+  /* ⑥ 구 크리스마스 트리 자리 → 2027 새해 조형 (강남·여의도·와이탄·성수) */
+  const MON = [
+    ['gangnam', 200.4, 59.2, -0.70], ['yeouido', 140.4, -167.0, -Math.PI / 2],
+    ['seongsu', -190.0, -13.0, 1.82], ['shanghai', 279.0, -146.0, 0],
+  ];
+  MON.forEach((m) => {
+    lazy(function () {
+      try {
+        if (M.built['mon:' + m[0]]) return; M.built['mon:' + m[0]] = 1;
+        monument(m[1], m[2], m[3], { id: m[0] });
+        /* 조형 좌우에 홍등롱 기둥 한 쌍 */
+        const g = new THREE.Group(); g.name = 'v1662mlant:' + m[0]; g.position.set(m[1], 0, m[2]); g.rotation.y = m[3];
+        [-2.1, 2.1].forEach((dx) => {
+          const p = new THREE.Mesh(G.cyl, gold()); p.scale.set(0.03, 2.5, 0.03); p.position.set(dx, 1.25, -0.35); g.add(p);
+          const b = new THREE.Mesh(G.box, redWood()); b.scale.set(0.14, 0.06, 0.14); b.position.set(dx, 0.03, -0.35); g.add(b);
+          lantern(g, dx, 2.28, -0.35, 0.2);
+        });
+        scene.add(g);
+      } catch (e) { E('mon:' + m[0] + ':' + e.message); }
+    }, m[1], m[2], 95);
+  });
+
+  /* ---------------- 입장하면 새해 인사 토스트 (하루 1회) ---------------- */
+  try {
+    let n = 0;
+    const iv = setInterval(function () {
+      n++;
+      let joined = false;
+      try { joined = !!(typeof State !== 'undefined' && State && State.joined); } catch (e) {}
+      if (joined) { clearInterval(iv); setTimeout(function () { try { hello(); } catch (e) {} }, 1400); }
+      if (n > 600) clearInterval(iv);
+    }, 500);
+    M.timer = iv;
+  } catch (e) {}
+
+  M.auditBoards = function () { return M.boards.slice(); };
+  M.info = function () {
+    return { ver: M.ver, tex: M.tex, menlian: M.menlian, lanterns: M.lanterns, doors: M.doorCount || 0,
+      built: Object.keys(M.built), errors: M.errors.slice(0, 6), boards: M.boards.length };
+  };
 })();
 </script>
 </body>
