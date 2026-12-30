@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-30T04:40:00+09:00",
-  "updatedLabel": "2026-12-30 04:40",
-  "source": "中新网 (2026-12-29 확인 기사 8건)",
+  "updated": "2026-12-31T04:45:00+09:00",
+  "updatedLabel": "2026-12-31 04:45",
+  "source": "中新网 (2026-12-30 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 文化",
-      "date": "12-29 09:05",
-      "title": "一颗“小豆子”，凭啥硬控年轻人",
-      "hz": "一颗直径不足3毫米的塑料豆——拼豆，正成为消费新现象的代表。过去一年，北京、上海、广州等城市许多手作店腾出位置摆放拼豆长桌，一二线城市核心商圈甚至“一周新开20家门店”，相关话题视频播放量突破380亿次。从潮玩、盲盒到拼豆，年轻人买的不只是东西，也包括过程中的感受和分享交流。",
-      "py": "Yì kē zhíjìng bùzú sān háomǐ de sùliào dòu —— pīndòu, zhèng chéngwéi xiāofèi xīn xiànxiàng de dàibiǎo. Guòqù yì nián, Běijīng, Shànghǎi, Guǎngzhōu děng chéngshì xǔduō shǒuzuò diàn téng chū wèizhi bǎifàng pīndòu chángzhuō, yī-èr xiàn chéngshì héxīn shāngquān shènzhì “yì zhōu xīn kāi èrshí jiā méndiàn”, xiāngguān huàtí shìpín bōfàng liàng tūpò sān bǎi bāshí yì cì. Cóng cháowán, máng hé dào pīndòu, niánqīngrén mǎi de bùzhǐ shì dōngxi, yě bāokuò guòchéng zhōng de gǎnshòu hé fēnxiǎng jiāoliú.",
-      "ko": "지름 3mm도 안 되는 플라스틱 알갱이 ‘拼豆(펄러비즈)’가 새로운 소비 현상의 대표가 됐습니다. 지난 1년 베이징·상하이·광저우 등 많은 손작업 가게가 拼豆 긴 테이블을 놓았고, 1~2선 도시 핵심 상권에서는 “일주일에 20개 매장이 새로 열리기도” 했습니다. 관련 영상 조회수는 380억 회를 넘었습니다. 젊은이들이 사는 건 물건만이 아니라 과정의 느낌과 공유·교류예요.",
-      "link": "https://www.chinanews.com.cn/cul/2026/12-29/10756352.shtml"
+      "tag": "中新网 国际",
+      "date": "12-30 23:12",
+      "title": "2026中国热词刷屏海外社媒 外国人从“走近中国”到“带走中国”",
+      "hz": "2026年，“极致中国化”(Chinamaxxing)、中国游(China Travel)、中国购物开箱(China Haul)等一系列网络热词在海外社交平台走红。从模仿喝热水、穿拖鞋的中式养生，到深入中国大街小巷，再到空手而来、满载而归，外国网友对中国的认知从好奇逐步变得亲近。",
+      "py": "Èr líng èr liù nián, “Jízhì Zhōngguóhuà” (Chinamaxxing), Zhōngguó yóu (China Travel), Zhōngguó gòuwù kāixiāng (China Haul) děng yì xìliè wǎngluò rècí zài hǎiwài shèjiāo píngtái zǒuhóng. Cóng mófǎng hē rèshuǐ, chuān tuōxié de Zhōngshì yǎngshēng, dào shēnrù Zhōngguó dàjiē xiǎoxiàng, zài dào kōngshǒu ér lái, mǎnzài ér guī, wàiguó wǎngyǒu duì Zhōngguó de rènzhī cóng hàoqí zhúbù biàn de qīnjìn.",
+      "ko": "2026년 ‘극한 중국화(Chinamaxxing)’, ‘중국 여행(China Travel)’, ‘중국 쇼핑 언박싱(China Haul)’ 같은 인터넷 유행어가 해외 SNS에서 화제가 됐습니다. 따뜻한 물 마시기·슬리퍼 신기 같은 중식 양생을 따라 하다가, 중국 골목골목을 누비고, 빈손으로 와서 가득 들고 돌아가는 사이 — 외국 누리꾼의 중국에 대한 인식이 호기심에서 친근함으로 바뀌었습니다.",
+      "link": "https://www.chinanews.com.cn/gj/2026/12-30/10757611.shtml"
     },
     {
       "id": 2,
       "tag": "中新网 财经",
-      "date": "12-29 10:26",
-      "title": "明年1月1日起部分商品关税将调整 会给我们带来哪些实惠和便利？",
-      "hz": "国务院关税税则委员会发布2027年关税调整方案，明确自明年1月1日起对部分商品进口关税税率和税目进行调整。明年对936项商品实施低于最惠国税率的进口暂定税率：降低燃料电池用气体扩散层等关键零部件关税，继续对部分癌症、罕见病治疗药品及原料药实施零关税，高端人工晶状体关税由4%降至2%，并降低饲料用虾粉、柠檬油、粗甘油等原料进口关税。",
-      "py": "Guówùyuàn guānshuì shuìzé wěiyuánhuì fābù èr líng èr qī nián guānshuì tiáozhěng fāng’àn, míngquè zì míngnián yīyuè yī rì qǐ duì bùfen shāngpǐn jìnkǒu guānshuì shuìlǜ hé shuìmù jìnxíng tiáozhěng. Míngnián duì jiǔbǎi sānshíliù xiàng shāngpǐn shíshī dīyú zuìhuìguó shuìlǜ de jìnkǒu zàndìng shuìlǜ: jiàngdī ránliàodiànchí yòng qìtǐ kuòsàncéng děng guānjiàn língbùjiàn guānshuì, jìxù duì bùfen áizhèng, hǎnjiànbìng zhìliáo yàopǐn jí yuánliàoyào shíshī líng guānshuì, gāoduān réngōng jīngzhuàngtǐ guānshuì yóu bǎi fēn zhī sì jiàng zhì bǎi fēn zhī èr, bìng jiàngdī sìliào yòng xiāfěn, níngméngyóu, cū gānyóu děng yuánliào jìnkǒu guānshuì.",
-      "ko": "중국 국무원 관세세칙위원회가 2027년 관세 조정안을 발표해 내년 1월 1일부터 일부 상품의 수입 관세율과 세목을 조정합니다. 내년에는 936개 품목에 최혜국 세율보다 낮은 잠정세율을 적용합니다. 연료전지용 기체확산층 등 핵심 부품 관세를 낮추고, 일부 암·희귀병 치료약과 원료약은 계속 무관세, 고급 인공수정체 관세는 4%에서 2%로 인하하며, 사료용 새우분·레몬오일·조글리세린 등 원료의 수입 관세도 내립니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756350.shtml"
+      "date": "12-30 21:57",
+      "title": "市场监管总局：外卖平台不得强制平台内经营者参加平台开展的补贴活动",
+      "hz": "市场监管总局12月30日发布外卖平台补贴行为规范十条，明确外卖平台不得强制平台内经营者参加平台开展的补贴活动，不得通过长期、大额补贴排除、限制市场竞争，要公平对待平台内经营者、外卖骑手和消费者。",
+      "py": "Shìchǎng jiānguǎn zǒngjú shí’èr yuè sānshí rì fābù wàimài píngtái bǔtiē xíngwéi guīfàn shí tiáo, míngquè wàimài píngtái bùdé qiángzhì píngtái nèi jīngyíngzhě cānjiā píngtái kāizhǎn de bǔtiē huódòng, bùdé tōngguò chángqī, dà’é bǔtiē páichú, xiànzhì shìchǎng jìngzhēng, yào gōngpíng duìdài píngtái nèi jīngyíngzhě, wàimài qíshǒu hé xiāofèizhě.",
+      "ko": "중국 시장감독관리총국이 12월 30일 배달 플랫폼 보조금 행위 규범 10개 조항을 발표했습니다. 배달 플랫폼이 입점 업체에게 플랫폼의 보조금 행사 참여를 강제할 수 없고, 장기·대규모 보조금으로 시장 경쟁을 배제·제한할 수 없으며, 입점 업체·배달 라이더·소비자를 공평하게 대해야 한다는 내용입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757565.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 社会",
-      "date": "12-29 09:10",
-      "title": "未来两天全国大部天气晴好 31日起寒潮影响中东部大部地区",
-      "hz": "中央气象台消息：未来两天全国大部天气晴好，北方普遍回温2~4℃，南方回温4~6℃。12月31日至2027年1月2日，寒潮影响我国中东部大部，气温普遍下降6-8℃，部分地区下降8-10℃，局地降温10-12℃甚至14℃以上；3日早晨最低气温0℃线位于江南中部一带。",
-      "py": "Zhōngyāng qìxiàngtái xiāoxi: wèilái liǎng tiān quánguó dàbù tiānqì qínghǎo, běifāng pǔbiàn huíwēn liǎng dào sì shèshìdù, nánfāng huíwēn sì dào liù shèshìdù. Shí’èr yuè sānshíyī rì zhì èr líng èr qī nián yīyuè èr rì, háncháo yǐngxiǎng wǒguó zhōngdōngbù dàbù, qìwēn pǔbiàn xiàjiàng liù dào bā shèshìdù, bùfen dìqū xiàjiàng bā dào shí shèshìdù, júdì jiàngwēn shí dào shí’èr shèshìdù shènzhì shísì shèshìdù yǐshàng; sān rì zǎochén zuìdī qìwēn líng shèshìdù xiàn wèiyú Jiāngnán zhōngbù yídài.",
-      "ko": "중앙기상대에 따르면 앞으로 이틀 중국 대부분 지역은 날씨가 맑고, 북방은 2~4℃, 남방은 4~6℃ 올라갑니다. 12월 31일부터 2027년 1월 2일까지 한파가 중동부 대부분 지역에 영향을 주어 기온이 6~8℃, 일부는 8~10℃, 국지는 10~12℃에서 14℃ 이상 떨어집니다. 3일 아침 최저기온 0℃ 선은 장난 중부 일대에 위치합니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756357.shtml"
+      "tag": "中新网 财经",
+      "date": "12-30 22:08",
+      "title": "（年终特稿）年内金价大起大落 短期承压与长期配置价值并存",
+      "hz": "2026年国际金价大起大落：年初现货黄金一度突破每盎司5500美元，刷新历史高点，11月又跌破每盎司3500美元。分析认为，前期由避险需求、央行购金和宽松预期合力推升，2026年则由利率与货币政策主导，短期承压但长期仍有配置价值。",
+      "py": "Èr líng èr liù nián guójì jīnjià dàqǐ dàluò: niánchū xiànhuò huángjīn yídù tūpò měi àngsī wǔqiān wǔbǎi měiyuán, shuāxīn lìshǐ gāodiǎn, shíyī yuè yòu diēpò měi àngsī sānqiān wǔbǎi měiyuán. Fēnxī rènwéi, qiánqī yóu bìxiǎn xūqiú, yāngháng gòujīn hé kuānsōng yùqī hélì tuīshēng, èr líng èr liù nián zé yóu lìlǜ yǔ huòbì zhèngcè zhǔdǎo, duǎnqī chéngyā dàn chángqī réng yǒu pèizhì jiàzhí.",
+      "ko": "2026년 국제 금값이 크게 출렁였습니다. 연초 현물 금은 온스당 5,500달러를 넘어 사상 최고를 새로 썼고, 11월에는 3,500달러 아래로 떨어졌습니다. 분석에 따르면 초반에는 안전자산 수요·중앙은행 매입·완화 기대가 함께 밀어올렸고, 2026년에는 금리와 통화정책이 주도해 단기적으로는 부담이지만 장기적으로는 여전히 배분 가치가 있습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757514.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 文旅",
-      "date": "12-29 23:18",
-      "title": "元旦假期好天气 海南跨年度假热度攀升",
-      "hz": "元旦假期临近，海南“跨年+暖冬度假”提前升温。海南省气象部门预报，元旦假期海南天气总体平稳，大部分地区气温舒适。同程旅行数据显示，跨年当天飞往三亚的机票预订热度月环比增长282%，12月31日入住三亚酒店的预订热度环比增长约238%；美团平台上三亚、海口元旦亲子机票订单同比分别上涨46%、38%。",
-      "py": "Yuándàn jiàqī línjìn, Hǎinán “kuànián jiā nuǎndōng dùjià” tíqián shēngwēn. Hǎinán shěng qìxiàng bùmén yùbào, Yuándàn jiàqī Hǎinán tiānqì zǒngtǐ píngwěn, dàbùfen dìqū qìwēn shūshì. Tóngchéng lǚxíng shùjù xiǎnshì, kuànián dāngtiān fēi wǎng Sānyà de jīpiào yùdìng rèdù yuè huánbǐ zēngzhǎng èrbǎi bāshí’èr fēnzhī, shí’èr yuè sānshíyī rì rùzhù Sānyà jiǔdiàn de yùdìng rèdù huánbǐ zēngzhǎng yuē èrbǎi sānshíbā fēnzhī; Měituán píngtái shang Sānyà, Hǎikǒu Yuándàn qīnzǐ jīpiào dìngdān tóngbǐ fēnbié shàngzhǎng sìshíliù, sānshíbā fēnzhī.",
-      "ko": "위안단(신정) 연휴가 다가오며 하이난의 ‘연말+따뜻한 겨울 휴가’가 일찍 달아오르고 있습니다. 하이난 기상 당국은 연휴 기간 날씨가 대체로 안정적이고 기온이 쾌적할 것으로 예보했습니다. 퉁청 여행 데이터에 따르면 연말 당일 싼야행 항공권 예약 열기는 전월 대비 282%, 12월 31일 싼야 호텔 예약은 약 238% 늘었습니다. 메이툰에서 싼야·하이커우 신정 가족 항공권 주문은 지난해 같은 기간보다 각각 46%, 38% 증가했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756932.shtml"
+      "tag": "中新网 生活",
+      "date": "12-30 23:22",
+      "title": "新年将至 多地年宵花热销 监管护航安心购",
+      "hz": "新年临近，山东菏泽郓城县年宵花进入销售旺季，蝴蝶兰、君子兰、杜鹃摆满市场，单日出货千盆左右，营业额较平日增长数倍。当地市场监管部门同步开展专项监管，规范经营秩序。",
+      "py": "Xīnnián línjìn, Shāndōng Hézé Yùnchéng xiàn niánxiāohuā jìnrù xiāoshòu wàngjì, húdiélán, jūnzǐlán, dùjuān bǎimǎn shìchǎng, dānrì chūhuò qiānpén zuǒyòu, yíngyè’é jiào píngrì zēngzhǎng shù bèi. Dāngdì shìchǎng jiānguǎn bùmén tóngbù kāizhǎn zhuānxiàng jiānguǎn, guīfàn jīngyíng zhìxù.",
+      "ko": "새해가 다가오며 산둥성 허쩌 윈청현의 설맞이 꽃(年宵花)이 판매 성수기에 들어섰습니다. 호접란·군자란·진달래가 시장을 가득 채웠고, 하루 출하량이 1,000분 정도로 매출이 평일의 몇 배로 늘었습니다. 현지 시장감독 부문도 특별 점검을 함께 벌여 영업 질서를 잡고 있습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757617.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 财经",
-      "date": "12-29 08:35",
-      "title": "“过山车”行情放缓 机构看多2027年金价走势",
-      "hz": "2026年国际金价冲高后一路下行：年初1月29日现货黄金触及每盎司5594.82美元的历史新高后震荡下行，11月下旬一度下探至3426.35美元，最大回撤超38%，截至12月24日交投于3630美元附近，全年累计跌幅约16%，创2013年以来最差年度表现。多家机构认为，在主要央行购金热度未退、美联储紧缩周期步入尾声的预期下，2027年金价可能重拾升势。",
-      "py": "Èr líng èr liù nián guójì jīnjià chōnggāo hòu yílù xiàxíng: niánchū yīyuè èrshíjiǔ rì xiànhuò huángjīn chùjí měi àngsī wǔqiān wǔbǎi jiǔshísì diǎn bāshí’èr měiyuán de lìshǐ xīngāo hòu zhèndàng xiàxíng, shíyī yuè xiàxún yídù xiàtàn zhì sānqiān sìbǎi èrshíliù diǎn sānshíwǔ měiyuán, zuìdà huíchè chāoguò sānshíbā fēnzhī, jiézhì shí’èr yuè èrshísì rì jiāotóu yú sānqiān liùbǎi sānshí měiyuán fùjìn, quánnián lěijì diēfú yuē shíliù fēnzhī, chuàng èr líng yī sān nián yǐlái zuì chà niándù biǎoxiàn. Duō jiā jīgòu rènwéi, zài zhǔyào yāngháng gòujīn rèdù wèi tuì, Měiliánchǔ jǐnsuō zhōuqī bùrù wěishēng de yùqī xià, èr líng èr qī nián jīnjià kěnéng chóngshí shēngshì.",
-      "ko": "2026년 국제 금값은 연초 1월 29일 온스당 5,594.82달러로 사상 최고치를 찍은 뒤 하락세를 이어갔습니다. 11월 하순에는 한때 3,426.35달러까지 내려 최대 낙폭이 38%를 넘었고, 12월 24일 기준 3,630달러 부근에서 거래되며 연간 약 16% 하락, 2013년 이후 최악의 한 해가 됐습니다. 여러 기관은 주요 중앙은행의 금 매입 열기가 이어지고 연준 긴축 주기가 막바지에 접어들 것이란 기대 속에 2027년 금값이 다시 상승세를 탈 수 있다고 봤습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756358.shtml"
+      "tag": "中新网 健康",
+      "date": "12-30 20:18",
+      "title": "专家：慢病人群需警惕带状疱疹 早防是关键",
+      "hz": "专家提醒，慢性病人群需警惕带状疱疹。带状疱疹典型表现为身体单侧沿神经分布的成簇水疱并伴有明显疼痛，有的患者先痛后出疱，容易被当成腰腿痛或胃病。建议慢性病和老年人群接种适宜的带状疱疹疫苗，早防是关键。",
+      "py": "Zhuānjiā tíxǐng, mànxìngbìng rénqún xū jǐngtì dàizhuàng pàozhěn. Dàizhuàng pàozhěn diǎnxíng biǎoxiàn wéi shēntǐ dāncè yán shénjīng fēnbù de chéngcù shuǐpào bìng bành yǒu míngxiǎn téngtòng, yǒude huànzhě xiān tòng hòu chū pào, róngyì bèi dàngchéng yāotuǐtòng huò wèibìng. Jiànyì mànxìngbìng hé lǎonián rénqún jiēzhòng shìyí de dàizhuàng pàozhěn yìmiáo, zǎo fáng shì guānjiàn.",
+      "ko": "전문가들은 만성질환자와 노년층이 대상포진을 조심해야 한다고 당부했습니다. 대상포진은 몸 한쪽 신경을 따라 물집이 뭉쳐 생기고 통증이 뚜렷한데, 일부는 통증이 먼저 와서 허리·다리 통증이나 위장병으로 오해하기 쉽습니다. 만성질환자와 노년층은 적합한 대상포진 백신을 맞는 것이 좋으며, 조기 예방이 핵심입니다.",
+      "link": "https://www.chinanews.com.cn/jk/2026/12-30/10757511.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 财经",
-      "date": "12-29 23:07",
-      "title": "消费品以旧换新政策突出精准化精细化",
-      "hz": "国家发展改革委、财政部12月29日公布《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》，2027年消费品以旧换新更加突出“精准”，支持3个类别：乘用车新能源替代（新购新能源乘用车、新能源皮卡补助车价6%，每辆不超过1.3万元）；家庭安全节能适老更新改造、家庭清洁机器人购置；北方地区清洁取暖“煤改气”壁挂炉换新。手机及空调等家电不再在“国补”范围内。",
-      "py": "Guójiā Fāzhǎn hé Gǎigé Wěiyuánhuì, Cáizhèngbù shí’èr yuè èrshíjiǔ rì gōngbù 《Guānyú èr líng èr qī nián shíshī dàguīmó shèbèi gēngxīn hé xiāofèipǐn yǐjiù huànxīn zhèngcè de tōngzhī》, èr líng èr qī nián xiāofèipǐn yǐjiù huànxīn gèngjiā tūchū “jīngzhǔn”, zhīchí sān ge lèibié: chéngyòngchē xīnnéngyuán tìdài (xīn gòu xīnnéngyuán chéngyòngchē, xīnnéngyuán píkǎ bǔzhù chējià liù fēnzhī, měi liàng bù chāoguò yī diǎn sān wàn yuán); jiātíng ānquán jié néng shì lǎo gēngxīn gǎizào, jiātíng qīngjié jīqìrén gòuzhì; běifāng dìqū qīngjié qǔnuǎn “méigǎiqì” bìguàlú huànxīn. Shǒujī jí kōngtiáo děng jiādiàn bú zài zài “guóbǔ” fànwéi nèi.",
-      "ko": "중국 국가발전개혁위원회와 재정부가 12월 29일 《2027년 대규모 설비 갱신 및 소비재 이구환신 정책 시행에 관한 통지》를 발표했습니다. 2027년 이구환신은 ‘정밀화’를 강조해 세 부문을 지원합니다. 승용차 신에너지 대체(신에너지 승용차·픽업 구매 시 차값의 6%, 대당 최대 1.3만 위안 보조), 가정 안전·에너지절약·고령친화 개조와 가정용 청소로봇 구입, 북부 지역 청정 난방 ‘석탄→가스’ 벽걸이보일러 교체입니다. 휴대폰·에어컨 등 가전은 ‘국가 보조’ 대상에서 빠졌습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756917.shtml"
+      "tag": "中新网 国际",
+      "date": "12-30 20:47",
+      "title": "马航明年元旦起禁带逾100瓦时充电宝登机",
+      "hz": "马来西亚航空12月30日宣布，自2027年1月1日起，禁止乘客携带额定容量超过100瓦时(Wh)的充电宝登机，每名乘客最多可携带两个。以常见的3.7伏电芯计算，100瓦时约相当于2.7万毫安时，常见的1万、2万毫安时充电宝仍可登机。",
+      "py": "Mǎláixīyà Hángkōng shí’èr yuè sānshí rì xuānbù, zì èr líng èr qī nián yīyuè yī rì qǐ, jìnzhǐ chéngkè xiédài édìng róngliàng chāoguò yìbǎi wǎshí (Wh) de chōngdiànbǎo dēngjī, měi míng chéngkè zuìduō kě xiédài liǎng ge. Yǐ chángjiàn de sān diǎn qī fú diànxīn jìsuàn, yìbǎi wǎshí yuē xiāngdāngyú èrwàn qīqiān máh, chángjiàn de yíwàn, liǎngwàn máh chōngdiànbǎo réng kě dēngjī.",
+      "ko": "말레이시아항공이 12월 30일 2027년 1월 1일부터 정격 용량 100Wh를 넘는 보조배터리를 기내 반입 금지한다고 발표했습니다. 승객 1인당 최대 2개까지 휴대할 수 있습니다. 흔히 쓰는 3.7V 셀로 계산하면 100Wh는 약 2만 7,000mAh로, 시판되는 1만·2만 mAh 보조배터리는 여전히 기내 반입이 가능합니다.",
+      "link": "https://www.chinanews.com.cn/gj/2026/12-30/10757497.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 社会",
-      "date": "12-29 09:31",
-      "title": "“AI转型”不是随意辞退员工的借口",
-      "hz": "北京三中院日前判决一起因“AI转型”引发的违法解除劳动合同案。法院引用最高法第180号指导性案例的规则：企业可以因技术升级调整岗位，但不能把自主经营决策说成“客观情况发生变化”，绕开法定事由与协商程序单方解除合同。杭州、广州等地法院对同类争议也作出了违法解除的判决，提醒企业确需调岗时应优先培训、转岗和协商。",
-      "py": "Běijīng Sān Zhōngyuàn rìqián pànjué yì qǐ yīn “AI zhuǎnxíng” yǐnfā de wéifǎ jiěchú láodòng hétóng àn. Fǎyuàn yǐnyòng Zuìgāofǎ dì yībǎi bāshí hào zhǐdǎoxìng ànlì de guīzé: qǐyè kěyǐ yīn jìshù shēngjí tiáozhěng gǎngwèi, dàn bù néng bǎ zìzhǔ jīngyíng juécè shuō chéng “kèguān qíngkuàng fāshēng biànhuà”, ràokāi fǎdìng shìyóu yǔ xiéshāng chéngxù dānfāng jiěchú hétóng. Hángzhōu, Guǎngzhōu děng dì fǎyuàn duì tónglèi zhēngyì yě zuòchū le wéifǎ jiěchú de pànjué, tíxǐng qǐyè què xū diàogǎng shí yīng yōuxiān péixùn, zhuǎngǎng hé xiéshāng.",
-      "ko": "베이징 제3중급법원이 최근 ‘AI 전환’을 이유로 한 위법 해고 사건에서 위법 판결을 내렸습니다. 법원은 최고법원 제180호 지도성 사례의 규칙을 인용해, 기업이 기술 업그레이드로 직무를 조정할 수는 있지만 자체 경영 판단을 ‘객관적 상황 변화’라고 포장해 법정 사유와 협의 절차를 건너뛰고 일방적으로 계약을 해지할 수는 없다고 했습니다. 항저우·광저우 등 법원도 유사 분쟁에서 위법 해고로 판단했으며, 직무 조정이 필요하면 우선 교육·전환 배치·협의를 해야 한다고 강조했습니다.",
-      "link": "https://www.chinanews.com.cn/sh/2026/12-29/10756381.shtml"
+      "tag": "中新网 经济",
+      "date": "12-30 21:59",
+      "title": "2026年北京国际陆港中欧班列开行量达到100列",
+      "hz": "12月30日，一列满载汽车零配件、高端装备、精密机械的国际班列从北京国际陆港驶出，开往白俄罗斯明斯克——这是北京国际陆港2026年开行的第100列国际班列。全年累计发运约1.26万个标箱，货值近20.5亿元。",
+      "py": "Shí’èr yuè sānshí rì, yí liè mǎnzài qìchē língbèijiàn, gāoduān zhuāngbèi, jīngmì jīxiè de guójì bānliè cóng Běijīng Guójì Lùgǎng shǐchū, kāiwǎng Bái’éluósī Míngsīkè —— zhè shì Běijīng Guójì Lùgǎng èr líng èr liù nián kāixíng de dì yìbǎi liè guójì bānliè. Quánnián lěijì fāyùn yuē yīwàn èrqiān liùbǎi ge biāoxiāng, huòzhí jìn èrshí diǎn wǔ yì yuán.",
+      "ko": "12월 30일 자동차 부품·첨단 장비·정밀 기계를 가득 실은 국제 화물열차가 베이징국제육항을 출발해 벨라루스 민스크로 향했습니다. 베이징국제육항이 2026년에 운행한 100번째 국제 열차입니다. 올해 누적 약 1만 2,600 TEU, 화물 가치 약 20.5억 위안입니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757568.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 科技",
-      "date": "12-29 15:36",
-      "title": "违规收集个人信息、窗口乱跳转……41款APP及SDK被通报",
-      "hz": "工业和信息化部信息通信管理局12月29日发布关于侵害用户权益行为的APP(SDK)通报。依据《个人信息保护法》等法律法规，工信部对APP、SDK违法违规收集使用个人信息等问题开展治理，近期经第三方检测机构抽查，共发现41款APP及SDK存在侵害用户权益行为。上批通报的34款中，经复测仍有8款存在问题，相关分发平台已予以下架。",
-      "py": "Gōngyè hé Xìnxīhuà Bù xìnxī tōngxìn guǎnlǐjú shí’èr yuè èrshíjiǔ rì fābù guānyú qīnhài yònghù quányì xíngwéi de APP (SDK) tōngbào. Yījù 《Gèrén xìnxī bǎohù fǎ》 děng fǎlǜ fǎguī, Gōngxìnbù duì APP, SDK wéifǎ wéiguī shōují shǐyòng gèrén xìnxī děng wèntí kāizhǎn zhìlǐ, jìnqī jīng dì sānfāng jiǎncè jīgòu chōuchá, gòng fāxiàn sìshíyī kuǎn APP jí SDK cúnzài qīnhài yònghù quányì xíngwéi. Shàng pī tōngbào de sānshísì kuǎn zhōng, jīng fùcè réng yǒu bā kuǎn cúnzài wèntí, xiāngguān fēnfā píngtái yǐ yǔyǐ xiàjià.",
-      "ko": "중국 공업정보화부 정보통신관리국이 12월 29일 사용자 권익을 침해하는 APP(SDK) 통보를 발표했습니다. 《개인정보보호법》 등 법규에 따라 APP·SDK의 불법 개인정보 수집·이용 문제를 정비해 온 가운데, 최근 제3자 검사기관 점검에서 41개 APP 및 SDK가 사용자 권익을 침해한 것으로 나타났습니다. 직전 통보된 34개 중 재검사에서도 8개가 문제가 있어 해당 배포 플랫폼이 이미 내렸습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-29/10756433.shtml"
+      "tag": "中新网 文化",
+      "date": "12-30 22:11",
+      "title": "当非遗“住”进千年书院 “非遗在校园”系列活动在岳麓书院启幕",
+      "hz": "12月30日，“非遗在校园”系列活动在湖南大学岳麓书院启幕，推出“古代书院日常与非遗传承”主题展览、非遗集市、古琴雅集等板块，把非遗技艺与千年书院的治学、礼乐传统相融合。",
+      "py": "Shí’èr yuè sānshí rì, “Fēiyí zài xiàoyuán” xìliè huódòng zài Húnán Dàxué Yuèlù Shūyuàn qǐmù, tuīchū “gǔdài shūyuàn rìcháng yǔ fēiyí chuánchéng” zhǔtí zhǎnlǎn, fēiyí jíshì, gǔqín yǎjí děng bǎnkuài, bǎ fēiyí jìyì yǔ qiānnián shūyuàn de zhìxué, lǐyuè chuántǒng xiāng rónghé.",
+      "ko": "12월 30일 후난대학 악록서원에서 ‘무형문화재가 캠퍼스에(非遗在校园)’ 연속 행사가 막을 올렸습니다. ‘고대 서원의 일상과 무형문화재 전승’ 주제 전시, 무형문화재 장터, 고금 음악회 등으로 구성돼 무형문화재 기예를 천년 서원의 학문·예악 전통과 어우러지게 했습니다.",
+      "link": "https://www.chinanews.com.cn/cul/2026/12-30/10757574.shtml"
     }
   ]
 }
