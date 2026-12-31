@@ -1,88 +1,88 @@
 {
-  "updated": "2026-12-31T04:45:00+09:00",
-  "updatedLabel": "2026-12-31 04:45",
-  "source": "中新网 (2026-12-30 확인 기사 8건)",
+  "updated": "2027-01-01T04:50:00+09:00",
+  "updatedLabel": "2027-01-01 04:50",
+  "source": "中新网 (2026-12-31·2027-01-01 확인 기사 8건)",
   "count": 8,
   "news": [
     {
       "id": 1,
-      "tag": "中新网 国际",
-      "date": "12-30 23:12",
-      "title": "2026中国热词刷屏海外社媒 外国人从“走近中国”到“带走中国”",
-      "hz": "2026年，“极致中国化”(Chinamaxxing)、中国游(China Travel)、中国购物开箱(China Haul)等一系列网络热词在海外社交平台走红。从模仿喝热水、穿拖鞋的中式养生，到深入中国大街小巷，再到空手而来、满载而归，外国网友对中国的认知从好奇逐步变得亲近。",
-      "py": "Èr líng èr liù nián, “Jízhì Zhōngguóhuà” (Chinamaxxing), Zhōngguó yóu (China Travel), Zhōngguó gòuwù kāixiāng (China Haul) děng yì xìliè wǎngluò rècí zài hǎiwài shèjiāo píngtái zǒuhóng. Cóng mófǎng hē rèshuǐ, chuān tuōxié de Zhōngshì yǎngshēng, dào shēnrù Zhōngguó dàjiē xiǎoxiàng, zài dào kōngshǒu ér lái, mǎnzài ér guī, wàiguó wǎngyǒu duì Zhōngguó de rènzhī cóng hàoqí zhúbù biàn de qīnjìn.",
-      "ko": "2026년 ‘극한 중국화(Chinamaxxing)’, ‘중국 여행(China Travel)’, ‘중국 쇼핑 언박싱(China Haul)’ 같은 인터넷 유행어가 해외 SNS에서 화제가 됐습니다. 따뜻한 물 마시기·슬리퍼 신기 같은 중식 양생을 따라 하다가, 중국 골목골목을 누비고, 빈손으로 와서 가득 들고 돌아가는 사이 — 외국 누리꾼의 중국에 대한 인식이 호기심에서 친근함으로 바뀌었습니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-30/10757611.shtml"
+      "tag": "中新网 国内",
+      "date": "12-31 11:07",
+      "title": "2027年“两新”政策发布 首批资金已经下达",
+      "hz": "国家发展改革委和财政部日前联合发布2027年大规模设备更新和消费品以旧换新政策。设备更新方面，第一批超长期特别国债支持项目约2500个、资金约490亿元；消费品以旧换新方面，第一批400亿元资金已下达，支持新能源乘用车、新能源皮卡车以及家庭安全节能适老更新改造等。",
+      "py": "Guójiā Fāzhǎn Gǎigé Wěi hé Cáizhèngbù rìqián liánhé fābù èr líng èr qī nián dàguīmó shèbèi gēngxīn hé xiāofèipǐn yǐjiùhuànxīn zhèngcè. Shèbèi gēngxīn fāngmiàn, dì yī pī chāochángqī tèbié guózhài zhīchí xiàngmù yuē liǎngqiān wǔbǎi ge, zījīn yuē sìbǎi jiǔshí yì yuán; xiāofèipǐn yǐjiùhuànxīn fāngmiàn, dì yī pī sìbǎi yì yuán zījīn yǐ xiàdá, zhīchí xīnnéngyuán chéngyòngchē, xīnnéngyuán píkǎchē yǐjí jiātíng ānquán jiénéng shìlǎo gēngxīn gǎizào děng.",
+      "ko": "중국 국가발전개혁위원회와 재정부가 2027년 대규모 설비 갱신·소비재 이구환신(以旧换新) 정책을 발표했습니다. 설비 갱신은 초장기 특별국채 지원 사업 약 2,500개, 자금 약 490억 위안 규모이며, 소비재 이구환신은 1차 400억 위안이 이미 내려가 신에너지 승용차·신에너지 픽업트럭, 가정 안전·에너지절약·고령친화 개조 등을 지원합니다.",
+      "link": "https://www.chinanews.com.cn/gn/2026/12-31/10757735.shtml"
     },
     {
       "id": 2,
-      "tag": "中新网 财经",
-      "date": "12-30 21:57",
-      "title": "市场监管总局：外卖平台不得强制平台内经营者参加平台开展的补贴活动",
-      "hz": "市场监管总局12月30日发布外卖平台补贴行为规范十条，明确外卖平台不得强制平台内经营者参加平台开展的补贴活动，不得通过长期、大额补贴排除、限制市场竞争，要公平对待平台内经营者、外卖骑手和消费者。",
-      "py": "Shìchǎng jiānguǎn zǒngjú shí’èr yuè sānshí rì fābù wàimài píngtái bǔtiē xíngwéi guīfàn shí tiáo, míngquè wàimài píngtái bùdé qiángzhì píngtái nèi jīngyíngzhě cānjiā píngtái kāizhǎn de bǔtiē huódòng, bùdé tōngguò chángqī, dà’é bǔtiē páichú, xiànzhì shìchǎng jìngzhēng, yào gōngpíng duìdài píngtái nèi jīngyíngzhě, wàimài qíshǒu hé xiāofèizhě.",
-      "ko": "중국 시장감독관리총국이 12월 30일 배달 플랫폼 보조금 행위 규범 10개 조항을 발표했습니다. 배달 플랫폼이 입점 업체에게 플랫폼의 보조금 행사 참여를 강제할 수 없고, 장기·대규모 보조금으로 시장 경쟁을 배제·제한할 수 없으며, 입점 업체·배달 라이더·소비자를 공평하게 대해야 한다는 내용입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757565.shtml"
+      "tag": "中新网 社会",
+      "date": "01-01 00:09",
+      "title": "赶大集、观花灯、赏冰雪……新年氛围浓 文旅“热气腾腾”尽显澎湃活力",
+      "hz": "2027年元旦假期，各地文旅市场持续升温：云南澜沧的跨昼夜大集设置2300多个摊位，每周赶集约5万人次；云南姚安鲜切花进入销售旺季，单日全渠道交易量达80余万枝；贵州铜仁等地则以花灯舞、非遗巡游迎接新年。",
+      "py": "Èr líng èr qī nián Yuándàn jiàqī, gèdì wénlǚ shìchǎng chíxù shēngwēn: Yúnnán Láncāng de kuà zhòuyè dàjí shèzhì liǎngqiān sānbǎi duō ge tānwèi, měi zhōu gǎnjí yuē wǔ wàn réncì; Yúnnán Yáo’ān xiānqiēhuā jìnrù xiāoshòu wàngjì, dānrì quán qúdào jiāoyìliàng dá bāshí yú wàn zhī; Guìzhōu Tóngrén děngdì zé yǐ huādēngwǔ, fēiyí xúnyóu yíngjiē xīnnián.",
+      "ko": "2027년 원단 연휴를 맞아 중국 각지의 문화관광 시장이 뜨겁습니다. 윈난 란창의 밤샘 대집에는 2,300여 개 노점이 서고 매주 약 5만 명이 찾으며, 윈난 야오안의 생화는 하루 전 채널 거래량이 80여만 송이에 달했습니다. 구이저우 퉁런 등지에서는 꽃등춤과 무형문화재 퍼레이드로 새해를 맞았습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2027/01-01/10758281.shtml"
     },
     {
       "id": 3,
-      "tag": "中新网 财经",
-      "date": "12-30 22:08",
-      "title": "（年终特稿）年内金价大起大落 短期承压与长期配置价值并存",
-      "hz": "2026年国际金价大起大落：年初现货黄金一度突破每盎司5500美元，刷新历史高点，11月又跌破每盎司3500美元。分析认为，前期由避险需求、央行购金和宽松预期合力推升，2026年则由利率与货币政策主导，短期承压但长期仍有配置价值。",
-      "py": "Èr líng èr liù nián guójì jīnjià dàqǐ dàluò: niánchū xiànhuò huángjīn yídù tūpò měi àngsī wǔqiān wǔbǎi měiyuán, shuāxīn lìshǐ gāodiǎn, shíyī yuè yòu diēpò měi àngsī sānqiān wǔbǎi měiyuán. Fēnxī rènwéi, qiánqī yóu bìxiǎn xūqiú, yāngháng gòujīn hé kuānsōng yùqī hélì tuīshēng, èr líng èr liù nián zé yóu lìlǜ yǔ huòbì zhèngcè zhǔdǎo, duǎnqī chéngyā dàn chángqī réng yǒu pèizhì jiàzhí.",
-      "ko": "2026년 국제 금값이 크게 출렁였습니다. 연초 현물 금은 온스당 5,500달러를 넘어 사상 최고를 새로 썼고, 11월에는 3,500달러 아래로 떨어졌습니다. 분석에 따르면 초반에는 안전자산 수요·중앙은행 매입·완화 기대가 함께 밀어올렸고, 2026년에는 금리와 통화정책이 주도해 단기적으로는 부담이지만 장기적으로는 여전히 배분 가치가 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757514.shtml"
+      "tag": "中新网 社会",
+      "date": "01-01 00:54",
+      "title": "2027年的第一篇推文，写给你",
+      "hz": "2027年1月1日0时，中新网发表《2027年的第一篇推文，写给你》：回顾2026年认真规划、踏实行动的每一天，也细数加班时同事递来的一杯热水、陌生人悄悄挪出的半步。愿意认真对待生活、愿意持续向前，就是一件闪闪发光的事。",
+      "py": "Èr líng èr qī nián yīyuè yī rì líng shí, Zhōngxīnwǎng fābiǎo “Èr líng èr qī nián de dì yī piān tuīwén, xiě gěi nǐ”: huígù èr líng èr liù nián rènzhēn guīhuà, tāshí xíngdòng de měi yì tiān, yě xìshǔ jiābān shí tóngshì dì lái de yì bēi rèshuǐ, mòshēngrén qiāoqiāo nuó chū de bàn bù. Yuànyì rènzhēn duìdài shēnghuó, yuànyì chíxù xiàngqián, jiù shì yí jiàn shǎnshǎn fāguāng de shì.",
+      "ko": "2027년 1월 1일 0시, 중신왕이 《2027년의 첫 번째 글, 당신에게》를 올렸습니다. 2026년 매일 성실히 계획하고 행동해 온 시간과, 야근할 때 동료가 건네준 뜨거운 물 한 잔, 낯선 사람이 살며시 비켜 준 반 걸음을 돌아봅니다. 삶을 진지하게 대하고 계속 앞으로 나아가려는 것 자체가 빛나는 일이라고 전합니다.",
+      "link": "https://www.chinanews.com.cn/sh/2027/01-01/10758288.shtml"
     },
     {
       "id": 4,
-      "tag": "中新网 生活",
-      "date": "12-30 23:22",
-      "title": "新年将至 多地年宵花热销 监管护航安心购",
-      "hz": "新年临近，山东菏泽郓城县年宵花进入销售旺季，蝴蝶兰、君子兰、杜鹃摆满市场，单日出货千盆左右，营业额较平日增长数倍。当地市场监管部门同步开展专项监管，规范经营秩序。",
-      "py": "Xīnnián línjìn, Shāndōng Hézé Yùnchéng xiàn niánxiāohuā jìnrù xiāoshòu wàngjì, húdiélán, jūnzǐlán, dùjuān bǎimǎn shìchǎng, dānrì chūhuò qiānpén zuǒyòu, yíngyè’é jiào píngrì zēngzhǎng shù bèi. Dāngdì shìchǎng jiānguǎn bùmén tóngbù kāizhǎn zhuānxiàng jiānguǎn, guīfàn jīngyíng zhìxù.",
-      "ko": "새해가 다가오며 산둥성 허쩌 윈청현의 설맞이 꽃(年宵花)이 판매 성수기에 들어섰습니다. 호접란·군자란·진달래가 시장을 가득 채웠고, 하루 출하량이 1,000분 정도로 매출이 평일의 몇 배로 늘었습니다. 현지 시장감독 부문도 특별 점검을 함께 벌여 영업 질서를 잡고 있습니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757617.shtml"
+      "tag": "中新网 财经",
+      "date": "12-31 23:21",
+      "title": "国产商用飞机C909和C919载客超5000万人次",
+      "hz": "2026年，国产商用飞机C909和C919累计载客超过5000万人次。C919累计承运旅客突破千万人次，首次执飞国际商业航线，东航、国航、南航累计开通70余条航线、通航30座城市；C909迎来商业运营十周年，已成为支线航空主力机型。",
+      "py": "Èr líng èr liù nián, guóchǎn shāngyòng fēijī C909 hé C919 lěijì zàikè chāoguò wǔqiān wàn réncì. C919 lěijì chéngyùn lǚkè tūpò qiānwàn réncì, shǒucì zhífēi guójì shāngyè hángxiàn, Dōngháng, Guóháng, Nánháng lěijì kāitōng qīshí yú tiáo hángxiàn, tōngháng sānshí zuò chéngshì; C909 yínglái shāngyè yùnyíng shí zhōunián, yǐ chéngwéi zhīxiàn hángkōng zhǔlì jīxíng.",
+      "ko": "2026년 중국 국산 상용기 C909과 C919의 누적 탑승객이 5,000만 명을 넘었습니다. C919는 누적 여객 1,000만 명을 돌파하고 처음으로 국제 상업 노선에 취항했으며, 동방·에어차이나·남방항공이 모두 70여 개 노선, 30개 도시를 연결했습니다. C909은 상업 운항 10주년을 맞아 지선 항공의 주력 기종이 됐습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-31/10758273.shtml"
     },
     {
       "id": 5,
-      "tag": "中新网 健康",
-      "date": "12-30 20:18",
-      "title": "专家：慢病人群需警惕带状疱疹 早防是关键",
-      "hz": "专家提醒，慢性病人群需警惕带状疱疹。带状疱疹典型表现为身体单侧沿神经分布的成簇水疱并伴有明显疼痛，有的患者先痛后出疱，容易被当成腰腿痛或胃病。建议慢性病和老年人群接种适宜的带状疱疹疫苗，早防是关键。",
-      "py": "Zhuānjiā tíxǐng, mànxìngbìng rénqún xū jǐngtì dàizhuàng pàozhěn. Dàizhuàng pàozhěn diǎnxíng biǎoxiàn wéi shēntǐ dāncè yán shénjīng fēnbù de chéngcù shuǐpào bìng bành yǒu míngxiǎn téngtòng, yǒude huànzhě xiān tòng hòu chū pào, róngyì bèi dàngchéng yāotuǐtòng huò wèibìng. Jiànyì mànxìngbìng hé lǎonián rénqún jiēzhòng shìyí de dàizhuàng pàozhěn yìmiáo, zǎo fáng shì guānjiàn.",
-      "ko": "전문가들은 만성질환자와 노년층이 대상포진을 조심해야 한다고 당부했습니다. 대상포진은 몸 한쪽 신경을 따라 물집이 뭉쳐 생기고 통증이 뚜렷한데, 일부는 통증이 먼저 와서 허리·다리 통증이나 위장병으로 오해하기 쉽습니다. 만성질환자와 노년층은 적합한 대상포진 백신을 맞는 것이 좋으며, 조기 예방이 핵심입니다.",
-      "link": "https://www.chinanews.com.cn/jk/2026/12-30/10757511.shtml"
+      "tag": "中新网 社会",
+      "date": "12-31 21:04",
+      "title": "2027年首月天幕添彩 流星雨领衔登场",
+      "hz": "据中国科学院紫金山天文台消息，2027年首月天幕将迎来多场精彩天象：1月4日凌晨，金星迎来西大距，同一天的象限仪流星雨极大值恰在中午，较佳观测时段为4日凌晨；1月14日晚土星伴月，1月23日晚木星伴月，1月24日晚火星伴月。",
+      "py": "Jù Zhōngguó Kēxuéyuàn Zǐjīnshān Tiānwéntái xiāoxi, èr líng èr qī nián shǒu yuè tiānmù jiāng yínglái duō chǎng jīngcǎi tiānxiàng: yīyuè sì rì língchén, Jīnxīng yínglái xī dàjù, tóng yì tiān de Xiàngxiànyí liúxīngyǔ jí dà zhí qià zài zhōngwǔ, jiàojiā guāncè shíduàn wèi sì rì língchén; yīyuè shísì rì wǎn Tǔxīng bànyuè, yīyuè èrshísān rì wǎn Mùxīng bànyuè, yīyuè èrshísì rì wǎn Huǒxīng bànyuè.",
+      "ko": "중국과학원 쯔진산천문대에 따르면 2027년 첫 달 하늘에는 여러 천문 현상이 이어집니다. 1월 4일 새벽 금성이 서방 최대 이각에 이르고, 같은 날 사분의자리 유성우 극대는 정오라 관측 적기는 4일 새벽입니다. 1월 14일 밤 토성伴月, 23일 밤 목성伴月, 24일 밤 화성伴月도 펼쳐집니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-31/10758202.shtml"
     },
     {
       "id": 6,
-      "tag": "中新网 国际",
-      "date": "12-30 20:47",
-      "title": "马航明年元旦起禁带逾100瓦时充电宝登机",
-      "hz": "马来西亚航空12月30日宣布，自2027年1月1日起，禁止乘客携带额定容量超过100瓦时(Wh)的充电宝登机，每名乘客最多可携带两个。以常见的3.7伏电芯计算，100瓦时约相当于2.7万毫安时，常见的1万、2万毫安时充电宝仍可登机。",
-      "py": "Mǎláixīyà Hángkōng shí’èr yuè sānshí rì xuānbù, zì èr líng èr qī nián yīyuè yī rì qǐ, jìnzhǐ chéngkè xiédài édìng róngliàng chāoguò yìbǎi wǎshí (Wh) de chōngdiànbǎo dēngjī, měi míng chéngkè zuìduō kě xiédài liǎng ge. Yǐ chángjiàn de sān diǎn qī fú diànxīn jìsuàn, yìbǎi wǎshí yuē xiāngdāngyú èrwàn qīqiān máh, chángjiàn de yíwàn, liǎngwàn máh chōngdiànbǎo réng kě dēngjī.",
-      "ko": "말레이시아항공이 12월 30일 2027년 1월 1일부터 정격 용량 100Wh를 넘는 보조배터리를 기내 반입 금지한다고 발표했습니다. 승객 1인당 최대 2개까지 휴대할 수 있습니다. 흔히 쓰는 3.7V 셀로 계산하면 100Wh는 약 2만 7,000mAh로, 시판되는 1만·2만 mAh 보조배터리는 여전히 기내 반입이 가능합니다.",
-      "link": "https://www.chinanews.com.cn/gj/2026/12-30/10757497.shtml"
+      "tag": "中新网 财经",
+      "date": "12-31 14:24",
+      "title": "元旦假期运输启动 中国国家铁路预计发送旅客7800万人次",
+      "hz": "2026年12月31日，铁路元旦假期运输启动，至2027年1月4日结束，为期5天。国家铁路预计发送旅客7800万人次，日均1560万人次，其中1月1日为客流最高峰，预计发送旅客1850万人次。铁路部门日均计划开行旅客列车1.3万列，并加开跨局旅客列车518列。",
+      "py": "Èr líng èr liù nián shí’èr yuè sānshíyī rì, tiělù Yuándàn jiàqī yùnshū qǐdòng, zhì èr líng èr qī nián yīyuè sì rì jiéshù, wéiqī wǔ tiān. Guójiā tiělù yùjì fāsòng lǚkè qīqiān bābǎi wàn réncì, rìjūn yìqiān wǔbǎi liùshí wàn réncì, qízhōng yīyuè yī rì wéi kèliú zuìgāo fēng, yùjì fāsòng lǚkè yìqiān bābǎi wǔshí wàn réncì. Tiělù bùmén rìjūn jìhuà kāixíng lǚkè lièchē yī diǎn sān wàn liè, bìng jiākāi kuà jú lǚkè lièchē wǔbǎi yīshíbā liè.",
+      "ko": "12월 31일 철도 원단 연휴 수송이 시작돼 2027년 1월 4일까지 닷새간 이어집니다. 전국 철도는 여객 7,800만 명(하루 평균 1,560만 명)을 실어 나를 예정이며, 1월 1일이 최대 성수기로 1,850만 명이 예상됩니다. 여객 열차를 하루 1.3만 편 운행하고, 지역 간 추가 열차 518편도 편성합니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-31/10757882.shtml"
     },
     {
       "id": 7,
-      "tag": "中新网 经济",
-      "date": "12-30 21:59",
-      "title": "2026年北京国际陆港中欧班列开行量达到100列",
-      "hz": "12月30日，一列满载汽车零配件、高端装备、精密机械的国际班列从北京国际陆港驶出，开往白俄罗斯明斯克——这是北京国际陆港2026年开行的第100列国际班列。全年累计发运约1.26万个标箱，货值近20.5亿元。",
-      "py": "Shí’èr yuè sānshí rì, yí liè mǎnzài qìchē língbèijiàn, gāoduān zhuāngbèi, jīngmì jīxiè de guójì bānliè cóng Běijīng Guójì Lùgǎng shǐchū, kāiwǎng Bái’éluósī Míngsīkè —— zhè shì Běijīng Guójì Lùgǎng èr líng èr liù nián kāixíng de dì yìbǎi liè guójì bānliè. Quánnián lěijì fāyùn yuē yīwàn èrqiān liùbǎi ge biāoxiāng, huòzhí jìn èrshí diǎn wǔ yì yuán.",
-      "ko": "12월 30일 자동차 부품·첨단 장비·정밀 기계를 가득 실은 국제 화물열차가 베이징국제육항을 출발해 벨라루스 민스크로 향했습니다. 베이징국제육항이 2026년에 운행한 100번째 국제 열차입니다. 올해 누적 약 1만 2,600 TEU, 화물 가치 약 20.5억 위안입니다.",
-      "link": "https://www.chinanews.com.cn/cj/2026/12-30/10757568.shtml"
+      "tag": "中新网 财经",
+      "date": "12-31 21:12",
+      "title": "（年终特稿）A股2026年红盘收官 机构看好明年走势",
+      "hz": "12月31日，中国A股2026年“收官战”落下帷幕，主要股指悉数飘红：上证指数报3610点，涨0.76%；深证成指涨1.68%；创业板指涨1.45%。回顾全年，AI相关板块先扬后抑，银行板块全年上涨11.5%。多家内外资机构看好2027年A股走势。",
+      "py": "Shí’èr yuè sānshíyī rì, Zhōngguó A gǔ èr líng èr liù nián “shōuguānzhàn” luòxià wéimù, zhǔyào gǔzhǐ xīshù piāohóng: Shàngzhèng zhǐshù bào sānqiān liùbǎi yīshí diǎn, zhǎng bǎi fēn zhī líng diǎn qīliù; Shēnzhèng chéngzhǐ zhǎng bǎi fēn zhī yī diǎn liùbā; Chuàngyèbǎn zhǐ zhǎng bǎi fēn zhī yī diǎn sìwǔ. Huígù quánnián, AI xiāngguān bǎnkuài xiān yáng hòu yì, yínháng bǎnkuài quánnián shàngzhǎng bǎi fēn zhī shíyī diǎn wǔ. Duō jiā nèi wài zī jīgòu kànhǎo èr líng èr qī nián A gǔ zǒushì.",
+      "ko": "12월 31일 중국 A주는 2026년 마지막 거래일을 빨간불로 마감했습니다. 상하이종합지수는 3,610포인트(0.76%↑), 선전성분지수는 1.68%, 창업판지수는 1.45% 올랐습니다. 한 해 동안 AI 관련 업종은 상반기 강세 뒤 조정을 겪었고 은행 업종은 연간 11.5% 상승했습니다. 다수의 국내외 기관이 2027년 A주 흐름을 긍정적으로 봤습니다.",
+      "link": "https://www.chinanews.com.cn/cj/2026/12-31/10758066.shtml"
     },
     {
       "id": 8,
-      "tag": "中新网 文化",
-      "date": "12-30 22:11",
-      "title": "当非遗“住”进千年书院 “非遗在校园”系列活动在岳麓书院启幕",
-      "hz": "12月30日，“非遗在校园”系列活动在湖南大学岳麓书院启幕，推出“古代书院日常与非遗传承”主题展览、非遗集市、古琴雅集等板块，把非遗技艺与千年书院的治学、礼乐传统相融合。",
-      "py": "Shí’èr yuè sānshí rì, “Fēiyí zài xiàoyuán” xìliè huódòng zài Húnán Dàxué Yuèlù Shūyuàn qǐmù, tuīchū “gǔdài shūyuàn rìcháng yǔ fēiyí chuánchéng” zhǔtí zhǎnlǎn, fēiyí jíshì, gǔqín yǎjí děng bǎnkuài, bǎ fēiyí jìyì yǔ qiānnián shūyuàn de zhìxué, lǐyuè chuántǒng xiāng rónghé.",
-      "ko": "12월 30일 후난대학 악록서원에서 ‘무형문화재가 캠퍼스에(非遗在校园)’ 연속 행사가 막을 올렸습니다. ‘고대 서원의 일상과 무형문화재 전승’ 주제 전시, 무형문화재 장터, 고금 음악회 등으로 구성돼 무형문화재 기예를 천년 서원의 학문·예악 전통과 어우러지게 했습니다.",
-      "link": "https://www.chinanews.com.cn/cul/2026/12-30/10757574.shtml"
+      "tag": "中新网 社会",
+      "date": "12-31 16:52",
+      "title": "“NPC经济” 勃兴 大众解锁实景互动新体验",
+      "hz": "2026年，以真人NPC为核心的实景互动玩法在中国景区和主题乐园走红，带动形成“NPC经济”。在泰安东平大宋不夜城，景区设置百名真人NPC与游客互动，游客可通过完成任务赚取虚拟消费币。报告预计，到2035年中国体验经济市场规模将达59.66万亿元。",
+      "py": "Èr líng èr liù nián, yǐ zhēnrén NPC wéi héxīn de shíjǐng hùdòng wánfǎ zài Zhōngguó jǐngqū hé zhǔtí lèyuán zǒuhóng, dàidòng xíngchéng “NPC jīngjì”. Zài Tài’ān Dōngpíng Dàsòng Bùyèchéng, jǐngqū shèzhì bǎi míng zhēnrén NPC yǔ yóukè hùdòng, yóukè kě tōngguò wánchéng rènwu zhuànqǔ xūnǐ xiāofèibì. Bàogào yùjì, dào èr líng sān wǔ nián Zhōngguó tǐyàn jīngjì shìchǎng guīmó jiāng dá wǔshíjiǔ diǎn liùliù wàn yì yuán.",
+      "ko": "2026년 중국 관광지와 테마파크에서는 실제 사람 NPC와의 현장 인터랙션이 인기를 끌며 ‘NPC 경제’가 떠올랐습니다. 타이안 둥핑의 다쑹 불야성은 100명의 실제 NPC를 배치해 미션을 완료한 관광객이 가상 소비 화폐를 버는 체험을 운영합니다. 보고서는 2035년 중국 체험경제 시장 규모가 59조 6,600억 위안에 이를 것으로 내다봤습니다.",
+      "link": "https://www.chinanews.com.cn/sh/2026/12-31/10758022.shtml"
     }
   ]
 }
